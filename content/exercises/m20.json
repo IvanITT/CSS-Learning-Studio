@@ -1,0 +1,1513 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m20",
+  "exercises": [
+    {
+      "id": "ex-m20-l01-01",
+      "lessonId": "m20-l01",
+      "family": "effects",
+      "title": {
+        "es": "Estado desaturado de una miniatura",
+        "en": "Desaturated thumbnail state"
+      },
+      "prompt": {
+        "es": "La miniatura debe reposar en gris y recuperar el color al pasar el puntero, con una transición suave del filtro.",
+        "en": "The thumbnail must rest in grayscale and regain color on hover, with a smooth filter transition."
+      },
+      "instructions": {
+        "es": [
+          "La imagen debe tener filter: grayscale(1) contrast(1.05) en reposo.",
+          "Al pasar el puntero, grayscale debe volver a 0.",
+          "La transición debe animar filter durante 200ms.",
+          "El marco de la figura conserva su fondo blanco."
+        ],
+        "en": [
+          "The image must have filter: grayscale(1) contrast(1.05) at rest.",
+          "On hover, grayscale must return to 0.",
+          "The transition must animate filter for 200ms.",
+          "The figure frame keeps its white background."
+        ]
+      },
+      "html": "<figure class=\"thumb\">\n  <div class=\"thumb-art\" aria-hidden=\"true\"></div>\n  <figcaption>Estudio de color</figcaption>\n</figure>",
+      "css": ".thumb {\n  margin: 0;\n  background-color: #ffffff;\n  border: 1px solid #d9d4c7;\n}\n\n.thumb-art {\n  height: 120px;\n  background: linear-gradient(135deg, #0f766e, #f8edcf);\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El reposo usa grayscale(1)",
+            "en": "The resting state uses grayscale(1)"
+          },
+          "why": {
+            "es": "El estado base debe ser reconocible sin puntero.",
+            "en": "The base state must be recognizable without a pointer."
+          },
+          "hint": {
+            "es": "Añade filter: grayscale(1) contrast(1.05) a .thumb-art.",
+            "en": "Add filter: grayscale(1) contrast(1.05) to .thumb-art."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".thumb-art",
+            "property": "filter",
+            "value": {
+              "kind": "contains",
+              "value": "grayscale(1)"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El filtro se calcula en el navegador",
+            "en": "The filter is computed in the browser"
+          },
+          "why": {
+            "es": "Una regla sin efecto real no resuelve el estado.",
+            "en": "A rule without a real effect does not solve the state."
+          },
+          "hint": {
+            "es": "Comprueba que .thumb-art tenga el filtro aplicado.",
+            "en": "Check that .thumb-art has the filter applied."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".thumb-art",
+            "property": "filter",
+            "equals": {
+              "kind": "contains",
+              "value": "grayscale(1)"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Al pasar el puntero vuelve el color",
+            "en": "Color returns on hover"
+          },
+          "why": {
+            "es": "El estado hover debe existir en la fuente.",
+            "en": "The hover state must exist in the source."
+          },
+          "hint": {
+            "es": "Escribe .thumb-art:hover con grayscale(0).",
+            "en": "Write .thumb-art:hover with grayscale(0)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".thumb-art:hover",
+            "property": "filter",
+            "value": {
+              "kind": "contains",
+              "value": "grayscale(0)"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La transición dura 200ms",
+            "en": "The transition lasts 200ms"
+          },
+          "why": {
+            "es": "El cambio debe ser suave, no un salto.",
+            "en": "The change must be smooth, not a jump."
+          },
+          "hint": {
+            "es": "Añade transition: filter 200ms ease a .thumb-art.",
+            "en": "Add transition: filter 200ms ease to .thumb-art."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".thumb-art",
+            "property": "transition",
+            "value": {
+              "kind": "contains",
+              "value": "filter 200ms"
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El marco conserva el fondo blanco",
+            "en": "The frame keeps its white background"
+          },
+          "why": {
+            "es": "El filtro no debe alcanzar al marco ni al texto.",
+            "en": "The filter must not reach the frame or the text."
+          },
+          "hint": {
+            "es": "No apliques el filtro a .thumb.",
+            "en": "Do not apply the filter to .thumb."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".thumb",
+            "property": "background-color",
+            "equals": "#ffffff"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Aplica el filtro a .thumb-art, no al figure completo.",
+          "en": "Apply the filter to .thumb-art, not to the whole figure."
+        },
+        {
+          "es": "Dentro de :hover basta con cambiar grayscale a 0.",
+          "en": "Inside :hover you only need to change grayscale to 0."
+        }
+      ],
+      "solution": {
+        "css": ".thumb {\n  margin: 0;\n  background-color: #ffffff;\n  border: 1px solid #d9d4c7;\n}\n\n.thumb-art {\n  height: 120px;\n  background: linear-gradient(135deg, #0f766e, #f8edcf);\n  filter: grayscale(1) contrast(1.05);\n  transition: filter 200ms ease;\n}\n\n.thumb-art:hover {\n  filter: grayscale(0) saturate(1.1);\n}\n",
+        "html": null
+      },
+      "tags": [
+        "filter",
+        "grayscale",
+        "hover"
+      ],
+      "concepts": [
+        "funciones-de-filtro",
+        "transicion-de-filtro"
+      ],
+      "moduleId": "m20",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Estado desaturado de una miniatura» con un filtro aislado y un estado hover coherente.",
+          "en": "You solved “Desaturated thumbnail state” with an isolated filter and a coherent hover state."
+        },
+        "fail": {
+          "es": "Revisa la propiedad filter, el selector del estado y el ámbito del efecto. El filtro debe afectar solo a la capa visual.",
+          "en": "Review the filter property, the state selector, and the scope of the effect. The filter must affect only the visual layer."
+        }
+      }
+    },
+    {
+      "id": "ex-m20-l03-01",
+      "lessonId": "m20-l03",
+      "family": "effects",
+      "title": {
+        "es": "Avatar circular y texto desvanecido",
+        "en": "Circular avatar and faded text"
+      },
+      "prompt": {
+        "es": "El avatar debe recortarse en círculo con una forma vectorial y la nota debe desvanecerse hacia abajo con una máscara, sin cambiar el HTML.",
+        "en": "The avatar must be clipped into a circle with a vector shape, and the note must fade downward with a mask, without changing the HTML."
+      },
+      "instructions": {
+        "es": [
+          "Recorta .avatar con clip-path: circle(50%).",
+          "La nota necesita mask-image con un degradado lineal.",
+          "La máscara no debe repetirse.",
+          "La nota conserva su color de texto."
+        ],
+        "en": [
+          "Clip .avatar with clip-path: circle(50%).",
+          "The note needs mask-image with a linear gradient.",
+          "The mask must not repeat.",
+          "The note keeps its text color."
+        ]
+      },
+      "html": "<div class=\"profile\">\n  <div class=\"avatar\" role=\"img\" aria-label=\"Retrato abstracto\"></div>\n  <p class=\"fade\">Notas de la semana</p>\n</div>",
+      "css": ".avatar {\n  width: 96px;\n  height: 96px;\n  background: linear-gradient(135deg, #0f766e, #b45309);\n  border-radius: 50%;\n}\n\n.fade {\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El avatar usa un recorte circular",
+            "en": "The avatar uses a circular clip"
+          },
+          "why": {
+            "es": "border-radius redondea la caja, pero no recorta una forma vectorial.",
+            "en": "border-radius rounds the box but does not clip a vector shape."
+          },
+          "hint": {
+            "es": "Añade clip-path: circle(50%) a .avatar.",
+            "en": "Add clip-path: circle(50%) to .avatar."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".avatar",
+            "property": "clip-path",
+            "value": {
+              "kind": "contains",
+              "value": "circle("
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El recorte se aplica de verdad",
+            "en": "The clip is actually applied"
+          },
+          "why": {
+            "es": "Necesitamos comprobar el valor computado, no solo el texto.",
+            "en": "We need to check the computed value, not just the text."
+          },
+          "hint": {
+            "es": "Revisa que clip-path no esté sobrescrito.",
+            "en": "Check that clip-path is not overridden."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".avatar",
+            "property": "clip-path",
+            "equals": {
+              "kind": "contains",
+              "value": "circle("
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La nota tiene una máscara degradada",
+            "en": "The note has a gradient mask"
+          },
+          "why": {
+            "es": "El desvanecido se construye con mask-image.",
+            "en": "The fade is built with mask-image."
+          },
+          "hint": {
+            "es": "Usa mask-image: linear-gradient(to bottom, #000 55%, transparent).",
+            "en": "Use mask-image: linear-gradient(to bottom, #000 55%, transparent)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".fade",
+            "property": "mask-image",
+            "value": {
+              "kind": "contains",
+              "value": "linear-gradient"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La máscara no se repite",
+            "en": "The mask does not repeat"
+          },
+          "why": {
+            "es": "Una máscara repetida produce bandas en lugar de un fundido.",
+            "en": "A repeated mask produces bands instead of a fade."
+          },
+          "hint": {
+            "es": "Añade mask-repeat: no-repeat.",
+            "en": "Add mask-repeat: no-repeat."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".fade",
+            "property": "mask-repeat",
+            "value": "no-repeat"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El texto conserva su color",
+            "en": "The text keeps its color"
+          },
+          "why": {
+            "es": "La máscara no debe teñir el contenido.",
+            "en": "The mask must not tint the content."
+          },
+          "hint": {
+            "es": "No cambies color en .fade.",
+            "en": "Do not change color in .fade."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".fade",
+            "property": "color",
+            "equals": "#1b1a16"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "clip-path y mask-image no modifican el tamaño del elemento.",
+          "en": "clip-path and mask-image do not change the element's size."
+        },
+        {
+          "es": "El degradado necesita un extremo transparente para desvanecer.",
+          "en": "The gradient needs a transparent end to fade."
+        }
+      ],
+      "solution": {
+        "css": ".avatar {\n  width: 96px;\n  height: 96px;\n  background: linear-gradient(135deg, #0f766e, #b45309);\n  border-radius: 50%;\n  clip-path: circle(50%);\n}\n\n.fade {\n  color: #1b1a16;\n  mask-image: linear-gradient(to bottom, #000 55%, transparent);\n  mask-repeat: no-repeat;\n  mask-size: 100% 100%;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "clip-path",
+        "mask-image",
+        "avatar"
+      ],
+      "concepts": [
+        "recorte-vectorial",
+        "mascara-degradada"
+      ],
+      "moduleId": "m20",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Avatar circular y texto desvanecido» combinando recorte vectorial y máscara sin tocar el HTML.",
+          "en": "You solved “Circular avatar and faded text” by combining vector clipping and a mask without touching the HTML."
+        },
+        "fail": {
+          "es": "Revisa clip-path, mask-image y mask-repeat. Recortar no libera espacio y enmascarar no cambia el layout.",
+          "en": "Review clip-path, mask-image, and mask-repeat. Clipping does not free space and masking does not change layout."
+        }
+      }
+    },
+    {
+      "id": "ex-m20-l01-02",
+      "lessonId": "m20-l01",
+      "family": "effects",
+      "title": {
+        "es": "Icono invertido para un panel oscuro",
+        "en": "Inverted icon for a dark panel"
+      },
+      "prompt": {
+        "es": "El icono de campana se pierde sobre el panel oscuro. Invierte su tinta con un filtro y devuélvela al pasar el puntero, sin tocar el fondo del panel.",
+        "en": "The bell icon disappears on the dark panel. Invert its ink with a filter and restore it on hover, without touching the panel background."
+      },
+      "instructions": {
+        "es": [
+          ".icon debe usar filter: invert(1) en reposo.",
+          "La transición de filter debe durar 150ms.",
+          "En :hover, invert debe volver a 0.",
+          "El fondo de .panel debe seguir siendo #1b1a16."
+        ],
+        "en": [
+          ".icon must use filter: invert(1) at rest.",
+          "The filter transition must last 150ms.",
+          "On :hover, invert must return to 0.",
+          "The .panel background must remain #1b1a16."
+        ]
+      },
+      "html": "<div class=\"panel\">\n  <svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">\n    <path d=\"M12 3a6 6 0 0 0-6 6v3l-2 3h16l-2-3V9a6 6 0 0 0-6-6Zm0 18a3 3 0 0 0 3-3H9a3 3 0 0 0 3 3Z\" fill=\"currentColor\"/>\n  </svg>\n  <p class=\"panel-label\">Alertas</p>\n</div>",
+      "css": ".panel {\n  background-color: #1b1a16;\n  padding: 1rem;\n}\n\n.icon {\n  color: #1b1a16;\n  inline-size: 2rem;\n  block-size: 2rem;\n  filter: none;\n}\n\n.panel-label {\n  color: #fffdf8;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El icono se invierte en reposo",
+            "en": "The icon is inverted at rest"
+          },
+          "why": {
+            "es": "La tinta oscura no se distingue sobre el panel oscuro.",
+            "en": "Dark ink is indistinguishable on the dark panel."
+          },
+          "hint": {
+            "es": "Añade filter: invert(1) a .icon.",
+            "en": "Add filter: invert(1) to .icon."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".icon",
+            "property": "filter",
+            "value": {
+              "kind": "contains",
+              "value": "invert(1)"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El navegador aplica la inversión",
+            "en": "The browser applies the inversion"
+          },
+          "why": {
+            "es": "Una declaración descartada no resuelve el contraste visual.",
+            "en": "A dropped declaration does not fix the visual contrast."
+          },
+          "hint": {
+            "es": "Comprueba el valor computado de filter en .icon.",
+            "en": "Check the computed filter value on .icon."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".icon",
+            "property": "filter",
+            "equals": {
+              "kind": "contains",
+              "value": "invert(1)"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El color vuelve al pasar el puntero",
+            "en": "Color returns on hover"
+          },
+          "why": {
+            "es": "El estado hover debe existir en la fuente.",
+            "en": "The hover state must exist in the source."
+          },
+          "hint": {
+            "es": "Escribe .icon:hover con filter: invert(0).",
+            "en": "Write .icon:hover with filter: invert(0)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".icon:hover",
+            "property": "filter",
+            "value": {
+              "kind": "contains",
+              "value": "invert(0)"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La transición dura 150ms",
+            "en": "The transition lasts 150ms"
+          },
+          "why": {
+            "es": "El cambio debe ser suave y breve.",
+            "en": "The change must be smooth and brief."
+          },
+          "hint": {
+            "es": "Añade transition: filter 150ms ease a .icon.",
+            "en": "Add transition: filter 150ms ease to .icon."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".icon",
+            "property": "transition",
+            "value": {
+              "kind": "contains",
+              "value": "filter 150ms"
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El panel conserva su fondo",
+            "en": "The panel keeps its background"
+          },
+          "why": {
+            "es": "El filtro debe afectar al icono, no al panel entero.",
+            "en": "The filter must affect the icon, not the whole panel."
+          },
+          "hint": {
+            "es": "No apliques filtros a .panel.",
+            "en": "Do not apply filters to .panel."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "background-color",
+            "equals": "#1b1a16"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Un filtro sobre el SVG solo cambia su pintura, no el color declarado.",
+          "en": "A filter on the SVG only changes its paint, not the declared color."
+        },
+        {
+          "es": "invert(0) es el estado neutro y deja ver la tinta original.",
+          "en": "invert(0) is the neutral state and reveals the original ink."
+        }
+      ],
+      "solution": {
+        "css": ".panel {\n  background-color: #1b1a16;\n  padding: 1rem;\n}\n\n.icon {\n  color: #1b1a16;\n  inline-size: 2rem;\n  block-size: 2rem;\n  filter: invert(1);\n  transition: filter 150ms ease;\n}\n\n.icon:hover {\n  filter: invert(0);\n}\n\n.panel-label {\n  color: #fffdf8;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "filter",
+        "invert",
+        "svg"
+      ],
+      "concepts": [
+        "funciones-de-filtro",
+        "estado-hover"
+      ],
+      "moduleId": "m20",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Icono invertido para un panel oscuro» aislando la inversión en el SVG.",
+          "en": "You solved “Inverted icon for a dark panel” by isolating the inversion on the SVG."
+        },
+        "fail": {
+          "es": "Revisa filter, transition y el estado hover del icono. El fondo del panel no debe cambiar.",
+          "en": "Review filter, transition, and the icon hover state. The panel background must not change."
+        }
+      }
+    },
+    {
+      "id": "ex-m20-l01-03",
+      "lessonId": "m20-l01",
+      "family": "effects",
+      "title": {
+        "es": "Marca con sepia parcial",
+        "en": "Brand mark with partial sepia"
+      },
+      "prompt": {
+        "es": "La marca debe verse apagada en reposo y recuperar su color al pasar el puntero. Usa una sepia parcial, no una imagen distinta.",
+        "en": "The brand mark must look muted at rest and regain its color on hover. Use a partial sepia, not a different image."
+      },
+      "instructions": {
+        "es": [
+          ".brandmark debe usar sepia(0.35) y saturate(0.9).",
+          "El filtro debe animarse durante 180ms.",
+          "En :hover, sepia debe volver a 0.",
+          "El marco .brand conserva el fondo blanco."
+        ],
+        "en": [
+          ".brandmark must use sepia(0.35) and saturate(0.9).",
+          "The filter must animate for 180ms.",
+          "On :hover, sepia must return to 0.",
+          "The .brand frame keeps its white background."
+        ]
+      },
+      "html": "<figure class=\"brand\">\n  <div class=\"brandmark\" aria-hidden=\"true\"></div>\n  <figcaption>Marca de estudio</figcaption>\n</figure>",
+      "css": ".brand {\n  margin: 0;\n  background-color: #ffffff;\n  border: 1px solid #d9d4c7;\n}\n\n.brandmark {\n  height: 80px;\n  background: linear-gradient(135deg, #b45309, #f8edcf);\n  filter: none;\n}\n\n.brand figcaption {\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El reposo usa una sepia parcial",
+            "en": "The resting state uses a partial sepia"
+          },
+          "why": {
+            "es": "El tono apagado debe ser sutil y reconocible.",
+            "en": "The muted tone must be subtle and recognizable."
+          },
+          "hint": {
+            "es": "Añade filter: sepia(0.35) saturate(0.9) a .brandmark.",
+            "en": "Add filter: sepia(0.35) saturate(0.9) to .brandmark."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".brandmark",
+            "property": "filter",
+            "value": {
+              "kind": "contains",
+              "value": "sepia(0.35)"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La sepia se aplica de verdad",
+            "en": "The sepia is actually applied"
+          },
+          "why": {
+            "es": "El valor computado confirma que el filtro llega al elemento.",
+            "en": "The computed value confirms the filter reaches the element."
+          },
+          "hint": {
+            "es": "Comprueba filter en .brandmark.",
+            "en": "Check filter on .brandmark."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".brandmark",
+            "property": "filter",
+            "equals": {
+              "kind": "contains",
+              "value": "sepia"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El color vuelve al pasar el puntero",
+            "en": "Color returns on hover"
+          },
+          "why": {
+            "es": "El estado hover debe neutralizar la sepia.",
+            "en": "The hover state must neutralize the sepia."
+          },
+          "hint": {
+            "es": "Escribe .brandmark:hover con sepia(0).",
+            "en": "Write .brandmark:hover with sepia(0)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".brandmark:hover",
+            "property": "filter",
+            "value": {
+              "kind": "contains",
+              "value": "sepia(0)"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La transición dura 180ms",
+            "en": "The transition lasts 180ms"
+          },
+          "why": {
+            "es": "El cambio de saturación no debe ser un salto.",
+            "en": "The saturation change must not be a jump."
+          },
+          "hint": {
+            "es": "Añade transition: filter 180ms ease a .brandmark.",
+            "en": "Add transition: filter 180ms ease to .brandmark."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".brandmark",
+            "property": "transition",
+            "value": {
+              "kind": "contains",
+              "value": "filter 180ms"
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El marco conserva el fondo blanco",
+            "en": "The frame keeps its white background"
+          },
+          "why": {
+            "es": "El filtro no debe alcanzar al marco ni al texto.",
+            "en": "The filter must not reach the frame or the text."
+          },
+          "hint": {
+            "es": "No apliques el filtro a .brand.",
+            "en": "Do not apply the filter to .brand."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".brand",
+            "property": "background-color",
+            "equals": "#ffffff"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "sepia(0.35) es una mezcla, no un cambio total de color.",
+          "en": "sepia(0.35) is a mix, not a full color change."
+        },
+        {
+          "es": "saturate(0.9) evita que la marca pierda toda su energía.",
+          "en": "saturate(0.9) keeps the mark from losing all its energy."
+        }
+      ],
+      "solution": {
+        "css": ".brand {\n  margin: 0;\n  background-color: #ffffff;\n  border: 1px solid #d9d4c7;\n}\n\n.brandmark {\n  height: 80px;\n  background: linear-gradient(135deg, #b45309, #f8edcf);\n  filter: sepia(0.35) saturate(0.9);\n  transition: filter 180ms ease;\n}\n\n.brandmark:hover {\n  filter: sepia(0) saturate(1);\n}\n\n.brand figcaption {\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "filter",
+        "sepia",
+        "transition"
+      ],
+      "concepts": [
+        "filtros-combinados",
+        "transicion-de-filtro"
+      ],
+      "moduleId": "m20",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Marca con sepia parcial» con un estado apagado y una vuelta suave al color.",
+          "en": "You solved “Brand mark with partial sepia” with a muted state and a smooth return to color."
+        },
+        "fail": {
+          "es": "Revisa la lista de filtros, la transición y el estado hover. La sepia debe ser parcial en reposo.",
+          "en": "Review the filter list, the transition, and the hover state. Sepia must be partial at rest."
+        }
+      }
+    },
+    {
+      "id": "ex-m20-l02-01",
+      "lessonId": "m20-l02",
+      "family": "effects",
+      "title": {
+        "es": "Sombra en dos capas para una tarjeta",
+        "en": "Two-layer shadow for a card"
+      },
+      "prompt": {
+        "es": "La tarjeta usa una sombra negra enorme que la ensucia. Sustitúyela por una capa de contacto y otra de elevación, con un color cercano al texto.",
+        "en": "The card uses a huge black shadow that muddies it. Replace it with a contact layer and an elevation layer, using a color close to the text."
+      },
+      "instructions": {
+        "es": [
+          "La sombra debe incluir una capa 0 1px 2px.",
+          "La segunda capa debe ser 0 12px 32px.",
+          "El color de la sombra debe ser rgb(27 26 22 / 0.08) en la capa corta.",
+          "El fondo de la tarjeta debe seguir siendo #ffffff."
+        ],
+        "en": [
+          "The shadow must include a 0 1px 2px layer.",
+          "The second layer must be 0 12px 32px.",
+          "The short layer must use rgb(27 26 22 / 0.08).",
+          "The card background must remain #ffffff."
+        ]
+      },
+      "html": "<article class=\"card\">\n  <h2 class=\"card-title\">Resumen semanal</h2>\n  <p>Datos actualizados del equipo.</p>\n</article>",
+      "css": ".card {\n  background-color: #ffffff;\n  padding: 1.25rem;\n  box-shadow: 0 0 40px #000000;\n}\n\n.card-title {\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La sombra tiene una capa de contacto",
+            "en": "The shadow has a contact layer"
+          },
+          "why": {
+            "es": "La elevación necesita una línea nítida cercana a la tarjeta.",
+            "en": "Elevation needs a crisp line close to the card."
+          },
+          "hint": {
+            "es": "Incluye 0 1px 2px en box-shadow.",
+            "en": "Include 0 1px 2px in box-shadow."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "box-shadow",
+            "value": {
+              "kind": "regex",
+              "value": "0\\s+1px\\s+2px[\\s\\S]*0\\s+12px\\s+32px"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La elevación se calcula en el navegador",
+            "en": "The elevation is computed in the browser"
+          },
+          "why": {
+            "es": "La capa larga debe existir en el valor final.",
+            "en": "The long layer must exist in the final value."
+          },
+          "hint": {
+            "es": "Comprueba box-shadow en .card.",
+            "en": "Check box-shadow on .card."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "box-shadow",
+            "equals": {
+              "kind": "contains",
+              "value": "0px 12px 32px"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La capa corta usa el color de tinta",
+            "en": "The short layer uses the ink color"
+          },
+          "why": {
+            "es": "El negro puro con mucho desenfoque ensucia la superficie.",
+            "en": "Pure black with a large blur dirties the surface."
+          },
+          "hint": {
+            "es": "Usa rgb(27 26 22 / 0.08) en la primera capa.",
+            "en": "Use rgb(27 26 22 / 0.08) in the first layer."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "box-shadow",
+            "value": {
+              "kind": "contains",
+              "value": "rgb(27 26 22 / 0.08)"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La tarjeta conserva su fondo",
+            "en": "The card keeps its background"
+          },
+          "why": {
+            "es": "La sombra no debe alterar la superficie de la tarjeta.",
+            "en": "The shadow must not alter the card surface."
+          },
+          "hint": {
+            "es": "No cambies background-color en .card.",
+            "en": "Do not change background-color on .card."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "background-color",
+            "equals": "#ffffff"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Separa las capas con una coma y deja la más suave al final.",
+          "en": "Separate layers with a comma and leave the softest one last."
+        },
+        {
+          "es": "Un color cercano al texto integra mejor que #000000.",
+          "en": "A color close to the text integrates better than #000000."
+        }
+      ],
+      "solution": {
+        "css": ".card {\n  background-color: #ffffff;\n  padding: 1.25rem;\n  box-shadow:\n    0 1px 2px rgb(27 26 22 / 0.08),\n    0 12px 32px rgb(27 26 22 / 0.12);\n}\n\n.card-title {\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "box-shadow",
+        "elevacion",
+        "capas"
+      ],
+      "concepts": [
+        "sombras-en-capas",
+        "profundidad"
+      ],
+      "moduleId": "m20",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Sombra en dos capas para una tarjeta» con contacto y elevación separados.",
+          "en": "You solved “Two-layer shadow for a card” with separate contact and elevation."
+        },
+        "fail": {
+          "es": "Revisa el orden de los valores de box-shadow y el color de cada capa. La primera capa debe ser corta y nítida.",
+          "en": "Review the box-shadow value order and each layer color. The first layer must be short and crisp."
+        }
+      }
+    },
+    {
+      "id": "ex-m20-l02-02",
+      "lessonId": "m20-l02",
+      "family": "effects",
+      "title": {
+        "es": "Sombra que sigue la silueta",
+        "en": "Shadow that follows the silhouette"
+      },
+      "prompt": {
+        "es": "El avatar está recortado en círculo, pero su sombra dibuja un cuadrado. Cambia la sombra de caja por una sombra de filtro que respete el alfa.",
+        "en": "The avatar is clipped into a circle, but its shadow draws a square. Replace the box shadow with a filter shadow that respects alpha."
+      },
+      "instructions": {
+        "es": [
+          "El avatar debe usar filter: drop-shadow().",
+          "La sombra debe medir 0 4px 6px y usar rgb(27 26 22 / 0.25).",
+          "No debe quedar box-shadow en el avatar.",
+          "El recorte circular debe mantenerse."
+        ],
+        "en": [
+          "The avatar must use filter: drop-shadow().",
+          "The shadow must be 0 4px 6px and use rgb(27 26 22 / 0.25).",
+          "No box-shadow may remain on the avatar.",
+          "The circular clip must remain."
+        ]
+      },
+      "html": "<div class=\"profile\">\n  <div class=\"avatar\" role=\"img\" aria-label=\"Retrato abstracto\"></div>\n</div>",
+      "css": ".profile {\n  padding: 2rem;\n  background-color: #fffdf8;\n}\n\n.avatar {\n  inline-size: 96px;\n  block-size: 96px;\n  background-color: #0f766e;\n  clip-path: circle(50%);\n  box-shadow: 0 8px 16px #000000;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La sombra es un filtro",
+            "en": "The shadow is a filter"
+          },
+          "why": {
+            "es": "drop-shadow() sigue el canal alfa de la forma recortada.",
+            "en": "drop-shadow() follows the alpha channel of the clipped shape."
+          },
+          "hint": {
+            "es": "Añade filter: drop-shadow(0 4px 6px rgb(27 26 22 / 0.25)) a .avatar.",
+            "en": "Add filter: drop-shadow(0 4px 6px rgb(27 26 22 / 0.25)) to .avatar."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".avatar",
+            "property": "filter",
+            "value": {
+              "kind": "contains",
+              "value": "drop-shadow"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El filtro se calcula en el navegador",
+            "en": "The filter is computed in the browser"
+          },
+          "why": {
+            "es": "La sombra debe existir en el valor final, no solo en el texto.",
+            "en": "The shadow must exist in the final value, not only in the text."
+          },
+          "hint": {
+            "es": "Comprueba filter en .avatar.",
+            "en": "Check filter on .avatar."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".avatar",
+            "property": "filter",
+            "equals": {
+              "kind": "contains",
+              "value": "drop-shadow"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "No queda una sombra de caja",
+            "en": "No box shadow remains"
+          },
+          "why": {
+            "es": "box-shadow siempre dibuja el rectángulo del elemento.",
+            "en": "box-shadow always draws the element rectangle."
+          },
+          "hint": {
+            "es": "Elimina la declaración box-shadow de .avatar.",
+            "en": "Remove the box-shadow declaration from .avatar."
+          },
+          "check": {
+            "type": "prohibited",
+            "property": "box-shadow"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El recorte circular se mantiene",
+            "en": "The circular clip remains"
+          },
+          "why": {
+            "es": "La forma visible sigue siendo un círculo.",
+            "en": "The visible shape is still a circle."
+          },
+          "hint": {
+            "es": "No borres clip-path: circle(50%).",
+            "en": "Do not remove clip-path: circle(50%)."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".avatar",
+            "property": "clip-path",
+            "equals": {
+              "kind": "contains",
+              "value": "circle("
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El avatar conserva su color",
+            "en": "The avatar keeps its color"
+          },
+          "why": {
+            "es": "La sombra no debe teñir la superficie del avatar.",
+            "en": "The shadow must not tint the avatar surface."
+          },
+          "hint": {
+            "es": "No cambies background-color en .avatar.",
+            "en": "Do not change background-color on .avatar."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".avatar",
+            "property": "background-color",
+            "equals": "#0f766e"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "filter: drop-shadow() usa la silueta, no la caja.",
+          "en": "filter: drop-shadow() uses the silhouette, not the box."
+        },
+        {
+          "es": "El filtro se declara en el mismo elemento recortado.",
+          "en": "The filter is declared on the clipped element itself."
+        }
+      ],
+      "solution": {
+        "css": ".profile {\n  padding: 2rem;\n  background-color: #fffdf8;\n}\n\n.avatar {\n  inline-size: 96px;\n  block-size: 96px;\n  background-color: #0f766e;\n  clip-path: circle(50%);\n  filter: drop-shadow(0 4px 6px rgb(27 26 22 / 0.25));\n}\n",
+        "html": null
+      },
+      "tags": [
+        "drop-shadow",
+        "clip-path",
+        "alpha"
+      ],
+      "concepts": [
+        "sombra-de-silueta",
+        "recorte-vectorial"
+      ],
+      "moduleId": "m20",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Sombra que sigue la silueta» con drop-shadow sobre el recorte.",
+          "en": "You solved “Shadow that follows the silhouette” with drop-shadow on the clip."
+        },
+        "fail": {
+          "es": "Revisa filter y elimina box-shadow. La sombra debe seguir el círculo, no el rectángulo.",
+          "en": "Review filter and remove box-shadow. The shadow must follow the circle, not the rectangle."
+        }
+      }
+    },
+    {
+      "id": "ex-m20-l03-02",
+      "lessonId": "m20-l03",
+      "family": "effects",
+      "title": {
+        "es": "Máscara de bordes para una franja",
+        "en": "Edge mask for a banner"
+      },
+      "prompt": {
+        "es": "La franja debe fundirse en sus extremos laterales. Añade una máscara degradada horizontal, sin repetirla y sin cambiar el color de fondo.",
+        "en": "The banner must fade at its side edges. Add a horizontal gradient mask, without repeating it and without changing the background color."
+      },
+      "instructions": {
+        "es": [
+          "La máscara debe ser un degradado lineal horizontal.",
+          "Los extremos deben ser transparentes.",
+          "La máscara no debe repetirse.",
+          "El fondo de .banner debe seguir siendo #0f766e."
+        ],
+        "en": [
+          "The mask must be a horizontal linear gradient.",
+          "The edges must be transparent.",
+          "The mask must not repeat.",
+          "The .banner background must remain #0f766e."
+        ]
+      },
+      "html": "<section class=\"banner\">\n  <p class=\"banner-text\">Temporada de estudio</p>\n</section>",
+      "css": ".banner {\n  background-color: #0f766e;\n  color: #ffffff;\n  padding: 1.5rem;\n  mask-image: none;\n  mask-repeat: no-repeat;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La máscara es un degradado lineal",
+            "en": "The mask is a linear gradient"
+          },
+          "why": {
+            "es": "El fundido lateral se construye con mask-image.",
+            "en": "The side fade is built with mask-image."
+          },
+          "hint": {
+            "es": "Usa mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent).",
+            "en": "Use mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".banner",
+            "property": "mask-image",
+            "value": {
+              "kind": "contains",
+              "value": "linear-gradient"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La máscara no se repite",
+            "en": "The mask does not repeat"
+          },
+          "why": {
+            "es": "Una máscara repetida crea bandas en lugar de un fundido.",
+            "en": "A repeated mask creates bands instead of a fade."
+          },
+          "hint": {
+            "es": "Declara mask-repeat: no-repeat.",
+            "en": "Declare mask-repeat: no-repeat."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".banner",
+            "property": "mask-repeat",
+            "value": "no-repeat"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La máscara se calcula en el navegador",
+            "en": "The mask is computed in the browser"
+          },
+          "why": {
+            "es": "El degradado debe llegar al valor final.",
+            "en": "The gradient must reach the final value."
+          },
+          "hint": {
+            "es": "Comprueba mask-image en .banner.",
+            "en": "Check mask-image on .banner."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".banner",
+            "property": "mask-image",
+            "equals": {
+              "kind": "contains",
+              "value": "linear-gradient"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La máscara cubre toda la franja",
+            "en": "The mask covers the whole banner"
+          },
+          "why": {
+            "es": "Sin un tamaño explícito, la máscara puede repetirse o encogerse.",
+            "en": "Without an explicit size, the mask can repeat or shrink."
+          },
+          "hint": {
+            "es": "Añade mask-size: 100% 100%.",
+            "en": "Add mask-size: 100% 100%."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".banner",
+            "property": "mask-size",
+            "value": "100% 100%"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La franja conserva su fondo",
+            "en": "The banner keeps its background"
+          },
+          "why": {
+            "es": "La máscara oculta zonas, pero no debe cambiar el color base.",
+            "en": "The mask hides areas, but must not change the base color."
+          },
+          "hint": {
+            "es": "No cambies background-color en .banner.",
+            "en": "Do not change background-color on .banner."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".banner",
+            "property": "background-color",
+            "equals": "#0f766e"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Un extremo transparente es lo que produce el fundido.",
+          "en": "A transparent end is what produces the fade."
+        },
+        {
+          "es": "mask-size: 100% 100% estira una sola copia de la máscara.",
+          "en": "mask-size: 100% 100% stretches a single copy of the mask."
+        }
+      ],
+      "solution": {
+        "css": ".banner {\n  background-color: #0f766e;\n  color: #ffffff;\n  padding: 1.5rem;\n  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);\n  mask-repeat: no-repeat;\n  mask-size: 100% 100%;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "mask-image",
+        "mask-size",
+        "degradado"
+      ],
+      "concepts": [
+        "mascara-degradada",
+        "fundido-lateral"
+      ],
+      "moduleId": "m20",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Máscara de bordes para una franja» con un degradado único y ajustado.",
+          "en": "You solved “Edge mask for a banner” with a single, fitted gradient."
+        },
+        "fail": {
+          "es": "Revisa mask-image, mask-repeat y mask-size. La máscara necesita extremos transparentes y una sola copia.",
+          "en": "Review mask-image, mask-repeat, and mask-size. The mask needs transparent edges and a single copy."
+        }
+      }
+    },
+    {
+      "id": "ex-m20-l03-03",
+      "lessonId": "m20-l03",
+      "family": "effects",
+      "title": {
+        "es": "Recorte poligonal para una etiqueta",
+        "en": "Polygon clip for a tag"
+      },
+      "prompt": {
+        "es": "La etiqueta debe tener una esquina inferior inclinada. Recórtala con un polígono vectorial y retira el redondeo, sin cambiar su ancho.",
+        "en": "The tag must have a slanted bottom corner. Clip it with a vector polygon and remove the radius, without changing its width."
+      },
+      "instructions": {
+        "es": [
+          "El recorte debe usar clip-path: polygon().",
+          "La esquina inferior derecha debe quedar elevada.",
+          "El ancho de la etiqueta debe seguir siendo 12rem.",
+          "No debe quedar border-radius en la etiqueta."
+        ],
+        "en": [
+          "The clip must use clip-path: polygon().",
+          "The bottom-right corner must be raised.",
+          "The tag width must remain 12rem.",
+          "No border-radius may remain on the tag."
+        ]
+      },
+      "html": "<div class=\"tag-wrap\">\n  <span class=\"tag\">Borrador</span>\n</div>",
+      "css": ".tag-wrap {\n  background-color: #ffffff;\n  padding: 1rem;\n}\n\n.tag {\n  display: inline-block;\n  inline-size: 12rem;\n  padding: 0.5rem 0;\n  background-color: #f8edcf;\n  color: #1b1a16;\n  border-radius: 0.5rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La etiqueta usa un polígono",
+            "en": "The tag uses a polygon"
+          },
+          "why": {
+            "es": "El recorte debe ser una forma vectorial explícita.",
+            "en": "The clip must be an explicit vector shape."
+          },
+          "hint": {
+            "es": "Añade clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%).",
+            "en": "Add clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".tag",
+            "property": "clip-path",
+            "value": {
+              "kind": "contains",
+              "value": "polygon("
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El recorte se aplica de verdad",
+            "en": "The clip is actually applied"
+          },
+          "why": {
+            "es": "El valor computado confirma que la forma llega al navegador.",
+            "en": "The computed value confirms the shape reaches the browser."
+          },
+          "hint": {
+            "es": "Comprueba clip-path en .tag.",
+            "en": "Check clip-path on .tag."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".tag",
+            "property": "clip-path",
+            "equals": {
+              "kind": "contains",
+              "value": "polygon("
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El ancho no cambia",
+            "en": "The width does not change"
+          },
+          "why": {
+            "es": "El recorte no debe alterar el espacio de la etiqueta.",
+            "en": "The clip must not change the tag's space."
+          },
+          "hint": {
+            "es": "Mantén inline-size: 12rem sin relleno horizontal.",
+            "en": "Keep inline-size: 12rem without horizontal padding."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".tag",
+            "metric": "width",
+            "px": 192,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La etiqueta conserva su color",
+            "en": "The tag keeps its color"
+          },
+          "why": {
+            "es": "El recorte no debe teñir el fondo.",
+            "en": "The clip must not tint the background."
+          },
+          "hint": {
+            "es": "No cambies background-color en .tag.",
+            "en": "Do not change background-color on .tag."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".tag",
+            "property": "background-color",
+            "equals": "#f8edcf"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "No queda un redondeo de caja",
+            "en": "No box radius remains"
+          },
+          "why": {
+            "es": "border-radius y clip-path compiten por la misma esquina.",
+            "en": "border-radius and clip-path compete for the same corner."
+          },
+          "hint": {
+            "es": "Elimina border-radius de .tag.",
+            "en": "Remove border-radius from .tag."
+          },
+          "check": {
+            "type": "prohibited",
+            "property": "border-radius"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Los porcentajes del polígono se miden sobre la caja del elemento.",
+          "en": "Polygon percentages are measured against the element box."
+        },
+        {
+          "es": "El recorte no libera espacio: la caja sigue midiendo 12rem.",
+          "en": "Clipping does not free space: the box still measures 12rem."
+        }
+      ],
+      "solution": {
+        "css": ".tag-wrap {\n  background-color: #ffffff;\n  padding: 1rem;\n}\n\n.tag {\n  display: inline-block;\n  inline-size: 12rem;\n  padding: 0.5rem 0;\n  background-color: #f8edcf;\n  color: #1b1a16;\n  clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%);\n}\n",
+        "html": null
+      },
+      "tags": [
+        "clip-path",
+        "polygon",
+        "etiqueta"
+      ],
+      "concepts": [
+        "recorte-vectorial",
+        "forma-personalizada"
+      ],
+      "moduleId": "m20",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Recorte poligonal para una etiqueta» sin alterar su ancho.",
+          "en": "You solved “Polygon clip for a tag” without changing its width."
+        },
+        "fail": {
+          "es": "Revisa clip-path y elimina border-radius. El polígono debe dejar la esquina inferior derecha elevada.",
+          "en": "Review clip-path and remove border-radius. The polygon must raise the bottom-right corner."
+        }
+      }
+    }
+  ]
+}

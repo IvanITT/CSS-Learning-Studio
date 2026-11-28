@@ -1,0 +1,653 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m24",
+    "order": 24,
+    "slug": "css-moderno-compatibilidad",
+    "title": {
+      "es": "CSS moderno y compatibilidad",
+      "en": "Modern CSS and compatibility"
+    },
+    "summary": {
+      "es": "Adopta selectores, color y consultas de contenedor sin dejar fuera a navegadores razonables. La mejora progresiva sigue siendo la estrategia.",
+      "en": "Adopt new selectors, color, and container queries without leaving reasonable browsers behind. Progressive enhancement is still the strategy."
+    },
+    "level": "advanced",
+    "prerequisites": [
+      "m16",
+      "m18",
+      "m21"
+    ],
+    "estimatedMinutes": 80,
+    "plannedLessons": 3,
+    "tags": [
+      "css-moderno",
+      "container-queries",
+      "oklch",
+      "compatibilidad"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m24-l01",
+      "moduleId": "m24",
+      "order": 1,
+      "title": {
+        "es": "Selectores y color modernos",
+        "en": "Modern selectors and color"
+      },
+      "dek": {
+        "es": ":has(), nth-child(An+B of S), oklch() y color-mix() amplían el lenguaje. Úsalos como mejora, con una base que siga funcionando.",
+        "en": ":has(), nth-child(An+B of S), oklch(), and color-mix() expand the language. Use them as enhancements, with a base that still works."
+      },
+      "objectives": [
+        {
+          "es": "Usar selectores modernos sin disparar la especificidad.",
+          "en": "Use modern selectors without inflating specificity."
+        },
+        {
+          "es": "Definir color moderno con fallback y @supports.",
+          "en": "Define modern color with a fallback and @supports."
+        }
+      ],
+      "estimatedMinutes": 30,
+      "prerequisites": [
+        "m23-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": ":has() permite condicionar un contenedor según su contenido: .card:has(> img) solo coincide si la tarjeta tiene una imagen hija directa. :nth-child(3n of .featured) cuenta solo los elementos que coinciden con .featured, no todos los hermanos. Son selectores potentes, pero su especificidad sigue las reglas habituales; :has() y :is() toman la del argumento más específico.\n\nEn color, oklch() describe luminosidad, croma y tono de forma más perceptualmente uniforme que hsl(). color-mix() mezcla dos colores en un espacio declarado. light-dark() elige según color-scheme. Ninguno es obligatorio: si el navegador no los entiende, la declaración se descarta y debe quedar un valor anterior válido.",
+            "en": ":has() lets a container react to its content: .card:has(> img) matches only if the card has a direct child image. :nth-child(3n of .featured) counts only elements matching .featured, not all siblings. They are powerful selectors, but specificity follows the usual rules; :has() and :is() take the specificity of the most specific argument.\n\nIn color, oklch() describes lightness, chroma, and hue in a more perceptually uniform way than hsl(). color-mix() mixes two colors in a declared space. light-dark() chooses based on color-scheme. None is mandatory: if the browser does not understand them, the declaration is dropped and a valid earlier value must remain."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Mejora con fallback y consulta de soporte",
+            "en": "Enhancement with fallback and support query"
+          },
+          "code": ":root {\n  color-scheme: light dark;\n  --brand: #0f766e;\n}\n\n@supports (color: oklch(0.52 0.09 190)) {\n  :root {\n    --brand: oklch(0.52 0.09 190);\n  }\n}\n\n.badge {\n  background-color: var(--brand);\n  color: #ffffff;\n}\n\n.card:has(> img) {\n  padding-block-start: 0;\n}\n\nli:nth-child(3n of .featured) {\n  font-weight: 700;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Novedades y red de seguridad",
+            "en": "New features and safety net"
+          },
+          "headers": [
+            {
+              "es": "Función",
+              "en": "Feature"
+            },
+            {
+              "es": "Uso",
+              "en": "Use"
+            },
+            {
+              "es": "Fallback",
+              "en": "Fallback"
+            }
+          ],
+          "rows": [
+            [
+              ":has()",
+              {
+                "es": "Padre condicionado por su contenido.",
+                "en": "Parent conditioned on its content."
+              },
+              {
+                "es": "Diseño usable sin el estado extra.",
+                "en": "Design usable without the extra state."
+              }
+            ],
+            [
+              "oklch()",
+              {
+                "es": "Colores uniformes y gamas amplias.",
+                "en": "Uniform colors and wide gamuts."
+              },
+              {
+                "es": "Hex o rgb anterior.",
+                "en": "Earlier hex or rgb."
+              }
+            ],
+            [
+              "color-mix()",
+              {
+                "es": "Mezclar tonos y transparencias.",
+                "en": "Mix tones and transparency."
+              },
+              {
+                "es": "Color calculado a mano.",
+                "en": "A hand-calculated color."
+              }
+            ],
+            [
+              "light-dark()",
+              {
+                "es": "Dos valores según color-scheme.",
+                "en": "Two values based on color-scheme."
+              },
+              {
+                "es": "Media query prefers-color-scheme.",
+                "en": "prefers-color-scheme media query."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "@supports prueba sintaxis, no calidad",
+            "en": "@supports tests syntax, not quality"
+          },
+          "body": {
+            "es": "Una consulta @supports confirma que el navegador entiende una declaración, no que el resultado sea bonito o accesible. Comprueba el contraste real después de aplicar el color moderno.",
+            "en": "An @supports query confirms that the browser understands a declaration, not that the result is attractive or accessible. Check actual contrast after applying the modern color."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Sustituir el fallback en lugar de añadirlo",
+                "en": "Replacing the fallback instead of adding to it"
+              },
+              "body": {
+                "es": "Si solo declaras oklch(), un navegador que no lo soporte no tendrá color. Deja primero el valor clásico y después la mejora.",
+                "en": "If you only declare oklch(), a browser that does not support it will have no color. Put the classic value first and the enhancement after."
+              }
+            },
+            {
+              "title": {
+                "es": "Usar :has() para contenido esencial",
+                "en": "Using :has() for essential content"
+              },
+              "body": {
+                "es": "El estado extra debe ser una mejora. Si el diseño solo se entiende con :has(), el fallback es frágil.",
+                "en": "The extra state must be an enhancement. If the design only makes sense with :has(), the fallback is fragile."
+              }
+            },
+            {
+              "title": {
+                "es": "Detectar el navegador por su nombre",
+                "en": "Detecting the browser by name"
+              },
+              "body": {
+                "es": "El user-agent sniffing se rompe con cada actualización. @supports pregunta por la función concreta.",
+                "en": "User-agent sniffing breaks with every update. @supports asks about the specific feature."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué comprueba @supports (color: oklch(0.5 0.1 190))?",
+            "en": "What does @supports (color: oklch(0.5 0.1 190)) check?"
+          },
+          "options": [
+            {
+              "es": "Que el color sea accesible",
+              "en": "That the color is accessible"
+            },
+            {
+              "es": "Que el navegador entienda esa declaración",
+              "en": "That the browser understands that declaration"
+            },
+            {
+              "es": "Que el usuario prefiera modo oscuro",
+              "en": "That the user prefers dark mode"
+            },
+            {
+              "es": "Que la imagen exista",
+              "en": "That the image exists"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "@supports evalúa si la declaración es válida para el navegador. No evalúa contraste, rendimiento ni preferencias del usuario.",
+            "en": "@supports evaluates whether the declaration is valid for the browser. It does not evaluate contrast, performance, or user preferences."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": ":has() condiciona un contenedor por su contenido.",
+              "en": ":has() conditions a container on its content."
+            },
+            {
+              "es": "El color moderno necesita un fallback anterior.",
+              "en": "Modern color needs an earlier fallback."
+            },
+            {
+              "es": "@supports pregunta por funciones, no por navegadores.",
+              "en": "@supports asks about features, not browsers."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m24-l01-01",
+        "ex-m24-l01-02"
+      ],
+      "relatedLessonIds": [
+        "m24-l02",
+        "m24-l03"
+      ],
+      "tags": [
+        "has",
+        "oklch",
+        "supports"
+      ]
+    },
+    {
+      "id": "m24-l02",
+      "moduleId": "m24",
+      "order": 2,
+      "title": {
+        "es": "Consultas de contenedor y fluidez",
+        "en": "Container queries and fluidity"
+      },
+      "dek": {
+        "es": "Una consulta de contenedor responde al espacio del componente, no al viewport. Es la herramienta natural para piezas reutilizables.",
+        "en": "A container query responds to the component's space, not the viewport. It is the natural tool for reusable pieces."
+      },
+      "objectives": [
+        {
+          "es": "Declarar un contenedor y consultar su ancho.",
+          "en": "Declare a container and query its width."
+        },
+        {
+          "es": "Usar clamp() y unidades de contenedor con límites.",
+          "en": "Use clamp() and container units with limits."
+        }
+      ],
+      "estimatedMinutes": 25,
+      "prerequisites": [
+        "m24-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "container-type: inline-size convierte un elemento en contenedor consultable en su eje en línea. Sus descendientes pueden usar @container (min-width: 28rem) para cambiar de disposición según el ancho disponible, sin saber si están en una barra lateral o en una página completa.\n\nUna consulta de contenedor no puede aplicar al propio contenedor: necesita un ancestro que declare container-type. Las unidades cqw, cqh y cqi miden porcentajes del contenedor; cqi es la más útil porque sigue el eje en línea. clamp(min, preferido, max) limita una medida fluida para que no se vuelva ilegible en extremos.",
+            "en": "container-type: inline-size turns an element into a container queryable on its inline axis. Its descendants can use @container (min-width: 28rem) to change layout according to available width, without knowing whether they sit in a sidebar or a full page.\n\nA container query cannot apply to the container itself: it needs an ancestor that declares container-type. The cqw, cqh, and cqi units measure percentages of the container; cqi is the most useful because it follows the inline axis. clamp(min, preferred, max) limits a fluid measurement so it does not become unreadable at the extremes."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Tarjeta que cambia según su contenedor",
+            "en": "Card that changes with its container"
+          },
+          "code": ".card-wrap {\n  container-type: inline-size;\n  container-name: card;\n}\n\n.card {\n  display: block;\n  padding: 1rem;\n}\n\n@container card (min-width: 28rem) {\n  .card {\n    display: grid;\n    grid-template-columns: 120px 1fr;\n    gap: 1rem;\n  }\n}\n\n.page-title {\n  font-size: clamp(1.75rem, 1rem + 3vw, 3rem);\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Unidades de contenedor",
+            "en": "Container units"
+          },
+          "headers": [
+            {
+              "es": "Unidad",
+              "en": "Unit"
+            },
+            {
+              "es": "Mide",
+              "en": "Measures"
+            },
+            {
+              "es": "Cuándo usarla",
+              "en": "When to use it"
+            }
+          ],
+          "rows": [
+            [
+              "cqi",
+              {
+                "es": "1% del eje en línea del contenedor.",
+                "en": "1% of the container's inline axis."
+              },
+              {
+                "es": "Tamaños que siguen el ancho lógico.",
+                "en": "Sizes that follow logical width."
+              }
+            ],
+            [
+              "cqw",
+              {
+                "es": "1% del ancho del contenedor.",
+                "en": "1% of the container's width."
+              },
+              {
+                "es": "Casos explícitamente horizontales.",
+                "en": "Explicitly horizontal cases."
+              }
+            ],
+            [
+              "cqh",
+              {
+                "es": "1% de la altura del contenedor.",
+                "en": "1% of the container's height."
+              },
+              {
+                "es": "Contenedores con altura definida.",
+                "en": "Containers with a defined height."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Consultar el propio elemento",
+                "en": "Querying the element itself"
+              },
+              "body": {
+                "es": ".card { container-type: inline-size; } y luego @container para .card no funciona: la consulta mira ancestros.",
+                "en": ".card { container-type: inline-size; } and then @container for .card does not work: the query looks at ancestors."
+              }
+            },
+            {
+              "title": {
+                "es": "Olvidar container-type",
+                "en": "Forgetting container-type"
+              },
+              "body": {
+                "es": "Sin container-type, el ancestro no es consultable y la regla @container no se aplica.",
+                "en": "Without container-type, the ancestor is not queryable and the @container rule does not apply."
+              }
+            },
+            {
+              "title": {
+                "es": "Usar vw dentro de un componente",
+                "en": "Using vw inside a component"
+              },
+              "body": {
+                "es": "vw depende del viewport, no del espacio real del componente. En una barra lateral, el texto puede desbordar.",
+                "en": "vw depends on the viewport, not the component's real space. In a sidebar, text can overflow."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué mide 1cqi?",
+            "en": "What does 1cqi measure?"
+          },
+          "options": [
+            {
+              "es": "1% del viewport",
+              "en": "1% of the viewport"
+            },
+            {
+              "es": "1% del eje en línea del contenedor",
+              "en": "1% of the container's inline axis"
+            },
+            {
+              "es": "1rem del contenedor",
+              "en": "1rem of the container"
+            },
+            {
+              "es": "1% de la altura de la página",
+              "en": "1% of the page height"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "cqi es el 1% del tamaño del contenedor en su eje en línea. En horizontal equivale al ancho; en vertical, a la altura.",
+            "en": "cqi is 1% of the container's size on its inline axis. In horizontal writing it equals width; in vertical writing, height."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "La consulta mira al ancestro contenedor, no al propio elemento.",
+              "en": "The query looks at the container ancestor, not the element itself."
+            },
+            {
+              "es": "container-type: inline-size habilita consultas de ancho.",
+              "en": "container-type: inline-size enables width queries."
+            },
+            {
+              "es": "clamp() y cqi escalan sin perder límites.",
+              "en": "clamp() and cqi scale without losing limits."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m24-l02-01",
+        "ex-m24-l02-02"
+      ],
+      "relatedLessonIds": [
+        "m24-l01",
+        "m24-l03"
+      ],
+      "tags": [
+        "container-queries",
+        "cqi",
+        "clamp"
+      ]
+    },
+    {
+      "id": "m24-l03",
+      "moduleId": "m24",
+      "order": 3,
+      "title": {
+        "es": "Compatibilidad sin miedo",
+        "en": "Compatibility without fear"
+      },
+      "dek": {
+        "es": "La compatibilidad no se adivina: se prueba. Un fallback razonable y una mejora progresiva cubren más que una lista de navegadores prohibidos.",
+        "en": "Compatibility is not guessed: it is tested. A reasonable fallback and progressive enhancement cover more than a list of banned browsers."
+      },
+      "objectives": [
+        {
+          "es": "Escribir fallbacks en el orden correcto.",
+          "en": "Write fallbacks in the correct order."
+        },
+        {
+          "es": "Usar @supports para mejoras concretas.",
+          "en": "Use @supports for specific enhancements."
+        },
+        {
+          "es": "Definir una matriz de prueba realista.",
+          "en": "Define a realistic test matrix."
+        }
+      ],
+      "estimatedMinutes": 25,
+      "prerequisites": [
+        "m24-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "El soporte de CSS se mide por función, no por marca. Una página puede usar grid sin problema y necesitar un fallback para una función reciente. La estrategia fiable es escribir primero la solución que funciona en todas partes y después la mejora, dentro de @supports o simplemente después en el archivo.\n\nEl orden importa. Si pones la mejora primero y el fallback después, el fallback sobrescribe la mejora en los navegadores que sí la soportan. Prueba al menos un navegador por motor relevante, revisa el zoom y el ancho mínimo, y no ocultes contenido esencial cuando una función falta.",
+            "en": "CSS support is measured per feature, not per brand. A page can use grid without problems and still need a fallback for a recent feature. The reliable strategy is to write the solution that works everywhere first and the enhancement after, inside @supports or simply later in the file.\n\nOrder matters. If you put the enhancement first and the fallback after, the fallback overrides the enhancement in browsers that do support it. Test at least one browser per relevant engine, check zoom and minimum width, and do not hide essential content when a feature is missing."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Base flexible y mejora con grid",
+            "en": "Flexible base and grid enhancement"
+          },
+          "code": ".grid {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n\n.grid > .item {\n  flex: 1 1 14rem;\n}\n\n@supports (display: grid) {\n  .grid {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));\n  }\n\n  .grid > .item {\n    flex: initial;\n  }\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Estrategias de compatibilidad",
+            "en": "Compatibility strategies"
+          },
+          "headers": [
+            {
+              "es": "Estrategia",
+              "en": "Strategy"
+            },
+            {
+              "es": "Ventaja",
+              "en": "Advantage"
+            },
+            {
+              "es": "Límite",
+              "en": "Limit"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Fallback antes de la mejora",
+                "en": "Fallback before enhancement"
+              },
+              {
+                "es": "Simple y sin consultas.",
+                "en": "Simple and query-free."
+              },
+              {
+                "es": "Ambos se descargan.",
+                "en": "Both are downloaded."
+              }
+            ],
+            [
+              "@supports",
+              {
+                "es": "Explícito y por función.",
+                "en": "Explicit and feature-based."
+              },
+              {
+                "es": "Solo prueba sintaxis.",
+                "en": "Only tests syntax."
+              }
+            ],
+            [
+              {
+                "es": "Mejora progresiva",
+                "en": "Progressive enhancement"
+              },
+              {
+                "es": "Funciona aunque falte la novedad.",
+                "en": "Works even if the new feature is missing."
+              },
+              {
+                "es": "Requiere diseñar dos veces.",
+                "en": "Requires designing twice."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Probar solo en un navegador",
+                "en": "Testing in only one browser"
+              },
+              "body": {
+                "es": "Un resultado correcto en tu navegador no demuestra compatibilidad. Prueba motores distintos y anchos pequeños.",
+                "en": "A correct result in your browser does not prove compatibility. Test different engines and small widths."
+              }
+            },
+            {
+              "title": {
+                "es": "Ocultar contenido si falta una función",
+                "en": "Hiding content when a feature is missing"
+              },
+              "body": {
+                "es": "Un layout distinto es aceptable; perder información no. El fallback debe seguir siendo usable.",
+                "en": "A different layout is acceptable; losing information is not. The fallback must remain usable."
+              }
+            },
+            {
+              "title": {
+                "es": "Invertir el orden del fallback",
+                "en": "Reversing fallback order"
+              },
+              "body": {
+                "es": "La declaración posterior gana si ambas son válidas. Deja la moderna al final.",
+                "en": "The later declaration wins if both are valid. Leave the modern one last."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Dónde debe ir el fallback respecto a la mejora?",
+            "en": "Where should the fallback go relative to the enhancement?"
+          },
+          "options": [
+            {
+              "es": "Después, para ganar siempre",
+              "en": "After it, so it always wins"
+            },
+            {
+              "es": "Antes, para que la mejora pueda sobrescribirlo",
+              "en": "Before it, so the enhancement can override it"
+            },
+            {
+              "es": "En otro archivo",
+              "en": "In another file"
+            },
+            {
+              "es": "Dentro de @media print",
+              "en": "Inside @media print"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "Ambas declaraciones son válidas en un navegador moderno; gana la última. El fallback va primero y la mejora después.",
+            "en": "Both declarations are valid in a modern browser; the last one wins. The fallback goes first and the enhancement after."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "La compatibilidad se prueba por función y por motor.",
+              "en": "Compatibility is tested per feature and per engine."
+            },
+            {
+              "es": "El fallback va antes que la mejora.",
+              "en": "The fallback comes before the enhancement."
+            },
+            {
+              "es": "Un fallback pobre no es aceptable: debe seguir siendo usable.",
+              "en": "A poor fallback is not acceptable: it must remain usable."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m24-l03-01",
+        "ex-m24-l03-02"
+      ],
+      "relatedLessonIds": [
+        "m24-l01",
+        "m24-l02"
+      ],
+      "tags": [
+        "compatibilidad",
+        "supports",
+        "mejora-progresiva"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m21",
+    "order": 21,
+    "slug": "propiedades-logicas-modos-escritura",
+    "title": {
+      "es": "Propiedades lógicas y modos de escritura",
+      "en": "Logical properties and writing modes"
+    },
+    "summary": {
+      "es": "Diseña componentes que entienden de ejes, no de izquierda y derecha. Las propiedades lógicas preparan tu CSS para otros idiomas y para texto vertical.",
+      "en": "Design components that understand axes, not left and right. Logical properties prepare your CSS for other languages and vertical text."
+    },
+    "level": "intermediate",
+    "prerequisites": [
+      "m10",
+      "m15"
+    ],
+    "estimatedMinutes": 70,
+    "plannedLessons": 3,
+    "tags": [
+      "propiedades-logicas",
+      "writing-mode",
+      "rtl",
+      "internacionalizacion"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m21-l01",
+      "moduleId": "m21",
+      "order": 1,
+      "title": {
+        "es": "Inicio, final y ejes",
+        "en": "Start, end, and axes"
+      },
+      "dek": {
+        "es": "Las propiedades lógicas sustituyen izquierda y derecha por inicio y final del eje. En horizontal suelen coincidir con lo físico; en otros modos, no.",
+        "en": "Logical properties replace left and right with the start and end of an axis. In horizontal writing they usually match physical sides; in other modes, they do not."
+      },
+      "objectives": [
+        {
+          "es": "Traducir propiedades físicas a sus equivalentes lógicos.",
+          "en": "Translate physical properties into their logical equivalents."
+        },
+        {
+          "es": "Aplicar espaciado lógico en un componente real.",
+          "en": "Apply logical spacing in a real component."
+        },
+        {
+          "es": "Saber qué propiedades siguen siendo físicas.",
+          "en": "Know which properties remain physical."
+        }
+      ],
+      "estimatedMinutes": 25,
+      "prerequisites": [
+        "m20-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "En lugar de margin-left, el CSS lógico habla de margin-inline-start: el margen al inicio del eje en línea, que es el eje en el que fluye el texto. En español o inglés horizontal, el inicio del eje en línea es la izquierda. En árabe o hebreo es la derecha. La misma regla funciona en ambos casos.\n\nEl eje de bloque es perpendicular al eje en línea. En texto horizontal va de arriba abajo; por eso padding-block-start equivale a padding-top en horizontal. Las propiedades lógicas no son un adorno: son la forma de escribir un componente una vez y que siga teniendo sentido cuando cambia la dirección o el modo de escritura.",
+            "en": "Instead of margin-left, logical CSS talks about margin-inline-start: the margin at the start of the inline axis, the axis in which text flows. In horizontal Spanish or English, the inline start is the left. In Arabic or Hebrew it is the right. The same rule works in both cases.\n\nThe block axis is perpendicular to the inline axis. In horizontal text it runs top to bottom, which is why padding-block-start equals padding-top in horizontal writing. Logical properties are not decoration: they are how you write a component once and keep it meaningful when direction or writing mode changes."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Una tarjeta sin izquierda ni derecha",
+            "en": "A card without left or right"
+          },
+          "code": ".card {\n  max-inline-size: 42rem;\n  margin-inline: auto;\n  padding-block: 1.25rem;\n  padding-inline: 1.5rem;\n  border-inline-start: 4px solid #0f766e;\n}\n\n.stack > * + * {\n  margin-block-start: 0.75rem;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Equivalencias frecuentes",
+            "en": "Common equivalents"
+          },
+          "headers": [
+            {
+              "es": "Física",
+              "en": "Physical"
+            },
+            {
+              "es": "Lógica",
+              "en": "Logical"
+            },
+            {
+              "es": "Qué significa",
+              "en": "What it means"
+            }
+          ],
+          "rows": [
+            [
+              "margin-left",
+              "margin-inline-start",
+              {
+                "es": "Margen al inicio del texto.",
+                "en": "Margin at the start of the text."
+              }
+            ],
+            [
+              "padding-top",
+              "padding-block-start",
+              {
+                "es": "Relleno al inicio del bloque.",
+                "en": "Padding at the start of the block."
+              }
+            ],
+            [
+              "width",
+              "inline-size",
+              {
+                "es": "Tamaño en el eje del texto.",
+                "en": "Size on the text axis."
+              }
+            ],
+            [
+              "left",
+              "inset-inline-start",
+              {
+                "es": "Desplazamiento desde el inicio en línea.",
+                "en": "Offset from the inline start."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "No todo tiene equivalente lógico",
+            "en": "Not everything has a logical equivalent"
+          },
+          "body": {
+            "es": "background-position, transform-origin y algunas funciones de gradiente siguen usando coordenadas físicas. Los radios de esquina sí tienen versión lógica (border-start-start-radius), pero las sombras y los degradados no se adaptan solos. Comprueba cada propiedad.",
+            "en": "background-position, transform-origin, and some gradient functions still use physical coordinates. Corner radii do have a logical version (border-start-start-radius), but shadows and gradients do not adapt by themselves. Check each property."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Mezclar izquierda y inicio en línea",
+                "en": "Mixing left and inline-start"
+              },
+              "body": {
+                "es": "margin-left con padding-inline-start produce un componente que se ve bien en LTR y se rompe en RTL. Elige un modelo y sé coherente.",
+                "en": "margin-left with padding-inline-start produces a component that looks fine in LTR and breaks in RTL. Pick one model and stay consistent."
+              }
+            },
+            {
+              "title": {
+                "es": "Creer que inline siempre es horizontal",
+                "en": "Assuming inline is always horizontal"
+              },
+              "body": {
+                "es": "En writing-mode: vertical-rl, el eje en línea es vertical. inline-size controla la altura, no la anchura.",
+                "en": "In writing-mode: vertical-rl, the inline axis is vertical. inline-size controls height, not width."
+              }
+            },
+            {
+              "title": {
+                "es": "Usar el atajo y esperar un lado",
+                "en": "Using the shorthand and expecting one side"
+              },
+              "body": {
+                "es": "padding-inline: 1rem establece ambos lados. Si solo quieres el inicio, usa padding-inline-start.",
+                "en": "padding-inline: 1rem sets both sides. If you only want the start, use padding-inline-start."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "En horizontal LTR, ¿qué propiedad lógica equivale a margin-left?",
+            "en": "In horizontal LTR, which logical property equals margin-left?"
+          },
+          "options": [
+            {
+              "es": "margin-block-start",
+              "en": "margin-block-start"
+            },
+            {
+              "es": "margin-inline-start",
+              "en": "margin-inline-start"
+            },
+            {
+              "es": "margin-inline-end",
+              "en": "margin-inline-end"
+            },
+            {
+              "es": "margin-block-end",
+              "en": "margin-block-end"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "El inicio del eje en línea es la izquierda en LTR horizontal, así que margin-inline-start coincide con margin-left. En RTL coincidiría con margin-right.",
+            "en": "The inline start is the left in horizontal LTR, so margin-inline-start matches margin-left. In RTL it would match margin-right."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "inline es el eje del texto; block es el perpendicular.",
+              "en": "inline is the text axis; block is the perpendicular one."
+            },
+            {
+              "es": "Las propiedades lógicas se adaptan a dirección y writing-mode.",
+              "en": "Logical properties adapt to direction and writing-mode."
+            },
+            {
+              "es": "Sombras, degradados y transform-origin siguen siendo físicos.",
+              "en": "Shadows, gradients, and transform-origin remain physical."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m21-l01-01",
+        "ex-m21-l01-02"
+      ],
+      "relatedLessonIds": [
+        "m21-l02",
+        "m21-l03"
+      ],
+      "tags": [
+        "margin-inline",
+        "padding-block",
+        "ejes"
+      ]
+    },
+    {
+      "id": "m21-l02",
+      "moduleId": "m21",
+      "order": 2,
+      "title": {
+        "es": "Dirección y escritura vertical",
+        "en": "Direction and vertical writing"
+      },
+      "dek": {
+        "es": "direction y writing-mode cambian los ejes y el orden de lectura. Las propiedades lógicas responden a ese cambio; las físicas, no.",
+        "en": "direction and writing-mode change the axes and reading order. Logical properties respond to that change; physical ones do not."
+      },
+      "objectives": [
+        {
+          "es": "Aplicar writing-mode y text-orientation con criterio.",
+          "en": "Apply writing-mode and text-orientation with judgment."
+        },
+        {
+          "es": "Preparar un componente para RTL con dir y :dir().",
+          "en": "Prepare a component for RTL with dir and :dir()."
+        }
+      ],
+      "estimatedMinutes": 25,
+      "prerequisites": [
+        "m21-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "writing-mode decide cómo fluye el texto: horizontal-tb (horizontal, de arriba abajo), vertical-rl (vertical, de derecha a izquierda) o vertical-lr (vertical, de izquierda a derecha). text-orientation controla la rotación de los caracteres en modo vertical; mixed deja los caracteres latinos girados y mantiene los ideogramas rectos.\n\nLa dirección se declara en el HTML con dir=\"rtl\" o dir=\"auto\", no solo en CSS. Así los lectores de pantalla, la selección y los controles nativos reciben la información correcta. En CSS puedes reaccionar con :dir(rtl) o con el selector [dir=\"rtl\"], pero el atributo es la fuente de verdad.",
+            "en": "writing-mode decides how text flows: horizontal-tb (horizontal, top to bottom), vertical-rl (vertical, right to left), or vertical-lr (vertical, left to right). text-orientation controls character rotation in vertical mode; mixed rotates Latin characters and keeps ideograms upright.\n\nDirection is declared in HTML with dir=\"rtl\" or dir=\"auto\", not only in CSS. That way screen readers, selection, and native controls receive the correct information. In CSS you can react with :dir(rtl) or the [dir=\"rtl\"] selector, but the attribute is the source of truth."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Rótulo vertical y nota preparada para RTL",
+            "en": "Vertical label and an RTL-ready note"
+          },
+          "code": ".rail {\n  writing-mode: vertical-rl;\n  text-orientation: mixed;\n  block-size: 12rem;\n}\n\n.note {\n  padding-inline-start: 1rem;\n  text-align: start;\n  border-inline-start: 3px solid #b45309;\n}\n\n[dir=\"rtl\"] .note {\n  border-inline-start-color: #0f766e;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Ejes según el modo",
+            "en": "Axes by mode"
+          },
+          "headers": [
+            {
+              "es": "writing-mode",
+              "en": "writing-mode"
+            },
+            {
+              "es": "Eje en línea",
+              "en": "Inline axis"
+            },
+            {
+              "es": "Eje de bloque",
+              "en": "Block axis"
+            }
+          ],
+          "rows": [
+            [
+              "horizontal-tb",
+              {
+                "es": "Horizontal, izquierda a derecha en LTR.",
+                "en": "Horizontal, left to right in LTR."
+              },
+              {
+                "es": "Vertical, arriba abajo.",
+                "en": "Vertical, top to bottom."
+              }
+            ],
+            [
+              "vertical-rl",
+              {
+                "es": "Vertical, arriba abajo.",
+                "en": "Vertical, top to bottom."
+              },
+              {
+                "es": "Horizontal, derecha a izquierda.",
+                "en": "Horizontal, right to left."
+              }
+            ],
+            [
+              "vertical-lr",
+              {
+                "es": "Vertical, arriba abajo.",
+                "en": "Vertical, top to bottom."
+              },
+              {
+                "es": "Horizontal, izquierda a derecha.",
+                "en": "Horizontal, left to right."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Rotar texto con transform",
+                "en": "Rotating text with transform"
+              },
+              "body": {
+                "es": "transform: rotate(90deg) gira la caja, pero no cambia el flujo ni la selección. writing-mode sí lo hace.",
+                "en": "transform: rotate(90deg) rotates the box but does not change flow or selection. writing-mode does."
+              }
+            },
+            {
+              "title": {
+                "es": "Fijar width y height en texto vertical",
+                "en": "Hardcoding width and height in vertical text"
+              },
+              "body": {
+                "es": "En vertical, width y height no significan lo mismo que inline-size y block-size. Usa las propiedades lógicas para no confundirte.",
+                "en": "In vertical text, width and height do not mean the same as inline-size and block-size. Use logical properties to avoid confusion."
+              }
+            },
+            {
+              "title": {
+                "es": "Poner dir solo en CSS",
+                "en": "Setting dir only in CSS"
+              },
+              "body": {
+                "es": "Un div con direction: rtl no comunica la dirección al documento ni a las tecnologías de asistencia. Usa el atributo dir en HTML.",
+                "en": "A div with direction: rtl does not communicate direction to the document or assistive technology. Use the dir attribute in HTML."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "En writing-mode: vertical-rl, ¿hacia dónde avanza el eje de bloque?",
+            "en": "In writing-mode: vertical-rl, which way does the block axis advance?"
+          },
+          "options": [
+            {
+              "es": "De arriba abajo",
+              "en": "Top to bottom"
+            },
+            {
+              "es": "De abajo arriba",
+              "en": "Bottom to top"
+            },
+            {
+              "es": "De derecha a izquierda",
+              "en": "Right to left"
+            },
+            {
+              "es": "De izquierda a derecha",
+              "en": "Left to right"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "es": "En vertical-rl el eje en línea baja y el de bloque avanza de derecha a izquierda. Por eso los bloques se apilan hacia la izquierda.",
+            "en": "In vertical-rl the inline axis runs downward and the block axis advances right to left. That is why blocks stack toward the left."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "writing-mode cambia ejes y flujo; transform solo pinta.",
+              "en": "writing-mode changes axes and flow; transform only paints."
+            },
+            {
+              "es": "dir en HTML es la fuente de verdad para la dirección.",
+              "en": "dir in HTML is the source of truth for direction."
+            },
+            {
+              "es": "Las propiedades lógicas siguen al eje, no a la pantalla.",
+              "en": "Logical properties follow the axis, not the screen."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m21-l02-01",
+        "ex-m21-l02-02"
+      ],
+      "relatedLessonIds": [
+        "m21-l01",
+        "m21-l03"
+      ],
+      "tags": [
+        "writing-mode",
+        "rtl",
+        "text-orientation"
+      ]
+    },
+    {
+      "id": "m21-l03",
+      "moduleId": "m21",
+      "order": 3,
+      "title": {
+        "es": "Tamaños lógicos y desbordamiento",
+        "en": "Logical sizing and overflow"
+      },
+      "dek": {
+        "es": "inline-size y block-size permiten dimensionar sin depender de la orientación. Combinadas con box-sizing y límites, evitan desbordamientos silenciosos.",
+        "en": "inline-size and block-size let you size without depending on orientation. Combined with box-sizing and limits, they prevent silent overflow."
+      },
+      "objectives": [
+        {
+          "es": "Dimensionar con inline-size, block-size y sus límites.",
+          "en": "Size with inline-size, block-size, and their limits."
+        },
+        {
+          "es": "Evitar desbordamientos al combinar tamaño y relleno.",
+          "en": "Avoid overflow when combining size and padding."
+        }
+      ],
+      "estimatedMinutes": 20,
+      "prerequisites": [
+        "m21-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "inline-size equivale a width en escritura horizontal, pero sigue el eje del texto. Si mañana el componente se usa en vertical, inline-size seguirá midiendo el eje correcto. Lo mismo ocurre con min-inline-size, max-inline-size, block-size y sus variantes.\n\nEl desbordamiento suele aparecer al mezclar width: 100% con padding sin box-sizing: border-box, o al fijar una altura y meter contenido que no cabe. Los límites lógicos no eliminan ese problema por sí solos: sigue haciendo falta decidir qué puede crecer, qué puede encogerse y qué debe hacer scroll.",
+            "en": "inline-size equals width in horizontal writing, but it follows the text axis. If the component is later used vertically, inline-size still measures the correct axis. The same applies to min-inline-size, max-inline-size, block-size, and their variants.\n\nOverflow usually appears when width: 100% is combined with padding without box-sizing: border-box, or when a fixed height receives content that does not fit. Logical limits do not remove that problem by themselves: you still need to decide what can grow, what can shrink, and what should scroll."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Tamaño lógico con límites y esquinas",
+            "en": "Logical sizing with limits and corners"
+          },
+          "code": ".card {\n  box-sizing: border-box;\n  inline-size: min(100%, 42rem);\n  margin-inline: auto;\n  padding-inline: clamp(1rem, 4vw, 2rem);\n  border-start-start-radius: 0.75rem;\n  border-end-start-radius: 0.75rem;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Sizing lógico",
+            "en": "Logical sizing"
+          },
+          "headers": [
+            {
+              "es": "Propiedad",
+              "en": "Property"
+            },
+            {
+              "es": "Equivalente físico",
+              "en": "Physical equivalent"
+            },
+            {
+              "es": "Nota",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              "inline-size",
+              "width",
+              {
+                "es": "En horizontal-tb. Cambia con el modo.",
+                "en": "In horizontal-tb. Changes with the mode."
+              }
+            ],
+            [
+              "block-size",
+              "height",
+              {
+                "es": "En horizontal-tb. Cambia con el modo.",
+                "en": "In horizontal-tb. Changes with the mode."
+              }
+            ],
+            [
+              "max-inline-size",
+              "max-width",
+              {
+                "es": "Ideal para medidas de lectura.",
+                "en": "Ideal for reading measures."
+              }
+            ],
+            [
+              "border-start-start-radius",
+              "border-top-left-radius",
+              {
+                "es": "Esquina lógica, no siempre la superior izquierda.",
+                "en": "Logical corner, not always top left."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "comparison",
+          "title": {
+            "es": "Un ancho que desborda",
+            "en": "A width that overflows"
+          },
+          "bad": {
+            "label": {
+              "es": "Suma ancho y relleno",
+              "en": "Adds width and padding"
+            },
+            "code": ".card {\n  width: 100%;\n  padding-inline: 1.5rem;\n}"
+          },
+          "good": {
+            "label": {
+              "es": "Incluye el relleno en el tamaño",
+              "en": "Includes padding in the size"
+            },
+            "code": ".card {\n  box-sizing: border-box;\n  inline-size: 100%;\n  padding-inline: 1.5rem;\n}"
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Olvidar box-sizing",
+                "en": "Forgetting box-sizing"
+              },
+              "body": {
+                "es": "Con content-box, un inline-size del 100% más relleno supera al contenedor. Un reset global de box-sizing suele evitar la sorpresa.",
+                "en": "With content-box, a 100% inline-size plus padding exceeds the container. A global box-sizing reset usually prevents the surprise."
+              }
+            },
+            {
+              "title": {
+                "es": "Poner altura fija a contenido variable",
+                "en": "Fixed height on variable content"
+              },
+              "body": {
+                "es": "Una altura fija recorta o desborda cuando el texto crece o se traduce. Prefiere min-block-size y deja que el contenido empuje.",
+                "en": "A fixed height clips or overflows when text grows or is translated. Prefer min-block-size and let content push."
+              }
+            },
+            {
+              "title": {
+                "es": "Confiar en overflow-x para ocultar el problema",
+                "en": "Relying on overflow-x to hide the problem"
+              },
+              "body": {
+                "es": "Ocultar el desbordamiento no arregla el tamaño. Primero encuentra el elemento que no puede encogerse.",
+                "en": "Hiding overflow does not fix the size. First find the element that cannot shrink."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué propiedad establece la anchura de forma independiente del modo de escritura?",
+            "en": "Which property sets width independently of the writing mode?"
+          },
+          "options": [
+            {
+              "es": "width",
+              "en": "width"
+            },
+            {
+              "es": "block-size",
+              "en": "block-size"
+            },
+            {
+              "es": "inline-size",
+              "en": "inline-size"
+            },
+            {
+              "es": "max-height",
+              "en": "max-height"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "es": "inline-size mide el eje en línea, que es la anchura en escritura horizontal y la altura en vertical. Se adapta al modo.",
+            "en": "inline-size measures the inline axis, which is width in horizontal writing and height in vertical writing. It adapts to the mode."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "inline-size y block-size siguen los ejes del texto.",
+              "en": "inline-size and block-size follow the text axes."
+            },
+            {
+              "es": "box-sizing: border-box evita sumar relleno al tamaño.",
+              "en": "box-sizing: border-box avoids adding padding to the size."
+            },
+            {
+              "es": "Prefiere límites y alturas mínimas al contenido variable.",
+              "en": "Prefer limits and minimum heights for variable content."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m21-l03-01",
+        "ex-m21-l03-02"
+      ],
+      "relatedLessonIds": [
+        "m21-l01",
+        "m21-l02"
+      ],
+      "tags": [
+        "inline-size",
+        "box-sizing",
+        "desbordamiento"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,833 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m11",
+    "order": 11,
+    "slug": "display-visibilidad-overflow",
+    "title": {
+      "es": "Display, visibilidad y overflow",
+      "en": "Display, visibility, and overflow"
+    },
+    "summary": {
+      "es": "Cómo se genera una caja, cuándo ocupa espacio y qué ocurre cuando su contenido no cabe. Tres decisiones que afectan al layout y a la accesibilidad.",
+      "en": "How a box is generated, when it takes space, and what happens when its content does not fit. Three decisions that affect layout and accessibility."
+    },
+    "level": "beginner",
+    "prerequisites": [
+      "m10"
+    ],
+    "estimatedMinutes": 55,
+    "plannedLessons": 3,
+    "tags": [
+      "display",
+      "visibilidad",
+      "overflow",
+      "layout"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m11-l01",
+      "moduleId": "m11",
+      "order": 1,
+      "title": {
+        "es": "El modelo de display",
+        "en": "The display model"
+      },
+      "dek": {
+        "es": "display decide cómo se comporta una caja por fuera y cómo se organizan sus hijos por dentro. Entender esas dos capas evita la mitad de los apaños con floats, alturas y alineaciones.",
+        "en": "display decides how a box behaves on the outside and how its children are arranged on the inside. Understanding those two layers prevents half the hacks with floats, heights, and alignment."
+      },
+      "objectives": [
+        {
+          "es": "Distinguir el comportamiento externo block e inline.",
+          "en": "Distinguish block and inline outer behavior."
+        },
+        {
+          "es": "Elegir entre inline-block, flow-root y none con criterio.",
+          "en": "Choose between inline-block, flow-root, and none deliberately."
+        },
+        {
+          "es": "Explicar por qué inline ignora width y height.",
+          "en": "Explain why inline ignores width and height."
+        }
+      ],
+      "estimatedMinutes": 18,
+      "prerequisites": [
+        "m10-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "display es una propiedad de dos caras. La primera decide el papel externo de la caja: block ocupa el ancho disponible y empieza en una línea nueva; inline vive dentro de una línea de texto y solo ocupa lo que mide su contenido. La segunda decide el formato interno: flow organiza hijos en flujo normal; flex y grid los convierten en ítems flexibles o en una rejilla.\n\nCuando escribes display: block, el navegador entiende block flow. Cuando escribes display: flex, la caja sigue siendo block por fuera y crea un contexto de formato flex por dentro. Esa separación explica por qué un contenedor flex puede ocupar todo el ancho mientras sus hijos se reparten en fila.",
+            "en": "display is a two-sided property. The first side decides the box's outer role: block takes the available width and starts on a new line; inline lives inside a line of text and occupies only its content. The second side decides the inner format: flow arranges children in normal flow; flex and grid turn them into flexible items or a grid.\n\nWhen you write display: block, the browser reads block flow. When you write display: flex, the box is still block on the outside and creates a flex formatting context on the inside. That separation explains why a flex container can fill the width while its children share a row."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Tres displays, tres comportamientos",
+            "en": "Three displays, three behaviors"
+          },
+          "code": ".badge {\n  display: inline-block;\n  padding: 0.25rem 0.5rem;\n  width: 7rem;\n}\n\n.panel {\n  display: flow-root;\n  padding: 1rem;\n  border: 1px solid #d9d4c7;\n}\n\n.is-hidden {\n  display: none;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Valores que conviene dominar",
+            "en": "Values worth mastering"
+          },
+          "headers": [
+            {
+              "es": "Valor",
+              "en": "Value"
+            },
+            {
+              "es": "Caja externa",
+              "en": "Outer box"
+            },
+            {
+              "es": "Efecto",
+              "en": "Effect"
+            },
+            {
+              "es": "Uso típico",
+              "en": "Typical use"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "block",
+                "en": "block"
+              },
+              {
+                "es": "Bloque",
+                "en": "Block"
+              },
+              {
+                "es": "Ancho disponible, saltos antes y después, width y height se aplican.",
+                "en": "Available width, breaks before and after, width and height apply."
+              },
+              {
+                "es": "Secciones, tarjetas, párrafos.",
+                "en": "Sections, cards, paragraphs."
+              }
+            ],
+            [
+              {
+                "es": "inline",
+                "en": "inline"
+              },
+              {
+                "es": "En línea",
+                "en": "Inline"
+              },
+              {
+                "es": "Fluye en el texto; width, height y márgenes verticales no cambian la línea.",
+                "en": "Flows in text; width, height, and vertical margins do not change the line."
+              },
+              {
+                "es": "Enlaces, énfasis, spans.",
+                "en": "Links, emphasis, spans."
+              }
+            ],
+            [
+              {
+                "es": "inline-block",
+                "en": "inline-block"
+              },
+              {
+                "es": "En línea",
+                "en": "Inline"
+              },
+              {
+                "es": "Se coloca como inline, pero por dentro admite width, height y padding completos.",
+                "en": "Sits like inline, but inside it accepts full width, height, and padding."
+              },
+              {
+                "es": "Etiquetas, botones pequeños, chips.",
+                "en": "Tags, small buttons, chips."
+              }
+            ],
+            [
+              {
+                "es": "flow-root",
+                "en": "flow-root"
+              },
+              {
+                "es": "Bloque",
+                "en": "Block"
+              },
+              {
+                "es": "Crea un contexto de formato de bloque: contiene floats y evita que escapen.",
+                "en": "Creates a block formatting context: contains floats and keeps them from escaping."
+              },
+              {
+                "es": "Contenedores que deben envolver hijos flotantes.",
+                "en": "Containers that must wrap floated children."
+              }
+            ],
+            [
+              {
+                "es": "none",
+                "en": "none"
+              },
+              {
+                "es": "Ninguna",
+                "en": "None"
+              },
+              {
+                "es": "El elemento y su subárbol no generan caja ni aparecen en el árbol de accesibilidad.",
+                "en": "The element and its subtree generate no box and are absent from the accessibility tree."
+              },
+              {
+                "es": "Contenido realmente oculto.",
+                "en": "Content that is truly hidden."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "Ocultar no es lo mismo que colapsar",
+            "en": "Hiding is not the same as collapsing"
+          },
+          "body": {
+            "es": "display: none elimina la caja, el espacio y el acceso. No se puede animar y el contenido deja de ser legible para lectores de pantalla. Si solo quieres reservar el espacio, probablemente buscas visibility u opacity, que se tratan en la lección siguiente.",
+            "en": "display: none removes the box, its space, and its access. It cannot be animated and its content stops being readable for screen readers. If you only want to keep the space, you probably want visibility or opacity, covered in the next lesson."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Dar width a un inline",
+                "en": "Setting width on an inline"
+              },
+              "body": {
+                "es": "Un span con width: 200px sigue midiendo lo que mide su texto. Cambia a inline-block si necesitas dimensiones.",
+                "en": "A span with width: 200px still measures its text. Switch to inline-block when you need dimensions."
+              }
+            },
+            {
+              "title": {
+                "es": "Usar inline-block como sistema de layout",
+                "en": "Using inline-block as a layout system"
+              },
+              "body": {
+                "es": "inline-block deja espacios fantasma entre elementos y no reparte el espacio. Para filas y columnas, usa flex o grid.",
+                "en": "inline-block leaves phantom gaps between elements and does not distribute space. For rows and columns, use flex or grid."
+              }
+            },
+            {
+              "title": {
+                "es": "Confundir display con position",
+                "en": "Confusing display with position"
+              },
+              "body": {
+                "es": "display decide el formato; position decide si la caja sale del flujo. Cambiar una no sustituye a la otra.",
+                "en": "display decides formatting; position decides whether the box leaves the flow. Changing one does not replace the other."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué valor de display contiene márgenes flotantes y crea un contexto de formato de bloque?",
+            "en": "Which display value contains floated margins and creates a block formatting context?"
+          },
+          "options": [
+            {
+              "es": "block",
+              "en": "block"
+            },
+            {
+              "es": "inline-block",
+              "en": "inline-block"
+            },
+            {
+              "es": "flow-root",
+              "en": "flow-root"
+            },
+            {
+              "es": "contents",
+              "en": "contents"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "es": "flow-root genera una caja de bloque con un contexto de formato propio. block no contiene floats por sí solo y contents disuelve la caja del elemento.",
+            "en": "flow-root generates a block box with its own formatting context. block alone does not contain floats, and contents dissolves the element's box."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "display combina un comportamiento externo y un formato interno.",
+              "en": "display combines outer behavior and inner formatting."
+            },
+            {
+              "es": "inline ignora width, height y el flujo de márgenes verticales.",
+              "en": "inline ignores width, height, and vertical margin flow."
+            },
+            {
+              "es": "flow-root contiene floats sin necesidad de clearfix.",
+              "en": "flow-root contains floats without a clearfix."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m11-l01-01",
+        "ex-m11-l01-02",
+        "ex-m11-l01-03"
+      ],
+      "relatedLessonIds": [
+        "m11-l02"
+      ],
+      "tags": [
+        "display",
+        "block",
+        "inline-block",
+        "flow-root"
+      ]
+    },
+    {
+      "id": "m11-l02",
+      "moduleId": "m11",
+      "order": 2,
+      "title": {
+        "es": "Visibilidad, opacidad y acceso",
+        "en": "Visibility, opacity, and access"
+      },
+      "dek": {
+        "es": "Hay tres formas habituales de esconder algo y no significan lo mismo: display: none, visibility: hidden y opacity: 0. La diferencia está en el espacio, el foco y el árbol de accesibilidad.",
+        "en": "There are three common ways to hide something and they do not mean the same: display: none, visibility: hidden, and opacity: 0. The difference is in space, focus, and the accessibility tree."
+      },
+      "objectives": [
+        {
+          "es": "Comparar display, visibility y opacity al ocultar.",
+          "en": "Compare display, visibility, and opacity when hiding."
+        },
+        {
+          "es": "Escribir una utilidad visually-hidden accesible.",
+          "en": "Write an accessible visually-hidden utility."
+        },
+        {
+          "es": "Evitar trampas de foco y de lectores de pantalla.",
+          "en": "Avoid focus and screen-reader traps."
+        }
+      ],
+      "estimatedMinutes": 18,
+      "prerequisites": [
+        "m11-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "visibility: hidden hace invisible la caja, pero conserva su espacio en el flujo. Además, un descendiente puede recuperar la visibilidad con visibility: visible, algo que no ocurre con display: none. opacity: 0 es solo transparencia: el elemento sigue ocupando espacio, sigue recibiendo clics y sigue siendo anunciado por un lector de pantalla.\n\nEl atributo hidden del HTML aplica display: none desde la hoja del navegador. Es semántico y útil para contenido que no debe mostrarse, pero una regla de autor con display puede anularlo. Para texto solo para lectores de pantalla se usa una utilidad que recorta el elemento a un píxel en lugar de eliminarlo.",
+            "en": "visibility: hidden makes the box invisible but keeps its space in the flow. A descendant can also restore visibility with visibility: visible, which does not happen with display: none. opacity: 0 is only transparency: the element still takes space, still receives clicks, and is still announced by a screen reader.\n\nThe HTML hidden attribute applies display: none from the browser stylesheet. It is semantic and useful for content that must not be shown, but an author rule with display can override it. For screen-reader-only text, use a utility that clips the element to a single pixel instead of deleting it."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Tres técnicas y una utilidad",
+            "en": "Three techniques and one utility"
+          },
+          "code": ".ghost {\n  visibility: hidden;\n  height: 72px;\n}\n\n.faded {\n  opacity: 0;\n}\n\n.visually-hidden {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Qué conserva cada técnica",
+            "en": "What each technique keeps"
+          },
+          "headers": [
+            {
+              "es": "Técnica",
+              "en": "Technique"
+            },
+            {
+              "es": "¿Ocupa espacio?",
+              "en": "Takes space?"
+            },
+            {
+              "es": "¿Lector de pantalla?",
+              "en": "Screen reader?"
+            },
+            {
+              "es": "¿Recibe foco?",
+              "en": "Receives focus?"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "display: none",
+                "en": "display: none"
+              },
+              {
+                "es": "No",
+                "en": "No"
+              },
+              {
+                "es": "No",
+                "en": "No"
+              },
+              {
+                "es": "No",
+                "en": "No"
+              }
+            ],
+            [
+              {
+                "es": "visibility: hidden",
+                "en": "visibility: hidden"
+              },
+              {
+                "es": "Sí",
+                "en": "Yes"
+              },
+              {
+                "es": "No",
+                "en": "No"
+              },
+              {
+                "es": "No",
+                "en": "No"
+              }
+            ],
+            [
+              {
+                "es": "opacity: 0",
+                "en": "opacity: 0"
+              },
+              {
+                "es": "Sí",
+                "en": "Yes"
+              },
+              {
+                "es": "Sí",
+                "en": "Yes"
+              },
+              {
+                "es": "Sí",
+                "en": "Yes"
+              }
+            ],
+            [
+              {
+                "es": "utilidad visually-hidden",
+                "en": "visually-hidden utility"
+              },
+              {
+                "es": "Un píxel",
+                "en": "One pixel"
+              },
+              {
+                "es": "Sí",
+                "en": "Yes"
+              },
+              {
+                "es": "Sí",
+                "en": "Yes"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "El foco también cuenta",
+            "en": "Focus counts too"
+          },
+          "body": {
+            "es": "Si usas opacity: 0 o recortas un elemento, sus enlaces siguen en el orden de tabulación. Cuando ocultes un panel interactivo, usa display: none o el atributo hidden, o gestiona el foco de forma explícita.",
+            "en": "If you use opacity: 0 or clip an element, its links remain in the tab order. When hiding an interactive panel, use display: none or the hidden attribute, or manage focus explicitly."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar opacity para ocultar un menú",
+                "en": "Using opacity to hide a menu"
+              },
+              "body": {
+                "es": "El menú invisible sigue siendo clicable y anunciado. Ocúltalo con display: none si no debe interactuarse con él.",
+                "en": "The invisible menu is still clickable and announced. Hide it with display: none when it must not be interacted with."
+              }
+            },
+            {
+              "title": {
+                "es": "Poner display: none al texto para lectores",
+                "en": "Using display: none for screen-reader text"
+              },
+              "body": {
+                "es": "display: none lo elimina del árbol de accesibilidad. La utilidad de recorte mantiene el texto disponible.",
+                "en": "display: none removes it from the accessibility tree. The clipping utility keeps the text available."
+              }
+            },
+            {
+              "title": {
+                "es": "Esperar que visibility se herede como display",
+                "en": "Expecting visibility to inherit like display"
+              },
+              "body": {
+                "es": "Un hijo con visibility: visible reaparece dentro de un padre oculto. No es un error, pero sorprende si no lo sabes.",
+                "en": "A child with visibility: visible reappears inside a hidden parent. It is not a bug, but it surprises people."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué técnica conserva el espacio pero elimina el elemento del árbol de accesibilidad?",
+            "en": "Which technique keeps the space but removes the element from the accessibility tree?"
+          },
+          "options": [
+            {
+              "es": "opacity: 0",
+              "en": "opacity: 0"
+            },
+            {
+              "es": "visibility: hidden",
+              "en": "visibility: hidden"
+            },
+            {
+              "es": "clip-path: inset(50%)",
+              "en": "clip-path: inset(50%)"
+            },
+            {
+              "es": "filter: blur(0)",
+              "en": "filter: blur(0)"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "visibility: hidden reserva la caja y deja de exponer el contenido. opacity y el recorte lo mantienen accesible; filter no oculta por sí solo.",
+            "en": "visibility: hidden reserves the box and stops exposing the content. opacity and clipping keep it accessible; filter does not hide it by itself."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "display: none elimina caja, espacio y acceso.",
+              "en": "display: none removes box, space, and access."
+            },
+            {
+              "es": "visibility: hidden conserva el espacio y oculta del árbol accesible.",
+              "en": "visibility: hidden keeps space and hides from the accessibility tree."
+            },
+            {
+              "es": "La utilidad visually-hidden mantiene el texto para lectores sin mostrarlo.",
+              "en": "The visually-hidden utility keeps text for readers without showing it."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m11-l02-01",
+        "ex-m11-l02-02",
+        "ex-m11-l02-03"
+      ],
+      "relatedLessonIds": [
+        "m11-l01",
+        "m11-l03"
+      ],
+      "tags": [
+        "visibility",
+        "opacity",
+        "accesibilidad"
+      ]
+    },
+    {
+      "id": "m11-l03",
+      "moduleId": "m11",
+      "order": 3,
+      "title": {
+        "es": "Overflow y contenedores de scroll",
+        "en": "Overflow and scroll containers"
+      },
+      "dek": {
+        "es": "overflow decide qué pasa cuando el contenido no cabe. También crea un contexto de formato y un contenedor de scroll, dos efectos que cambian el layout más de lo que parece.",
+        "en": "overflow decides what happens when content does not fit. It also creates a formatting context and a scroll container, two effects that change layout more than they appear to."
+      },
+      "objectives": [
+        {
+          "es": "Elegir entre visible, hidden, clip, scroll y auto.",
+          "en": "Choose between visible, hidden, clip, scroll, and auto."
+        },
+        {
+          "es": "Controlar ejes por separado y evitar scroll doble.",
+          "en": "Control axes separately and avoid double scroll."
+        },
+        {
+          "es": "Diagnosticar desbordamiento en flex y grid.",
+          "en": "Diagnose overflow in flex and grid."
+        }
+      ],
+      "estimatedMinutes": 19,
+      "prerequisites": [
+        "m11-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "overflow acepta visible, hidden, clip, scroll y auto. visible deja que el contenido se salga; hidden lo recorta y además crea un contenedor de scroll programable; clip recorta sin crear scroll; scroll muestra barras siempre; auto las muestra solo cuando hacen falta. Puedes dar valores distintos a overflow-x y overflow-y, pero si uno no es visible el otro tampoco puede serlo.\n\nUn contenedor con overflow distinto de visible establece un contexto de formato de bloque. Eso contiene floats y evita que los márgenes de los hijos colapsen con los del padre. En flex y grid, además, un ítem tiene tamaño mínimo automático: si su contenido es una palabra larga o una imagen, no se encoge por debajo de ese mínimo y desborda. La solución suele ser min-width: 0 o min-height: 0 en el ítem.",
+            "en": "overflow accepts visible, hidden, clip, scroll, and auto. visible lets content escape; hidden clips it and also creates a programmatically scrollable container; clip clips without creating scroll; scroll always shows bars; auto shows them only when needed. You can give different values to overflow-x and overflow-y, but if one is not visible the other cannot be visible either.\n\nA container with overflow other than visible establishes a block formatting context. That contains floats and stops child margins from collapsing with the parent's. In flex and grid, an item also has an automatic minimum size: if its content is a long word or an image, it will not shrink below that minimum and overflows. The usual fix is min-width: 0 or min-height: 0 on the item."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Un panel con scroll y un ítem que se encoge",
+            "en": "A scrollable panel and a shrinking item"
+          },
+          "code": ".panel {\n  max-height: 240px;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n}\n\n.row {\n  display: flex;\n  gap: 1rem;\n}\n\n.row .main {\n  min-width: 0;\n}\n\n.thumb {\n  overflow: hidden;\n  border-radius: 0.5rem;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Valores de overflow",
+            "en": "overflow values"
+          },
+          "headers": [
+            {
+              "es": "Valor",
+              "en": "Value"
+            },
+            {
+              "es": "Recorta",
+              "en": "Clips"
+            },
+            {
+              "es": "Scroll",
+              "en": "Scroll"
+            },
+            {
+              "es": "Cuándo usarlo",
+              "en": "When to use it"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "visible",
+                "en": "visible"
+              },
+              {
+                "es": "No",
+                "en": "No"
+              },
+              {
+                "es": "No",
+                "en": "No"
+              },
+              {
+                "es": "Cuando el desbordamiento es parte del diseño.",
+                "en": "When overflow is part of the design."
+              }
+            ],
+            [
+              {
+                "es": "hidden",
+                "en": "hidden"
+              },
+              {
+                "es": "Sí",
+                "en": "Yes"
+              },
+              {
+                "es": "Programable",
+                "en": "Programmatic"
+              },
+              {
+                "es": "Recortar decoración o contener floats.",
+                "en": "Clip decoration or contain floats."
+              }
+            ],
+            [
+              {
+                "es": "clip",
+                "en": "clip"
+              },
+              {
+                "es": "Sí",
+                "en": "Yes"
+              },
+              {
+                "es": "No",
+                "en": "No"
+              },
+              {
+                "es": "Recortar sin crear un scroll container.",
+                "en": "Clip without creating a scroll container."
+              }
+            ],
+            [
+              {
+                "es": "scroll",
+                "en": "scroll"
+              },
+              {
+                "es": "Sí",
+                "en": "Yes"
+              },
+              {
+                "es": "Siempre",
+                "en": "Always"
+              },
+              {
+                "es": "Cuando necesitas barras estables.",
+                "en": "When you need stable bars."
+              }
+            ],
+            [
+              {
+                "es": "auto",
+                "en": "auto"
+              },
+              {
+                "es": "Sí",
+                "en": "Yes"
+              },
+              {
+                "es": "Si hace falta",
+                "en": "If needed"
+              },
+              {
+                "es": "El valor habitual para paneles.",
+                "en": "The usual value for panels."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "Ocultar el síntoma no arregla la causa",
+            "en": "Hiding the symptom does not fix the cause"
+          },
+          "body": {
+            "es": "Poner overflow-x: hidden en body para eliminar el scroll horizontal suele esconder un elemento demasiado ancho. Busca el culpable con DevTools antes de recortar: quizá sea una imagen sin max-width, un padding mal calculado o un ítem flex sin min-width: 0.",
+            "en": "Putting overflow-x: hidden on body to remove horizontal scroll usually hides an element that is too wide. Find the culprit in DevTools before clipping: it may be an image without max-width, miscalculated padding, or a flex item without min-width: 0."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Poner scroll en el panel y en la página",
+                "en": "Scrolling both the panel and the page"
+              },
+              "body": {
+                "es": "Dos contenedores con scroll compiten por el gesto. Usa auto en el panel y evita alturas fijas innecesarias en el resto.",
+                "en": "Two scroll containers compete for the gesture. Use auto on the panel and avoid unnecessary fixed heights elsewhere."
+              }
+            },
+            {
+              "title": {
+                "es": "Recortar contenido enfocable",
+                "en": "Clipping focusable content"
+              },
+              "body": {
+                "es": "overflow: hidden puede ocultar visualmente un enlace que sigue en el orden de tabulación. Asegúrate de que nada importante quede fuera del área recortada.",
+                "en": "overflow: hidden can visually hide a link that remains in the tab order. Make sure nothing important sits outside the clipped area."
+              }
+            },
+            {
+              "title": {
+                "es": "Ignorar el mínimo automático de flex",
+                "en": "Ignoring the flex automatic minimum"
+              },
+              "body": {
+                "es": "Un ítem flex con texto largo no baja de su min-content. Añade min-width: 0 al ítem, no al contenedor.",
+                "en": "A flex item with long text will not go below its min-content. Add min-width: 0 to the item, not the container."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué valor muestra siempre las barras de scroll, aunque el contenido quepa?",
+            "en": "Which value always shows scrollbars even when the content fits?"
+          },
+          "options": [
+            {
+              "es": "auto",
+              "en": "auto"
+            },
+            {
+              "es": "scroll",
+              "en": "scroll"
+            },
+            {
+              "es": "hidden",
+              "en": "hidden"
+            },
+            {
+              "es": "clip",
+              "en": "clip"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "scroll reserva y muestra las barras de forma permanente. auto solo las muestra cuando el contenido desborda.",
+            "en": "scroll reserves and shows the bars permanently. auto shows them only when content overflows."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "overflow controla los dos ejes y puede crear un scroll container.",
+              "en": "overflow controls both axes and can create a scroll container."
+            },
+            {
+              "es": "hidden recorta y permite scroll programático; clip solo recorta.",
+              "en": "hidden clips and allows programmatic scroll; clip only clips."
+            },
+            {
+              "es": "min-width: 0 desbloquea el encogimiento de ítems flex y grid.",
+              "en": "min-width: 0 unlocks shrinking for flex and grid items."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m11-l03-01",
+        "ex-m11-l03-02"
+      ],
+      "relatedLessonIds": [
+        "m11-l02",
+        "m12-l01"
+      ],
+      "tags": [
+        "overflow",
+        "scroll",
+        "min-width"
+      ]
+    }
+  ]
+}

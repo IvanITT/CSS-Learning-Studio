@@ -1,0 +1,672 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m22",
+    "order": 22,
+    "slug": "arquitectura-css-mantenibilidad",
+    "title": {
+      "es": "Arquitectura CSS y mantenibilidad",
+      "en": "CSS architecture and maintainability"
+    },
+    "summary": {
+      "es": "Organiza el CSS para que el próximo cambio sea barato. Capas, tokens, nombres y límites de responsabilidad reducen la guerra de especificidad.",
+      "en": "Organize CSS so the next change is cheap. Layers, tokens, names, and responsibility boundaries reduce the specificity war."
+    },
+    "level": "intermediate",
+    "prerequisites": [
+      "m06",
+      "m17"
+    ],
+    "estimatedMinutes": 75,
+    "plannedLessons": 3,
+    "tags": [
+      "arquitectura",
+      "cascada",
+      "tokens",
+      "mantenibilidad"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m22-l01",
+      "moduleId": "m22",
+      "order": 1,
+      "title": {
+        "es": "Capas y tokens",
+        "en": "Layers and tokens"
+      },
+      "dek": {
+        "es": "@layer ordena la cascada por intención y los custom properties guardan decisiones. Juntos convierten valores sueltos en un sistema.",
+        "en": "@layer orders the cascade by intent and custom properties store decisions. Together they turn loose values into a system."
+      },
+      "objectives": [
+        {
+          "es": "Ordenar estilos con @layer y entender qué gana.",
+          "en": "Order styles with @layer and understand what wins."
+        },
+        {
+          "es": "Definir tokens semánticos con custom properties.",
+          "en": "Define semantic tokens with custom properties."
+        }
+      ],
+      "estimatedMinutes": 25,
+      "prerequisites": [
+        "m21-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "@layer declara capas con un orden explícito. Las capas normales posteriores ganan a las anteriores, y los estilos sin capa ganan a todas las capas normales. Eso permite que una utilidad sin capa sobrescriba un componente sin recurrir a !important.\n\nLos custom properties no son variables de compilación: son propiedades heredables que participan en la cascada. Un token semántico como --color-surface describe un papel, no un color concreto. Si mañana cambia el tema, el nombre sigue siendo verdadero y los componentes no necesitan reescribirse.",
+            "en": "@layer declares layers with an explicit order. Later normal layers beat earlier ones, and unlayered styles beat all normal layers. That lets an unlayered utility override a component without resorting to !important.\n\nCustom properties are not compile-time variables: they are inheritable properties that participate in the cascade. A semantic token such as --color-surface describes a role, not a specific color. If the theme changes tomorrow, the name remains true and components do not need rewriting."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Capas y tokens en un mismo archivo",
+            "en": "Layers and tokens in one file"
+          },
+          "code": ":root {\n  --color-surface: #ffffff;\n  --color-border: #d9d4c7;\n  --space-4: 1rem;\n}\n\n@layer reset, base, components, utilities;\n\n@layer base {\n  :where(h1, h2, h3) {\n    line-height: 1.15;\n    text-wrap: balance;\n  }\n}\n\n@layer components {\n  .card {\n    background-color: var(--color-surface);\n    border: 1px solid var(--color-border);\n    padding: var(--space-4);\n  }\n}\n\n@layer utilities {\n  .visually-hidden {\n    position: absolute;\n    inline-size: 1px;\n    block-size: 1px;\n    overflow: hidden;\n    clip-path: inset(50%);\n  }\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Quién gana en la cascada",
+            "en": "Who wins in the cascade"
+          },
+          "headers": [
+            {
+              "es": "Situación",
+              "en": "Situation"
+            },
+            {
+              "es": "Ganador normal",
+              "en": "Normal winner"
+            },
+            {
+              "es": "Ganador con !important",
+              "en": "Winner with !important"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Capa anterior frente a capa posterior",
+                "en": "Earlier layer versus later layer"
+              },
+              {
+                "es": "La posterior.",
+                "en": "The later one."
+              },
+              {
+                "es": "La anterior.",
+                "en": "The earlier one."
+              }
+            ],
+            [
+              {
+                "es": "Capa frente a estilo sin capa",
+                "en": "Layer versus unlayered style"
+              },
+              {
+                "es": "El estilo sin capa.",
+                "en": "The unlayered style."
+              },
+              {
+                "es": "La capa.",
+                "en": "The layer."
+              }
+            ],
+            [
+              {
+                "es": "Misma capa, misma especificidad",
+                "en": "Same layer, same specificity"
+              },
+              {
+                "es": "La última en el código.",
+                "en": "The last one in the code."
+              },
+              {
+                "es": "La última importante.",
+                "en": "The last important one."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "Los tokens también se heredan",
+            "en": "Tokens inherit too"
+          },
+          "body": {
+            "es": "Un custom property definido en :root llega a casi todo el documento por herencia. Si un componente redefine --color-accent en su propio selector, solo afecta a ese subárbol. Esa herencia es potente y también puede sorprender.",
+            "en": "A custom property defined on :root reaches almost the whole document through inheritance. If a component redefines --color-accent on its own selector, it affects only that subtree. That inheritance is powerful and can also surprise you."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar !important para corregir capas",
+                "en": "Using !important to fix layers"
+              },
+              "body": {
+                "es": "!important invierte el orden de las capas y crea una carrera difícil de seguir. Reordena las capas o baja la especificidad.",
+                "en": "!important reverses layer order and creates a hard-to-follow race. Reorder layers or lower specificity."
+              }
+            },
+            {
+              "title": {
+                "es": "Nombrar tokens por su valor",
+                "en": "Naming tokens by value"
+              },
+              "body": {
+                "es": "--blue-500 no dice nada sobre su uso. --color-accent o --color-danger sobreviven a un cambio de paleta.",
+                "en": "--blue-500 says nothing about its use. --color-accent or --color-danger survive a palette change."
+              }
+            },
+            {
+              "title": {
+                "es": "Crear una capa por archivo",
+                "en": "Creating one layer per file"
+              },
+              "body": {
+                "es": "Demasiadas capas hacen imposible recordar el orden. Empieza con cuatro o cinco y añade solo cuando haya una razón.",
+                "en": "Too many layers make the order impossible to remember. Start with four or five and add only when there is a reason."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "Entre una regla normal dentro de @layer components y otra normal sin capa, ¿cuál gana?",
+            "en": "Between a normal rule inside @layer components and another normal rule without a layer, which wins?"
+          },
+          "options": [
+            {
+              "es": "La de @layer components",
+              "en": "The one in @layer components"
+            },
+            {
+              "es": "La que no tiene capa",
+              "en": "The one without a layer"
+            },
+            {
+              "es": "La primera en el archivo",
+              "en": "The first one in the file"
+            },
+            {
+              "es": "Depende del selector",
+              "en": "It depends on the selector"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "Los estilos normales sin capa tienen prioridad sobre los estilos normales en capas. Con !important, la relación se invierte.",
+            "en": "Normal unlayered styles take precedence over normal layered styles. With !important, the relationship reverses."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "@layer ordena la cascada por intención, no por archivo.",
+              "en": "@layer orders the cascade by intent, not by file."
+            },
+            {
+              "es": "Los estilos sin capa ganan a las capas normales.",
+              "en": "Unlayered styles beat normal layers."
+            },
+            {
+              "es": "Los tokens semánticos describen roles y se heredan.",
+              "en": "Semantic tokens describe roles and inherit."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m22-l01-01",
+        "ex-m22-l01-02"
+      ],
+      "relatedLessonIds": [
+        "m22-l02",
+        "m22-l03"
+      ],
+      "tags": [
+        "layer",
+        "custom-properties",
+        "tokens"
+      ]
+    },
+    {
+      "id": "m22-l02",
+      "moduleId": "m22",
+      "order": 2,
+      "title": {
+        "es": "Nombres, propiedad y límites",
+        "en": "Names, ownership, and boundaries"
+      },
+      "dek": {
+        "es": "Un componente debe poder moverse sin cambiar de aspecto. Los selectores por ubicación y las clases comodín rompen esa independencia.",
+        "en": "A component must be movable without changing its appearance. Location selectors and catch-all classes break that independence."
+      },
+      "objectives": [
+        {
+          "es": "Escribir selectores que no dependan de la página.",
+          "en": "Write selectors that do not depend on the page."
+        },
+        {
+          "es": "Elegir entre clases, atributos y estados.",
+          "en": "Choose between classes, attributes, and states."
+        }
+      ],
+      "estimatedMinutes": 25,
+      "prerequisites": [
+        "m22-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Un selector como .sidebar .card h2 dice dónde vive la tarjeta, no qué es. Si la tarjeta se mueve al contenido principal, el estilo desaparece; además, la especificidad sube y cuesta sobrescribirlo. Es mejor que el título tenga su propia clase y que la tarjeta no sepa dónde está.\n\nLos estados merecen un vocabulario estable: una clase como .is-open, un atributo como [aria-expanded=\"true\"] o un data-state. El atributo ARIA tiene la ventaja de que ya comunica el estado a tecnologías de asistencia; si lo usas para estilizar, evitas duplicar fuentes de verdad.",
+            "en": "A selector like .sidebar .card h2 says where the card lives, not what it is. If the card moves to the main content, the style disappears; specificity also rises and becomes harder to override. It is better for the title to have its own class and for the card not to know where it is.\n\nStates deserve stable vocabulary: a class such as .is-open, an attribute such as [aria-expanded=\"true\"], or a data-state. The ARIA attribute has the advantage of already communicating state to assistive technology; if you use it for styling, you avoid duplicating sources of truth."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Componente con estados explícitos",
+            "en": "Component with explicit states"
+          },
+          "code": ".card {\n  background-color: var(--color-surface);\n  border: 1px solid var(--color-border);\n}\n\n.card-title {\n  margin-block: 0 0.5rem;\n  font-size: 1.25rem;\n}\n\n.card[data-state=\"busy\"] {\n  opacity: 0.7;\n}\n\n.card:has(> .card-media) {\n  padding-block-start: 0;\n}\n\n:where(.prose) p {\n  margin-block: 0.75rem;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Herramientas de organización",
+            "en": "Organization tools"
+          },
+          "headers": [
+            {
+              "es": "Herramienta",
+              "en": "Tool"
+            },
+            {
+              "es": "Cuándo usarla",
+              "en": "When to use it"
+            },
+            {
+              "es": "Riesgo",
+              "en": "Risk"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Clase de componente",
+                "en": "Component class"
+              },
+              {
+                "es": "Para la identidad estable de una pieza.",
+                "en": "For a piece's stable identity."
+              },
+              {
+                "es": "Nombres vagos como .box.",
+                "en": "Vague names such as .box."
+              }
+            ],
+            [
+              {
+                "es": "Atributo de estado",
+                "en": "State attribute"
+              },
+              {
+                "es": "Cuando el estado ya existe en ARIA o en datos.",
+                "en": "When the state already exists in ARIA or data."
+              },
+              {
+                "es": "Valores inconsistentes.",
+                "en": "Inconsistent values."
+              }
+            ],
+            [
+              {
+                "es": ":where()",
+                "en": ":where()"
+              },
+              {
+                "es": "Para estilos base fáciles de sobrescribir.",
+                "en": "For base styles that are easy to override."
+              },
+              {
+                "es": "Aporta cero especificidad.",
+                "en": "It contributes zero specificity."
+              }
+            ],
+            [
+              {
+                "es": "Utilidad",
+                "en": "Utility"
+              },
+              {
+                "es": "Para una decisión única y repetible.",
+                "en": "For a single, repeatable decision."
+              },
+              {
+                "es": "Mezclar demasiadas en un elemento.",
+                "en": "Mixing too many on one element."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Selectores por ubicación",
+                "en": "Location selectors"
+              },
+              "body": {
+                "es": ".sidebar .card h2 acopla el componente a su contenedor y eleva la especificidad. Usa .card-title.",
+                "en": ".sidebar .card h2 couples the component to its container and raises specificity. Use .card-title."
+              }
+            },
+            {
+              "title": {
+                "es": "Sobrecalificar selectores",
+                "en": "Over-qualifying selectors"
+              },
+              "body": {
+                "es": "div.card.wide.especial no es más seguro que .card; solo es más difícil de leer y de sobrescribir.",
+                "en": "div.card.wide.special is not safer than .card; it is only harder to read and override."
+              }
+            },
+            {
+              "title": {
+                "es": "Duplicar el estado en clase y ARIA",
+                "en": "Duplicating state in class and ARIA"
+              },
+              "body": {
+                "es": "Si .is-open y aria-expanded pueden desincronizarse, alguien lo hará. Elige una fuente y deriva la otra.",
+                "en": "If .is-open and aria-expanded can get out of sync, someone will. Choose one source and derive the other."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Por qué es problemático .sidebar .card h2?",
+            "en": "Why is .sidebar .card h2 problematic?"
+          },
+          "options": [
+            {
+              "es": "Porque usa h2",
+              "en": "Because it uses h2"
+            },
+            {
+              "es": "Porque acopla la tarjeta a su ubicación y sube la especificidad",
+              "en": "Because it couples the card to its location and raises specificity"
+            },
+            {
+              "es": "Porque no funciona en RTL",
+              "en": "Because it does not work in RTL"
+            },
+            {
+              "es": "Porque no permite cambiar el color",
+              "en": "Because it prevents changing the color"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "El selector describe el contexto, no el componente. Al mover la tarjeta o cambiar la estructura, el estilo deja de aplicarse.",
+            "en": "The selector describes context, not the component. Moving the card or changing the structure stops the style from applying."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Un componente no debe depender de dónde vive.",
+              "en": "A component must not depend on where it lives."
+            },
+            {
+              "es": "Los estados necesitan un vocabulario único y estable.",
+              "en": "States need a single, stable vocabulary."
+            },
+            {
+              "es": ":where() mantiene los estilos base fáciles de sobrescribir.",
+              "en": ":where() keeps base styles easy to override."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m22-l02-01",
+        "ex-m22-l02-02"
+      ],
+      "relatedLessonIds": [
+        "m22-l01",
+        "m22-l03"
+      ],
+      "tags": [
+        "selectores",
+        "estados",
+        "especificidad"
+      ]
+    },
+    {
+      "id": "m22-l03",
+      "moduleId": "m22",
+      "order": 3,
+      "title": {
+        "es": "Refactorizar sin romper",
+        "en": "Refactoring without breaking"
+      },
+      "dek": {
+        "es": "Un refactor seguro empieza midiendo, sustituye valores por tokens y elimina código muerto solo después de comprobar que nada depende de él.",
+        "en": "A safe refactor starts by measuring, replaces values with tokens, and removes dead code only after checking that nothing depends on it."
+      },
+      "objectives": [
+        {
+          "es": "Sustituir números mágicos por tokens.",
+          "en": "Replace magic numbers with tokens."
+        },
+        {
+          "es": "Aplicar un refactor incremental con verificación.",
+          "en": "Apply an incremental refactor with verification."
+        },
+        {
+          "es": "Reducir especificidad sin cambiar el aspecto.",
+          "en": "Reduce specificity without changing appearance."
+        }
+      ],
+      "estimatedMinutes": 25,
+      "prerequisites": [
+        "m22-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Refactorizar no es reescribir. Es cambiar la estructura manteniendo el comportamiento observable. En CSS, el comportamiento incluye el aspecto en varios anchos, el foco, el hover, el modo oscuro y la dirección del texto. Sin una comprobación visual y de teclado, un cambio \"limpio\" puede romper algo invisible.\n\nEl patrón más seguro es el estrangulamiento: introduce el nuevo mecanismo al lado del antiguo, migra una pieza, verifica y retira lo viejo. Los tokens son un buen primer paso porque no cambian el resultado: solo le ponen nombre a decisiones que ya existían.",
+            "en": "Refactoring is not rewriting. It is changing structure while preserving observable behavior. In CSS, behavior includes appearance at several widths, focus, hover, dark mode, and text direction. Without visual and keyboard checks, a \"clean\" change can break something invisible.\n\nThe safest pattern is strangling: introduce the new mechanism next to the old one, migrate one piece, verify, and remove the old one. Tokens are a good first step because they do not change the result: they only give names to decisions that already existed."
+          }
+        },
+        {
+          "type": "comparison",
+          "title": {
+            "es": "Antes y después de los tokens",
+            "en": "Before and after tokens"
+          },
+          "bad": {
+            "label": {
+              "es": "Valores sueltos y selector por ubicación",
+              "en": "Loose values and a location selector"
+            },
+            "code": ".panel {\n  padding: 17px;\n  border: 1px solid #d9d4c7;\n}\n\n.panel .title {\n  margin: 0 0 8px;\n}"
+          },
+          "good": {
+            "label": {
+              "es": "Tokens y selector propio",
+              "en": "Tokens and an owned selector"
+            },
+            "code": ":root {\n  --space-4: 1rem;\n  --space-2: 0.5rem;\n  --color-border: #d9d4c7;\n}\n\n.panel {\n  padding: var(--space-4);\n  border: 1px solid var(--color-border);\n}\n\n.panel-title {\n  margin-block: 0 var(--space-2);\n}"
+          }
+        },
+        {
+          "type": "steps",
+          "title": {
+            "es": "Un refactor en cuatro pasos",
+            "en": "A refactor in four steps"
+          },
+          "items": [
+            {
+              "title": {
+                "es": "1. Inventaría",
+                "en": "1. Inventory"
+              },
+              "body": {
+                "es": "Anota colores, espacios, radios y sombras repetidos. Busca los valores que aparecen más de una vez.",
+                "en": "List repeated colors, spaces, radii, and shadows. Find values that appear more than once."
+              }
+            },
+            {
+              "title": {
+                "es": "2. Introduce tokens",
+                "en": "2. Introduce tokens"
+              },
+              "body": {
+                "es": "Crea custom properties semánticas y úsalas primero en un componente piloto. El resultado visual no debe cambiar.",
+                "en": "Create semantic custom properties and use them first in a pilot component. The visual result must not change."
+              }
+            },
+            {
+              "title": {
+                "es": "3. Ordena la cascada",
+                "en": "3. Order the cascade"
+              },
+              "body": {
+                "es": "Agrupa base, componentes y utilidades en capas. Baja la especificidad con :where() donde sea seguro.",
+                "en": "Group base, components, and utilities into layers. Lower specificity with :where() where it is safe."
+              }
+            },
+            {
+              "title": {
+                "es": "4. Elimina y verifica",
+                "en": "4. Remove and verify"
+              },
+              "body": {
+                "es": "Borra el código antiguo solo tras comprobar teclado, zoom, RTL y anchos pequeños. Revisa que ningún HTML dependa de una clase retirada.",
+                "en": "Delete old code only after checking keyboard, zoom, RTL, and small widths. Verify that no HTML depends on a removed class."
+              }
+            }
+          ]
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Reescribir todo de golpe",
+                "en": "Rewriting everything at once"
+              },
+              "body": {
+                "es": "Un cambio masivo mezcla errores nuevos con deuda antigua. Migra por componentes y mantén el aspecto verificable.",
+                "en": "A massive change mixes new bugs with old debt. Migrate component by component and keep appearance verifiable."
+              }
+            },
+            {
+              "title": {
+                "es": "Borrar clases por búsqueda de texto",
+                "en": "Deleting classes by text search"
+              },
+              "body": {
+                "es": "Una clase puede generarse desde JavaScript o desde una plantilla. Confirma su uso real antes de eliminarla.",
+                "en": "A class may be generated from JavaScript or a template. Confirm its real use before removing it."
+              }
+            },
+            {
+              "title": {
+                "es": "Tapar conflictos con !important",
+                "en": "Masking conflicts with !important"
+              },
+              "body": {
+                "es": "Si un token no se aplica, el problema suele ser de especificidad o de orden de capas. Arréglalo en el origen.",
+                "en": "If a token does not apply, the problem is usually specificity or layer order. Fix it at the source."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Cuál es un primer paso seguro para refactorizar CSS?",
+            "en": "What is a safe first step for refactoring CSS?"
+          },
+          "options": [
+            {
+              "es": "Renombrar todas las clases",
+              "en": "Rename every class"
+            },
+            {
+              "es": "Añadir !important a lo nuevo",
+              "en": "Add !important to the new code"
+            },
+            {
+              "es": "Inventariar valores y verificar el aspecto actual",
+              "en": "Inventory values and verify the current appearance"
+            },
+            {
+              "es": "Eliminar el CSS que parezca viejo",
+              "en": "Delete CSS that looks old"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "es": "Sin una línea base visual y de comportamiento no puedes saber si el refactor rompió algo. Primero mide e inventaría.",
+            "en": "Without a visual and behavioral baseline you cannot know whether the refactor broke something. Measure and inventory first."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Refactorizar preserva el comportamiento observable.",
+              "en": "Refactoring preserves observable behavior."
+            },
+            {
+              "es": "Los tokens son un primer paso de bajo riesgo.",
+              "en": "Tokens are a low-risk first step."
+            },
+            {
+              "es": "Migra por piezas y verifica antes de borrar.",
+              "en": "Migrate piece by piece and verify before deleting."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m22-l03-01",
+        "ex-m22-l03-02"
+      ],
+      "relatedLessonIds": [
+        "m22-l01",
+        "m22-l02"
+      ],
+      "tags": [
+        "refactor",
+        "tokens",
+        "especificidad"
+      ]
+    }
+  ]
+}

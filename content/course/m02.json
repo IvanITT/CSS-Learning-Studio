@@ -1,0 +1,846 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m02",
+    "order": 2,
+    "slug": "conectar-css",
+    "title": {
+      "es": "Conectar CSS con HTML",
+      "en": "Connecting CSS to HTML"
+    },
+    "summary": {
+      "es": "Las tres formas de aplicar estilos, cuándo conviene cada una y cómo evitar que la presentación se mezcle con la estructura.",
+      "en": "The three ways to apply styles, when each one fits, and how to keep presentation from leaking into structure."
+    },
+    "level": "beginner",
+    "prerequisites": [
+      "m01"
+    ],
+    "estimatedMinutes": 45,
+    "plannedLessons": 3,
+    "tags": [
+      "fundamentos",
+      "html",
+      "hojas-de-estilo"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m02-l01",
+      "moduleId": "m02",
+      "order": 1,
+      "title": {
+        "es": "Tres formas de conectar CSS",
+        "en": "Three ways to connect CSS"
+      },
+      "dek": {
+        "es": "Puedes enlazar una hoja externa, escribir un bloque style o usar el atributo style. Las tres funcionan; solo una escala bien cuando el proyecto crece.",
+        "en": "You can link an external stylesheet, write a style block, or use the style attribute. All three work; only one scales well as a project grows."
+      },
+      "objectives": [
+        {
+          "es": "Reconocer las tres formas de aplicar CSS y su alcance.",
+          "en": "Recognize the three ways to apply CSS and their scope."
+        },
+        {
+          "es": "Elegir la hoja externa para estilos compartidos y mantenibles.",
+          "en": "Choose an external stylesheet for shared, maintainable styles."
+        },
+        {
+          "es": "Explicar por qué el estilo en línea dificulta el mantenimiento.",
+          "en": "Explain why inline styles make maintenance harder."
+        }
+      ],
+      "estimatedMinutes": 16,
+      "prerequisites": [
+        "m01-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Un documento HTML puede recibir CSS de tres maneras: una **hoja externa** enlazada con `<link>`, un **bloque `<style>`** dentro del documento o el **atributo `style`** de un elemento.\n\nLas tres aplican estilos, pero no tienen el mismo alcance ni las mismas consecuencias. Para un sitio real, la hoja externa suele ser la opción por defecto: un solo archivo se reutiliza, se cachea y se revisa con facilidad.",
+            "en": "An HTML document can receive CSS in three ways: an **external stylesheet** linked with `<link>`, a **`<style>` block** inside the document, or an element's **`style` attribute**.\n\nAll three apply styles, but they do not share the same scope or consequences. For a real site, the external stylesheet is usually the default: one file is reused, cached, and reviewed easily."
+          }
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Comparación práctica",
+            "en": "Practical comparison"
+          },
+          "headers": [
+            {
+              "es": "Método",
+              "en": "Method"
+            },
+            {
+              "es": "Dónde se escribe",
+              "en": "Where it lives"
+            },
+            {
+              "es": "Alcance",
+              "en": "Scope"
+            },
+            {
+              "es": "Cuándo usarlo",
+              "en": "When to use it"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "`<link rel=\"stylesheet\">`",
+                "en": "`<link rel=\"stylesheet\">`"
+              },
+              {
+                "es": "En el `<head>` del documento.",
+                "en": "In the document's `<head>`."
+              },
+              {
+                "es": "Todo el documento y todas sus páginas si comparten la hoja.",
+                "en": "The whole document, and every page that shares the sheet."
+              },
+              {
+                "es": "Producción, temas y estilos compartidos.",
+                "en": "Production, themes, and shared styles."
+              }
+            ],
+            [
+              {
+                "es": "`<style>`",
+                "en": "`<style>`"
+              },
+              {
+                "es": "Dentro del HTML, normalmente en el `<head>`.",
+                "en": "Inside the HTML, usually in the `<head>`."
+              },
+              {
+                "es": "El documento actual.",
+                "en": "The current document."
+              },
+              {
+                "es": "Prototipos, demos o estilos críticos muy concretos.",
+                "en": "Prototypes, demos, or very specific critical styles."
+              }
+            ],
+            [
+              {
+                "es": "`style=\"...\"`",
+                "en": "`style=\"...\"`"
+              },
+              {
+                "es": "En el atributo de un elemento.",
+                "en": "On an element attribute."
+              },
+              {
+                "es": "Solo ese elemento.",
+                "en": "That element only."
+              },
+              {
+                "es": "Valores dinámicos o pruebas puntuales; no como norma.",
+                "en": "Dynamic values or one-off tests; not as a rule."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "html",
+          "caption": {
+            "es": "La hoja externa se enlaza en el head; el archivo CSS contiene las reglas.",
+            "en": "The external sheet is linked in the head; the CSS file contains the rules."
+          },
+          "code": "<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"utf-8\">\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n  <h1>CSS Learning Studio</h1>\n</body>\n</html>\n\n/* styles.css */\nh1 {\n  color: #0f766e;\n}"
+        },
+        {
+          "type": "steps",
+          "title": {
+            "es": "Conectar una hoja externa",
+            "en": "Connect an external stylesheet"
+          },
+          "items": [
+            {
+              "title": {
+                "es": "Crea el archivo CSS",
+                "en": "Create the CSS file"
+              },
+              "body": {
+                "es": "Coloca `styles.css` junto al HTML o en una ruta que puedas resolver de forma estable.",
+                "en": "Put `styles.css` next to the HTML or at a path you can resolve consistently."
+              }
+            },
+            {
+              "title": {
+                "es": "Enlázalo en el head",
+                "en": "Link it in the head"
+              },
+              "body": {
+                "es": "Usa `<link rel=\"stylesheet\" href=\"styles.css\">` antes de cerrar `</head>` para que los estilos estén disponibles al renderizar.",
+                "en": "Use `<link rel=\"stylesheet\" href=\"styles.css\">` before `</head>` closes so styles are available during rendering."
+              }
+            },
+            {
+              "title": {
+                "es": "Comprueba ruta y orden",
+                "en": "Check path and order"
+              },
+              "body": {
+                "es": "Una ruta incorrecta produce un 404 silencioso en la vista. Varias hojas se aplican en orden: la última puede ganar en igualdad de condiciones.",
+                "en": "A wrong path produces a silent 404 in the view. Multiple sheets apply in order: the last one may win when everything else is equal."
+              }
+            },
+            {
+              "title": {
+                "es": "No mezcles presentación en el HTML",
+                "en": "Do not mix presentation into HTML"
+              },
+              "body": {
+                "es": "Los estilos en línea tienen prioridad y quedan dispersos. Resérvalos para valores que cambian por lógica, no para el tema del sitio.",
+                "en": "Inline styles win in the cascade and become scattered. Reserve them for values that change programmatically, not for the site theme."
+              }
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "El estilo en línea gana y estorba",
+            "en": "Inline styles win and get in the way"
+          },
+          "body": {
+            "es": "El atributo `style` participa con alta prioridad en la cascada. Cambiar un tema, aplicar estados o reutilizar un componente se vuelve más difícil cuando el estilo vive dentro del HTML.",
+            "en": "The `style` attribute participates with high priority in the cascade. Changing a theme, applying states, or reusing a component becomes harder when style lives inside HTML."
+          }
+        },
+        {
+          "type": "comparison",
+          "title": {
+            "es": "Dos enfoques para el mismo título",
+            "en": "Two approaches to the same heading"
+          },
+          "bad": {
+            "label": {
+              "es": "Estilo en línea disperso",
+              "en": "Scattered inline style"
+            },
+            "code": "<h1 style=\"color: #0f766e; font-size: 2rem\">\n  CSS Learning Studio\n</h1>\n\n<p style=\"color: #475569\">\n  Aprende con ejemplos.\n</p>",
+            "note": {
+              "es": "Cada página repite valores y no hay un lugar único para cambiar el tema.",
+              "en": "Every page repeats values and there is no single place to change the theme."
+            }
+          },
+          "good": {
+            "label": {
+              "es": "Hoja externa reutilizable",
+              "en": "Reusable external stylesheet"
+            },
+            "code": "/* styles.css */\nh1 {\n  color: #0f766e;\n  font-size: 2rem;\n}\n\np {\n  color: #475569;\n}\n\n<!-- index.html -->\n<h1>CSS Learning Studio</h1>\n<p>Aprende con ejemplos.</p>",
+            "note": {
+              "es": "Un cambio en la hoja afecta a todas las páginas que la comparten.",
+              "en": "One change in the sheet affects every page that shares it."
+            }
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar una ruta relativa incorrecta",
+                "en": "Using the wrong relative path"
+              },
+              "body": {
+                "es": "Si el HTML está en una subcarpeta, `href=\"styles.css\"` busca allí, no en la raíz. Revisa la pestaña de red o la consola.",
+                "en": "If the HTML is in a subfolder, `href=\"styles.css\"` looks there, not at the root. Check the network tab or console."
+              }
+            },
+            {
+              "title": {
+                "es": "Depender de @import para todo",
+                "en": "Relying on @import for everything"
+              },
+              "body": {
+                "es": "`@import` dentro de CSS puede retrasar la carga y ocultar dependencias. Para la hoja principal, prefiere `<link>`.",
+                "en": "`@import` inside CSS can delay loading and hide dependencies. For the main sheet, prefer `<link>`."
+              }
+            },
+            {
+              "title": {
+                "es": "Abusar del atributo style",
+                "en": "Overusing the style attribute"
+              },
+              "body": {
+                "es": "Funciona para un valor dinámico, pero multiplica la deuda cuando se convierte en la forma habitual de estilizar.",
+                "en": "It works for a dynamic value, but multiplies debt when it becomes the usual way to style."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué método conviene para un tema compartido por varias páginas?",
+            "en": "Which method is best for a theme shared by several pages?"
+          },
+          "options": [
+            {
+              "es": "Un atributo style en cada elemento.",
+              "en": "A style attribute on each element."
+            },
+            {
+              "es": "Un bloque style distinto en cada página.",
+              "en": "A separate style block in every page."
+            },
+            {
+              "es": "Una hoja externa enlazada con <link>.",
+              "en": "An external stylesheet linked with <link>."
+            },
+            {
+              "es": "Ninguno: el tema debe ir en JavaScript.",
+              "en": "None: the theme belongs in JavaScript."
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "es": "Una hoja externa centraliza los estilos, se reutiliza entre páginas y se puede cachear. Los bloques y atributos quedan limitados a su documento o elemento.",
+            "en": "An external sheet centralizes styles, is reused across pages, and can be cached. Blocks and attributes are limited to their document or element."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "`<link>` aplica una hoja externa a todo el documento.",
+              "en": "`<link>` applies an external sheet to the whole document."
+            },
+            {
+              "es": "`<style>` limita los estilos al documento actual.",
+              "en": "`<style>` limits styles to the current document."
+            },
+            {
+              "es": "`style` afecta a un elemento y complica el mantenimiento.",
+              "en": "`style` affects one element and complicates maintenance."
+            },
+            {
+              "es": "Para un tema compartido, la hoja externa es la base.",
+              "en": "For a shared theme, the external sheet is the foundation."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m02-l01-01",
+        "ex-m02-l01-02"
+      ],
+      "relatedLessonIds": [
+        "m02-l02"
+      ],
+      "tags": [
+        "html",
+        "link",
+        "style",
+        "mantenibilidad"
+      ]
+    },
+    {
+      "id": "m02-l02",
+      "moduleId": "m02",
+      "order": 2,
+      "title": {
+        "es": "Orden, cascada y hojas enlazadas",
+        "en": "Order, cascade, and linked stylesheets"
+      },
+      "dek": {
+        "es": "Cuando varias hojas o reglas compiten, no gana la que “parece más importante”: gana la que la cascada decide. El orden es parte del diseño.",
+        "en": "When several sheets or rules compete, the one that “looks more important” does not win: the cascade decides. Order is part of the design."
+      },
+      "objectives": [
+        {
+          "es": "Explicar cómo afecta el orden de las hojas al resultado.",
+          "en": "Explain how stylesheet order affects the result."
+        },
+        {
+          "es": "Evitar conflictos innecesarios entre reglas.",
+          "en": "Avoid unnecessary conflicts between rules."
+        },
+        {
+          "es": "Reconocer el coste de @import y de !important.",
+          "en": "Recognize the cost of @import and !important."
+        }
+      ],
+      "estimatedMinutes": 14,
+      "prerequisites": [
+        "m02-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Si dos reglas tienen la misma especificidad y el mismo origen, la que aparece después gana. Esto también se aplica a varias hojas: se procesan en el orden en que aparecen en el documento.\n\nEl orden es útil para organizar, pero no debería ser la única herramienta para resolver conflictos. Si dependes de “la última hoja”, el mantenimiento se vuelve frágil.",
+            "en": "If two rules have the same specificity and origin, the one that appears later wins. This also applies to multiple sheets: they are processed in the order they appear in the document.\n\nOrder is useful for organization, but it should not be the only tool for resolving conflicts. If you depend on “the last sheet”, maintenance becomes fragile."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "html",
+          "caption": {
+            "es": "El orden de las hojas importa, pero la especificidad también.",
+            "en": "Sheet order matters, but specificity does too."
+          },
+          "code": "<link rel=\"stylesheet\" href=\"base.css\">\n<link rel=\"stylesheet\" href=\"theme.css\">\n\n/* base.css */\n.card { color: #1b1a16; }\n\n/* theme.css */\n.card { color: #0f766e; }"
+        },
+        {
+          "type": "steps",
+          "title": {
+            "es": "Conectar sin sorpresas",
+            "en": "Connect without surprises"
+          },
+          "items": [
+            {
+              "title": {
+                "es": "Una hoja base primero",
+                "en": "Base sheet first"
+              },
+              "body": {
+                "es": "Coloca los estilos compartidos y los resets antes de los temas o variantes.",
+                "en": "Put shared styles and resets before themes or variants."
+              }
+            },
+            {
+              "title": {
+                "es": "Temas después, con intención",
+                "en": "Themes after, on purpose"
+              },
+              "body": {
+                "es": "Si un tema debe sobrescribir la base, que sea una decisión explícita y documentada.",
+                "en": "If a theme should override the base, make it an explicit, documented decision."
+              }
+            },
+            {
+              "title": {
+                "es": "Evita !important como estrategia",
+                "en": "Avoid !important as a strategy"
+              },
+              "body": {
+                "es": "Si necesitas !important para que algo funcione, probablemente el conflicto está mal diseñado.",
+                "en": "If you need !important for something to work, the conflict is probably poorly designed."
+              }
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "@import no es una bala de plata",
+            "en": "No silver bullet"
+          },
+          "body": {
+            "es": "Las hojas importadas pueden retrasar la carga y ocultar el orden real. Para la hoja principal, usa <link> y mantén una estructura visible. @import sigue siendo válido en casos concretos, pero no debería ser la norma.",
+            "en": "Imported sheets can delay loading and hide the real order. For the main sheet, use <link> and keep the structure visible. @import is still valid in specific cases, but should not be the rule."
+          }
+        },
+        {
+          "type": "comparison",
+          "title": {
+            "es": "Dos formas de cargar estilos",
+            "en": "Two ways to load styles"
+          },
+          "bad": {
+            "label": {
+              "es": "Cadena de @import",
+              "en": "Chain of @import"
+            },
+            "code": "/* styles.css */\n@import url(\"base.css\");\n@import url(\"theme.css\");",
+            "note": {
+              "es": "El orden depende de otra hoja y cuesta rastrear qué se carga y cuándo.",
+              "en": "The order depends on another sheet and makes it hard to trace what loads and when."
+            }
+          },
+          "good": {
+            "label": {
+              "es": "Enlaces explícitos",
+              "en": "Explicit links"
+            },
+            "code": "<link rel=\"stylesheet\" href=\"base.css\">\n<link rel=\"stylesheet\" href=\"theme.css\">",
+            "note": {
+              "es": "Las dependencias están a la vista y el orden se puede auditar.",
+              "en": "Dependencies are visible and the order can be audited."
+            }
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Asumir que la última hoja siempre gana",
+                "en": "Assuming the last sheet always wins"
+              },
+              "body": {
+                "es": "Solo ocurre cuando la especificidad y el origen son iguales. Una regla más específica puede ganar aunque esté antes.",
+                "en": "It only happens when specificity and origin are equal. A more specific rule can win even if it comes first."
+              }
+            },
+            {
+              "title": {
+                "es": "Convertir !important en norma",
+                "en": "Making !important the norm"
+              },
+              "body": {
+                "es": "Cada !important obliga a otro para sobrescribirlo y destruye la legibilidad de la cascada.",
+                "en": "Each !important forces another one to override it and destroys cascade readability."
+              }
+            },
+            {
+              "title": {
+                "es": "Cargar la hoja en el lugar equivocado",
+                "en": "Loading the sheet in the wrong place"
+              },
+              "body": {
+                "es": "Enlaza las hojas principales en <head> para que los estilos estén disponibles al renderizar.",
+                "en": "Link the main sheets in <head> so styles are available during rendering."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "Dos reglas con la misma especificidad y origen entran en conflicto. ¿Cuál gana?",
+            "en": "Two rules with the same specificity and origin conflict. Which one wins?"
+          },
+          "options": [
+            {
+              "es": "La que tenga el selector más largo.",
+              "en": "The one with the longer selector."
+            },
+            {
+              "es": "La que aparezca después en el orden de la cascada.",
+              "en": "The one that appears later in the cascade order."
+            },
+            {
+              "es": "La que esté en una hoja externa.",
+              "en": "The one in an external sheet."
+            },
+            {
+              "es": "Siempre la que use una clase.",
+              "en": "Always the one using a class."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "Con igual origen, importancia, capas y especificidad, el orden decide. Por eso conviene organizar y no depender de conflictos accidentales.",
+            "en": "With equal origin, importance, layers, and specificity, order decides. That is why you should organize and not rely on accidental conflicts."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "El orden de las hojas y reglas forma parte de la cascada.",
+              "en": "Sheet and rule order is part of the cascade."
+            },
+            {
+              "es": "Usa enlaces explícitos para controlar dependencias.",
+              "en": "Use explicit links to control dependencies."
+            },
+            {
+              "es": "Resuelve conflictos con estructura, no con !important.",
+              "en": "Resolve conflicts with structure, not !important."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m02-l02-01",
+        "ex-m02-l02-02"
+      ],
+      "relatedLessonIds": [
+        "m02-l01",
+        "m02-l03"
+      ],
+      "tags": [
+        "cascada",
+        "orden",
+        "import"
+      ]
+    },
+    {
+      "id": "m02-l03",
+      "moduleId": "m02",
+      "order": 3,
+      "title": {
+        "es": "Organización y mantenibilidad",
+        "en": "Organization and maintainability"
+      },
+      "dek": {
+        "es": "Una hoja de estilos también es código: se lee, se revisa y se cambia. Nombrar y organizar bien reduce el coste de cada modificación.",
+        "en": "A stylesheet is code too: it is read, reviewed, and changed. Good naming and organization reduce the cost of every edit."
+      },
+      "objectives": [
+        {
+          "es": "Separar estilos base, componentes y utilidades.",
+          "en": "Separate base styles, components, and utilities."
+        },
+        {
+          "es": "Nombrar clases por su función, no por su apariencia.",
+          "en": "Name classes by role, not by appearance."
+        },
+        {
+          "es": "Evitar estilos en línea y reglas duplicadas.",
+          "en": "Avoid inline styles and duplicated rules."
+        }
+      ],
+      "estimatedMinutes": 14,
+      "prerequisites": [
+        "m02-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Al principio, una hoja de estilos cabe en la cabeza. Después crece: temas, componentes, estados y excepciones. La organización no es burocracia; es lo que permite encontrar una regla sin miedo a romper otra cosa.\n\nUna estructura simple suele bastar: base, componentes, utilidades y, si hace falta, temas. Los comentarios ayudan a orientarse, pero no sustituyen a una buena separación.",
+            "en": "At first, a stylesheet fits in your head. Then it grows: themes, components, states, and exceptions. Organization is not bureaucracy; it is what lets you find a rule without fearing you will break something else.\n\nA simple structure is usually enough: base, components, utilities, and themes when needed. Comments help you navigate, but they do not replace good separation."
+          }
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Qué separar",
+            "en": "What to separate"
+          },
+          "headers": [
+            {
+              "es": "Capa",
+              "en": "Layer"
+            },
+            {
+              "es": "Contenido",
+              "en": "Content"
+            },
+            {
+              "es": "Ejemplo",
+              "en": "Example"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Base",
+                "en": "Base"
+              },
+              {
+                "es": "Elementos y normalización",
+                "en": "Elements and normalization"
+              },
+              {
+                "es": "body, h1, a",
+                "en": "body, h1, a"
+              }
+            ],
+            [
+              {
+                "es": "Componentes",
+                "en": "Components"
+              },
+              {
+                "es": "Piezas reutilizables",
+                "en": "Reusable pieces"
+              },
+              {
+                "es": ".card, .button, .nav",
+                "en": ".card, .button, .nav"
+              }
+            ],
+            [
+              {
+                "es": "Utilidades",
+                "en": "Utilities"
+              },
+              {
+                "es": "Ajustes pequeños y explícitos",
+                "en": "Small, explicit adjustments"
+              },
+              {
+                "es": ".u-center, .u-hidden",
+                "en": ".u-center, .u-hidden"
+              }
+            ],
+            [
+              {
+                "es": "Temas",
+                "en": "Themes"
+              },
+              {
+                "es": "Variables y variantes",
+                "en": "Variables and variants"
+              },
+              {
+                "es": "[data-theme=\"dark\"]",
+                "en": "[data-theme=\"dark\"]"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Una hoja con secciones claras se revisa mejor.",
+            "en": "A sheet with clear sections is easier to review."
+          },
+          "code": "/* 1. Base */\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n}\n\n/* 2. Componentes */\n.card {\n  padding: 1rem;\n  border-radius: 12px;\n}\n\n/* 3. Utilidades */\n.u-center {\n  margin-inline: auto;\n}"
+        },
+        {
+          "type": "steps",
+          "title": {
+            "es": "Ordenar sin sobreingeniería",
+            "en": "Organize without over-engineering"
+          },
+          "items": [
+            {
+              "title": {
+                "es": "Agrupa por responsabilidad",
+                "en": "Group by responsibility"
+              },
+              "body": {
+                "es": "Base, componentes y utilidades. Si una sección no encaja, quizá la clase tiene demasiadas responsabilidades.",
+                "en": "Base, components, and utilities. If a section does not fit, the class may have too many responsibilities."
+              }
+            },
+            {
+              "title": {
+                "es": "Nombra por función",
+                "en": "Name by role"
+              },
+              "body": {
+                "es": ".card describe una pieza; .azul-oscuro describe un detalle que puede cambiar. Prefiere lo primero.",
+                "en": ".card describes a piece; .dark-blue describes a detail that may change. Prefer the former."
+              }
+            },
+            {
+              "title": {
+                "es": "Documenta lo no obvio",
+                "en": "Document the non-obvious"
+              },
+              "body": {
+                "es": "Un comentario breve para una decisión extraña; no uno por cada llave.",
+                "en": "A short comment for an unusual decision; not one per brace."
+              }
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": {
+            "es": "El mejor comentario es el que no hace falta",
+            "en": "The best comment is the one you do not need"
+          },
+          "body": {
+            "es": "Si necesitas explicar por qué una regla existe, quizá la estructura puede mejorar. Usa comentarios para decisiones y dependencias, no para repetir lo que el código ya dice.",
+            "en": "If you need to explain why a rule exists, the structure may need work. Use comments for decisions and dependencies, not to repeat what the code already says."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Nombrar por color o tamaño",
+                "en": "Naming by color or size"
+              },
+              "body": {
+                "es": ".texto-rojo deja de tener sentido si el tema cambia a azul. Nombra el papel: .error, .muted.",
+                "en": ".red-text stops making sense if the theme changes to blue. Name the role: .error, .muted."
+              }
+            },
+            {
+              "title": {
+                "es": "Mezclar base con componentes",
+                "en": "Mixing base and components"
+              },
+              "body": {
+                "es": "Una regla de body no debería contener estilos de una tarjeta concreta.",
+                "en": "A body rule should not contain styles for a specific card."
+              }
+            },
+            {
+              "title": {
+                "es": "Estilos en línea para todo",
+                "en": "Inline styles for everything"
+              },
+              "body": {
+                "es": "Los valores en línea ganan y se dispersan. Úsalos para datos dinámicos, no para el sistema visual.",
+                "en": "Inline values win and spread. Use them for dynamic data, not the visual system."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Cuál de estos nombres de clase es más mantenible?",
+            "en": "Which class name is more maintainable?"
+          },
+          "options": [
+            {
+              "es": ".verde",
+              "en": ".green"
+            },
+            {
+              "es": ".texto-grande",
+              "en": ".big-text"
+            },
+            {
+              "es": ".status-ok",
+              "en": ".status-ok"
+            },
+            {
+              "es": ".caja-2",
+              "en": ".box-2"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "es": ".status-ok describe el papel del elemento y sobrevive a cambios de color, tamaño o tema.",
+            "en": ".status-ok describes the element's role and survives changes to color, size, or theme."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Separa base, componentes, utilidades y temas.",
+              "en": "Separate base, components, utilities, and themes."
+            },
+            {
+              "es": "Nombra por función, no por apariencia.",
+              "en": "Name by role, not appearance."
+            },
+            {
+              "es": "Comenta decisiones, no obviedades.",
+              "en": "Comment on decisions, not obvious lines."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m02-l03-01",
+        "ex-m02-l03-02"
+      ],
+      "relatedLessonIds": [
+        "m02-l01",
+        "m02-l02"
+      ],
+      "tags": [
+        "organizacion",
+        "mantenibilidad",
+        "clases"
+      ]
+    }
+  ]
+}

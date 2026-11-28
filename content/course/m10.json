@@ -1,0 +1,809 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m10",
+    "order": 10,
+    "slug": "modelo-de-caja",
+    "title": {
+      "es": "Modelo de caja, tamaño y espacio",
+      "en": "Box model, size, and spacing"
+    },
+    "summary": {
+      "es": "Cada elemento es una caja con contenido, padding, borde y margen. Aprende a calcular su tamaño, a elegir box-sizing con intención y a controlar el espacio y los bordes sin efectos secundarios.",
+      "en": "Every element is a box with content, padding, border, and margin. Learn to calculate its size, choose box-sizing deliberately, and control spacing and borders without side effects."
+    },
+    "level": "intermediate",
+    "prerequisites": [
+      "m09"
+    ],
+    "estimatedMinutes": 70,
+    "plannedLessons": 3,
+    "tags": [
+      "box-model",
+      "espaciado",
+      "bordes"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m10-l01",
+      "moduleId": "m10",
+      "order": 1,
+      "title": {
+        "es": "Anatomía de la caja",
+        "en": "Anatomy of the box"
+      },
+      "dek": {
+        "es": "width no siempre significa el ancho total. Con content-box, el padding y el borde se suman; con border-box, caben dentro. Esa diferencia explica muchos desbordamientos.",
+        "en": "width does not always mean total width. With content-box, padding and border are added; with border-box, they fit inside. That difference explains many overflows."
+      },
+      "objectives": [
+        {
+          "es": "Nombrar las cuatro partes del modelo de caja.",
+          "en": "Name the four parts of the box model."
+        },
+        {
+          "es": "Calcular el ancho total con content-box y border-box.",
+          "en": "Calculate total width with content-box and border-box."
+        },
+        {
+          "es": "Aplicar box-sizing de forma global y consciente.",
+          "en": "Apply box-sizing globally and deliberately."
+        }
+      ],
+      "estimatedMinutes": 24,
+      "prerequisites": [
+        "m09-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "El modelo de caja describe cuatro capas: el contenido, el padding, el borde y el margen. El contenido es el área donde vive el texto o los hijos; el padding es espacio interior; el borde rodea el padding; el margen es espacio exterior entre cajas. `width` y `height` se refieren al contenido por defecto, no a la caja completa.\n\n`box-sizing: content-box` es el valor inicial: el ancho total es `width + padding + borde`. `box-sizing: border-box` hace que `width` incluya padding y borde, así que el contenido se encoge para que la caja total mida lo declarado. Para componentes con padding y borde, `border-box` suele ser más predecible y evita que una caja de 300px termine midiendo 352px.",
+            "en": "The box model describes four layers: content, padding, border, and margin. Content is the area holding text or children; padding is inner space; border surrounds padding; margin is outer space between boxes. `width` and `height` refer to content by default, not to the whole box.\n\n`box-sizing: content-box` is the initial value: total width is `width + padding + border`. `box-sizing: border-box` makes `width` include padding and border, so content shrinks to keep the total box at the declared size. For components with padding and border, `border-box` is usually more predictable and prevents a 300px box from ending up 352px wide."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "La misma declaración, dos totales",
+            "en": "The same declaration, two totals"
+          },
+          "code": ".content-box {\n  box-sizing: content-box;\n  width: 300px;\n  padding: 24px;\n  border: 2px solid #0f766e;\n  /* total: 300 + 48 + 4 = 352px */\n}\n\n.border-box {\n  box-sizing: border-box;\n  width: 300px;\n  padding: 24px;\n  border: 2px solid #0f766e;\n  /* total: 300px; contenido: 300 - 48 - 4 = 248px */\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Qué incluye cada modelo",
+            "en": "What each model includes"
+          },
+          "headers": [
+            {
+              "es": "Modelo",
+              "en": "Model"
+            },
+            {
+              "es": "width incluye",
+              "en": "width includes"
+            },
+            {
+              "es": "Total",
+              "en": "Total"
+            }
+          ],
+          "rows": [
+            [
+              "content-box",
+              {
+                "es": "Solo el contenido",
+                "en": "Content only"
+              },
+              {
+                "es": "width + padding + borde",
+                "en": "width + padding + border"
+              }
+            ],
+            [
+              "border-box",
+              {
+                "es": "Contenido, padding y borde",
+                "en": "Content, padding, and border"
+              },
+              {
+                "es": "width declarado",
+                "en": "The declared width"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "steps",
+          "title": {
+            "es": "Calcular el ancho total",
+            "en": "Calculate total width"
+          },
+          "items": [
+            {
+              "title": {
+                "es": "Lee box-sizing",
+                "en": "Read box-sizing"
+              },
+              "body": {
+                "es": "Si no está declarado, el valor es content-box. Compruébalo antes de sumar.",
+                "en": "If it is not declared, the value is content-box. Check it before adding."
+              }
+            },
+            {
+              "title": {
+                "es": "Suma padding y borde",
+                "en": "Add padding and border"
+              },
+              "body": {
+                "es": "Con content-box, suma el padding de ambos lados y el borde de ambos lados al width.",
+                "en": "With content-box, add padding on both sides and border on both sides to width."
+              }
+            },
+            {
+              "title": {
+                "es": "Resta si es border-box",
+                "en": "Subtract if border-box"
+              },
+              "body": {
+                "es": "Con border-box, el width ya es el total; el contenido disponible es width menos padding y borde.",
+                "en": "With border-box, width is already the total; available content is width minus padding and border."
+              }
+            },
+            {
+              "title": {
+                "es": "Verifica con la caja real",
+                "en": "Verify with the real box"
+              },
+              "body": {
+                "es": "Mide el rectángulo en el navegador. Si no coincide, revisa márgenes, bordes y el tamaño del contenedor.",
+                "en": "Measure the rectangle in the browser. If it does not match, check margins, borders, and the container size."
+              }
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "Una base global habitual",
+            "en": "A common global base"
+          },
+          "body": {
+            "es": "Muchos proyectos aplican `*, *::before, *::after { box-sizing: border-box; }`. Así todos los componentes comparten la misma interpretación de width. Si lo haces, sé consistente: mezclar modelos en el mismo componente complica los cálculos.",
+            "en": "Many projects apply `*, *::before, *::after { box-sizing: border-box; }`. That gives every component the same interpretation of width. If you do it, stay consistent: mixing models within one component complicates the math."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Asumir que width es el ancho total",
+                "en": "Assuming width is the total width"
+              },
+              "body": {
+                "es": "Con content-box, padding y borde se suman. Una caja de 300px con 24px de padding mide 352px en total.",
+                "en": "With content-box, padding and border are added. A 300px box with 24px padding is 352px in total."
+              }
+            },
+            {
+              "title": {
+                "es": "Aplicar border-box solo a algunas cajas",
+                "en": "Applying border-box to only some boxes"
+              },
+              "body": {
+                "es": "Dos componentes con la misma width pueden medir distinto. Si usas border-box, aplícalo a toda la base o documenta la excepción.",
+                "en": "Two components with the same width can measure differently. If you use border-box, apply it to the whole base or document the exception."
+              }
+            },
+            {
+              "title": {
+                "es": "Olvidar que el borde también suma",
+                "en": "Forgetting that the border also adds"
+              },
+              "body": {
+                "es": "Un borde de 2px por lado añade 4px al total con content-box. No es solo padding.",
+                "en": "A 2px border per side adds 4px to the total with content-box. It is not only padding."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "Con box-sizing: content-box, width: 200px, padding: 20px y border: 5px, ¿cuál es el ancho total?",
+            "en": "With box-sizing: content-box, width: 200px, padding: 20px, and border: 5px, what is the total width?"
+          },
+          "options": [
+            {
+              "es": "200px",
+              "en": "200px"
+            },
+            {
+              "es": "240px",
+              "en": "240px"
+            },
+            {
+              "es": "250px",
+              "en": "250px"
+            },
+            {
+              "es": "210px",
+              "en": "210px"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "es": "200 + 20 + 20 + 5 + 5 = 250px. Con border-box, el total habría sido 200px.",
+            "en": "200 + 20 + 20 + 5 + 5 = 250px. With border-box, the total would have been 200px."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "La caja tiene contenido, padding, borde y margen.",
+              "en": "The box has content, padding, border, and margin."
+            },
+            {
+              "es": "content-box suma padding y borde al width; border-box los incluye.",
+              "en": "content-box adds padding and border to width; border-box includes them."
+            },
+            {
+              "es": "Elegir un modelo consistente evita desbordamientos inesperados.",
+              "en": "Choosing a consistent model prevents unexpected overflows."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m10-l01-01",
+        "ex-m10-l01-02",
+        "ex-m10-l01-03"
+      ],
+      "relatedLessonIds": [
+        "m10-l02",
+        "m10-l03"
+      ],
+      "tags": [
+        "box-sizing",
+        "width",
+        "padding"
+      ]
+    },
+    {
+      "id": "m10-l02",
+      "moduleId": "m10",
+      "order": 2,
+      "title": {
+        "es": "Margen, padding y colapso",
+        "en": "Margin, padding, and collapse"
+      },
+      "dek": {
+        "es": "El padding empuja desde dentro; el margen separa desde fuera. Los márgenes verticales pueden colapsar, y auto tiene un significado especial en horizontal.",
+        "en": "Padding pushes from inside; margin separates from outside. Vertical margins can collapse, and auto has a special meaning horizontally."
+      },
+      "objectives": [
+        {
+          "es": "Distinguir padding de margin y usar sus formas largas.",
+          "en": "Distinguish padding from margin and use their longhands."
+        },
+        {
+          "es": "Centrar una caja con márgenes auto.",
+          "en": "Center a box with auto margins."
+        },
+        {
+          "es": "Predecir el colapso de márgenes verticales.",
+          "en": "Predict vertical margin collapse."
+        }
+      ],
+      "estimatedMinutes": 23,
+      "prerequisites": [
+        "m10-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "`padding` es espacio dentro de la caja, entre el contenido y el borde. Si la caja tiene fondo, el padding también lo muestra. `margin` es espacio fuera de la caja, entre el borde y los elementos vecinos; nunca recibe el color de fondo. Los márgenes pueden ser negativos, el padding no.\n\nEn horizontal, `margin-left: auto` y `margin-right: auto` reparten el espacio libre y centran una caja con ancho definido. En vertical, los márgenes adyacentes pueden colapsar: si una caja tiene 24px abajo y la siguiente 16px arriba, la separación resultante es 24px, el mayor, no 40px. El padding y los bordes impiden ese colapso porque separan las cajas.",
+            "en": "`padding` is space inside the box, between content and border. If the box has a background, padding shows it too. `margin` is space outside the box, between the border and neighboring elements; it never receives the background color. Margins can be negative, padding cannot.\n\nHorizontally, `margin-left: auto` and `margin-right: auto` split the free space and center a box with a defined width. Vertically, adjacent margins can collapse: if one box has 24px below and the next has 16px above, the resulting gap is 24px, the larger one, not 40px. Padding and borders prevent that collapse because they separate the boxes."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Dentro, fuera y centrado",
+            "en": "Inside, outside, and centered"
+          },
+          "code": ".card {\n  padding: 16px 24px 32px;\n  margin-bottom: 24px;\n}\n\n.centered {\n  width: 400px;\n  margin-left: auto;\n  margin-right: auto;\n}\n\n.a {\n  margin-bottom: 24px;\n}\n\n.b {\n  margin-top: 16px;\n  /* separación resultante: 24px, no 40px */\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Padding frente a margin",
+            "en": "Padding versus margin"
+          },
+          "headers": [
+            {
+              "es": "Aspecto",
+              "en": "Aspect"
+            },
+            {
+              "es": "padding",
+              "en": "padding"
+            },
+            {
+              "es": "margin",
+              "en": "margin"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Posición",
+                "en": "Position"
+              },
+              {
+                "es": "Dentro del borde",
+                "en": "Inside the border"
+              },
+              {
+                "es": "Fuera del borde",
+                "en": "Outside the border"
+              }
+            ],
+            [
+              {
+                "es": "Fondo",
+                "en": "Background"
+              },
+              {
+                "es": "Muestra el fondo de la caja",
+                "en": "Shows the box background"
+              },
+              {
+                "es": "Siempre transparente",
+                "en": "Always transparent"
+              }
+            ],
+            [
+              {
+                "es": "Valores negativos",
+                "en": "Negative values"
+              },
+              {
+                "es": "No",
+                "en": "No"
+              },
+              {
+                "es": "Sí",
+                "en": "Yes"
+              }
+            ],
+            [
+              {
+                "es": "Colapso vertical",
+                "en": "Vertical collapse"
+              },
+              {
+                "es": "No colapsa",
+                "en": "Does not collapse"
+              },
+              {
+                "es": "Puede colapsar",
+                "en": "Can collapse"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "steps",
+          "title": {
+            "es": "Decidir entre padding y margin",
+            "en": "Choose between padding and margin"
+          },
+          "items": [
+            {
+              "title": {
+                "es": "¿El espacio debe mostrar el fondo?",
+                "en": "Should the space show the background?"
+              },
+              "body": {
+                "es": "Si sí, usa padding. El margen queda fuera y no se pinta.",
+                "en": "If yes, use padding. Margin sits outside and is not painted."
+              }
+            },
+            {
+              "title": {
+                "es": "¿El espacio separa dos cajas?",
+                "en": "Does the space separate two boxes?"
+              },
+              "body": {
+                "es": "Si el objetivo es separar componentes, usa margin.",
+                "en": "If the goal is to separate components, use margin."
+              }
+            },
+            {
+              "title": {
+                "es": "¿Necesitas centrar horizontalmente?",
+                "en": "Do you need horizontal centering?"
+              },
+              "body": {
+                "es": "Con un ancho definido, margin auto reparte el espacio libre.",
+                "en": "With a defined width, margin auto splits the free space."
+              }
+            },
+            {
+              "title": {
+                "es": "¿Los márgenes se comportan de forma extraña?",
+                "en": "Are margins behaving strangely?"
+              },
+              "body": {
+                "es": "Comprueba si son adyacentes en vertical: pueden colapsar. Añade padding o un borde si necesitas impedirlo.",
+                "en": "Check whether they are vertically adjacent: they may collapse. Add padding or a border if you need to prevent it."
+              }
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "El colapso de márgenes no es un error",
+            "en": "Margin collapse is not a bug"
+          },
+          "body": {
+            "es": "Es parte del modelo de caja. Dos párrafos con márgenes verticales comparten el mayor de los dos. Si esperabas la suma, el resultado parece incorrecto, pero el navegador está aplicando la especificación. El padding no colapsa.",
+            "en": "It is part of the box model. Two paragraphs with vertical margins share the larger one. If you expected the sum, the result looks wrong, but the browser is following the specification. Padding does not collapse."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar margin para el espacio interno",
+                "en": "Using margin for inner space"
+              },
+              "body": {
+                "es": "El margen no pinta el fondo y puede colapsar. Si el espacio debe formar parte de la caja, usa padding.",
+                "en": "Margin does not paint the background and can collapse. If the space should be part of the box, use padding."
+              }
+            },
+            {
+              "title": {
+                "es": "Esperar que los márgenes verticales se sumen",
+                "en": "Expecting vertical margins to add up"
+              },
+              "body": {
+                "es": "Los márgenes adyacentes colapsan y gana el mayor. Para una separación exacta, usa padding o gap en un contenedor flex/grid.",
+                "en": "Adjacent margins collapse and the larger wins. For exact spacing, use padding or gap in a flex/grid container."
+              }
+            },
+            {
+              "title": {
+                "es": "Centrar sin ancho definido",
+                "en": "Centering without a defined width"
+              },
+              "body": {
+                "es": "Una caja de bloque ocupa todo el ancho disponible; con auto no hay espacio libre que repartir. Define width o max-width.",
+                "en": "A block box takes all available width; with auto there is no free space to split. Set width or max-width."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "Dos cajas adyacentes tienen margin-bottom: 24px y margin-top: 16px. ¿Qué separación resulta?",
+            "en": "Two adjacent boxes have margin-bottom: 24px and margin-top: 16px. What gap results?"
+          },
+          "options": [
+            {
+              "es": "40px",
+              "en": "40px"
+            },
+            {
+              "es": "24px",
+              "en": "24px"
+            },
+            {
+              "es": "16px",
+              "en": "16px"
+            },
+            {
+              "es": "0px",
+              "en": "0px"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "Los márgenes verticales adyacentes colapsan: se usa el mayor, 24px. No se suman.",
+            "en": "Adjacent vertical margins collapse: the larger one, 24px, is used. They do not add up."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Padding es espacio interior y muestra el fondo; margin es exterior y no lo muestra.",
+              "en": "Padding is inner space and shows the background; margin is outer space and does not."
+            },
+            {
+              "es": "margin auto centra horizontalmente una caja con ancho definido.",
+              "en": "margin auto horizontally centers a box with a defined width."
+            },
+            {
+              "es": "Los márgenes verticales adyacentes pueden colapsar; el padding no.",
+              "en": "Adjacent vertical margins can collapse; padding does not."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m10-l02-01",
+        "ex-m10-l02-02",
+        "ex-m10-l02-03"
+      ],
+      "relatedLessonIds": [
+        "m10-l01",
+        "m10-l03"
+      ],
+      "tags": [
+        "margin",
+        "padding",
+        "colapso"
+      ]
+    },
+    {
+      "id": "m10-l03",
+      "moduleId": "m10",
+      "order": 3,
+      "title": {
+        "es": "Bordes, radio y sombras",
+        "en": "Borders, radius, and shadows"
+      },
+      "dek": {
+        "es": "Un borde ocupa espacio y tiene grosor, estilo y color. Una sombra no ocupa espacio y puede separar visualmente sin mover el layout. El outline es para foco, no para decorar.",
+        "en": "A border takes space and has width, style, and color. A shadow takes no space and can separate visually without moving layout. Outline is for focus, not decoration."
+      },
+      "objectives": [
+        {
+          "es": "Escribir bordes con propiedades largas y coherentes.",
+          "en": "Write borders with coherent longhands."
+        },
+        {
+          "es": "Redondear esquinas con border-radius.",
+          "en": "Round corners with border-radius."
+        },
+        {
+          "es": "Usar box-shadow y outline para estados sin romper el layout.",
+          "en": "Use box-shadow and outline for states without breaking layout."
+        }
+      ],
+      "estimatedMinutes": 23,
+      "prerequisites": [
+        "m10-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "`border` es una abreviatura de grosor, estilo y color. `border: 2px solid #0f766e` es clara, pero si solo cambias una parte, las propiedades largas (`border-width`, `border-style`, `border-color`) permiten ajustar sin repetir el resto. El borde forma parte de la caja: con `content-box` aumenta el tamaño total; con `border-box` cabe dentro del width.\n\n`border-radius` redondea las esquinas y puede combinarse con cuatro valores distintos. `box-shadow` dibuja una sombra fuera de la caja y no afecta al layout, así que es útil para elevación y estados hover. `outline` tampoco ocupa espacio, pero está pensado para el foco: un anillo visible con `outline-offset` no desplaza el contenido y mantiene la navegación por teclado.",
+            "en": "`border` is a shorthand for width, style, and color. `border: 2px solid #0f766e` is clear, but if you change only one part, longhands (`border-width`, `border-style`, `border-color`) let you adjust without repeating the rest. The border is part of the box: with `content-box` it increases total size; with `border-box` it fits inside width.\n\n`border-radius` rounds corners and can combine four different values. `box-shadow` draws a shadow outside the box and does not affect layout, so it is useful for elevation and hover states. `outline` also takes no space, but it is meant for focus: a visible ring with `outline-offset` does not shift content and keeps keyboard navigation usable."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Borde, esquina, sombra y foco",
+            "en": "Border, corner, shadow, and focus"
+          },
+          "code": ".card {\n  border-width: 2px;\n  border-style: solid;\n  border-color: #0f766e;\n  border-radius: 12px;\n  border-top-left-radius: 4px;\n  box-shadow: 0 4px 12px rgba(27, 26, 22, 0.15);\n}\n\n.link:focus-visible {\n  outline-width: 2px;\n  outline-style: solid;\n  outline-color: #0f766e;\n  outline-offset: 3px;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Tres formas de separar",
+            "en": "Three ways to separate"
+          },
+          "headers": [
+            {
+              "es": "Herramienta",
+              "en": "Tool"
+            },
+            {
+              "es": "Ocupa espacio",
+              "en": "Takes space"
+            },
+            {
+              "es": "Uso",
+              "en": "Use"
+            }
+          ],
+          "rows": [
+            [
+              "border",
+              {
+                "es": "Sí",
+                "en": "Yes"
+              },
+              {
+                "es": "Límite visible de la caja",
+                "en": "Visible box boundary"
+              }
+            ],
+            [
+              "box-shadow",
+              {
+                "es": "No",
+                "en": "No"
+              },
+              {
+                "es": "Elevación o separación visual",
+                "en": "Elevation or visual separation"
+              }
+            ],
+            [
+              "outline",
+              {
+                "es": "No",
+                "en": "No"
+              },
+              {
+                "es": "Foco y estados de teclado",
+                "en": "Focus and keyboard states"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "comparison",
+          "title": {
+            "es": "Foco con borde o con outline",
+            "en": "Focus with a border or an outline"
+          },
+          "bad": {
+            "label": {
+              "es": "Borde que mueve el layout",
+              "en": "A border that shifts layout"
+            },
+            "code": ".link:focus {\n  border: 2px solid #0f766e;\n}",
+            "note": {
+              "es": "El borde añade grosor y puede desplazar el contenido al enfocar. El salto es visible y molesto.",
+              "en": "The border adds thickness and can shift content on focus. The jump is visible and annoying."
+            }
+          },
+          "good": {
+            "label": {
+              "es": "Outline que no ocupa espacio",
+              "en": "An outline that takes no space"
+            },
+            "code": ".link:focus-visible {\n  outline: 2px solid #0f766e;\n  outline-offset: 3px;\n}",
+            "note": {
+              "es": "El anillo aparece fuera de la caja sin mover nada. Es la opción habitual para foco.",
+              "en": "The ring appears outside the box without moving anything. It is the usual choice for focus."
+            }
+          }
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "No elimines el outline sin reemplazo",
+            "en": "Do not remove the outline without a replacement"
+          },
+          "body": {
+            "es": "`outline: none` sin una alternativa deja a quien navega con teclado sin saber dónde está. Si cambias el anillo, define uno visible con contraste y un offset razonable.",
+            "en": "`outline: none` without an alternative leaves keyboard users unable to tell where they are. If you change the ring, define a visible one with contrast and a reasonable offset."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Confundir border con outline",
+                "en": "Confusing border with outline"
+              },
+              "body": {
+                "es": "El borde ocupa espacio y forma parte de la caja; el outline no. Para foco, usa outline para no mover el layout.",
+                "en": "Border takes space and is part of the box; outline does not. For focus, use outline so layout does not move."
+              }
+            },
+            {
+              "title": {
+                "es": "Poner una sombra muy fuerte",
+                "en": "Using a very strong shadow"
+              },
+              "body": {
+                "es": "Una sombra grande y oscura compite con el contenido. Mantén la elevación sutil y coherente con la jerarquía.",
+                "en": "A large, dark shadow competes with content. Keep elevation subtle and consistent with hierarchy."
+              }
+            },
+            {
+              "title": {
+                "es": "Redondear sin comprobar el recorte",
+                "en": "Rounding without checking clipping"
+              },
+              "body": {
+                "es": "Si un hijo con fondo llega al borde, el radio puede recortarlo o dejar esquinas visibles. Usa overflow si hace falta y comprueba el resultado.",
+                "en": "If a child with a background reaches the edge, the radius may clip it or leave visible corners. Use overflow if needed and check the result."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué herramienta conviene para un anillo de foco que no desplace el contenido?",
+            "en": "Which tool is best for a focus ring that does not shift content?"
+          },
+          "options": [
+            {
+              "es": "border",
+              "en": "border"
+            },
+            {
+              "es": "outline",
+              "en": "outline"
+            },
+            {
+              "es": "padding",
+              "en": "padding"
+            },
+            {
+              "es": "margin",
+              "en": "margin"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "outline no ocupa espacio en el layout, así que el contenido no salta al enfocar. border sí forma parte de la caja.",
+            "en": "outline takes no layout space, so content does not jump on focus. border is part of the box."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "border tiene grosor, estilo y color, y forma parte de la caja.",
+              "en": "border has width, style, and color, and is part of the box."
+            },
+            {
+              "es": "border-radius redondea esquinas; box-shadow separa sin ocupar espacio.",
+              "en": "border-radius rounds corners; box-shadow separates without taking space."
+            },
+            {
+              "es": "outline es la opción para foco visible sin desplazar el layout.",
+              "en": "outline is the choice for visible focus without shifting layout."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m10-l03-01",
+        "ex-m10-l03-02",
+        "ex-m10-l03-03",
+        "ex-m10-l03-04"
+      ],
+      "relatedLessonIds": [
+        "m10-l01",
+        "m10-l02"
+      ],
+      "tags": [
+        "border",
+        "border-radius",
+        "box-shadow",
+        "outline"
+      ]
+    }
+  ]
+}

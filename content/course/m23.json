@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m23",
+    "order": 23,
+    "slug": "accesibilidad-foco-movimiento",
+    "title": {
+      "es": "Accesibilidad: foco, contraste y movimiento",
+      "en": "Accessibility: focus, contrast, and motion"
+    },
+    "summary": {
+      "es": "Una interfaz usable con teclado, legible con poca visión y cómoda con sensibilidad al movimiento. Estos requisitos se diseñan en CSS, no se añaden al final.",
+      "en": "An interface that is usable with a keyboard, readable with low vision, and comfortable with motion sensitivity. These requirements are designed in CSS, not added at the end."
+    },
+    "level": "intermediate",
+    "prerequisites": [
+      "m05",
+      "m08",
+      "m19"
+    ],
+    "estimatedMinutes": 75,
+    "plannedLessons": 3,
+    "tags": [
+      "accesibilidad",
+      "focus-visible",
+      "contraste",
+      "reduced-motion"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m23-l01",
+      "moduleId": "m23",
+      "order": 1,
+      "title": {
+        "es": "Foco que se ve",
+        "en": "Focus you can see"
+      },
+      "dek": {
+        "es": "El foco es la posición del cursor de teclado. Si no se ve, la página deja de ser navegable para muchas personas.",
+        "en": "Focus is the position of the keyboard cursor. If it is invisible, the page stops being navigable for many people."
+      },
+      "objectives": [
+        {
+          "es": "Diseñar un anillo de foco visible y contrastado.",
+          "en": "Design a visible, high-contrast focus ring."
+        },
+        {
+          "es": "Distinguir :focus de :focus-visible.",
+          "en": "Distinguish :focus from :focus-visible."
+        },
+        {
+          "es": "Evitar que el foco quede oculto por cabeceras o recortes.",
+          "en": "Prevent focus from being hidden by headers or clipping."
+        }
+      ],
+      "estimatedMinutes": 25,
+      "prerequisites": [
+        "m22-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": ":focus coincide siempre que un elemento recibe foco, incluso al hacer clic. :focus-visible coincide cuando el navegador decide que el foco debe mostrarse, normalmente tras navegar con teclado. Por eso los botones pueden responder al clic sin un anillo persistente y seguir mostrando un anillo claro con Tab.\n\nUn anillo visible necesita contraste con el fondo y con el propio control. outline-offset lo separa del borde para que no se confunda. Si el elemento está dentro de una cabecera sticky, añade scroll-margin-block-start para que el navegador no lo deje debajo al saltar a un ancla.",
+            "en": ":focus matches whenever an element receives focus, including on click. :focus-visible matches when the browser decides focus should be shown, usually after keyboard navigation. That is why buttons can respond to clicks without a persistent ring and still show a clear ring with Tab.\n\nA visible ring needs contrast against the background and the control itself. outline-offset separates it from the border so it is not confused with it. If the element sits under a sticky header, add scroll-margin-block-start so the browser does not leave it underneath when jumping to an anchor."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Foco visible y enlace de salto",
+            "en": "Visible focus and a skip link"
+          },
+          "code": ".btn {\n  background-color: #0f766e;\n  color: #ffffff;\n}\n\n.btn:focus-visible {\n  outline-width: 3px;\n  outline-style: solid;\n  outline-color: #f8edcf;\n  outline-offset: 2px;\n}\n\n.skip-link:not(:focus) {\n  position: absolute;\n  inline-size: 1px;\n  block-size: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n}\n\n:target {\n  scroll-margin-block-start: 5rem;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Selectores de foco",
+            "en": "Focus selectors"
+          },
+          "headers": [
+            {
+              "es": "Selector",
+              "en": "Selector"
+            },
+            {
+              "es": "Cuándo coincide",
+              "en": "When it matches"
+            },
+            {
+              "es": "Uso típico",
+              "en": "Typical use"
+            }
+          ],
+          "rows": [
+            [
+              ":focus",
+              {
+                "es": "Siempre que hay foco.",
+                "en": "Whenever there is focus."
+              },
+              {
+                "es": "Estilos que deben existir en todos los casos.",
+                "en": "Styles that must exist in every case."
+              }
+            ],
+            [
+              ":focus-visible",
+              {
+                "es": "Cuando el foco debe ser evidente.",
+                "en": "When focus should be evident."
+              },
+              {
+                "es": "Anillo para teclado.",
+                "en": "Ring for keyboard."
+              }
+            ],
+            [
+              ":focus-within",
+              {
+                "es": "Cuando un descendiente tiene foco.",
+                "en": "When a descendant has focus."
+              },
+              {
+                "es": "Resaltar un contenedor.",
+                "en": "Highlight a container."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "outline: none no es un estilo",
+            "en": "outline: none is not a style"
+          },
+          "body": {
+            "es": "Quitar el outline sin reemplazarlo elimina la única señal de posición para quien navega con teclado. Si el anillo por defecto no encaja, sustitúyelo por uno mejor; no lo borres.",
+            "en": "Removing the outline without a replacement removes the only position signal for keyboard users. If the default ring does not fit, replace it with a better one; do not delete it."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Diseñar solo para :focus",
+                "en": "Designing only for :focus"
+              },
+              "body": {
+                "es": "Un anillo permanente en cada clic puede ser ruidoso, pero eliminarlo del todo es peor. Combina :focus con :focus-visible.",
+                "en": "A permanent ring on every click can be noisy, but removing it entirely is worse. Combine :focus with :focus-visible."
+              }
+            },
+            {
+              "title": {
+                "es": "Anillo del mismo color que el fondo",
+                "en": "Ring the same color as the background"
+              },
+              "body": {
+                "es": "El foco debe contrastar con lo que hay detrás. En fondos claros, un tono oscuro; en fondos oscuros, uno claro.",
+                "en": "Focus must contrast with what is behind it. On light backgrounds use a dark tone; on dark backgrounds use a light one."
+              }
+            },
+            {
+              "title": {
+                "es": "Olvidar la cabecera sticky",
+                "en": "Forgetting the sticky header"
+              },
+              "body": {
+                "es": "Al saltar a un ancla, el destino puede quedar tapado. scroll-margin en el destino devuelve el espacio.",
+                "en": "When jumping to an anchor, the target can be covered. scroll-margin on the target restores the space."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué pseudo-clase es la mejor base para un anillo de foco de teclado?",
+            "en": "Which pseudo-class is the best basis for a keyboard focus ring?"
+          },
+          "options": [
+            {
+              "es": ":hover",
+              "en": ":hover"
+            },
+            {
+              "es": ":active",
+              "en": ":active"
+            },
+            {
+              "es": ":focus-visible",
+              "en": ":focus-visible"
+            },
+            {
+              "es": ":visited",
+              "en": ":visited"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "es": ":focus-visible muestra el foco cuando el navegador considera que debe ser visible, sobre todo con teclado, y evita el anillo en clics de ratón en muchos casos.",
+            "en": ":focus-visible shows focus when the browser considers it should be visible, especially with a keyboard, and avoids the ring on mouse clicks in many cases."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "El foco debe ser visible y contrastado.",
+              "en": "Focus must be visible and high-contrast."
+            },
+            {
+              "es": ":focus-visible separa teclado de clic sin eliminar el foco.",
+              "en": ":focus-visible separates keyboard from click without removing focus."
+            },
+            {
+              "es": "scroll-margin evita que una cabecera tape el destino.",
+              "en": "scroll-margin prevents a header from covering the target."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m23-l01-01",
+        "ex-m23-l01-02",
+        "ex-m23-l01-03"
+      ],
+      "relatedLessonIds": [
+        "m23-l02",
+        "m23-l03"
+      ],
+      "tags": [
+        "focus-visible",
+        "outline",
+        "teclado"
+      ]
+    },
+    {
+      "id": "m23-l02",
+      "moduleId": "m23",
+      "order": 2,
+      "title": {
+        "es": "Nombres, etiquetas y contraste",
+        "en": "Names, labels, and contrast"
+      },
+      "dek": {
+        "es": "Un control sin nombre accesible es un misterio. El contraste y las etiquetas visibles son parte del diseño, no un extra.",
+        "en": "A control without an accessible name is a mystery. Contrast and visible labels are part of design, not an extra."
+      },
+      "objectives": [
+        {
+          "es": "Escribir etiquetas y nombres accesibles sin duplicarlos.",
+          "en": "Write labels and accessible names without duplicating them."
+        },
+        {
+          "es": "Aplicar umbrales de contraste a texto y controles.",
+          "en": "Apply contrast thresholds to text and controls."
+        },
+        {
+          "es": "No depender solo del color para comunicar estado.",
+          "en": "Do not rely on color alone to communicate state."
+        }
+      ],
+      "estimatedMinutes": 25,
+      "prerequisites": [
+        "m23-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "El nombre accesible es lo que anuncia un lector de pantalla. Para un campo, la forma más robusta es un <label for=\"...\"> visible. aria-label sirve cuando no hay texto visible, pero no debe contradecir ni duplicar una etiqueta que ya existe. Un placeholder no es una etiqueta: desaparece al escribir y suele tener poco contraste.\n\nEl texto normal necesita un contraste mínimo de 4.5:1; el texto grande, 3:1. Los elementos de interfaz y los gráficos informativos necesitan 3:1 contra su entorno. El color por sí solo no basta: un error debe llevar texto o un icono además del rojo, y un enlace subrayado no depende solo del tono.",
+            "en": "The accessible name is what a screen reader announces. For a field, the most robust approach is a visible <label for=\"...\">. aria-label works when there is no visible text, but it must not contradict or duplicate an existing label. A placeholder is not a label: it disappears when typing and often has low contrast.\n\nNormal text needs a minimum contrast of 4.5:1; large text, 3:1. User interface elements and informative graphics need 3:1 against their surroundings. Color alone is not enough: an error must carry text or an icon in addition to red, and an underlined link does not depend on hue alone."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Campo legible y error con texto",
+            "en": "Readable field and error with text"
+          },
+          "code": ".field-label {\n  display: block;\n  margin-block-end: 0.25rem;\n  font-weight: 600;\n}\n\n.field::placeholder {\n  color: #5f5e58;\n}\n\n.field[aria-invalid=\"true\"] {\n  border-color: #b45309;\n}\n\n.error-message::before {\n  content: \"Error: \";\n  font-weight: 700;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Umbrales de contraste",
+            "en": "Contrast thresholds"
+          },
+          "headers": [
+            {
+              "es": "Contenido",
+              "en": "Content"
+            },
+            {
+              "es": "Mínimo",
+              "en": "Minimum"
+            },
+            {
+              "es": "Ejemplo",
+              "en": "Example"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Texto normal",
+                "en": "Normal text"
+              },
+              "4.5:1",
+              {
+                "es": "Párrafos, etiquetas, botones.",
+                "en": "Paragraphs, labels, buttons."
+              }
+            ],
+            [
+              {
+                "es": "Texto grande",
+                "en": "Large text"
+              },
+              "3:1",
+              {
+                "es": "24px, o 18.66px en negrita.",
+                "en": "24px, or 18.66px bold."
+              }
+            ],
+            [
+              {
+                "es": "Interfaz y gráficos",
+                "en": "UI and graphics"
+              },
+              "3:1",
+              {
+                "es": "Bordes de campo, iconos con significado.",
+                "en": "Field borders, meaningful icons."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar el placeholder como etiqueta",
+                "en": "Using the placeholder as a label"
+              },
+              "body": {
+                "es": "Desaparece al escribir y no siempre se anuncia. Mantén una etiqueta visible y usa el placeholder solo como pista opcional.",
+                "en": "It disappears when typing and is not always announced. Keep a visible label and use the placeholder only as an optional hint."
+              }
+            },
+            {
+              "title": {
+                "es": "Comunicar errores solo con rojo",
+                "en": "Communicating errors with red alone"
+              },
+              "body": {
+                "es": "Añade texto, un icono y una referencia al campo. El color es un refuerzo, no el mensaje.",
+                "en": "Add text, an icon, and a reference to the field. Color is reinforcement, not the message."
+              }
+            },
+            {
+              "title": {
+                "es": "Duplicar el nombre accesible",
+                "en": "Duplicating the accessible name"
+              },
+              "body": {
+                "es": "Un botón con texto \"Guardar\" y aria-label=\"Guardar cambios\" puede anunciarse de forma confusa. Si hay texto visible, suele bastar.",
+                "en": "A button with the text \"Save\" and aria-label=\"Save changes\" can be announced confusingly. If there is visible text, it is usually enough."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué contraste mínimo necesita el texto normal?",
+            "en": "What minimum contrast does normal text need?"
+          },
+          "options": [
+            {
+              "es": "2:1",
+              "en": "2:1"
+            },
+            {
+              "es": "3:1",
+              "en": "3:1"
+            },
+            {
+              "es": "4.5:1",
+              "en": "4.5:1"
+            },
+            {
+              "es": "7:1",
+              "en": "7:1"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "es": "El nivel AA pide 4.5:1 para texto normal y 3:1 para texto grande. 7:1 corresponde al nivel AAA para texto normal.",
+            "en": "Level AA requires 4.5:1 for normal text and 3:1 for large text. 7:1 is level AAA for normal text."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Cada control necesita un nombre accesible claro.",
+              "en": "Every control needs a clear accessible name."
+            },
+            {
+              "es": "Texto normal: 4.5:1; grande e interfaz: 3:1.",
+              "en": "Normal text: 4.5:1; large text and UI: 3:1."
+            },
+            {
+              "es": "El color nunca debe ser la única señal.",
+              "en": "Color must never be the only signal."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m23-l02-01",
+        "ex-m23-l02-02"
+      ],
+      "relatedLessonIds": [
+        "m23-l01",
+        "m23-l03"
+      ],
+      "tags": [
+        "contraste",
+        "etiquetas",
+        "aria"
+      ]
+    },
+    {
+      "id": "m23-l03",
+      "moduleId": "m23",
+      "order": 3,
+      "title": {
+        "es": "Movimiento y preferencias",
+        "en": "Motion and preferences"
+      },
+      "dek": {
+        "es": "prefers-reduced-motion no pide eliminar toda la interfaz: pide quitar el movimiento no esencial y mantener la comprensión.",
+        "en": "prefers-reduced-motion does not ask you to remove the whole interface: it asks you to remove non-essential motion and preserve understanding."
+      },
+      "objectives": [
+        {
+          "es": "Respetar prefers-reduced-motion con overrides concretos.",
+          "en": "Respect prefers-reduced-motion with targeted overrides."
+        },
+        {
+          "es": "Mantener la realimentación sin animaciones innecesarias.",
+          "en": "Keep feedback without unnecessary animation."
+        },
+        {
+          "es": "Evitar animaciones infinitas y desplazamientos automáticos.",
+          "en": "Avoid infinite animations and automatic scrolling."
+        }
+      ],
+      "estimatedMinutes": 25,
+      "prerequisites": [
+        "m23-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Algunas personas experimentan mareo, náuseas o dolor con parallax, zoom, giros y desplazamientos largos. El sistema operativo permite declarar una preferencia de movimiento reducido, y CSS la expone con @media (prefers-reduced-motion: reduce).\n\nLa respuesta correcta no es congelar toda la página. Es conservar los cambios de estado y la información, pero sustituir el movimiento por una transición instantánea o por un cambio de color. Un spinner infinito puede detenerse y dejar un texto de estado; un desplazamiento suave puede volverse instantáneo.",
+            "en": "Some people experience dizziness, nausea, or pain with parallax, zoom, spinning, and long scrolling. The operating system lets people declare a reduced-motion preference, and CSS exposes it with @media (prefers-reduced-motion: reduce).\n\nThe right response is not to freeze the whole page. It is to preserve state changes and information while replacing motion with an instant transition or a color change. An infinite spinner can stop and leave status text; smooth scrolling can become instant."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Overrides concretos, no un apagón global",
+            "en": "Targeted overrides, not a global blackout"
+          },
+          "code": ".card {\n  transition: transform 200ms ease, box-shadow 200ms ease;\n}\n\n.spinner {\n  animation: spin 1s linear infinite;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .card {\n    transition: none;\n  }\n\n  .spinner {\n    animation-name: none;\n  }\n\n  html {\n    scroll-behavior: auto;\n  }\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Preferencias y respuestas",
+            "en": "Preferences and responses"
+          },
+          "headers": [
+            {
+              "es": "Preferencia",
+              "en": "Preference"
+            },
+            {
+              "es": "Qué indica",
+              "en": "What it indicates"
+            },
+            {
+              "es": "Respuesta razonable",
+              "en": "Reasonable response"
+            }
+          ],
+          "rows": [
+            [
+              "reduce",
+              {
+                "es": "Menos movimiento no esencial.",
+                "en": "Less non-essential motion."
+              },
+              {
+                "es": "Quitar transiciones largas, giros y parallax.",
+                "en": "Remove long transitions, spins, and parallax."
+              }
+            ],
+            [
+              "prefers-contrast: more",
+              {
+                "es": "Más contraste.",
+                "en": "More contrast."
+              },
+              {
+                "es": "Reforzar bordes y texto secundario.",
+                "en": "Strengthen borders and secondary text."
+              }
+            ],
+            [
+              "prefers-reduced-transparency",
+              {
+                "es": "Menos transparencia.",
+                "en": "Less transparency."
+              },
+              {
+                "es": "Sustituir fondos translúcidos por sólidos.",
+                "en": "Replace translucent backgrounds with solid ones."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "La preferencia es una pista, no una prueba",
+            "en": "The preference is a hint, not a test"
+          },
+          "body": {
+            "es": "No todas las personas que necesitan menos movimiento configuran el sistema, y no todas las que lo configuran quieren una página sin vida. Diseña primero con movimiento moderado y usa la media query como mejora de confort.",
+            "en": "Not everyone who needs less motion configures the system, and not everyone who configures it wants a lifeless page. Design with moderate motion first and use the media query as a comfort enhancement."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Anular todo con una regla global",
+                "en": "Cancelling everything with one global rule"
+              },
+              "body": {
+                "es": "Un * { animation-duration: 0.01ms !important } puede ocultar transiciones que comunican estado. Prefiere overrides por componente.",
+                "en": "A * { animation-duration: 0.01ms !important } can hide transitions that communicate state. Prefer per-component overrides."
+              }
+            },
+            {
+              "title": {
+                "es": "Dejar animaciones infinitas",
+                "en": "Leaving infinite animations"
+              },
+              "body": {
+                "es": "Los spinners y los pulsos permanentes son los candidatos más claros a detenerse. Si el proceso sigue, muestra texto de estado.",
+                "en": "Spinners and permanent pulses are the clearest candidates to stop. If the process continues, show status text."
+              }
+            },
+            {
+              "title": {
+                "es": "Quitar también el foco",
+                "en": "Removing focus too"
+              },
+              "body": {
+                "es": "Reducir movimiento no significa eliminar la señal de foco. Son requisitos distintos y ambos importan.",
+                "en": "Reducing motion does not mean removing the focus signal. They are separate requirements and both matter."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué significa respetar prefers-reduced-motion: reduce?",
+            "en": "What does respecting prefers-reduced-motion: reduce mean?"
+          },
+          "options": [
+            {
+              "es": "Eliminar todos los estilos visuales",
+              "en": "Remove all visual styles"
+            },
+            {
+              "es": "Quitar movimiento no esencial y mantener la información",
+              "en": "Remove non-essential motion and keep information"
+            },
+            {
+              "es": "Ocultar los botones animados",
+              "en": "Hide animated buttons"
+            },
+            {
+              "es": "Desactivar el teclado",
+              "en": "Disable the keyboard"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "La preferencia pide reducir movimiento, no eliminar contenido ni interacción. Los cambios de estado deben seguir siendo comprensibles.",
+            "en": "The preference asks for less motion, not removed content or interaction. State changes must remain understandable."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Reduce el movimiento no esencial, no toda la interfaz.",
+              "en": "Reduce non-essential motion, not the whole interface."
+            },
+            {
+              "es": "Prefiere overrides concretos a un !important global.",
+              "en": "Prefer targeted overrides to a global !important."
+            },
+            {
+              "es": "Detén spinners infinitos y conserva el estado textual.",
+              "en": "Stop infinite spinners and keep textual state."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m23-l03-01",
+        "ex-m23-l03-02",
+        "ex-m23-l03-03"
+      ],
+      "relatedLessonIds": [
+        "m23-l01",
+        "m23-l02"
+      ],
+      "tags": [
+        "prefers-reduced-motion",
+        "animacion",
+        "confort"
+      ]
+    }
+  ]
+}

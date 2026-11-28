@@ -1,0 +1,1840 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m13",
+  "exercises": [
+    {
+      "id": "ex-m13-l01-01",
+      "lessonId": "m13-l01",
+      "family": "flexbox",
+      "title": {
+        "es": "Fila de acciones",
+        "en": "Action row"
+      },
+      "prompt": {
+        "es": "Las tres acciones deben quedar en una sola fila, centradas verticalmente y separadas por un espacio uniforme, sin márgenes que descuadren los extremos.",
+        "en": "The three actions must sit in a single row, vertically centered and separated by uniform space, without margins that unbalance the edges."
+      },
+      "instructions": {
+        "es": [
+          "El contenedor .actions debe ser flex y alinear los ítems al centro.",
+          "La fila debe empezar alineada a la izquierda.",
+          "La separación debe ser de 12 px con gap, no con márgenes."
+        ],
+        "en": [
+          "The .actions container must be flex and align items to the center.",
+          "The row must start aligned to the left.",
+          "Spacing must be 12 px with gap, not margins."
+        ]
+      },
+      "html": "<nav class=\"actions\">\n  <a class=\"action\" href=\"#\">Guardar</a>\n  <a class=\"action\" href=\"#\">Duplicar</a>\n  <a class=\"action\" href=\"#\">Archivar</a>\n</nav>",
+      "css": ".actions {\n  display: block;\n}\n\n.action {\n  display: block;\n  padding: 8px 12px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El contenedor es flex",
+            "en": "The container is flex"
+          },
+          "why": {
+            "es": "Sin flex, los ítems no comparten eje.",
+            "en": "Without flex, items do not share an axis."
+          },
+          "hint": {
+            "es": "Añade display: flex a .actions.",
+            "en": "Add display: flex to .actions."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".actions",
+            "property": "display",
+            "equals": "flex"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La fila empieza a la izquierda",
+            "en": "The row starts at the left"
+          },
+          "why": {
+            "es": "El eje principal no debe repartir los extremos.",
+            "en": "The main axis must not push the edges apart."
+          },
+          "hint": {
+            "es": "Usa justify-content: flex-start.",
+            "en": "Use justify-content: flex-start."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".actions",
+            "property": "justify-content",
+            "equals": "flex-start"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La separación es de 12 px",
+            "en": "Spacing is 12 px"
+          },
+          "why": {
+            "es": "gap separa sin márgenes exteriores.",
+            "en": "gap separates without outer margins."
+          },
+          "hint": {
+            "es": "Añade gap: 12px.",
+            "en": "Add gap: 12px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".actions",
+            "property": "gap",
+            "equals": {
+              "px": 12,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Los ítems comparten fila",
+            "en": "Items share a row"
+          },
+          "why": {
+            "es": "Deben quedar a la misma altura.",
+            "en": "They must sit at the same height."
+          },
+          "hint": {
+            "es": "Comprueba que .actions sea flex.",
+            "en": "Check that .actions is flex."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".action",
+            "metric": "same-row",
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "Los ítems se centran en el eje transversal",
+            "en": "Items are centered on the cross axis"
+          },
+          "why": {
+            "es": "align-items actúa sobre el eje transversal.",
+            "en": "align-items acts on the cross axis."
+          },
+          "hint": {
+            "es": "Añade align-items: center.",
+            "en": "Add align-items: center."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".actions",
+            "property": "align-items",
+            "equals": "center"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "justify-content actúa en el eje principal; align-items, en el transversal.",
+          "en": "justify-content acts on the main axis; align-items on the cross axis."
+        },
+        {
+          "es": "En una fila, los ítems ya miden lo mismo en alto si align-items es stretch; center los centra.",
+          "en": "In a row, items already share height when align-items is stretch; center centers them."
+        }
+      ],
+      "solution": {
+        "css": ".actions {\n  display: flex;\n  align-items: center;\n  justify-content: flex-start;\n  gap: 12px;\n}\n\n.action {\n  display: block;\n  padding: 8px 12px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "flexbox",
+        "gap",
+        "alineacion"
+      ],
+      "concepts": [
+        "flex-container",
+        "eje-transversal"
+      ],
+      "moduleId": "m13",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Fila de acciones» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Action row” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m13-l02-01",
+      "lessonId": "m13-l02",
+      "family": "flexbox",
+      "title": {
+        "es": "Barra lateral y contenido",
+        "en": "Sidebar and content"
+      },
+      "prompt": {
+        "es": "La barra lateral debe quedarse en 200 px y el contenido debe ocupar el resto, encogiéndose sin desbordar cuando falta espacio.",
+        "en": "The sidebar must stay at 200 px and the content must take the rest, shrinking without overflowing when space is tight."
+      },
+      "instructions": {
+        "es": [
+          "La barra lateral debe usar flex con base 200 px y sin crecer.",
+          "El contenido debe crecer y encogerse desde una base de 0.",
+          "El contenido debe permitir el encogimiento por debajo de su contenido mínimo."
+        ],
+        "en": [
+          "The sidebar must use flex with a 200 px basis and no growth.",
+          "The content must grow and shrink from a zero basis.",
+          "The content must be allowed to shrink below its minimum content."
+        ]
+      },
+      "html": "<div class=\"layout\">\n  <aside class=\"sidebar\">Menú</aside>\n  <main class=\"main\">Contenido principal con un texto suficientemente largo</main>\n</div>",
+      "css": ".layout {\n  display: flex;\n}\n\n.sidebar {\n  flex: 0 0 auto;\n  width: 200px;\n  background-color: #f0fdfa;\n}\n\n.main {\n  flex: 0 0 auto;\n  background-color: #f8f5ec;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El layout es flex",
+            "en": "The layout is flex"
+          },
+          "why": {
+            "es": "Los dos bloques deben compartir fila.",
+            "en": "Both blocks must share a row."
+          },
+          "hint": {
+            "es": "Mantén display: flex en .layout.",
+            "en": "Keep display: flex on .layout."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".layout",
+            "property": "display",
+            "equals": "flex"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La barra lateral tiene base 200 px",
+            "en": "The sidebar has a 200 px basis"
+          },
+          "why": {
+            "es": "flex-basis fija el punto de partida del reparto.",
+            "en": "flex-basis sets the starting point of distribution."
+          },
+          "hint": {
+            "es": "Usa flex: 0 0 200px en .sidebar.",
+            "en": "Use flex: 0 0 200px on .sidebar."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".sidebar",
+            "property": "flex-basis",
+            "equals": {
+              "px": 200,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El contenido crece",
+            "en": "The content grows"
+          },
+          "why": {
+            "es": "Debe absorber el espacio libre.",
+            "en": "It must absorb the free space."
+          },
+          "hint": {
+            "es": "Usa flex-grow: 1 en .main.",
+            "en": "Use flex-grow: 1 on .main."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".main",
+            "property": "flex-grow",
+            "equals": 1
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El contenido parte de base cero",
+            "en": "The content starts from a zero basis"
+          },
+          "why": {
+            "es": "Así el reparto no depende de su contenido.",
+            "en": "That way distribution does not depend on its content."
+          },
+          "hint": {
+            "es": "Usa flex: 1 1 0 en .main.",
+            "en": "Use flex: 1 1 0 on .main."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".main",
+            "property": "flex-basis",
+            "equals": {
+              "px": 0,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La barra lateral mide 200 px",
+            "en": "The sidebar is 200 px"
+          },
+          "why": {
+            "es": "El tamaño usado debe coincidir con la base.",
+            "en": "The used size must match the basis."
+          },
+          "hint": {
+            "es": "Comprueba que no haya padding que cambie el ancho.",
+            "en": "Check that no padding changes the width."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".sidebar",
+            "metric": "width",
+            "px": 200,
+            "tolerance": 1
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "flex: 1 es el atajo de 1 1 0%.",
+          "en": "flex: 1 is the shorthand for 1 1 0%."
+        },
+        {
+          "es": "min-width: 0 elimina el suelo del contenido mínimo.",
+          "en": "min-width: 0 removes the minimum-content floor."
+        }
+      ],
+      "solution": {
+        "css": ".layout {\n  display: flex;\n}\n\n.sidebar {\n  flex: 0 0 200px;\n  background-color: #f0fdfa;\n}\n\n.main {\n  flex: 1 1 0;\n  min-width: 0;\n  background-color: #f8f5ec;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "flex-basis",
+        "flex-grow",
+        "min-width"
+      ],
+      "concepts": [
+        "flex-shorthand",
+        "reparto-de-espacio"
+      ],
+      "moduleId": "m13",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Barra lateral y contenido» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Sidebar and content” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m13-l03-01",
+      "lessonId": "m13-l03",
+      "family": "flexbox",
+      "title": {
+        "es": "Chips que envuelven",
+        "en": "Chips that wrap"
+      },
+      "prompt": {
+        "es": "Los chips deben pasar a una segunda línea cuando no caben, mantener un espacio de 8 px y alinear la última línea al inicio. El último chip debe bajarse dentro de su línea.",
+        "en": "The chips must move to a second line when they do not fit, keep 8 px spacing, and align the last line to the start. The last chip must sit lower within its line."
+      },
+      "instructions": {
+        "es": [
+          "El contenedor debe permitir wrap y alinear las líneas al inicio.",
+          "La separación debe ser 8 px.",
+          "El último chip debe usar align-self: flex-end."
+        ],
+        "en": [
+          "The container must allow wrap and align lines to the start.",
+          "Spacing must be 8 px.",
+          "The last chip must use align-self: flex-end."
+        ]
+      },
+      "html": "<div class=\"chips\">\n  <span class=\"chip\">Uno</span>\n  <span class=\"chip\">Dos</span>\n  <span class=\"chip\">Tres</span>\n</div>",
+      "css": ".chips {\n  display: flex;\n  width: 300px;\n  gap: 8px;\n}\n\n.chip {\n  flex: 0 0 140px;\n  height: 48px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El contenedor permite varias líneas",
+            "en": "The container allows multiple lines"
+          },
+          "why": {
+            "es": "Sin wrap, los ítems se salen del ancho.",
+            "en": "Without wrap, items overflow the width."
+          },
+          "hint": {
+            "es": "Añade flex-wrap: wrap a .chips.",
+            "en": "Add flex-wrap: wrap to .chips."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".chips",
+            "property": "flex-wrap",
+            "equals": "wrap"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Los chips ocupan más de una fila",
+            "en": "The chips occupy more than one row"
+          },
+          "why": {
+            "es": "Tres chips de 140 px no caben en 300 px.",
+            "en": "Three 140 px chips do not fit in 300 px."
+          },
+          "hint": {
+            "es": "Comprueba que el wrap esté activo.",
+            "en": "Check that wrap is active."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".chip",
+            "metric": "wrap"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Las líneas se alinean al inicio",
+            "en": "Lines align to the start"
+          },
+          "why": {
+            "es": "align-content reparte el espacio entre líneas.",
+            "en": "align-content distributes space between lines."
+          },
+          "hint": {
+            "es": "Añade align-content: flex-start.",
+            "en": "Add align-content: flex-start."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".chips",
+            "property": "align-content",
+            "equals": "flex-start"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El último chip se alinea abajo",
+            "en": "The last chip aligns to the bottom"
+          },
+          "why": {
+            "es": "align-self sobrescribe align-items en un ítem.",
+            "en": "align-self overrides align-items on one item."
+          },
+          "hint": {
+            "es": "Añade align-self: flex-end a .chip:last-child.",
+            "en": "Add align-self: flex-end to .chip:last-child."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".chip:last-child",
+            "property": "align-self",
+            "equals": "flex-end"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La separación es de 8 px",
+            "en": "Spacing is 8 px"
+          },
+          "why": {
+            "es": "No cambies el gap al añadir wrap.",
+            "en": "Do not change the gap when adding wrap."
+          },
+          "hint": {
+            "es": "Mantén gap: 8px.",
+            "en": "Keep gap: 8px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".chips",
+            "property": "gap",
+            "equals": {
+              "px": 8,
+              "tolerance": 0.5
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "align-content solo se aprecia cuando hay varias líneas.",
+          "en": "align-content only shows when there are multiple lines."
+        },
+        {
+          "es": ":last-child selecciona el último chip sin añadir una clase.",
+          "en": ":last-child selects the last chip without adding a class."
+        }
+      ],
+      "solution": {
+        "css": ".chips {\n  display: flex;\n  flex-wrap: wrap;\n  align-content: flex-start;\n  width: 300px;\n  gap: 8px;\n}\n\n.chip {\n  flex: 0 0 140px;\n  height: 48px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n\n.chip:last-child {\n  align-self: flex-end;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "flex-wrap",
+        "align-content",
+        "align-self"
+      ],
+      "concepts": [
+        "flex-wrap",
+        "alineacion-multilinea"
+      ],
+      "moduleId": "m13",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Chips que envuelven» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Chips that wrap” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m13-l01-02",
+      "lessonId": "m13-l01",
+      "family": "flexbox",
+      "title": {
+        "es": "Columna centrada en la tarjeta",
+        "en": "Centered column in the card"
+      },
+      "prompt": {
+        "es": "Los tres pasos deben apilarse en vertical, centrados en ambos ejes y separados por 12 px, dentro de una tarjeta de 320×240 px. Hoy son bloques sin distribución.",
+        "en": "The three steps must stack vertically, centered on both axes, and separated by 12 px inside a 320×240 px card. Today they are plain blocks with no distribution."
+      },
+      "instructions": {
+        "es": [
+          "El contenedor .stack debe ser display: flex.",
+          "La dirección principal debe ser column.",
+          "justify-content debe centrar en el eje principal.",
+          "align-items debe centrar en el eje transversal.",
+          "La separación entre pasos debe ser 12 px."
+        ],
+        "en": [
+          "The .stack container must be display: flex.",
+          "The main direction must be column.",
+          "justify-content must center on the main axis.",
+          "align-items must center on the cross axis.",
+          "The gap between steps must be 12 px."
+        ]
+      },
+      "html": "<div class=\"stack\">\n  <span class=\"step\">Paso uno</span>\n  <span class=\"step\">Paso dos</span>\n  <span class=\"step\">Paso tres</span>\n</div>",
+      "css": ".stack {\n  display: block;\n  width: 320px;\n  height: 240px;\n  background-color: #f8f5ec;\n}\n\n.step {\n  display: block;\n  padding: 8px 12px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La tarjeta es un contenedor flex",
+            "en": "The card is a flex container"
+          },
+          "why": {
+            "es": "display: flex convierte los hijos en ítems flexibles.",
+            "en": "display: flex turns children into flexible items."
+          },
+          "hint": {
+            "es": "Añade display: flex a .stack.",
+            "en": "Add display: flex to .stack."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".stack",
+            "property": "display",
+            "equals": "flex"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El eje principal es vertical",
+            "en": "The main axis is vertical"
+          },
+          "why": {
+            "es": "flex-direction decide qué eje distribuye justify-content.",
+            "en": "flex-direction decides which axis justify-content distributes."
+          },
+          "hint": {
+            "es": "Añade flex-direction: column.",
+            "en": "Add flex-direction: column."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".stack",
+            "property": "flex-direction",
+            "equals": "column"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El contenido se centra en vertical",
+            "en": "Content centers vertically"
+          },
+          "why": {
+            "es": "En column, justify-content trabaja sobre el alto.",
+            "en": "In column, justify-content works on height."
+          },
+          "hint": {
+            "es": "Añade justify-content: center.",
+            "en": "Add justify-content: center."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".stack",
+            "property": "justify-content",
+            "equals": "center"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El contenido se centra en horizontal",
+            "en": "Content centers horizontally"
+          },
+          "why": {
+            "es": "En column, align-items trabaja sobre el ancho.",
+            "en": "In column, align-items works on width."
+          },
+          "hint": {
+            "es": "Añade align-items: center.",
+            "en": "Add align-items: center."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".stack",
+            "property": "align-items",
+            "equals": "center"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "Los pasos se separan 12 px",
+            "en": "The steps are 12 px apart"
+          },
+          "why": {
+            "es": "gap separa sin márgenes que descuadren los extremos.",
+            "en": "gap separates without margins that unbalance the edges."
+          },
+          "hint": {
+            "es": "Añade gap: 12px.",
+            "en": "Add gap: 12px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".stack",
+            "property": "gap",
+            "equals": {
+              "px": 12,
+              "tolerance": 0.5
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Primero decide la dirección; después elige justify-content o align-items.",
+          "en": "First decide the direction; then choose justify-content or align-items."
+        },
+        {
+          "es": "En column, el eje principal es vertical y el transversal horizontal.",
+          "en": "In column, the main axis is vertical and the cross axis horizontal."
+        }
+      ],
+      "solution": {
+        "css": ".stack {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: center;\n  gap: 12px;\n  width: 320px;\n  height: 240px;\n  background-color: #f8f5ec;\n}\n\n.step {\n  display: block;\n  padding: 8px 12px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "flexbox",
+        "flex-direction",
+        "alineacion",
+        "gap"
+      ],
+      "concepts": [
+        "flex-container",
+        "eje-transversal"
+      ],
+      "moduleId": "m13",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m13-l01-03",
+      "lessonId": "m13-l01",
+      "family": "flexbox",
+      "title": {
+        "es": "Extremos separados en la barra",
+        "en": "Separated ends in the bar"
+      },
+      "prompt": {
+        "es": "La marca debe quedar a la izquierda y la acción a la derecha, con el estado en medio. Los tres deben alinearse verticalmente en una barra de 480×64 px.",
+        "en": "The brand must sit on the left and the action on the right, with the status in between. All three must align vertically in a 480×64 px bar."
+      },
+      "instructions": {
+        "es": [
+          "La barra .bar debe ser display: flex.",
+          "justify-content debe repartir el espacio con space-between.",
+          "align-items debe centrar los ítems en el eje transversal.",
+          "Los tres hijos deben compartir fila y la barra debe medir 64 px de alto."
+        ],
+        "en": [
+          "The .bar must be display: flex.",
+          "justify-content must distribute space with space-between.",
+          "align-items must center items on the cross axis.",
+          "All three children must share a row and the bar must be 64 px tall."
+        ]
+      },
+      "html": "<header class=\"bar\">\n  <span class=\"brand\">Estudio</span>\n  <span class=\"status\">En línea</span>\n  <span class=\"action\">Salir</span>\n</header>",
+      "css": ".bar {\n  display: block;\n  width: 480px;\n  height: 64px;\n  background-color: #f8f5ec;\n}\n\n.brand,\n.status,\n.action {\n  padding: 6px 10px;\n  color: #0f766e;\n}\n\n.action {\n  background-color: #f0fdfa;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La barra es flex",
+            "en": "The bar is flex"
+          },
+          "why": {
+            "es": "Flexbox reparte el espacio entre los hijos directos.",
+            "en": "Flexbox distributes space among direct children."
+          },
+          "hint": {
+            "es": "Añade display: flex a .bar.",
+            "en": "Add display: flex to .bar."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".bar",
+            "property": "display",
+            "equals": "flex"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Los extremos se separan",
+            "en": "The ends separate"
+          },
+          "why": {
+            "es": "space-between empuja el primer y el último ítem a los bordes.",
+            "en": "space-between pushes the first and last items to the edges."
+          },
+          "hint": {
+            "es": "Añade justify-content: space-between.",
+            "en": "Add justify-content: space-between."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".bar",
+            "property": "justify-content",
+            "equals": "space-between"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Los ítems se centran en vertical",
+            "en": "Items center vertically"
+          },
+          "why": {
+            "es": "align-items actúa sobre el eje transversal.",
+            "en": "align-items acts on the cross axis."
+          },
+          "hint": {
+            "es": "Añade align-items: center.",
+            "en": "Add align-items: center."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".bar",
+            "property": "align-items",
+            "equals": "center"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Los tres hijos comparten fila",
+            "en": "All three children share a row"
+          },
+          "why": {
+            "es": "La barra no debe envolver ni apilar los ítems.",
+            "en": "The bar must not wrap or stack the items."
+          },
+          "hint": {
+            "es": "Mantén flex-wrap: nowrap y la fila por defecto.",
+            "en": "Keep flex-wrap: nowrap and the default row."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".brand, .status, .action",
+            "metric": "same-row",
+            "tolerance": 2
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La barra mide 64 px",
+            "en": "The bar is 64 px tall"
+          },
+          "why": {
+            "es": "La altura fija debe conservarse.",
+            "en": "The fixed height must remain."
+          },
+          "hint": {
+            "es": "Mantén height: 64px en .bar.",
+            "en": "Keep height: 64px on .bar."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".bar",
+            "metric": "height",
+            "px": 64,
+            "tolerance": 1
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "space-between solo actúa si el contenedor tiene espacio libre.",
+          "en": "space-between only works when the container has free space."
+        },
+        {
+          "es": "No uses justify-content: center: perderías los extremos.",
+          "en": "Do not use justify-content: center: you would lose the ends."
+        }
+      ],
+      "solution": {
+        "css": ".bar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  width: 480px;\n  height: 64px;\n  background-color: #f8f5ec;\n}\n\n.brand,\n.status,\n.action {\n  padding: 6px 10px;\n  color: #0f766e;\n}\n\n.action {\n  background-color: #f0fdfa;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "flexbox",
+        "justify-content",
+        "space-between"
+      ],
+      "concepts": [
+        "flex-container",
+        "reparto-de-espacio"
+      ],
+      "moduleId": "m13",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m13-l02-02",
+      "lessonId": "m13-l02",
+      "family": "flexbox",
+      "title": {
+        "es": "Columnas 1-2-1",
+        "en": "1-2-1 columns"
+      },
+      "prompt": {
+        "es": "La fila de 480 px debe repartirse en tres columnas con proporción 1:2:1 y sin separación. Ahora las tres tienen el mismo factor de crecimiento.",
+        "en": "The 480 px row must split into three columns with a 1:2:1 ratio and no gap. Right now all three share the same grow factor."
+      },
+      "instructions": {
+        "es": [
+          "La fila .row debe ser display: flex.",
+          "La columna central .center debe tener flex-grow: 2 con base 0.",
+          "Las columnas laterales .side deben medir 120 px.",
+          "La columna central debe medir 240 px."
+        ],
+        "en": [
+          "The .row must be display: flex.",
+          "The .center column must have flex-grow: 2 with a zero basis.",
+          "The .side columns must measure 120 px.",
+          "The center column must measure 240 px."
+        ]
+      },
+      "html": "<div class=\"row\">\n  <div class=\"side\">A</div>\n  <div class=\"center\">B</div>\n  <div class=\"side\">C</div>\n</div>",
+      "css": ".row {\n  display: flex;\n  width: 480px;\n  gap: 0;\n}\n\n.side,\n.center {\n  height: 72px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n\n.side {\n  flex: 1 1 0;\n}\n\n.center {\n  flex: 1 1 0;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La fila es flex",
+            "en": "The row is flex"
+          },
+          "why": {
+            "es": "Flexbox reparte el ancho disponible.",
+            "en": "Flexbox distributes the available width."
+          },
+          "hint": {
+            "es": "Añade display: flex a .row.",
+            "en": "Add display: flex to .row."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".row",
+            "property": "display",
+            "equals": "flex"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La columna central crece el doble",
+            "en": "The center column grows twice as much"
+          },
+          "why": {
+            "es": "Grow reparte el espacio libre en proporción a los factores.",
+            "en": "Grow distributes free space in proportion to the factors."
+          },
+          "hint": {
+            "es": "Cambia flex a 2 1 0 en .center.",
+            "en": "Change flex to 2 1 0 on .center."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".center",
+            "property": "flex-grow",
+            "equals": "2"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La base de la central es cero",
+            "en": "The center basis is zero"
+          },
+          "why": {
+            "es": "Con base 0, el tamaño final depende solo del reparto.",
+            "en": "With a zero basis, final size depends only on distribution."
+          },
+          "hint": {
+            "es": "Usa flex: 2 1 0, no flex: 2 1 auto.",
+            "en": "Use flex: 2 1 0, not flex: 2 1 auto."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".center",
+            "property": "flex-basis",
+            "equals": {
+              "px": 0,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Las laterales miden 120 px",
+            "en": "The sides are 120 px"
+          },
+          "why": {
+            "es": "480 px repartidos en cuatro partes dejan 120 px por parte.",
+            "en": "480 px split into four parts leaves 120 px per part."
+          },
+          "hint": {
+            "es": "Comprueba que .side conserve flex: 1 1 0.",
+            "en": "Check that .side keeps flex: 1 1 0."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".side",
+            "metric": "width",
+            "px": 120,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La central mide 240 px",
+            "en": "The center is 240 px"
+          },
+          "why": {
+            "es": "Dos partes de 120 px suman 240 px.",
+            "en": "Two 120 px parts add up to 240 px."
+          },
+          "hint": {
+            "es": "Comprueba que .center use dos partes del espacio.",
+            "en": "Check that .center uses two shares of the space."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".center",
+            "metric": "width",
+            "px": 240,
+            "tolerance": 1
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "flex: 1 equivale a 1 1 0%; el tercer valor es la base.",
+          "en": "flex: 1 equals 1 1 0%; the third value is the basis."
+        },
+        {
+          "es": "Sin gap, el ancho se divide directamente entre la suma de factores.",
+          "en": "Without gap, width splits directly by the sum of factors."
+        }
+      ],
+      "solution": {
+        "css": ".row {\n  display: flex;\n  width: 480px;\n  gap: 0;\n}\n\n.side,\n.center {\n  height: 72px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n\n.side {\n  flex: 1 1 0;\n}\n\n.center {\n  flex: 2 1 0;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "flexbox",
+        "flex-grow",
+        "flex-basis"
+      ],
+      "concepts": [
+        "flex-shorthand",
+        "reparto-de-espacio"
+      ],
+      "moduleId": "m13",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m13-l02-03",
+      "lessonId": "m13-l02",
+      "family": "flexbox",
+      "title": {
+        "es": "Miniatura fija y texto que se encoge",
+        "en": "Fixed thumbnail and shrinking text"
+      },
+      "prompt": {
+        "es": "La miniatura debe quedarse en 96 px y el texto debe ocupar el resto de la tarjeta de 360 px, pudiendo encogerse por debajo de su contenido mínimo.",
+        "en": "The thumbnail must stay at 96 px and the text must take the rest of the 360 px card, shrinking below its minimum content."
+      },
+      "instructions": {
+        "es": [
+          "La miniatura .thumb no debe encogerse: flex-shrink: 0.",
+          "La miniatura debe medir 96 px de ancho.",
+          "El texto .copy debe crecer con flex-grow: 1 y base 0.",
+          "El texto debe permitir el encogimiento con min-width: 0.",
+          "El texto debe medir 252 px de ancho, descontando el gap de 12 px."
+        ],
+        "en": [
+          "The .thumb must not shrink: flex-shrink: 0.",
+          "The thumbnail must be 96 px wide.",
+          "The .copy must grow with flex-grow: 1 and a zero basis.",
+          "The text must allow shrinking with min-width: 0.",
+          "The text must be 252 px wide after the 12 px gap."
+        ]
+      },
+      "html": "<div class=\"card\">\n  <div class=\"thumb\">IMG</div>\n  <p class=\"copy\">IdentificadorSinEspaciosMuyLargoQueDebePoderEncogerse0123456789</p>\n</div>",
+      "css": ".card {\n  display: flex;\n  width: 360px;\n  gap: 12px;\n  background-color: #f8f5ec;\n}\n\n.thumb {\n  flex: 1 1 auto;\n  width: 96px;\n  height: 72px;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n\n.copy {\n  flex: 1 1 auto;\n  margin: 0;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La miniatura no se encoge",
+            "en": "The thumbnail does not shrink"
+          },
+          "why": {
+            "es": "Sin flex-shrink: 0, el texto largo la aplasta.",
+            "en": "Without flex-shrink: 0, the long text squashes it."
+          },
+          "hint": {
+            "es": "Usa flex: 0 0 96px en .thumb.",
+            "en": "Use flex: 0 0 96px on .thumb."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".thumb",
+            "property": "flex-shrink",
+            "equals": "0"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La miniatura mide 96 px",
+            "en": "The thumbnail is 96 px"
+          },
+          "why": {
+            "es": "El tamaño debe resistir la presión del texto.",
+            "en": "The size must resist pressure from the text."
+          },
+          "hint": {
+            "es": "Comprueba width: 96px y flex-shrink: 0.",
+            "en": "Check width: 96px and flex-shrink: 0."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".thumb",
+            "metric": "width",
+            "px": 96,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El texto crece para ocupar el resto",
+            "en": "The text grows to fill the rest"
+          },
+          "why": {
+            "es": "flex-grow: 1 reparte el espacio libre.",
+            "en": "flex-grow: 1 distributes the free space."
+          },
+          "hint": {
+            "es": "Añade flex-grow: 1 a .copy.",
+            "en": "Add flex-grow: 1 to .copy."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".copy",
+            "property": "flex-grow",
+            "equals": "1"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El texto puede encogerse",
+            "en": "The text can shrink"
+          },
+          "why": {
+            "es": "min-width: auto impide bajar del contenido mínimo.",
+            "en": "min-width: auto prevents going below minimum content."
+          },
+          "hint": {
+            "es": "Añade min-width: 0 a .copy.",
+            "en": "Add min-width: 0 to .copy."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".copy",
+            "property": "min-width",
+            "equals": {
+              "px": 0,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El texto mide 252 px",
+            "en": "The text is 252 px"
+          },
+          "why": {
+            "es": "360 px menos 96 px de miniatura y 12 px de gap.",
+            "en": "360 px minus 96 px thumbnail and 12 px gap."
+          },
+          "hint": {
+            "es": "Comprueba la base 0 y el gap de 12 px.",
+            "en": "Check the zero basis and the 12 px gap."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".copy",
+            "metric": "width",
+            "px": 252,
+            "tolerance": 1
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "La miniatura necesita base definida y shrink 0: flex: 0 0 96px.",
+          "en": "The thumbnail needs a defined basis and no shrink: flex: 0 0 96px."
+        },
+        {
+          "es": "min-width: 0 va en el ítem que contiene el texto, no en el contenedor.",
+          "en": "min-width: 0 goes on the item that contains the text, not the container."
+        }
+      ],
+      "solution": {
+        "css": ".card {\n  display: flex;\n  width: 360px;\n  gap: 12px;\n  background-color: #f8f5ec;\n}\n\n.thumb {\n  flex: 0 0 96px;\n  width: 96px;\n  height: 72px;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n\n.copy {\n  flex: 1 1 0;\n  min-width: 0;\n  margin: 0;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "flexbox",
+        "flex-shrink",
+        "min-width"
+      ],
+      "concepts": [
+        "flex-shorthand",
+        "minimo-flex"
+      ],
+      "moduleId": "m13",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m13-l02-04",
+      "lessonId": "m13-l02",
+      "family": "flexbox",
+      "title": {
+        "es": "Botones que comparten el ancho",
+        "en": "Buttons that share the width"
+      },
+      "prompt": {
+        "es": "Los dos botones deben repartirse por igual una fila de 360 px, con 12 px de separación y sin que su texto decida el tamaño. Ahora cada botón conserva su ancho automático.",
+        "en": "The two buttons must split a 360 px row equally, with 12 px between them, and their text must not decide the size. Right now each keeps its automatic width."
+      },
+      "instructions": {
+        "es": [
+          "El contenedor .actions debe ser display: flex.",
+          "Cada botón .btn debe crecer con flex-grow: 1 y base 0.",
+          "Cada botón debe medir 174 px.",
+          "La separación entre botones debe ser 12 px."
+        ],
+        "en": [
+          "The .actions container must be display: flex.",
+          "Each .btn must grow with flex-grow: 1 and a zero basis.",
+          "Each button must measure 174 px.",
+          "The gap between buttons must be 12 px."
+        ]
+      },
+      "html": "<div class=\"actions\">\n  <button class=\"btn\" type=\"button\">Guardar</button>\n  <button class=\"btn\" type=\"button\">Cancelar</button>\n</div>",
+      "css": ".actions {\n  display: flex;\n  width: 360px;\n  gap: 12px;\n}\n\n.btn {\n  flex: 0 0 auto;\n  box-sizing: border-box;\n  border: 0;\n  padding: 8px 12px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La fila es flex",
+            "en": "The row is flex"
+          },
+          "why": {
+            "es": "Flexbox reparte el ancho entre los botones.",
+            "en": "Flexbox distributes width between the buttons."
+          },
+          "hint": {
+            "es": "Mantén display: flex en .actions.",
+            "en": "Keep display: flex on .actions."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".actions",
+            "property": "display",
+            "equals": "flex"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Cada botón crece",
+            "en": "Each button grows"
+          },
+          "why": {
+            "es": "Grow 1 hace que ambos reciban la misma parte.",
+            "en": "Grow 1 makes both receive the same share."
+          },
+          "hint": {
+            "es": "Añade flex-grow: 1 a .btn.",
+            "en": "Add flex-grow: 1 to .btn."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".btn",
+            "property": "flex-grow",
+            "equals": "1"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La base de cada botón es cero",
+            "en": "Each button's basis is zero"
+          },
+          "why": {
+            "es": "Con base 0, el texto deja de decidir el tamaño.",
+            "en": "With a zero basis, the text stops deciding the size."
+          },
+          "hint": {
+            "es": "Usa flex: 1 1 0 en .btn.",
+            "en": "Use flex: 1 1 0 on .btn."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".btn",
+            "property": "flex-basis",
+            "equals": {
+              "px": 0,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Cada botón mide 174 px",
+            "en": "Each button is 174 px"
+          },
+          "why": {
+            "es": "(360 − 12) ÷ 2 = 174.",
+            "en": "(360 − 12) ÷ 2 = 174."
+          },
+          "hint": {
+            "es": "Comprueba que ambos usen la misma base 0 y grow 1.",
+            "en": "Check that both use the same zero basis and grow 1."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".btn",
+            "metric": "width",
+            "px": 174,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La separación es 12 px",
+            "en": "The gap is 12 px"
+          },
+          "why": {
+            "es": "gap evita márgenes asimétricos entre botones.",
+            "en": "gap avoids asymmetric margins between buttons."
+          },
+          "hint": {
+            "es": "Mantén gap: 12px en .actions.",
+            "en": "Keep gap: 12px on .actions."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".btn",
+            "metric": "gap",
+            "axis": "row",
+            "px": 12,
+            "tolerance": 1
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "flex: 1 1 0 reparte el ancho por igual, sin mirar el contenido.",
+          "en": "flex: 1 1 0 splits width equally, regardless of content."
+        },
+        {
+          "es": "Con dos botones y 12 px de gap, cada uno recibe 174 px.",
+          "en": "With two buttons and a 12 px gap, each receives 174 px."
+        }
+      ],
+      "solution": {
+        "css": ".actions {\n  display: flex;\n  width: 360px;\n  gap: 12px;\n}\n\n.btn {\n  flex: 1 1 0;\n  box-sizing: border-box;\n  border: 0;\n  padding: 8px 12px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "flexbox",
+        "flex-basis",
+        "gap"
+      ],
+      "concepts": [
+        "reparto-de-espacio",
+        "flex-shorthand"
+      ],
+      "moduleId": "m13",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m13-l03-02",
+      "lessonId": "m13-l03",
+      "family": "flexbox",
+      "title": {
+        "es": "Tarjetas en dos líneas con aire",
+        "en": "Cards on two lines with breathing room"
+      },
+      "prompt": {
+        "es": "Cuatro tarjetas de 200 px deben ocupar dos líneas dentro de 420 px de ancho. Las líneas deben repartirse el alto disponible y el espacio entre tarjetas debe ser 16 px.",
+        "en": "Four 200 px cards must occupy two lines inside 420 px. The lines must share the available height and the space between cards must be 16 px."
+      },
+      "instructions": {
+        "es": [
+          "El contenedor .wrap debe permitir varias líneas con flex-wrap: wrap.",
+          "align-content debe repartir las líneas con space-between.",
+          "El gap debe ser 16 px.",
+          "Debe haber más de una fila y la altura debe seguir siendo 220 px."
+        ],
+        "en": [
+          "The .wrap must allow multiple lines with flex-wrap: wrap.",
+          "align-content must distribute lines with space-between.",
+          "The gap must be 16 px.",
+          "There must be more than one row and the height must remain 220 px."
+        ]
+      },
+      "html": "<div class=\"wrap\">\n  <div class=\"card\">Uno</div>\n  <div class=\"card\">Dos</div>\n  <div class=\"card\">Tres</div>\n  <div class=\"card\">Cuatro</div>\n</div>",
+      "css": ".wrap {\n  display: flex;\n  width: 420px;\n  height: 220px;\n  gap: 8px;\n  background-color: #f8f5ec;\n}\n\n.card {\n  flex: 0 0 200px;\n  height: 80px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Las tarjetas pueden envolver",
+            "en": "The cards can wrap"
+          },
+          "why": {
+            "es": "Sin wrap, las cuatro tarjetas desbordan una sola línea.",
+            "en": "Without wrap, all four cards overflow a single line."
+          },
+          "hint": {
+            "es": "Añade flex-wrap: wrap a .wrap.",
+            "en": "Add flex-wrap: wrap to .wrap."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".wrap",
+            "property": "flex-wrap",
+            "equals": "wrap"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Las líneas se reparten el alto",
+            "en": "The lines share the height"
+          },
+          "why": {
+            "es": "align-content solo actúa cuando hay varias líneas.",
+            "en": "align-content only acts when there are multiple lines."
+          },
+          "hint": {
+            "es": "Añade align-content: space-between.",
+            "en": "Add align-content: space-between."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".wrap",
+            "property": "align-content",
+            "equals": "space-between"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El gap es 16 px",
+            "en": "The gap is 16 px"
+          },
+          "why": {
+            "es": "gap separa columnas y filas sin márgenes extra.",
+            "en": "gap separates columns and rows without extra margins."
+          },
+          "hint": {
+            "es": "Cambia gap a 16px.",
+            "en": "Change gap to 16px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".wrap",
+            "property": "row-gap",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Hay más de una fila",
+            "en": "There is more than one row"
+          },
+          "why": {
+            "es": "Las tarjetas de 200 px no caben de tres en 420 px.",
+            "en": "Three 200 px cards do not fit in 420 px."
+          },
+          "hint": {
+            "es": "Comprueba flex-wrap: wrap.",
+            "en": "Check flex-wrap: wrap."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".card",
+            "metric": "wrap",
+            "tolerance": 2
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El contenedor mide 220 px de alto",
+            "en": "The container is 220 px tall"
+          },
+          "why": {
+            "es": "La altura fija permite repartir el espacio entre líneas.",
+            "en": "The fixed height lets space distribute between lines."
+          },
+          "hint": {
+            "es": "Mantén height: 220px en .wrap.",
+            "en": "Keep height: 220px on .wrap."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".wrap",
+            "metric": "height",
+            "px": 220,
+            "tolerance": 1
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "flex-wrap: wrap crea líneas; align-content las distribuye.",
+          "en": "flex-wrap: wrap creates lines; align-content distributes them."
+        },
+        {
+          "es": "gap: 16px afecta tanto al espacio entre columnas como entre filas.",
+          "en": "gap: 16px affects both column and row spacing."
+        }
+      ],
+      "solution": {
+        "css": ".wrap {\n  display: flex;\n  flex-wrap: wrap;\n  align-content: space-between;\n  width: 420px;\n  height: 220px;\n  gap: 16px;\n  background-color: #f8f5ec;\n}\n\n.card {\n  flex: 0 0 200px;\n  height: 80px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "flex-wrap",
+        "align-content",
+        "gap"
+      ],
+      "concepts": [
+        "flex-wrap",
+        "alineacion-multilinea"
+      ],
+      "moduleId": "m13",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m13-l03-03",
+      "lessonId": "m13-l03",
+      "family": "flexbox",
+      "title": {
+        "es": "Salir al extremo con margen automático",
+        "en": "Logout at the edge with an auto margin"
+      },
+      "prompt": {
+        "es": "El botón «Salir» debe quedar pegado al extremo derecho de la barra, mientras la etiqueta y el usuario se agrupan a la izquierda. No debe añadirse un espaciador vacío.",
+        "en": "The “Logout” button must sit against the right edge of the bar while the label and user group on the left. No empty spacer should be added."
+      },
+      "instructions": {
+        "es": [
+          "La barra .bar debe ser display: flex y alinear al centro.",
+          "El botón .logout debe empujarse con margin-left: auto.",
+          "La etiqueta, el usuario y el botón deben compartir fila.",
+          "No deben añadirse elementos vacíos al HTML."
+        ],
+        "en": [
+          "The .bar must be display: flex and center its items.",
+          "The .logout button must be pushed with margin-left: auto.",
+          "The label, user, and button must share a row.",
+          "No empty elements may be added to the HTML."
+        ]
+      },
+      "html": "<div class=\"bar\">\n  <span class=\"label\">Sesión</span>\n  <span class=\"user\">Ana</span>\n  <button class=\"logout\" type=\"button\">Salir</button>\n</div>",
+      "css": ".bar {\n  display: block;\n  width: 420px;\n  height: 56px;\n  background-color: #f8f5ec;\n}\n\n.label,\n.user {\n  padding: 6px 10px;\n  color: #0f766e;\n}\n\n.logout {\n  padding: 6px 12px;\n  border: 0;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La barra es flex",
+            "en": "The bar is flex"
+          },
+          "why": {
+            "es": "El margen automático necesita un contenedor flex.",
+            "en": "The auto margin needs a flex container."
+          },
+          "hint": {
+            "es": "Añade display: flex a .bar.",
+            "en": "Add display: flex to .bar."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".bar",
+            "property": "display",
+            "equals": "flex"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Los ítems se centran",
+            "en": "Items are centered"
+          },
+          "why": {
+            "es": "align-items evita que el botón quede desalineado.",
+            "en": "align-items keeps the button from looking misaligned."
+          },
+          "hint": {
+            "es": "Añade align-items: center a .bar.",
+            "en": "Add align-items: center to .bar."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".bar",
+            "property": "align-items",
+            "equals": "center"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El botón usa margen automático",
+            "en": "The button uses automatic margin"
+          },
+          "why": {
+            "es": "El margen automático empuja el botón al final.",
+            "en": "Automatic margin pushes the button to the end."
+          },
+          "hint": {
+            "es": "Añade margin-left: auto a .logout.",
+            "en": "Add margin-left: auto to .logout."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".logout",
+            "property": "margin-left",
+            "value": "auto"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Los tres hijos comparten fila",
+            "en": "All three children share a row"
+          },
+          "why": {
+            "es": "La barra no debe apilar los elementos.",
+            "en": "The bar must not stack the elements."
+          },
+          "hint": {
+            "es": "Mantén la fila por defecto y flex-wrap: nowrap.",
+            "en": "Keep the default row and flex-wrap: nowrap."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".label, .user, .logout",
+            "metric": "same-row",
+            "tolerance": 2
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Un margen automático en flex absorbe el espacio libre de ese lado.",
+          "en": "An auto margin in flex absorbs free space on that side."
+        },
+        {
+          "es": "margin-left: auto es más limpio que añadir un div espaciador.",
+          "en": "margin-left: auto is cleaner than adding a spacer div."
+        }
+      ],
+      "solution": {
+        "css": ".bar {\n  display: flex;\n  align-items: center;\n  width: 420px;\n  height: 56px;\n  background-color: #f8f5ec;\n}\n\n.label,\n.user {\n  padding: 6px 10px;\n  color: #0f766e;\n}\n\n.logout {\n  margin-left: auto;\n  padding: 6px 12px;\n  border: 0;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "flexbox",
+        "margin-auto",
+        "alineacion"
+      ],
+      "concepts": [
+        "flex-container",
+        "margen-automatico"
+      ],
+      "moduleId": "m13",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    }
+  ]
+}

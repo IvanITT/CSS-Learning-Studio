@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "counts": {
+    "modules": 28,
+    "lessons": 84,
+    "exercises": 224,
+    "challenges": 26,
+    "reference": 180
+  },
+  "modules": [
+    {
+      "id": "m01",
+      "file": "content/course/m01.json"
+    },
+    {
+      "id": "m02",
+      "file": "content/course/m02.json"
+    },
+    {
+      "id": "m03",
+      "file": "content/course/m03.json"
+    },
+    {
+      "id": "m04",
+      "file": "content/course/m04.json"
+    },
+    {
+      "id": "m05",
+      "file": "content/course/m05.json"
+    },
+    {
+      "id": "m06",
+      "file": "content/course/m06.json"
+    },
+    {
+      "id": "m07",
+      "file": "content/course/m07.json"
+    },
+    {
+      "id": "m08",
+      "file": "content/course/m08.json"
+    },
+    {
+      "id": "m09",
+      "file": "content/course/m09.json"
+    },
+    {
+      "id": "m10",
+      "file": "content/course/m10.json"
+    },
+    {
+      "id": "m11",
+      "file": "content/course/m11.json"
+    },
+    {
+      "id": "m12",
+      "file": "content/course/m12.json"
+    },
+    {
+      "id": "m13",
+      "file": "content/course/m13.json"
+    },
+    {
+      "id": "m14",
+      "file": "content/course/m14.json"
+    },
+    {
+      "id": "m15",
+      "file": "content/course/m15.json"
+    },
+    {
+      "id": "m16",
+      "file": "content/course/m16.json"
+    },
+    {
+      "id": "m17",
+      "file": "content/course/m17.json"
+    },
+    {
+      "id": "m18",
+      "file": "content/course/m18.json"
+    },
+    {
+      "id": "m19",
+      "file": "content/course/m19.json"
+    },
+    {
+      "id": "m20",
+      "file": "content/course/m20.json"
+    },
+    {
+      "id": "m21",
+      "file": "content/course/m21.json"
+    },
+    {
+      "id": "m22",
+      "file": "content/course/m22.json"
+    },
+    {
+      "id": "m23",
+      "file": "content/course/m23.json"
+    },
+    {
+      "id": "m24",
+      "file": "content/course/m24.json"
+    },
+    {
+      "id": "m25",
+      "file": "content/course/m25.json"
+    },
+    {
+      "id": "m26",
+      "file": "content/course/m26.json"
+    },
+    {
+      "id": "m27",
+      "file": "content/course/m27.json"
+    },
+    {
+      "id": "m28",
+      "file": "content/course/m28.json"
+    }
+  ],
+  "exerciseFiles": [
+    {
+      "moduleId": "m01",
+      "file": "content/exercises/m01.json"
+    },
+    {
+      "moduleId": "m02",
+      "file": "content/exercises/m02.json"
+    },
+    {
+      "moduleId": "m03",
+      "file": "content/exercises/m03.json"
+    },
+    {
+      "moduleId": "m04",
+      "file": "content/exercises/m04.json"
+    },
+    {
+      "moduleId": "m05",
+      "file": "content/exercises/m05.json"
+    },
+    {
+      "moduleId": "m06",
+      "file": "content/exercises/m06.json"
+    },
+    {
+      "moduleId": "m07",
+      "file": "content/exercises/m07.json"
+    },
+    {
+      "moduleId": "m08",
+      "file": "content/exercises/m08.json"
+    },
+    {
+      "moduleId": "m09",
+      "file": "content/exercises/m09.json"
+    },
+    {
+      "moduleId": "m10",
+      "file": "content/exercises/m10.json"
+    },
+    {
+      "moduleId": "m11",
+      "file": "content/exercises/m11.json"
+    },
+    {
+      "moduleId": "m12",
+      "file": "content/exercises/m12.json"
+    },
+    {
+      "moduleId": "m13",
+      "file": "content/exercises/m13.json"
+    },
+    {
+      "moduleId": "m14",
+      "file": "content/exercises/m14.json"
+    },
+    {
+      "moduleId": "m15",
+      "file": "content/exercises/m15.json"
+    },
+    {
+      "moduleId": "m16",
+      "file": "content/exercises/m16.json"
+    },
+    {
+      "moduleId": "m17",
+      "file": "content/exercises/m17.json"
+    },
+    {
+      "moduleId": "m18",
+      "file": "content/exercises/m18.json"
+    },
+    {
+      "moduleId": "m19",
+      "file": "content/exercises/m19.json"
+    },
+    {
+      "moduleId": "m20",
+      "file": "content/exercises/m20.json"
+    },
+    {
+      "moduleId": "m21",
+      "file": "content/exercises/m21.json"
+    },
+    {
+      "moduleId": "m22",
+      "file": "content/exercises/m22.json"
+    },
+    {
+      "moduleId": "m23",
+      "file": "content/exercises/m23.json"
+    },
+    {
+      "moduleId": "m24",
+      "file": "content/exercises/m24.json"
+    },
+    {
+      "moduleId": "m25",
+      "file": "content/exercises/m25.json"
+    },
+    {
+      "moduleId": "m26",
+      "file": "content/exercises/m26.json"
+    },
+    {
+      "moduleId": "m27",
+      "file": "content/exercises/m27.json"
+    },
+    {
+      "moduleId": "m28",
+      "file": "content/exercises/m28.json"
+    }
+  ],
+  "challenges": [
+    {
+      "file": "content/challenges/challenges.json"
+    }
+  ],
+  "reference": [
+    {
+      "file": "content/reference/reference.json"
+    }
+  ]
+}

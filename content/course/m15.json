@@ -1,0 +1,788 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m15",
+    "order": 15,
+    "slug": "diseno-responsive",
+    "title": {
+      "es": "Diseño responsive y media queries",
+      "en": "Responsive design and media queries"
+    },
+    "summary": {
+      "es": "Cómo adaptar layout, tipografía e imágenes al espacio disponible y a las preferencias de quien usa la página. Menos dispositivos imaginados y más condiciones reales.",
+      "en": "How to adapt layout, typography, and images to the available space and the preferences of the person using the page. Fewer imagined devices and more real conditions."
+    },
+    "level": "intermediate",
+    "prerequisites": [
+      "m10",
+      "m13",
+      "m14"
+    ],
+    "estimatedMinutes": 57,
+    "plannedLessons": 3,
+    "tags": [
+      "responsive",
+      "media-queries",
+      "accesibilidad"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m15-l01",
+      "moduleId": "m15",
+      "order": 1,
+      "title": {
+        "es": "Mobile-first y media queries",
+        "en": "Mobile-first and media queries"
+      },
+      "dek": {
+        "es": "Una media query no detecta dispositivos: evalúa condiciones del entorno. Diseñar desde el caso estrecho y ampliar con min-width produce reglas más simples y menos sobrescrituras.",
+        "en": "A media query does not detect devices: it evaluates environment conditions. Designing from the narrow case and expanding with min-width produces simpler rules and fewer overrides."
+      },
+      "objectives": [
+        {
+          "es": "Escribir media queries con min-width y orden correcto.",
+          "en": "Write media queries with min-width and the correct order."
+        },
+        {
+          "es": "Elegir breakpoints según el contenido, no según marcas.",
+          "en": "Choose breakpoints from content, not brands."
+        },
+        {
+          "es": "Usar la sintaxis de rangos y unidades coherentes.",
+          "en": "Use range syntax and consistent units."
+        }
+      ],
+      "estimatedMinutes": 19,
+      "prerequisites": [
+        "m14-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Una media query aplica un bloque de reglas cuando se cumple una condición. @media (min-width: 48em) significa «desde 48em de ancho en adelante». En un enfoque mobile-first, los estilos base son los del caso estrecho y las consultas van ampliando el diseño con min-width en orden creciente.\n\nLas media queries no añaden especificidad. Si dos reglas compiten, gana la que aparece después con la misma especificidad, así que el orden de los bloques importa. Los breakpoints deberían nacer de dónde el contenido se rompe, no de una lista de dispositivos. En las consultas, em se calcula con el tamaño de fuente inicial del navegador, no con el font-size que hayas puesto en :root.",
+            "en": "A media query applies a block of rules when a condition is met. @media (min-width: 48em) means “from 48em wide onward”. In a mobile-first approach, base styles are the narrow case and queries expand the design with min-width in increasing order.\n\nMedia queries add no specificity. If two rules compete, the later one with equal specificity wins, so block order matters. Breakpoints should come from where the content breaks, not from a list of devices. Inside queries, em is calculated from the browser's initial font size, not from the font-size you set on :root."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "De una columna a dos",
+            "en": "From one column to two"
+          },
+          "code": ".stack {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 16px;\n}\n\n@media (min-width: 45em) {\n  .stack {\n    grid-template-columns: 1fr 1fr;\n  }\n}\n\n@media (width >= 70em) {\n  .stack {\n    grid-template-columns: 1fr 1fr 1fr;\n  }\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Estrategias de consulta",
+            "en": "Query strategies"
+          },
+          "headers": [
+            {
+              "es": "Enfoque",
+              "en": "Approach"
+            },
+            {
+              "es": "Consulta base",
+              "en": "Base query"
+            },
+            {
+              "es": "Ventaja",
+              "en": "Advantage"
+            },
+            {
+              "es": "Riesgo",
+              "en": "Risk"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Mobile-first",
+                "en": "Mobile-first"
+              },
+              {
+                "es": "min-width",
+                "en": "min-width"
+              },
+              {
+                "es": "Reglas que se suman sin deshacer.",
+                "en": "Rules add up without undoing."
+              },
+              {
+                "es": "El caso estrecho debe ser usable.",
+                "en": "The narrow case must be usable."
+              }
+            ],
+            [
+              {
+                "es": "Desktop-first",
+                "en": "Desktop-first"
+              },
+              {
+                "es": "max-width",
+                "en": "max-width"
+              },
+              {
+                "es": "Parte del diseño completo.",
+                "en": "Starts from the full design."
+              },
+              {
+                "es": "Más anulaciones y orden frágil.",
+                "en": "More overrides and fragile order."
+              }
+            ],
+            [
+              {
+                "es": "Rangos",
+                "en": "Ranges"
+              },
+              {
+                "es": "width >= / <=",
+                "en": "width >= / <="
+              },
+              {
+                "es": "Expresa intervalos con claridad.",
+                "en": "Expresses intervals clearly."
+              },
+              {
+                "es": "Menos familiar para equipos antiguos.",
+                "en": "Less familiar to older teams."
+              }
+            ],
+            [
+              {
+                "es": "Contenido",
+                "en": "Content"
+              },
+              {
+                "es": "El punto de rotura real",
+                "en": "The actual break point"
+              },
+              {
+                "es": "Se adapta a traducciones y fuentes.",
+                "en": "Adapts to translations and fonts."
+              },
+              {
+                "es": "Requiere probar con contenido real.",
+                "en": "Requires testing with real content."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "No existe un breakpoint universal",
+            "en": "There is no universal breakpoint"
+          },
+          "body": {
+            "es": "Los valores 480, 768 o 1024 no son leyes. Si el diseño aguanta hasta 820px, el breakpoint es 820px. Prueba con textos largos, traducciones y tamaños de fuente del usuario.",
+            "en": "Values like 480, 768, or 1024 are not laws. If the design holds until 820px, the breakpoint is 820px. Test with long text, translations, and user font sizes."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Mezclar min-width y max-width sin plan",
+                "en": "Mixing min-width and max-width without a plan"
+              },
+              "body": {
+                "es": "Las dos estrategias pueden convivir, pero el orden y la especificidad se vuelven difíciles de seguir. Elige una dirección principal.",
+                "en": "Both strategies can coexist, but order and specificity become hard to follow. Choose one main direction."
+              }
+            },
+            {
+              "title": {
+                "es": "Suponer que una media query gana por sí sola",
+                "en": "Assuming a media query wins by itself"
+              },
+              "body": {
+                "es": "No aporta especificidad. Una regla posterior fuera de la consulta puede sobrescribirla si coincide en especificidad.",
+                "en": "It adds no specificity. A later rule outside the query can override it if specificity matches."
+              }
+            },
+            {
+              "title": {
+                "es": "Diseñar solo para el ancho",
+                "en": "Designing only for width"
+              },
+              "body": {
+                "es": "La altura, la orientación, el zoom y las preferencias del usuario también cambian la experiencia. El ancho no lo cuenta todo.",
+                "en": "Height, orientation, zoom, and user preferences also change the experience. Width does not tell the whole story."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué dirección de consulta usa un enfoque mobile-first?",
+            "en": "Which query direction does a mobile-first approach use?"
+          },
+          "options": [
+            {
+              "es": "max-width, de mayor a menor",
+              "en": "max-width, from larger to smaller"
+            },
+            {
+              "es": "min-width, de menor a mayor",
+              "en": "min-width, from smaller to larger"
+            },
+            {
+              "es": "orientation: portrait",
+              "en": "orientation: portrait"
+            },
+            {
+              "es": "prefers-color-scheme",
+              "en": "prefers-color-scheme"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "Mobile-first parte del caso estrecho y añade complejidad con min-width en orden creciente. Así las reglas se suman en lugar de anularse.",
+            "en": "Mobile-first starts from the narrow case and adds complexity with min-width in increasing order. That way rules add instead of override."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Los estilos base cubren el caso estrecho; min-width amplía.",
+              "en": "Base styles cover the narrow case; min-width expands."
+            },
+            {
+              "es": "Las media queries no añaden especificidad: el orden importa.",
+              "en": "Media queries add no specificity: order matters."
+            },
+            {
+              "es": "Los breakpoints se eligen por el contenido real.",
+              "en": "Breakpoints are chosen from real content."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m15-l01-01",
+        "ex-m15-l01-02",
+        "ex-m15-l01-03"
+      ],
+      "relatedLessonIds": [
+        "m14-l03",
+        "m15-l02"
+      ],
+      "tags": [
+        "media-queries",
+        "mobile-first",
+        "breakpoints"
+      ]
+    },
+    {
+      "id": "m15-l02",
+      "moduleId": "m15",
+      "order": 2,
+      "title": {
+        "es": "Tamaños fluidos y unidades",
+        "en": "Fluid sizing and units"
+      },
+      "dek": {
+        "es": "clamp, min y max permiten que un valor crezca con el viewport sin perder límites. Las unidades de viewport y las proporciones completan el repertorio responsive.",
+        "en": "clamp, min, and max let a value grow with the viewport without losing limits. Viewport units and aspect ratios complete the responsive toolkit."
+      },
+      "objectives": [
+        {
+          "es": "Escribir clamp con mínimo, preferido y máximo.",
+          "en": "Write clamp with a minimum, preferred, and maximum."
+        },
+        {
+          "es": "Elegir entre vw, dvh y porcentajes.",
+          "en": "Choose between vw, dvh, and percentages."
+        },
+        {
+          "es": "Mantener proporciones con aspect-ratio.",
+          "en": "Keep proportions with aspect-ratio."
+        }
+      ],
+      "estimatedMinutes": 19,
+      "prerequisites": [
+        "m15-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "clamp(MIN, PREFERIDO, MAX) devuelve el valor preferido, limitado por los otros dos. Es la forma habitual de escribir tipografía fluida: clamp(1rem, 2.5vw, 1.5rem) crece con el ancho, pero nunca baja de 1rem ni supera 1.5rem. min() y max() eligen el menor o el mayor de sus argumentos y se pueden anidar.\n\nLas unidades de viewport miden el tamaño de la ventana. vw y vh usan el viewport grande en muchos navegadores; dvh sigue la altura dinámica y evita que la barra del navegador móvil tape contenido. Los porcentajes se resuelven contra el bloque contenedor, no contra la pantalla. Para reservar una proporción antes de cargar una imagen, aspect-ratio es más directo que un padding-top calculado.",
+            "en": "clamp(MIN, PREFERRED, MAX) returns the preferred value, limited by the other two. It is the usual way to write fluid type: clamp(1rem, 2.5vw, 1.5rem) grows with width but never goes below 1rem or above 1.5rem. min() and max() choose the smaller or larger of their arguments and can be nested.\n\nViewport units measure the window. vw and vh use the large viewport in many browsers; dvh follows the dynamic height and avoids the mobile browser bar covering content. Percentages resolve against the containing block, not the screen. To reserve a proportion before an image loads, aspect-ratio is more direct than a calculated padding-top."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Título fluido y héroe proporcionado",
+            "en": "Fluid title and proportional hero"
+          },
+          "code": ".title {\n  font-size: clamp(1.5rem, 4vw, 2.5rem);\n  line-height: 1.15;\n}\n\n.hero {\n  min-height: min(60dvh, 480px);\n}\n\n.cover {\n  aspect-ratio: 16 / 9;\n  object-fit: cover;\n  width: 100%;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Unidades y funciones",
+            "en": "Units and functions"
+          },
+          "headers": [
+            {
+              "es": "Herramienta",
+              "en": "Tool"
+            },
+            {
+              "es": "Se mide contra",
+              "en": "Measured against"
+            },
+            {
+              "es": "Uso",
+              "en": "Use"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "%",
+                "en": "%"
+              },
+              {
+                "es": "El bloque contenedor",
+                "en": "The containing block"
+              },
+              {
+                "es": "Anchos relativos al padre.",
+                "en": "Widths relative to the parent."
+              }
+            ],
+            [
+              {
+                "es": "vw / vh",
+                "en": "vw / vh"
+              },
+              {
+                "es": "El viewport",
+                "en": "The viewport"
+              },
+              {
+                "es": "Escalas ligadas a la ventana.",
+                "en": "Scales tied to the window."
+              }
+            ],
+            [
+              {
+                "es": "dvh / svh",
+                "en": "dvh / svh"
+              },
+              {
+                "es": "Viewport dinámico o pequeño",
+                "en": "Dynamic or small viewport"
+              },
+              {
+                "es": "Alturas en móvil con barras.",
+                "en": "Mobile heights with bars."
+              }
+            ],
+            [
+              {
+                "es": "clamp()",
+                "en": "clamp()"
+              },
+              {
+                "es": "Tres valores",
+                "en": "Three values"
+              },
+              {
+                "es": "Crecer con límites.",
+                "en": "Grow with limits."
+              }
+            ],
+            [
+              {
+                "es": "aspect-ratio",
+                "en": "aspect-ratio"
+              },
+              {
+                "es": "Ancho y alto",
+                "en": "Width and height"
+              },
+              {
+                "es": "Reservar proporción sin calcular.",
+                "en": "Reserve a proportion without math."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "El texto solo con vw puede volverse ilegible",
+            "en": "Text with only vw can become unreadable"
+          },
+          "body": {
+            "es": "font-size: 3vw se ve bien en un portátil y diminuto en un móvil. Envuelve siempre la parte fluida en clamp con un mínimo legible y un máximo razonable.",
+            "en": "font-size: 3vw looks fine on a laptop and tiny on a phone. Always wrap the fluid part in clamp with a readable minimum and a reasonable maximum."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Invertir los argumentos de clamp",
+                "en": "Reversing clamp arguments"
+              },
+              "body": {
+                "es": "clamp exige mínimo, preferido y máximo en ese orden. Si el mínimo supera al máximo, el navegador usa el mínimo.",
+                "en": "clamp expects minimum, preferred, and maximum in that order. If the minimum exceeds the maximum, the browser uses the minimum."
+              }
+            },
+            {
+              "title": {
+                "es": "Usar 100vh para una pantalla completa en móvil",
+                "en": "Using 100vh for a full screen on mobile"
+              },
+              "body": {
+                "es": "La barra del navegador cambia la altura visible. dvh o svh describen mejor el espacio real.",
+                "en": "The browser bar changes the visible height. dvh or svh describe the real space better."
+              }
+            },
+            {
+              "title": {
+                "es": "Calcular la proporción con padding-top y olvidar el contenido",
+                "en": "Calculating ratio with padding-top and forgetting content"
+              },
+              "body": {
+                "es": "El truco del padding funciona, pero complica el posicionamiento interno. aspect-ratio expresa la intención directamente.",
+                "en": "The padding trick works, but complicates inner positioning. aspect-ratio expresses the intent directly."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿En qué orden recibe los valores clamp()?",
+            "en": "In what order does clamp() take its values?"
+          },
+          "options": [
+            {
+              "es": "Máximo, preferido, mínimo",
+              "en": "Maximum, preferred, minimum"
+            },
+            {
+              "es": "Mínimo, preferido, máximo",
+              "en": "Minimum, preferred, maximum"
+            },
+            {
+              "es": "Preferido, mínimo, máximo",
+              "en": "Preferred, minimum, maximum"
+            },
+            {
+              "es": "Mínimo, máximo, preferido",
+              "en": "Minimum, maximum, preferred"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "clamp(MIN, PREFERIDO, MAX) mantiene el valor preferido dentro del intervalo. Invertirlo produce resultados inesperados.",
+            "en": "clamp(MIN, PREFERRED, MAX) keeps the preferred value inside the range. Reversing it produces unexpected results."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "clamp combina un valor fluido con un mínimo y un máximo.",
+              "en": "clamp combines a fluid value with a minimum and a maximum."
+            },
+            {
+              "es": "Los porcentajes dependen del contenedor; vw y vh, del viewport.",
+              "en": "Percentages depend on the container; vw and vh on the viewport."
+            },
+            {
+              "es": "aspect-ratio reserva proporciones sin cálculos manuales.",
+              "en": "aspect-ratio reserves proportions without manual math."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m15-l02-01",
+        "ex-m15-l02-02",
+        "ex-m15-l02-03"
+      ],
+      "relatedLessonIds": [
+        "m15-l01",
+        "m15-l03"
+      ],
+      "tags": [
+        "clamp",
+        "viewport",
+        "aspect-ratio"
+      ]
+    },
+    {
+      "id": "m15-l03",
+      "moduleId": "m15",
+      "order": 3,
+      "title": {
+        "es": "Imágenes y preferencias",
+        "en": "Images and preferences"
+      },
+      "dek": {
+        "es": "Responsive no es solo cambiar columnas. Las imágenes deben encajar, el texto debe seguir legible y las animaciones deben respetar las preferencias del usuario.",
+        "en": "Responsive is not just changing columns. Images must fit, text must stay readable, and animations must respect user preferences."
+      },
+      "objectives": [
+        {
+          "es": "Adaptar imágenes sin deformarlas.",
+          "en": "Adapt images without distorting them."
+        },
+        {
+          "es": "Consultar preferencias de movimiento y color.",
+          "en": "Query motion and color preferences."
+        },
+        {
+          "es": "Detectar puntero y hover para mejorar la interacción.",
+          "en": "Detect pointer and hover to improve interaction."
+        }
+      ],
+      "estimatedMinutes": 19,
+      "prerequisites": [
+        "m15-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Una imagen responsive empieza por max-width: 100% y height: auto: no supera su contenedor y conserva la proporción. object-fit: cover recorta para llenar una caja sin deformar. Para servir archivos distintos según el ancho o la densidad, srcset y sizes dejan decidir al navegador; picture permite cambiar la composición, no solo el tamaño.\n\nLas media queries también leen preferencias. prefers-reduced-motion: reduce pide reducir animaciones; prefers-color-scheme indica el tema del sistema; hover y pointer distinguen ratón de pantalla táctil. Estas consultas no son un adorno: son parte de la accesibilidad y de la calidad de la experiencia.",
+            "en": "A responsive image starts with max-width: 100% and height: auto: it does not exceed its container and keeps its ratio. object-fit: cover crops to fill a box without distortion. To serve different files by width or density, srcset and sizes let the browser decide; picture can change the composition, not just the size.\n\nMedia queries also read preferences. prefers-reduced-motion: reduce asks for less animation; prefers-color-scheme indicates the system theme; hover and pointer distinguish mouse from touchscreen. These queries are not decoration: they are part of accessibility and experience quality."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Imagen, movimiento y tema",
+            "en": "Image, motion, and theme"
+          },
+          "code": ".figure img {\n  display: block;\n  width: 100%;\n  height: auto;\n  aspect-ratio: 4 / 3;\n  object-fit: cover;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .card {\n    transition: none;\n  }\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .card:hover {\n    transform: translateY(-2px);\n  }\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Consultas de preferencias",
+            "en": "Preference queries"
+          },
+          "headers": [
+            {
+              "es": "Consulta",
+              "en": "Query"
+            },
+            {
+              "es": "Valores",
+              "en": "Values"
+            },
+            {
+              "es": "Qué aporta",
+              "en": "What it adds"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "prefers-reduced-motion",
+                "en": "prefers-reduced-motion"
+              },
+              {
+                "es": "no-preference, reduce",
+                "en": "no-preference, reduce"
+              },
+              {
+                "es": "Menos movimiento para quien lo pide.",
+                "en": "Less motion for those who ask."
+              }
+            ],
+            [
+              {
+                "es": "prefers-color-scheme",
+                "en": "prefers-color-scheme"
+              },
+              {
+                "es": "light, dark",
+                "en": "light, dark"
+              },
+              {
+                "es": "Tema coherente con el sistema.",
+                "en": "Theme consistent with the system."
+              }
+            ],
+            [
+              {
+                "es": "hover",
+                "en": "hover"
+              },
+              {
+                "es": "none, hover",
+                "en": "none, hover"
+              },
+              {
+                "es": "Evitar efectos que dependen del ratón.",
+                "en": "Avoid effects that depend on a mouse."
+              }
+            ],
+            [
+              {
+                "es": "pointer",
+                "en": "pointer"
+              },
+              {
+                "es": "none, coarse, fine",
+                "en": "none, coarse, fine"
+              },
+              {
+                "es": "Ajustar el tamaño de los objetivos táctiles.",
+                "en": "Adjust touch target size."
+              }
+            ],
+            [
+              {
+                "es": "orientation",
+                "en": "orientation"
+              },
+              {
+                "es": "portrait, landscape",
+                "en": "portrait, landscape"
+              },
+              {
+                "es": "Aprovechar la rotación de pantalla.",
+                "en": "Use screen rotation."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "Reducir movimiento no es eliminar la información",
+            "en": "Reducing motion is not removing information"
+          },
+          "body": {
+            "es": "Si una animación comunica un cambio de estado, ofrece una alternativa estática clara. Quitar la animación sin sustituir el feedback deja a la persona sin la pista.",
+            "en": "If an animation communicates a state change, offer a clear static alternative. Removing the animation without replacing the feedback leaves the person without the cue."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Fijar width y height sin proporción",
+                "en": "Setting width and height without a ratio"
+              },
+              "body": {
+                "es": "Si solo cambias width, la imagen se deforma. Usa height: auto o aspect-ratio para conservar la proporción.",
+                "en": "If you only change width, the image distorts. Use height: auto or aspect-ratio to keep the ratio."
+              }
+            },
+            {
+              "title": {
+                "es": "Depender de :hover en pantallas táctiles",
+                "en": "Relying on :hover on touchscreens"
+              },
+              "body": {
+                "es": "El hover no existe en muchos dispositivos táctiles. Ofrece siempre un estado visible sin puntero.",
+                "en": "Hover does not exist on many touch devices. Always provide a visible state without a pointer."
+              }
+            },
+            {
+              "title": {
+                "es": "Ignorar prefers-reduced-motion",
+                "en": "Ignoring prefers-reduced-motion"
+              },
+              "body": {
+                "es": "Las animaciones largas o con parallax pueden causar molestias. Respeta la preferencia y reduce el movimiento.",
+                "en": "Long animations or parallax can cause discomfort. Respect the preference and reduce motion."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué media query reduce el movimiento para quien lo ha pedido en su sistema?",
+            "en": "Which media query reduces motion for someone who has asked for it in their system?"
+          },
+          "options": [
+            {
+              "es": "prefers-color-scheme: dark",
+              "en": "prefers-color-scheme: dark"
+            },
+            {
+              "es": "prefers-reduced-motion: reduce",
+              "en": "prefers-reduced-motion: reduce"
+            },
+            {
+              "es": "hover: none",
+              "en": "hover: none"
+            },
+            {
+              "es": "orientation: landscape",
+              "en": "orientation: landscape"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "prefers-reduced-motion: reduce se activa cuando el usuario ha pedido menos movimiento. Es una condición de accesibilidad, no un capricho.",
+            "en": "prefers-reduced-motion: reduce matches when the user has asked for less motion. It is an accessibility condition, not a whim."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "max-width: 100% y height: auto evitan deformaciones.",
+              "en": "max-width: 100% and height: auto prevent distortion."
+            },
+            {
+              "es": "srcset y picture permiten elegir recursos según el contexto.",
+              "en": "srcset and picture choose resources by context."
+            },
+            {
+              "es": "Las preferencias del usuario son parte del diseño responsive.",
+              "en": "User preferences are part of responsive design."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m15-l03-01",
+        "ex-m15-l03-02",
+        "ex-m15-l03-03"
+      ],
+      "relatedLessonIds": [
+        "m15-l01",
+        "m15-l02",
+        "m16-l01"
+      ],
+      "tags": [
+        "imagenes",
+        "prefers-reduced-motion",
+        "accesibilidad"
+      ]
+    }
+  ]
+}

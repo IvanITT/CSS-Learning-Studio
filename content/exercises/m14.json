@@ -1,0 +1,1835 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m14",
+  "exercises": [
+    {
+      "id": "ex-m14-l01-01",
+      "lessonId": "m14-l01",
+      "family": "grid",
+      "title": {
+        "es": "Tres columnas que se reparten",
+        "en": "Three columns that share"
+      },
+      "prompt": {
+        "es": "La cuadrícula debe tener tres columnas iguales que puedan encogerse, seis celdas y una separación de 16 px entre ellas.",
+        "en": "The grid must have three equal columns that can shrink, six cells, and 16 px gaps between them."
+      },
+      "instructions": {
+        "es": [
+          "El contenedor debe ser grid con tres columnas repetidas.",
+          "Cada columna debe usar minmax(0, 1fr) para evitar desbordes.",
+          "La separación debe ser 16 px y las celdas de la primera fila deben compartir altura."
+        ],
+        "en": [
+          "The container must be a grid with three repeated columns.",
+          "Each column must use minmax(0, 1fr) to avoid overflow.",
+          "Spacing must be 16 px and first-row cells must share a row."
+        ]
+      },
+      "html": "<section class=\"grid\">\n  <article class=\"tile\">Uno</article>\n  <article class=\"tile\">Dos</article>\n  <article class=\"tile\">Tres</article>\n  <article class=\"tile\">Cuatro</article>\n  <article class=\"tile\">Cinco</article>\n  <article class=\"tile\">Seis</article>\n</section>",
+      "css": ".grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  gap: 8px;\n}\n\n.tile {\n  min-height: 80px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El contenedor es una rejilla",
+            "en": "The container is a grid"
+          },
+          "why": {
+            "es": "display: grid activa el contexto de rejilla.",
+            "en": "display: grid activates the grid context."
+          },
+          "hint": {
+            "es": "Mantén display: grid en .grid.",
+            "en": "Keep display: grid on .grid."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "display",
+            "equals": "grid"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Hay tres columnas repetidas con minmax",
+            "en": "There are three repeated columns with minmax"
+          },
+          "why": {
+            "es": "repeat y minmax expresan la intención en una línea.",
+            "en": "repeat and minmax express the intent in one line."
+          },
+          "hint": {
+            "es": "Usa repeat(3, minmax(0, 1fr)).",
+            "en": "Use repeat(3, minmax(0, 1fr))."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".grid",
+            "property": "grid-template-columns",
+            "value": "repeat(3, minmax(0, 1fr))"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La separación es de 16 px",
+            "en": "Spacing is 16 px"
+          },
+          "why": {
+            "es": "gap separa filas y columnas.",
+            "en": "gap separates rows and columns."
+          },
+          "hint": {
+            "es": "Cambia gap a 16px.",
+            "en": "Change gap to 16px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "column-gap",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Las columnas de la primera fila tienen 16 px entre sí",
+            "en": "First-row columns have 16 px between them"
+          },
+          "why": {
+            "es": "Comprueba la separación real, no solo la declarada.",
+            "en": "Check the real spacing, not only the declaration."
+          },
+          "hint": {
+            "es": "Revisa que gap sea 16px y que las celdas midan lo mismo.",
+            "en": "Check that gap is 16px and cells have equal width."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".tile:nth-child(-n+3)",
+            "metric": "gap",
+            "axis": "row",
+            "px": 16,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "Las tres primeras celdas comparten fila",
+            "en": "The first three cells share a row"
+          },
+          "why": {
+            "es": "Una rejilla de tres columnas coloca tres celdas por fila.",
+            "en": "A three-column grid places three cells per row."
+          },
+          "hint": {
+            "es": "Comprueba grid-template-columns y gap.",
+            "en": "Check grid-template-columns and gap."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".tile:nth-child(-n+3)",
+            "metric": "same-row",
+            "tolerance": 1
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "repeat(3, minmax(0, 1fr)) equivale a tres columnas flexibles.",
+          "en": "repeat(3, minmax(0, 1fr)) equals three flexible columns."
+        },
+        {
+          "es": "minmax(0, 1fr) evita que el contenido mínimo ensanche una columna.",
+          "en": "minmax(0, 1fr) keeps minimum content from widening a column."
+        }
+      ],
+      "solution": {
+        "css": ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 16px;\n}\n\n.tile {\n  min-height: 80px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "grid",
+        "repeat",
+        "minmax",
+        "gap"
+      ],
+      "concepts": [
+        "grid-tracks",
+        "fr"
+      ],
+      "moduleId": "m14",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Tres columnas que se reparten» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Three columns that share” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m14-l02-01",
+      "lessonId": "m14-l02",
+      "family": "grid",
+      "title": {
+        "es": "Elemento destacado",
+        "en": "Featured item"
+      },
+      "prompt": {
+        "es": "La tarjeta destacada debe ocupar las dos primeras columnas de una rejilla de tres, mientras las demás celdas se colocan alrededor.",
+        "en": "The featured card must span the first two columns of a three-column grid while the other cells flow around it."
+      },
+      "instructions": {
+        "es": [
+          "La rejilla debe declarar tres columnas flexibles.",
+          "El destacado debe colocarse desde la línea 1 hasta la línea 3.",
+          "El resto de celdas debe seguir en la rejilla automática."
+        ],
+        "en": [
+          "The grid must declare three flexible columns.",
+          "The featured item must be placed from line 1 to line 3.",
+          "The other cells must keep flowing automatically."
+        ]
+      },
+      "html": "<section class=\"grid\">\n  <article class=\"tile\">Uno</article>\n  <article class=\"feature\">Destacado</article>\n  <article class=\"tile\">Dos</article>\n  <article class=\"tile\">Tres</article>\n</section>",
+      "css": ".grid {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 12px;\n}\n\n.feature {\n  grid-column: span 1;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n\n.tile {\n  min-height: 80px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La rejilla existe",
+            "en": "The grid exists"
+          },
+          "why": {
+            "es": "El contexto de rejilla es la base de la colocación.",
+            "en": "The grid context is the basis for placement."
+          },
+          "hint": {
+            "es": "Mantén display: grid en .grid.",
+            "en": "Keep display: grid on .grid."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "display",
+            "equals": "grid"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La rejilla tiene tres columnas flexibles",
+            "en": "The grid has three flexible columns"
+          },
+          "why": {
+            "es": "El destacado necesita tres líneas verticales.",
+            "en": "The featured item needs three vertical lines."
+          },
+          "hint": {
+            "es": "Usa repeat(3, minmax(0, 1fr)).",
+            "en": "Use repeat(3, minmax(0, 1fr))."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".grid",
+            "property": "grid-template-columns",
+            "value": "repeat(3, minmax(0, 1fr))"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El destacado empieza en la línea 1 y termina en la 3",
+            "en": "The feature starts at line 1 and ends at line 3"
+          },
+          "why": {
+            "es": "La sintaxis de colocación va de línea a línea.",
+            "en": "Placement syntax goes from line to line."
+          },
+          "hint": {
+            "es": "Escribe grid-column: 1 / 3 en .feature.",
+            "en": "Write grid-column: 1 / 3 on .feature."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".feature",
+            "property": "grid-column",
+            "value": "1 / 3"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La línea inicial computada es 1",
+            "en": "The computed start line is 1"
+          },
+          "why": {
+            "es": "El navegador resuelve la colocación a líneas concretas.",
+            "en": "The browser resolves placement to concrete lines."
+          },
+          "hint": {
+            "es": "Comprueba grid-column-start.",
+            "en": "Check grid-column-start."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".feature",
+            "property": "grid-column-start",
+            "equals": "1"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La línea final computada es 3",
+            "en": "The computed end line is 3"
+          },
+          "why": {
+            "es": "Una línea final 3 abarca dos tracks.",
+            "en": "An end line of 3 covers two tracks."
+          },
+          "hint": {
+            "es": "Comprueba grid-column-end.",
+            "en": "Check grid-column-end."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".feature",
+            "property": "grid-column-end",
+            "equals": "3"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "grid-column: 1 / 3 abarca dos tracks, no tres.",
+          "en": "grid-column: 1 / 3 covers two tracks, not three."
+        },
+        {
+          "es": "span 1 significa un solo track; no sirve para destacar.",
+          "en": "span 1 means a single track; it does not create a feature."
+        }
+      ],
+      "solution": {
+        "css": ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 12px;\n}\n\n.feature {\n  grid-column: 1 / 3;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n\n.tile {\n  min-height: 80px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "grid-column",
+        "colocacion",
+        "lineas"
+      ],
+      "concepts": [
+        "colocacion-grid",
+        "lineas-grid"
+      ],
+      "moduleId": "m14",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Elemento destacado» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Featured item” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m14-l03-01",
+      "lessonId": "m14-l03",
+      "family": "grid",
+      "title": {
+        "es": "Galería auto-ajustable",
+        "en": "Self-adjusting gallery"
+      },
+      "prompt": {
+        "es": "La galería debe crear tantas columnas como quepan con un mínimo de 180 px, sin media queries. En una pantalla ancha las cuatro celdas deben compartir fila; en una estrecha deben envolver.",
+        "en": "The gallery must create as many columns as fit with a 180 px minimum, without media queries. On a wide screen the four cells must share a row; on a narrow one they must wrap."
+      },
+      "instructions": {
+        "es": [
+          "Usa repeat(auto-fit, minmax(180px, 1fr)) para las columnas.",
+          "Mantén la separación en 16 px.",
+          "Comprueba el resultado a 1000 px y a 500 px de ancho."
+        ],
+        "en": [
+          "Use repeat(auto-fit, minmax(180px, 1fr)) for the columns.",
+          "Keep the gap at 16 px.",
+          "Check the result at 1000 px and 500 px wide."
+        ]
+      },
+      "html": "<section class=\"gallery\">\n  <article class=\"tile\">Uno</article>\n  <article class=\"tile\">Dos</article>\n  <article class=\"tile\">Tres</article>\n  <article class=\"tile\">Cuatro</article>\n</section>",
+      "css": ".gallery {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 16px;\n}\n\n.tile {\n  min-height: 100px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La plantilla usa auto-fit y minmax",
+            "en": "The template uses auto-fit and minmax"
+          },
+          "why": {
+            "es": "La combinación crea columnas según el ancho disponible.",
+            "en": "The combination creates columns based on available width."
+          },
+          "hint": {
+            "es": "Escribe repeat(auto-fit, minmax(180px, 1fr)).",
+            "en": "Write repeat(auto-fit, minmax(180px, 1fr))."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".gallery",
+            "property": "grid-template-columns",
+            "value": "repeat(auto-fit, minmax(180px, 1fr))"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La plantilla usa la función minmax",
+            "en": "The template uses the minmax function"
+          },
+          "why": {
+            "es": "La función fija un mínimo y un máximo por track.",
+            "en": "The function sets a minimum and maximum per track."
+          },
+          "hint": {
+            "es": "Incluye minmax(180px, 1fr) en grid-template-columns.",
+            "en": "Include minmax(180px, 1fr) in grid-template-columns."
+          },
+          "check": {
+            "type": "function-usage",
+            "name": "minmax",
+            "selector": ".gallery"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La galería es una rejilla",
+            "en": "The gallery is a grid"
+          },
+          "why": {
+            "es": "auto-fit solo funciona en un contexto de rejilla.",
+            "en": "auto-fit only works in a grid context."
+          },
+          "hint": {
+            "es": "Mantén display: grid.",
+            "en": "Keep display: grid."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".gallery",
+            "property": "display",
+            "equals": "grid"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "A 1000 px las celdas comparten fila",
+            "en": "At 1000 px the cells share a row"
+          },
+          "why": {
+            "es": "Con ancho suficiente, las cuatro columnas caben.",
+            "en": "With enough width, all four columns fit."
+          },
+          "hint": {
+            "es": "Comprueba que el mínimo sea 180px y el gap 16px.",
+            "en": "Check that the minimum is 180px and the gap is 16px."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 1000,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "layout",
+                    "selector": ".tile",
+                    "metric": "same-row",
+                    "tolerance": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "A 500 px las celdas envuelven",
+            "en": "At 500 px the cells wrap"
+          },
+          "why": {
+            "es": "En un ancho estrecho no caben cuatro columnas.",
+            "en": "At a narrow width, four columns do not fit."
+          },
+          "hint": {
+            "es": "Prueba la vista previa a 500px y revisa minmax.",
+            "en": "Test the preview at 500px and review minmax."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 500,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "layout",
+                    "selector": ".tile",
+                    "metric": "wrap"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "auto-fit colapsa los tracks vacíos; por eso cuatro celdas ocupan todo el ancho.",
+          "en": "auto-fit collapses empty tracks; that is why four cells fill the width."
+        },
+        {
+          "es": "Un mínimo de 180px y gap de 16px permiten dos columnas a 500px.",
+          "en": "A 180px minimum and 16px gap allow two columns at 500px."
+        }
+      ],
+      "solution": {
+        "css": ".gallery {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  gap: 16px;\n}\n\n.tile {\n  min-height: 100px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "auto-fit",
+        "minmax",
+        "responsive",
+        "grid"
+      ],
+      "concepts": [
+        "grid-adaptable",
+        "auto-fit"
+      ],
+      "moduleId": "m14",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Galería auto-ajustable» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Self-adjusting gallery” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m14-l01-02",
+      "lessonId": "m14-l01",
+      "family": "grid",
+      "title": {
+        "es": "Rejilla 2×2 con filas explícitas",
+        "en": "2×2 grid with explicit rows"
+      },
+      "prompt": {
+        "es": "Cuatro celdas deben formar una rejilla de dos columnas y dos filas de 80 px, con 12 px de separación en ambos ejes. Ahora las filas son automáticas y el gap es menor.",
+        "en": "Four cells must form a two-column, two-row grid with 80 px rows and 12 px spacing on both axes. Right now rows are automatic and the gap is smaller."
+      },
+      "instructions": {
+        "es": [
+          "La rejilla .grid debe ser display: grid.",
+          "Las filas explícitas deben ser dos de 80 px.",
+          "El column-gap y el row-gap deben ser 12 px.",
+          "Cada celda .tile debe medir 80 px de alto."
+        ],
+        "en": [
+          "The .grid must be display: grid.",
+          "The explicit rows must be two 80 px tracks.",
+          "Column-gap and row-gap must be 12 px.",
+          "Each .tile must be 80 px tall."
+        ]
+      },
+      "html": "<div class=\"grid\">\n  <div class=\"tile\">1</div>\n  <div class=\"tile\">2</div>\n  <div class=\"tile\">3</div>\n  <div class=\"tile\">4</div>\n</div>",
+      "css": ".grid {\n  display: grid;\n  width: 480px;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  grid-template-rows: auto auto;\n  gap: 8px;\n}\n\n.tile {\n  height: 40px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La rejilla es display: grid",
+            "en": "The grid is display: grid"
+          },
+          "why": {
+            "es": "Grid organiza hijos en filas y columnas.",
+            "en": "Grid arranges children into rows and columns."
+          },
+          "hint": {
+            "es": "Mantén display: grid en .grid.",
+            "en": "Keep display: grid on .grid."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "display",
+            "equals": "grid"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Hay dos filas de 80 px",
+            "en": "There are two 80 px rows"
+          },
+          "why": {
+            "es": "grid-template-rows define las filas explícitas.",
+            "en": "grid-template-rows defines explicit rows."
+          },
+          "hint": {
+            "es": "Usa grid-template-rows: repeat(2, 80px).",
+            "en": "Use grid-template-rows: repeat(2, 80px)."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "grid-template-rows",
+            "equals": "80px 80px"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El gap de columna es 12 px",
+            "en": "The column gap is 12 px"
+          },
+          "why": {
+            "es": "gap reparte espacio sin márgenes por celda.",
+            "en": "gap spaces cells without per-cell margins."
+          },
+          "hint": {
+            "es": "Cambia gap a 12px.",
+            "en": "Change gap to 12px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "column-gap",
+            "equals": {
+              "px": 12,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El gap de fila es 12 px",
+            "en": "The row gap is 12 px"
+          },
+          "why": {
+            "es": "El mismo gap debe aplicarse entre filas.",
+            "en": "The same gap must apply between rows."
+          },
+          "hint": {
+            "es": "Comprueba row-gap: 12px.",
+            "en": "Check row-gap: 12px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "row-gap",
+            "equals": {
+              "px": 12,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "Cada celda mide 80 px de alto",
+            "en": "Each cell is 80 px tall"
+          },
+          "why": {
+            "es": "Las celdas deben llenar la fila explícita.",
+            "en": "Cells must fill the explicit row."
+          },
+          "hint": {
+            "es": "Ajusta height: 80px en .tile.",
+            "en": "Set height: 80px on .tile."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".tile",
+            "metric": "height",
+            "px": 80,
+            "tolerance": 1
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "repeat(2, 80px) es equivalente a 80px 80px.",
+          "en": "repeat(2, 80px) is equivalent to 80px 80px."
+        },
+        {
+          "es": "gap con un solo valor afecta a filas y columnas.",
+          "en": "gap with one value affects rows and columns."
+        }
+      ],
+      "solution": {
+        "css": ".grid {\n  display: grid;\n  width: 480px;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  grid-template-rows: repeat(2, 80px);\n  gap: 12px;\n}\n\n.tile {\n  height: 80px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "grid",
+        "grid-template-rows",
+        "repeat",
+        "gap"
+      ],
+      "concepts": [
+        "grid-tracks",
+        "filas-explicitas"
+      ],
+      "moduleId": "m14",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m14-l01-03",
+      "lessonId": "m14-l01",
+      "family": "grid",
+      "title": {
+        "es": "Tres columnas que no se salen",
+        "en": "Three columns that stay inside"
+      },
+      "prompt": {
+        "es": "Una palabra larga en la columna central está ensanchando la rejilla y sacándola de sus 600 px. Las tres columnas deben poder encogerse por debajo del contenido mínimo.",
+        "en": "A long word in the middle column is widening the grid beyond its 600 px. The three columns must be able to shrink below their minimum content."
+      },
+      "instructions": {
+        "es": [
+          "La rejilla debe declarar repeat(3, minmax(0, 1fr)).",
+          "Debe seguir siendo display: grid.",
+          "El column-gap debe ser 12 px.",
+          "Cada celda .cell debe medir 192 px de ancho.",
+          "La rejilla debe conservar 600 px de ancho."
+        ],
+        "en": [
+          "The grid must declare repeat(3, minmax(0, 1fr)).",
+          "It must remain display: grid.",
+          "The column gap must be 12 px.",
+          "Each .cell must be 192 px wide.",
+          "The grid must keep its 600 px width."
+        ]
+      },
+      "html": "<div class=\"grid\">\n  <div class=\"cell\">Corto</div>\n  <div class=\"cell\">IdentificadorSinEspaciosMuyLargoQueNoDeberiaSalir</div>\n  <div class=\"cell\">Corto</div>\n</div>",
+      "css": ".grid {\n  display: grid;\n  width: 600px;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 12px;\n  background-color: #f8f5ec;\n}\n\n.cell {\n  min-height: 80px;\n  padding: 8px;\n  box-sizing: border-box;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Las columnas usan minmax(0, 1fr)",
+            "en": "The columns use minmax(0, 1fr)"
+          },
+          "why": {
+            "es": "1fr tiene un mínimo automático de contenido.",
+            "en": "1fr has an automatic content minimum."
+          },
+          "hint": {
+            "es": "Cambia a repeat(3, minmax(0, 1fr)).",
+            "en": "Change to repeat(3, minmax(0, 1fr))."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".grid",
+            "property": "grid-template-columns",
+            "value": "repeat(3, minmax(0, 1fr))"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La rejilla sigue siendo grid",
+            "en": "The grid remains a grid"
+          },
+          "why": {
+            "es": "El cambio afecta a las pistas, no al tipo de contenedor.",
+            "en": "The change affects tracks, not the container type."
+          },
+          "hint": {
+            "es": "Mantén display: grid.",
+            "en": "Keep display: grid."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "display",
+            "equals": "grid"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El gap es 12 px",
+            "en": "The gap is 12 px"
+          },
+          "why": {
+            "es": "El espacio se resta antes de repartir las fracciones.",
+            "en": "Spacing is subtracted before fractions are distributed."
+          },
+          "hint": {
+            "es": "Mantén gap: 12px.",
+            "en": "Keep gap: 12px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "column-gap",
+            "equals": {
+              "px": 12,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Cada celda mide 192 px",
+            "en": "Each cell is 192 px"
+          },
+          "why": {
+            "es": "(600 − 24) ÷ 3 = 192.",
+            "en": "(600 − 24) ÷ 3 = 192."
+          },
+          "hint": {
+            "es": "Comprueba minmax(0, 1fr) y el gap.",
+            "en": "Check minmax(0, 1fr) and the gap."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".cell",
+            "metric": "width",
+            "px": 192,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La rejilla mide 600 px",
+            "en": "The grid is 600 px"
+          },
+          "why": {
+            "es": "La palabra larga no debe estirar el contenedor.",
+            "en": "The long word must not stretch the container."
+          },
+          "hint": {
+            "es": "Mantén width: 600px en .grid.",
+            "en": "Keep width: 600px on .grid."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".grid",
+            "metric": "width",
+            "px": 600,
+            "tolerance": 1
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "minmax(0, 1fr) desactiva el mínimo automático de la pista.",
+          "en": "minmax(0, 1fr) disables the track's automatic minimum."
+        },
+        {
+          "es": "El gap se descuenta del ancho antes de dividir entre tres.",
+          "en": "The gap is subtracted from the width before dividing by three."
+        }
+      ],
+      "solution": {
+        "css": ".grid {\n  display: grid;\n  width: 600px;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 12px;\n  background-color: #f8f5ec;\n}\n\n.cell {\n  min-height: 80px;\n  padding: 8px;\n  box-sizing: border-box;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "grid",
+        "minmax",
+        "fr"
+      ],
+      "concepts": [
+        "grid-tracks",
+        "fr"
+      ],
+      "moduleId": "m14",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m14-l02-02",
+      "lessonId": "m14-l02",
+      "family": "grid",
+      "title": {
+        "es": "Cabecera, cuerpo y pie por áreas",
+        "en": "Header, body, and footer by areas"
+      },
+      "prompt": {
+        "es": "La página debe describirse con tres filas de áreas: cabecera a todo el ancho, contenido y lateral a mitad, y pie a todo el ancho. Ahora cada pieza cae en una celda automática.",
+        "en": "The page must be described with three area rows: full-width header, half-width content and sidebar, and full-width footer. Right now every piece falls into an automatic cell."
+      },
+      "instructions": {
+        "es": [
+          "El layout debe declarar las áreas «header header», «main aside» y «footer footer».",
+          "La cabecera .header debe usar grid-area: header.",
+          "La cabecera debe medir 480 px de ancho.",
+          "El contenido .main debe medir 234 px y compartir fila con .aside."
+        ],
+        "en": [
+          "The layout must declare the areas “header header”, “main aside”, and “footer footer”.",
+          "The .header must use grid-area: header.",
+          "The header must be 480 px wide.",
+          "The .main must be 234 px wide and share a row with .aside."
+        ]
+      },
+      "html": "<div class=\"layout\">\n  <header class=\"header\">Cabecera</header>\n  <main class=\"main\">Contenido</main>\n  <aside class=\"aside\">Lateral</aside>\n  <footer class=\"footer\">Pie</footer>\n</div>",
+      "css": ".layout {\n  display: grid;\n  width: 480px;\n  grid-template-columns: 1fr 1fr;\n  gap: 8px;\n  background-color: #f8f5ec;\n}\n\n.header,\n.main,\n.aside,\n.footer {\n  padding: 8px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n\n.header {\n  height: 48px;\n}\n\n.main,\n.aside {\n  height: 96px;\n}\n\n.footer {\n  height: 40px;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Las áreas dibujan tres filas",
+            "en": "The areas draw three rows"
+          },
+          "why": {
+            "es": "Cada cadena de grid-template-areas es una fila.",
+            "en": "Each grid-template-areas string is a row."
+          },
+          "hint": {
+            "es": "Declara \"header header\", \"main aside\" y \"footer footer\".",
+            "en": "Declare “header header”, “main aside”, and “footer footer”."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".layout",
+            "property": "grid-template-areas",
+            "value": "\"header header\" \"main aside\" \"footer footer\""
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La cabecera usa su área",
+            "en": "The header uses its area"
+          },
+          "why": {
+            "es": "grid-area conecta el ítem con el nombre del área.",
+            "en": "grid-area connects the item to the area name."
+          },
+          "hint": {
+            "es": "Añade grid-area: header a .header.",
+            "en": "Add grid-area: header to .header."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".header",
+            "property": "grid-area",
+            "value": "header"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La cabecera ocupa todo el ancho",
+            "en": "The header spans the full width"
+          },
+          "why": {
+            "es": "El nombre repetido ocupa las dos columnas.",
+            "en": "The repeated name occupies both columns."
+          },
+          "hint": {
+            "es": "Comprueba que la primera fila diga header header.",
+            "en": "Check that the first row reads header header."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".header",
+            "metric": "width",
+            "px": 480,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El contenido mide 234 px",
+            "en": "The content is 234 px"
+          },
+          "why": {
+            "es": "Dos columnas con 12 px de gap: (480 − 12) ÷ 2.",
+            "en": "Two columns with a 12 px gap: (480 − 12) ÷ 2."
+          },
+          "hint": {
+            "es": "Comprueba grid-template-columns: 1fr 1fr y gap: 12px.",
+            "en": "Check grid-template-columns: 1fr 1fr and gap: 12px."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".main",
+            "metric": "width",
+            "px": 234,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "Contenido y lateral comparten fila",
+            "en": "Content and sidebar share a row"
+          },
+          "why": {
+            "es": "El área main aside los coloca en la misma fila.",
+            "en": "The main aside area places them on the same row."
+          },
+          "hint": {
+            "es": "Asegura que ambos usen grid-area main y aside.",
+            "en": "Make sure both use grid-area main and aside."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".main, .aside",
+            "metric": "same-row",
+            "tolerance": 2
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Cada fila de la plantilla es una cadena entre comillas.",
+          "en": "Each template row is a quoted string."
+        },
+        {
+          "es": "Los nombres repetidos hacen que un área cruce varias columnas.",
+          "en": "Repeated names make an area span multiple columns."
+        }
+      ],
+      "solution": {
+        "css": ".layout {\n  display: grid;\n  width: 480px;\n  grid-template-columns: 1fr 1fr;\n  grid-template-areas:\n    \"header header\"\n    \"main aside\"\n    \"footer footer\";\n  gap: 12px;\n  background-color: #f8f5ec;\n}\n\n.header,\n.main,\n.aside,\n.footer {\n  padding: 8px;\n  box-sizing: border-box;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n\n.header {\n  grid-area: header;\n  height: 48px;\n}\n\n.main {\n  grid-area: main;\n  height: 96px;\n}\n\n.aside {\n  grid-area: aside;\n  height: 96px;\n}\n\n.footer {\n  grid-area: footer;\n  height: 40px;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "grid",
+        "grid-template-areas",
+        "grid-area"
+      ],
+      "concepts": [
+        "colocacion-grid",
+        "areas-grid"
+      ],
+      "moduleId": "m14",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m14-l02-03",
+      "lessonId": "m14-l02",
+      "family": "grid",
+      "title": {
+        "es": "Elemento en la segunda y tercera columna",
+        "en": "Item in the second and third columns"
+      },
+      "prompt": {
+        "es": "La tarjeta ancha debe empezar en la línea 2 y terminar en la línea 4, ocupando las columnas segunda y tercera. Ahora solo ocupa una columna.",
+        "en": "The wide card must start on line 2 and end on line 4, occupying the second and third columns. Right now it occupies only one column."
+      },
+      "instructions": {
+        "es": [
+          "La rejilla debe seguir siendo display: grid con tres columnas.",
+          "La tarjeta .wide debe empezar en grid-column-start: 2.",
+          "Debe terminar en grid-column-end: 4.",
+          "Debe medir 316 px de ancho."
+        ],
+        "en": [
+          "The grid must remain display: grid with three columns.",
+          "The .wide card must start at grid-column-start: 2.",
+          "It must end at grid-column-end: 4.",
+          "It must measure 316 px wide."
+        ]
+      },
+      "html": "<div class=\"grid\">\n  <div class=\"tile\">Uno</div>\n  <div class=\"wide\">Dos y tres</div>\n  <div class=\"tile\">Cuatro</div>\n</div>",
+      "css": ".grid {\n  display: grid;\n  width: 480px;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 12px;\n  background-color: #f8f5ec;\n}\n\n.tile,\n.wide {\n  height: 80px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n\n.wide {\n  grid-column: span 1;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La rejilla tiene tres columnas",
+            "en": "The grid has three columns"
+          },
+          "why": {
+            "es": "La tarjeta debe cruzar dos de ellas.",
+            "en": "The card must span two of them."
+          },
+          "hint": {
+            "es": "Mantén display: grid y tres columnas.",
+            "en": "Keep display: grid and three columns."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "display",
+            "equals": "grid"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La tarjeta empieza en la línea 2",
+            "en": "The card starts at line 2"
+          },
+          "why": {
+            "es": "Las líneas se numeran desde 1.",
+            "en": "Lines are numbered from 1."
+          },
+          "hint": {
+            "es": "Usa grid-column-start: 2 o grid-column: 2 / 4.",
+            "en": "Use grid-column-start: 2 or grid-column: 2 / 4."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".wide",
+            "property": "grid-column-start",
+            "equals": "2"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La tarjeta termina en la línea 4",
+            "en": "The card ends at line 4"
+          },
+          "why": {
+            "es": "De la línea 2 a la 4 hay dos pistas.",
+            "en": "From line 2 to line 4 there are two tracks."
+          },
+          "hint": {
+            "es": "Termina en 4, no en 3.",
+            "en": "End at 4, not 3."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".wide",
+            "property": "grid-column-end",
+            "equals": "4"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La tarjeta mide 316 px",
+            "en": "The card is 316 px wide"
+          },
+          "why": {
+            "es": "Dos pistas de 152 px más el gap de 12 px.",
+            "en": "Two 152 px tracks plus the 12 px gap."
+          },
+          "hint": {
+            "es": "Comprueba las tres pistas y el gap de 12 px.",
+            "en": "Check the three tracks and the 12 px gap."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".wide",
+            "metric": "width",
+            "px": 316,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El gap es 12 px",
+            "en": "The gap is 12 px"
+          },
+          "why": {
+            "es": "El ancho de la tarjeta depende del gap.",
+            "en": "The card's width depends on the gap."
+          },
+          "hint": {
+            "es": "Mantén gap: 12px.",
+            "en": "Keep gap: 12px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "column-gap",
+            "equals": {
+              "px": 12,
+              "tolerance": 0.5
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "grid-column: 2 / 4 significa «de la línea 2 a la línea 4».",
+          "en": "grid-column: 2 / 4 means “from line 2 to line 4”."
+        },
+        {
+          "es": "span 2 también sirve, pero aquí se piden las líneas explícitas.",
+          "en": "span 2 also works, but here the explicit lines are requested."
+        }
+      ],
+      "solution": {
+        "css": ".grid {\n  display: grid;\n  width: 480px;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 12px;\n  background-color: #f8f5ec;\n}\n\n.tile,\n.wide {\n  height: 80px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n\n.wide {\n  grid-column: 2 / 4;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "grid",
+        "grid-column",
+        "lineas"
+      ],
+      "concepts": [
+        "colocacion-grid",
+        "lineas-grid"
+      ],
+      "moduleId": "m14",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m14-l02-04",
+      "lessonId": "m14-l02",
+      "family": "grid",
+      "title": {
+        "es": "Hueco rellenado con dense",
+        "en": "Hole backfilled with dense"
+      },
+      "prompt": {
+        "es": "Dos tarjetas principales ocupan dos columnas cada una y dejan un hueco al final de la primera fila. La tercera celda debe retroceder para llenarlo con grid-auto-flow: dense.",
+        "en": "Two feature cards span two columns each and leave a hole at the end of the first row. The third cell must backtrack to fill it with grid-auto-flow: dense."
+      },
+      "instructions": {
+        "es": [
+          "La rejilla debe ser display: grid con tres columnas.",
+          "El flujo automático debe ser row dense.",
+          "La tercera celda debe quedar en la misma fila que la primera.",
+          "El column-gap debe ser 8 px."
+        ],
+        "en": [
+          "The grid must be display: grid with three columns.",
+          "The auto flow must be row dense.",
+          "The third cell must sit on the same row as the first.",
+          "The column gap must be 8 px."
+        ]
+      },
+      "html": "<div class=\"grid\">\n  <div class=\"lead\">Principal</div>\n  <div class=\"lead\">Segundo</div>\n  <div class=\"cell\">A</div>\n  <div class=\"cell\">B</div>\n  <div class=\"cell\">C</div>\n</div>",
+      "css": ".grid {\n  display: grid;\n  width: 480px;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 8px;\n  grid-auto-flow: row;\n  background-color: #f8f5ec;\n}\n\n.lead,\n.cell {\n  height: 60px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n\n.lead {\n  grid-column: span 2;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La rejilla es display: grid",
+            "en": "The grid is display: grid"
+          },
+          "why": {
+            "es": "La colocación automática necesita una rejilla.",
+            "en": "Auto-placement needs a grid."
+          },
+          "hint": {
+            "es": "Mantén display: grid en .grid.",
+            "en": "Keep display: grid on .grid."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "display",
+            "equals": "grid"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La cuadrícula usa dense",
+            "en": "The grid uses dense"
+          },
+          "why": {
+            "es": "dense permite rellenar huecos sin cambiar el orden de lectura.",
+            "en": "dense fills gaps without changing reading order."
+          },
+          "hint": {
+            "es": "Añade dense a grid-auto-flow.",
+            "en": "Add dense to grid-auto-flow."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".grid",
+            "property": "grid-auto-flow",
+            "value": "row dense"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La tercera celda sube a la primera fila",
+            "en": "The third cell rises to the first row"
+          },
+          "why": {
+            "es": "Sin dense, la celda espera en la fila siguiente.",
+            "en": "Without dense, the cell waits on the next row."
+          },
+          "hint": {
+            "es": "Comprueba que dense rellene la columna 3 de la fila 1.",
+            "en": "Check that dense fills column 3 of row 1."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".grid > :nth-child(1), .grid > :nth-child(3)",
+            "metric": "same-row",
+            "tolerance": 2
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El gap es 8 px",
+            "en": "The gap is 8 px"
+          },
+          "why": {
+            "es": "El hueco se mide con las pistas y el gap actuales.",
+            "en": "The hole is measured with the current tracks and gap."
+          },
+          "hint": {
+            "es": "Mantén gap: 8px.",
+            "en": "Keep gap: 8px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "column-gap",
+            "equals": {
+              "px": 8,
+              "tolerance": 0.5
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "dense cambia el orden visual; úsalo solo cuando no afecte a la lectura.",
+          "en": "dense changes visual order; use it only when reading order is unaffected."
+        },
+        {
+          "es": "Dos tarjetas de dos columnas dejan un hueco de una columna en la primera fila.",
+          "en": "Two two-column cards leave a one-column hole in the first row."
+        }
+      ],
+      "solution": {
+        "css": ".grid {\n  display: grid;\n  width: 480px;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  gap: 8px;\n  grid-auto-flow: row dense;\n  background-color: #f8f5ec;\n}\n\n.lead,\n.cell {\n  height: 60px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n\n.lead {\n  grid-column: span 2;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "grid",
+        "grid-auto-flow",
+        "dense"
+      ],
+      "concepts": [
+        "colocacion-grid",
+        "auto-placement"
+      ],
+      "moduleId": "m14",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m14-l03-02",
+      "lessonId": "m14-l03",
+      "family": "grid",
+      "title": {
+        "es": "Galería auto-fill con huecos",
+        "en": "Auto-fill gallery with empty tracks"
+      },
+      "prompt": {
+        "es": "La galería debe reservar cuatro columnas de 188 px en 800 px, aunque solo haya dos tarjetas. auto-fit las estiraría; auto-fill debe conservar las pistas vacías.",
+        "en": "The gallery must reserve four 188 px columns in 800 px even with only two cards. auto-fit would stretch them; auto-fill must keep the empty tracks."
+      },
+      "instructions": {
+        "es": [
+          "La galería debe usar repeat(auto-fill, minmax(180px, 1fr)).",
+          "Debe seguir siendo display: grid.",
+          "El gap debe ser 16 px.",
+          "Cada tarjeta debe medir 188 px de ancho."
+        ],
+        "en": [
+          "The gallery must use repeat(auto-fill, minmax(180px, 1fr)).",
+          "It must remain display: grid.",
+          "The gap must be 16 px.",
+          "Each card must be 188 px wide."
+        ]
+      },
+      "html": "<div class=\"gallery\">\n  <div class=\"tile\">Uno</div>\n  <div class=\"tile\">Dos</div>\n</div>",
+      "css": ".gallery {\n  display: grid;\n  width: 800px;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  gap: 16px;\n  background-color: #f8f5ec;\n}\n\n.tile {\n  min-height: 100px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La galería usa auto-fill",
+            "en": "The gallery uses auto-fill"
+          },
+          "why": {
+            "es": "auto-fill crea también las pistas vacías que caben.",
+            "en": "auto-fill also creates the empty tracks that fit."
+          },
+          "hint": {
+            "es": "Cambia auto-fit por auto-fill.",
+            "en": "Change auto-fit to auto-fill."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".gallery",
+            "property": "grid-template-columns",
+            "value": "repeat(auto-fill, minmax(180px, 1fr))"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La galería sigue siendo grid",
+            "en": "The gallery remains a grid"
+          },
+          "why": {
+            "es": "El cambio afecta al número de pistas, no al display.",
+            "en": "The change affects the track count, not the display."
+          },
+          "hint": {
+            "es": "Mantén display: grid.",
+            "en": "Keep display: grid."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".gallery",
+            "property": "display",
+            "equals": "grid"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El gap es 16 px",
+            "en": "The gap is 16 px"
+          },
+          "why": {
+            "es": "El gap se resta antes de repartir las pistas.",
+            "en": "The gap is subtracted before distributing tracks."
+          },
+          "hint": {
+            "es": "Mantén gap: 16px.",
+            "en": "Keep gap: 16px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".gallery",
+            "property": "column-gap",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Cada tarjeta mide 188 px",
+            "en": "Each card is 188 px"
+          },
+          "why": {
+            "es": "(800 − 48) ÷ 4 = 188.",
+            "en": "(800 − 48) ÷ 4 = 188."
+          },
+          "hint": {
+            "es": "Comprueba que se reserven cuatro pistas con auto-fill.",
+            "en": "Check that auto-fill reserves four tracks."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".tile",
+            "metric": "width",
+            "px": 188,
+            "tolerance": 1
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "auto-fill mantiene las pistas vacías; auto-fit las colapsa.",
+          "en": "auto-fill keeps empty tracks; auto-fit collapses them."
+        },
+        {
+          "es": "Con 800 px, 16 px de gap y pistas de 180 px caben cuatro columnas.",
+          "en": "With 800 px, a 16 px gap, and 180 px tracks, four columns fit."
+        }
+      ],
+      "solution": {
+        "css": ".gallery {\n  display: grid;\n  width: 800px;\n  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));\n  gap: 16px;\n  background-color: #f8f5ec;\n}\n\n.tile {\n  min-height: 100px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "grid",
+        "auto-fill",
+        "minmax",
+        "responsive"
+      ],
+      "concepts": [
+        "grid-adaptable",
+        "auto-fill"
+      ],
+      "moduleId": "m14",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m14-l03-03",
+      "lessonId": "m14-l03",
+      "family": "grid",
+      "title": {
+        "es": "Celdas y rejilla centradas",
+        "en": "Centered cells and grid"
+      },
+      "prompt": {
+        "es": "Cuatro celdas de 60×40 px deben centrarse dentro de sus pistas de 120×100 px, y el bloque completo de pistas debe centrarse en el contenedor de 320×240 px.",
+        "en": "Four 60×40 px cells must center inside their 120×100 px tracks, and the whole track block must center inside the 320×240 px container."
+      },
+      "instructions": {
+        "es": [
+          "El contenedor .grid debe ser display: grid.",
+          "Los ítems deben centrarse con justify-items: center y align-items: center.",
+          "Las pistas deben centrarse con justify-content: center y align-content: center.",
+          "Cada celda .item debe medir 60×40 px."
+        ],
+        "en": [
+          "The .grid must be display: grid.",
+          "Items must center with justify-items: center and align-items: center.",
+          "Tracks must center with justify-content: center and align-content: center.",
+          "Each .item must measure 60×40 px."
+        ]
+      },
+      "html": "<div class=\"grid\">\n  <div class=\"item\">A</div>\n  <div class=\"item\">B</div>\n  <div class=\"item\">C</div>\n  <div class=\"item\">D</div>\n</div>",
+      "css": ".grid {\n  display: grid;\n  width: 320px;\n  height: 240px;\n  grid-template-columns: repeat(2, 120px);\n  grid-template-rows: repeat(2, 100px);\n  justify-items: stretch;\n  align-items: stretch;\n  justify-content: start;\n  align-content: start;\n  background-color: #f8f5ec;\n}\n\n.item {\n  width: 60px;\n  height: 40px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El contenedor es grid",
+            "en": "The container is grid"
+          },
+          "why": {
+            "es": "Centrar pistas e ítems requiere un contexto grid.",
+            "en": "Centering tracks and items requires a grid context."
+          },
+          "hint": {
+            "es": "Mantén display: grid en .grid.",
+            "en": "Keep display: grid on .grid."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "display",
+            "equals": "grid"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Los ítems se centran en horizontal",
+            "en": "Items center horizontally"
+          },
+          "why": {
+            "es": "justify-items alinea cada ítem dentro de su celda.",
+            "en": "justify-items aligns each item inside its cell."
+          },
+          "hint": {
+            "es": "Añade justify-items: center.",
+            "en": "Add justify-items: center."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "justify-items",
+            "equals": "center"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Los ítems se centran en vertical",
+            "en": "Items center vertically"
+          },
+          "why": {
+            "es": "align-items alinea cada ítem en el eje de bloque.",
+            "en": "align-items aligns each item on the block axis."
+          },
+          "hint": {
+            "es": "Añade align-items: center.",
+            "en": "Add align-items: center."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "align-items",
+            "equals": "center"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Las pistas se centran en horizontal",
+            "en": "Tracks center horizontally"
+          },
+          "why": {
+            "es": "justify-content mueve el bloque de pistas dentro del contenedor.",
+            "en": "justify-content moves the track block inside the container."
+          },
+          "hint": {
+            "es": "Añade justify-content: center.",
+            "en": "Add justify-content: center."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "justify-content",
+            "equals": "center"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "Las pistas se centran en vertical",
+            "en": "Tracks center vertically"
+          },
+          "why": {
+            "es": "align-content centra las filas en el alto sobrante.",
+            "en": "align-content centers rows in the leftover height."
+          },
+          "hint": {
+            "es": "Añade align-content: center.",
+            "en": "Add align-content: center."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "align-content",
+            "equals": "center"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "place-items afecta a cada ítem; place-content afecta al bloque de pistas.",
+          "en": "place-items affects each item; place-content affects the track block."
+        },
+        {
+          "es": "Hay 80 px de sobra a lo ancho y 40 px a lo alto; el centrado los reparte.",
+          "en": "There are 80 px extra across and 40 px extra down; centering splits them."
+        }
+      ],
+      "solution": {
+        "css": ".grid {\n  display: grid;\n  width: 320px;\n  height: 240px;\n  grid-template-columns: repeat(2, 120px);\n  grid-template-rows: repeat(2, 100px);\n  justify-items: center;\n  align-items: center;\n  justify-content: center;\n  align-content: center;\n  background-color: #f8f5ec;\n}\n\n.item {\n  width: 60px;\n  height: 40px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "grid",
+        "place-items",
+        "place-content",
+        "alineacion"
+      ],
+      "concepts": [
+        "alineacion-grid",
+        "place-items"
+      ],
+      "moduleId": "m14",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    }
+  ]
+}

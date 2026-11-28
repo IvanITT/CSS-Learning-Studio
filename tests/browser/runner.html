@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Learning Studio — Check harness</title>
+  <style>
+    body { margin: 0; padding: 2rem; font-family: ui-sans-serif, system-ui, sans-serif; background: #f4f0e6; color: #1b1a16; }
+    main { max-width: 1100px; margin: 0 auto; }
+    h1 { margin: 0 0 .25rem; font-family: Georgia, serif; font-size: 2rem; }
+    p { color: #6d6759; }
+    .summary { display: flex; gap: .75rem; flex-wrap: wrap; margin: 1rem 0; }
+    .pill { padding: .35rem .7rem; border-radius: 999px; background: #fffdf8; border: 1px solid #e1d8c6; font-size: .8rem; font-weight: 700; }
+    .pill.ok { background: #dff3e7; border-color: #a7d9bb; color: #157347; }
+    .pill.bad { background: #fbe4e1; border-color: #efb6ae; color: #b42318; }
+    table { width: 100%; border-collapse: collapse; background: #fffdf8; border: 1px solid #e1d8c6; border-radius: 10px; overflow: hidden; font-size: .82rem; }
+    th, td { padding: .55rem .65rem; border-bottom: 1px solid #e1d8c6; text-align: left; vertical-align: top; }
+    th { background: #f2ecdf; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; }
+    tr:last-child td { border-bottom: 0; }
+    .pass { color: #157347; font-weight: 700; }
+    .fail { color: #b42318; font-weight: 700; }
+    code { font-family: Consolas, monospace; font-size: .78rem; }
+    .detail { color: #6d6759; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Check harness</h1>
+    <p>Fixtures positivos y negativos para los 17 tipos de check. Se ejecuta en un iframe aislado sin scripts.</p>
+    <div class="summary" id="summary"><span class="pill">Ejecutando…</span></div>
+    <table>
+      <thead>
+        <tr><th>Caso</th><th>Tipo</th><th>Esperado</th><th>Obtenido</th><th>Resultado</th><th>Detalle</th></tr>
+      </thead>
+      <tbody id="results"></tbody>
+    </table>
+  </main>
+  <script type="module" src="runner.js"></script>
+</body>
+</html>

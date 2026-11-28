@@ -1,0 +1,1430 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m23",
+  "exercises": [
+    {
+      "id": "ex-m23-l01-01",
+      "lessonId": "m23-l01",
+      "family": "a11y",
+      "title": {
+        "es": "Foco visible en botón oscuro",
+        "en": "Visible focus on a dark button"
+      },
+      "prompt": {
+        "es": "El botón tiene un fondo oscuro y un focus que borra el anillo. Define un foco visible y contrastado para teclado sin cambiar el estado normal.",
+        "en": "The button has a dark background and a focus rule that erases the ring. Define a visible, high-contrast keyboard focus without changing the normal state."
+      },
+      "instructions": {
+        "es": [
+          "El botón debe mostrar un anillo visible al recibir foco.",
+          "El anillo debe medir 3px y ser #f8edcf.",
+          "El anillo debe separarse 2px del borde.",
+          "El fondo base debe seguir siendo #0f766e."
+        ],
+        "en": [
+          "The button must show a visible ring when focused.",
+          "The ring must be 3px and #f8edcf.",
+          "The ring must be offset 2px from the border.",
+          "The base background must remain #0f766e."
+        ]
+      },
+      "html": "<button class=\"btn\" type=\"button\">Continuar</button>",
+      "css": ".btn {\n  background-color: #0f766e;\n  color: #ffffff;\n  border: 0;\n  padding: 0.75rem 1.25rem;\n}\n\n.btn:focus {\n  outline: none;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El foco es visible",
+            "en": "Focus is visible"
+          },
+          "why": {
+            "es": "Sin señal de foco, el teclado no puede orientarse.",
+            "en": "Without a focus signal, keyboard users cannot orient themselves."
+          },
+          "hint": {
+            "es": "Sustituye outline: none por un anillo real.",
+            "en": "Replace outline: none with a real ring."
+          },
+          "check": {
+            "type": "a11y-focus",
+            "selector": ".btn"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El anillo mide 3px",
+            "en": "The ring is 3px"
+          },
+          "why": {
+            "es": "El grosor debe ser perceptible sobre el fondo oscuro.",
+            "en": "The width must be perceptible on the dark background."
+          },
+          "hint": {
+            "es": "Declara outline-width: 3px en :focus-visible.",
+            "en": "Declare outline-width: 3px in :focus-visible."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".btn:focus-visible",
+            "property": "outline-width",
+            "value": {
+              "px": 3,
+              "tolerance": 0.2
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El anillo es #f8edcf",
+            "en": "The ring is #f8edcf"
+          },
+          "why": {
+            "es": "El color claro contrasta con el botón y con el fondo.",
+            "en": "The light color contrasts with the button and the background."
+          },
+          "hint": {
+            "es": "Declara outline-color: #f8edcf.",
+            "en": "Declare outline-color: #f8edcf."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".btn:focus-visible",
+            "property": "outline-color",
+            "value": "#f8edcf"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El anillo se separa 2px",
+            "en": "The ring is offset 2px"
+          },
+          "why": {
+            "es": "La separación evita que el anillo se confunda con el borde.",
+            "en": "The offset keeps the ring from blending with the border."
+          },
+          "hint": {
+            "es": "Declara outline-offset: 2px.",
+            "en": "Declare outline-offset: 2px."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".btn:focus-visible",
+            "property": "outline-offset",
+            "value": {
+              "px": 2,
+              "tolerance": 0.2
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El fondo base no cambia",
+            "en": "The base background does not change"
+          },
+          "why": {
+            "es": "El foco no debe alterar la identidad del botón.",
+            "en": "Focus must not alter the button's identity."
+          },
+          "hint": {
+            "es": "No cambies background-color en .btn.",
+            "en": "Do not change background-color on .btn."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".btn",
+            "property": "background-color",
+            "equals": "#0f766e"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Usa outline-style: solid; sin estilo, el ancho no dibuja nada.",
+          "en": "Use outline-style: solid; without a style, width draws nothing."
+        },
+        {
+          "es": ":focus-visible es preferible a :focus para el anillo de teclado.",
+          "en": ":focus-visible is preferable to :focus for the keyboard ring."
+        }
+      ],
+      "solution": {
+        "css": ".btn {\n  background-color: #0f766e;\n  color: #ffffff;\n  border: 0;\n  padding: 0.75rem 1.25rem;\n}\n\n.btn:focus-visible {\n  outline-width: 3px;\n  outline-style: solid;\n  outline-color: #f8edcf;\n  outline-offset: 2px;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "focus-visible",
+        "outline",
+        "contraste"
+      ],
+      "concepts": [
+        "anillo-de-foco",
+        "foco-de-teclado"
+      ],
+      "moduleId": "m23",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Foco visible en botón oscuro» con un anillo claro, grueso y separado.",
+          "en": "You solved “Visible focus on a dark button” with a light, thick, offset ring."
+        },
+        "fail": {
+          "es": "Revisa outline-width, outline-style, outline-color y outline-offset. No vuelvas a ocultar el foco con outline: none.",
+          "en": "Review outline-width, outline-style, outline-color, and outline-offset. Do not hide focus again with outline: none."
+        }
+      }
+    },
+    {
+      "id": "ex-m23-l03-01",
+      "lessonId": "m23-l03",
+      "family": "a11y",
+      "title": {
+        "es": "Calmar el spinner",
+        "en": "Calming the spinner"
+      },
+      "prompt": {
+        "es": "El spinner gira sin parar y la tarjeta se anima. Añade una respuesta para prefers-reduced-motion que detenga el movimiento no esencial sin ocultar el estado.",
+        "en": "The spinner spins endlessly and the card animates. Add a prefers-reduced-motion response that stops non-essential motion without hiding the state."
+      },
+      "instructions": {
+        "es": [
+          "Debe existir una media query para prefers-reduced-motion: reduce.",
+          "El spinner no debe animarse cuando la preferencia está activa.",
+          "La tarjeta no debe tener transición en ese caso.",
+          "El fondo de la tarjeta debe seguir siendo blanco."
+        ],
+        "en": [
+          "A media query for prefers-reduced-motion: reduce must exist.",
+          "The spinner must not animate when the preference is active.",
+          "The card must have no transition in that case.",
+          "The card background must remain white."
+        ]
+      },
+      "html": "<div class=\"card\">\n  <div class=\"spinner\" role=\"status\" aria-label=\"Cargando\"></div>\n  <p class=\"card-text\">Preparando el informe</p>\n</div>",
+      "css": ".spinner {\n  width: 2rem;\n  height: 2rem;\n  border: 3px solid #d9d4c7;\n  border-top-color: #0f766e;\n  border-radius: 50%;\n  animation: spin 1s linear infinite;\n}\n\n@keyframes spin {\n  to {\n    transform: rotate(1turn);\n  }\n}\n\n.card {\n  background-color: #ffffff;\n  transition: transform 200ms ease;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Existe la media query de movimiento reducido",
+            "en": "The reduced-motion media query exists"
+          },
+          "why": {
+            "es": "La preferencia del sistema debe tener una respuesta explícita.",
+            "en": "The system preference must have an explicit response."
+          },
+          "hint": {
+            "es": "Escribe @media (prefers-reduced-motion: reduce) { ... }.",
+            "en": "Write @media (prefers-reduced-motion: reduce) { ... }."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "media",
+            "condition": "prefers-reduced-motion: reduce"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El spinner se detiene",
+            "en": "The spinner stops"
+          },
+          "why": {
+            "es": "Un giro infinito es movimiento no esencial.",
+            "en": "An endless spin is non-essential motion."
+          },
+          "hint": {
+            "es": "Dentro de la media query, usa animation-name: none en .spinner.",
+            "en": "Inside the media query, use animation-name: none on .spinner."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".spinner",
+            "property": "animation-name",
+            "value": "none"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La tarjeta no transiciona",
+            "en": "The card does not transition"
+          },
+          "why": {
+            "es": "La transición de movimiento también debe adaptarse.",
+            "en": "Motion transitions must adapt too."
+          },
+          "hint": {
+            "es": "Dentro de la media query, pon transition: none en .card.",
+            "en": "Inside the media query, set transition: none on .card."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "transition",
+            "value": "none"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La tarjeta conserva su fondo",
+            "en": "The card keeps its background"
+          },
+          "why": {
+            "es": "Reducir movimiento no debe alterar la superficie.",
+            "en": "Reducing motion must not alter the surface."
+          },
+          "hint": {
+            "es": "No cambies background-color en .card.",
+            "en": "Do not change background-color on .card."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "background-color",
+            "equals": "#ffffff"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "No necesitas apagar todo el documento; actúa sobre .spinner y .card.",
+          "en": "You do not need to shut down the whole document; target .spinner and .card."
+        },
+        {
+          "es": "animation-name: none detiene la animación sin borrar el elemento.",
+          "en": "animation-name: none stops the animation without deleting the element."
+        }
+      ],
+      "solution": {
+        "css": ".spinner {\n  width: 2rem;\n  height: 2rem;\n  border: 3px solid #d9d4c7;\n  border-top-color: #0f766e;\n  border-radius: 50%;\n  animation: spin 1s linear infinite;\n}\n\n@keyframes spin {\n  to {\n    transform: rotate(1turn);\n  }\n}\n\n.card {\n  background-color: #ffffff;\n  transition: transform 200ms ease;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .spinner {\n    animation-name: none;\n  }\n\n  .card {\n    transition: none;\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "prefers-reduced-motion",
+        "spinner",
+        "media-query"
+      ],
+      "concepts": [
+        "movimiento-reducido",
+        "overrides-especificos"
+      ],
+      "moduleId": "m23",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Calmar el spinner» con una respuesta específica y sin borrar el estado.",
+          "en": "You solved “Calming the spinner” with a targeted response that does not erase state."
+        },
+        "fail": {
+          "es": "Revisa la media query, animation-name y transition. La preferencia reduce movimiento, no contenido.",
+          "en": "Review the media query, animation-name, and transition. The preference reduces motion, not content."
+        }
+      }
+    },
+    {
+      "id": "ex-m23-l01-02",
+      "lessonId": "m23-l01",
+      "family": "a11y",
+      "title": {
+        "es": "Foco visible en un enlace de texto",
+        "en": "Visible focus on a text link"
+      },
+      "prompt": {
+        "es": "El enlace elimina el foco y deja a la navegación por teclado sin referencia. Define un anillo visible de 3px, separado 2px y del mismo tono que el enlace.",
+        "en": "The link removes focus and leaves keyboard navigation without a reference. Define a visible 3px ring, offset 2px, in the link's own tone."
+      },
+      "instructions": {
+        "es": [
+          "El enlace debe mostrar un anillo al recibir foco.",
+          "El anillo debe medir 3px y ser #0f766e.",
+          "El anillo debe separarse 2px.",
+          "No debe quedar un outline vacío."
+        ],
+        "en": [
+          "The link must show a ring when focused.",
+          "The ring must be 3px and #0f766e.",
+          "The ring must be offset 2px.",
+          "No empty outline may remain."
+        ]
+      },
+      "html": "<p class=\"note\">Lee la <a class=\"link\" href=\"#guia\">guía completa</a> antes de continuar.</p>",
+      "css": ".note {\n  background-color: #fffdf8;\n  padding: 1rem;\n  color: #1b1a16;\n}\n\n.link {\n  color: #0f766e;\n}\n\n.link:focus {\n  outline: none;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El foco es visible",
+            "en": "Focus is visible"
+          },
+          "why": {
+            "es": "Sin señal, el teclado no puede seguir el recorrido.",
+            "en": "Without a signal, keyboard users cannot follow the path."
+          },
+          "hint": {
+            "es": "Sustituye outline: none por un anillo real.",
+            "en": "Replace outline: none with a real ring."
+          },
+          "check": {
+            "type": "a11y-focus",
+            "selector": ".link"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El anillo mide 3px",
+            "en": "The ring is 3px"
+          },
+          "why": {
+            "es": "El grosor debe ser perceptible sobre el fondo claro.",
+            "en": "The width must be perceptible on the light background."
+          },
+          "hint": {
+            "es": "Declara outline-width: 3px.",
+            "en": "Declare outline-width: 3px."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".link:focus-visible",
+            "property": "outline-width",
+            "value": {
+              "px": 3,
+              "tolerance": 0.2
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El anillo usa el tono del enlace",
+            "en": "The ring uses the link tone"
+          },
+          "why": {
+            "es": "El color debe contrastar sin introducir otra paleta.",
+            "en": "The color must contrast without introducing another palette."
+          },
+          "hint": {
+            "es": "Declara outline-color: #0f766e.",
+            "en": "Declare outline-color: #0f766e."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".link:focus-visible",
+            "property": "outline-color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El anillo se separa del texto",
+            "en": "The ring is offset from the text"
+          },
+          "why": {
+            "es": "La separación evita que el anillo se confunda con el subrayado.",
+            "en": "The offset keeps the ring from blending with the underline."
+          },
+          "hint": {
+            "es": "Declara outline-offset: 2px.",
+            "en": "Declare outline-offset: 2px."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".link:focus-visible",
+            "property": "outline-offset",
+            "value": {
+              "px": 2,
+              "tolerance": 0.2
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "No queda un outline vacío",
+            "en": "No empty outline remains"
+          },
+          "why": {
+            "es": "El atajo outline: none borra la única señal de posición.",
+            "en": "The outline: none shorthand removes the only position signal."
+          },
+          "hint": {
+            "es": "Elimina outline: none y usa las propiedades longhand.",
+            "en": "Remove outline: none and use the longhand properties."
+          },
+          "check": {
+            "type": "prohibited",
+            "property": "outline"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "outline-style: solid es necesario para que el ancho se dibuje.",
+          "en": "outline-style: solid is required for the width to be drawn."
+        },
+        {
+          "es": ":focus-visible evita un anillo persistente en cada clic.",
+          "en": ":focus-visible avoids a persistent ring on every click."
+        }
+      ],
+      "solution": {
+        "css": ".note {\n  background-color: #fffdf8;\n  padding: 1rem;\n  color: #1b1a16;\n}\n\n.link {\n  color: #0f766e;\n}\n\n.link:focus-visible {\n  outline-width: 3px;\n  outline-style: solid;\n  outline-color: #0f766e;\n  outline-offset: 2px;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "focus-visible",
+        "outline",
+        "enlace"
+      ],
+      "concepts": [
+        "anillo-de-foco",
+        "foco-de-teclado"
+      ],
+      "moduleId": "m23",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Foco visible en un enlace de texto» con un anillo claro y separado.",
+          "en": "You solved “Visible focus on a text link” with a clear, offset ring."
+        },
+        "fail": {
+          "es": "Revisa outline-width, outline-style, outline-color y outline-offset. No dejes el foco sin reemplazo.",
+          "en": "Review outline-width, outline-style, outline-color, and outline-offset. Do not leave focus without a replacement."
+        }
+      }
+    },
+    {
+      "id": "ex-m23-l01-03",
+      "lessonId": "m23-l01",
+      "family": "a11y",
+      "title": {
+        "es": "Salto de ancla con margen de desplazamiento",
+        "en": "Anchor jump with scroll margin"
+      },
+      "prompt": {
+        "es": "Al saltar al detalle, la cabecera fija tapa el destino. Añade margen de desplazamiento y recupera el foco visible del enlace de salto.",
+        "en": "When jumping to the detail, the fixed header covers the target. Add scroll margin and restore a visible focus ring on the jump link."
+      },
+      "instructions": {
+        "es": [
+          "El enlace de salto debe mostrar un anillo visible.",
+          "La sección debe tener scroll-margin-block-start: 4rem.",
+          "El margen de desplazamiento superior computado debe ser 64px.",
+          "La sección conserva su fondo #fffdf8."
+        ],
+        "en": [
+          "The jump link must show a visible ring.",
+          "The section must have scroll-margin-block-start: 4rem.",
+          "The computed top scroll margin must be 64px.",
+          "The section keeps its #fffdf8 background."
+        ]
+      },
+      "html": "<header class=\"masthead\">Cabecera fija</header>\n<a class=\"jump\" href=\"#details\">Ir al detalle</a>\n<section class=\"section\" id=\"details\" tabindex=\"-1\">\n  <h2>Detalle</h2>\n</section>",
+      "css": ".masthead {\n  position: sticky;\n  top: 0;\n  background-color: #1b1a16;\n  color: #fffdf8;\n  padding: 0.75rem;\n}\n\n.jump {\n  color: #0f766e;\n}\n\n.jump:focus {\n  outline: none;\n}\n\n.section {\n  scroll-margin-block-start: 0;\n  background-color: #fffdf8;\n  padding: 1rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El enlace de salto tiene foco visible",
+            "en": "The jump link has visible focus"
+          },
+          "why": {
+            "es": "El enlace es la entrada de teclado al contenido.",
+            "en": "The link is the keyboard entry to the content."
+          },
+          "hint": {
+            "es": "Añade un anillo a .jump:focus-visible.",
+            "en": "Add a ring to .jump:focus-visible."
+          },
+          "check": {
+            "type": "a11y-focus",
+            "selector": ".jump"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La sección reserva espacio superior",
+            "en": "The section reserves top space"
+          },
+          "why": {
+            "es": "scroll-margin evita que la cabecera tape el destino.",
+            "en": "scroll-margin prevents the header from covering the target."
+          },
+          "hint": {
+            "es": "Declara scroll-margin-block-start: 4rem en .section.",
+            "en": "Declare scroll-margin-block-start: 4rem on .section."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".section",
+            "property": "scroll-margin-block-start",
+            "value": {
+              "px": 64,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El margen superior computado es 64px",
+            "en": "The computed top margin is 64px"
+          },
+          "why": {
+            "es": "La propiedad lógica debe reflejarse en el margen físico.",
+            "en": "The logical property must be reflected in the physical margin."
+          },
+          "hint": {
+            "es": "Comprueba scroll-margin-top en .section.",
+            "en": "Check scroll-margin-top on .section."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".section",
+            "property": "scroll-margin-top",
+            "equals": {
+              "px": 64,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El anillo del enlace mide 3px",
+            "en": "The link ring is 3px"
+          },
+          "why": {
+            "es": "El anillo debe ser perceptible junto al contenido.",
+            "en": "The ring must be perceptible next to the content."
+          },
+          "hint": {
+            "es": "Declara outline-width: 3px en .jump:focus-visible.",
+            "en": "Declare outline-width: 3px on .jump:focus-visible."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".jump:focus-visible",
+            "property": "outline-width",
+            "value": {
+              "px": 3,
+              "tolerance": 0.2
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La sección conserva su fondo",
+            "en": "The section keeps its background"
+          },
+          "why": {
+            "es": "El margen de desplazamiento no debe alterar la superficie.",
+            "en": "Scroll margin must not alter the surface."
+          },
+          "hint": {
+            "es": "No cambies background-color en .section.",
+            "en": "Do not change background-color on .section."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".section",
+            "property": "background-color",
+            "equals": "#fffdf8"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "scroll-margin-block-start sigue el inicio del eje de bloque.",
+          "en": "scroll-margin-block-start follows the start of the block axis."
+        },
+        {
+          "es": "El margen de desplazamiento se aplica al destino, no a la cabecera.",
+          "en": "Scroll margin applies to the target, not the header."
+        }
+      ],
+      "solution": {
+        "css": ".masthead {\n  position: sticky;\n  top: 0;\n  background-color: #1b1a16;\n  color: #fffdf8;\n  padding: 0.75rem;\n}\n\n.jump {\n  color: #0f766e;\n}\n\n.jump:focus-visible {\n  outline-width: 3px;\n  outline-style: solid;\n  outline-color: #0f766e;\n  outline-offset: 2px;\n}\n\n.section {\n  scroll-margin-block-start: 4rem;\n  background-color: #fffdf8;\n  padding: 1rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "scroll-margin",
+        "focus-visible",
+        "ancla"
+      ],
+      "concepts": [
+        "margen-de-desplazamiento",
+        "destino-de-ancla"
+      ],
+      "moduleId": "m23",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Salto de ancla con margen de desplazamiento» con destino y foco visibles.",
+          "en": "You solved “Anchor jump with scroll margin” with a visible target and focus."
+        },
+        "fail": {
+          "es": "Revisa scroll-margin-block-start y el anillo de .jump. La cabecera no debe tapar el destino.",
+          "en": "Review scroll-margin-block-start and the .jump ring. The header must not cover the target."
+        }
+      }
+    },
+    {
+      "id": "ex-m23-l02-01",
+      "lessonId": "m23-l02",
+      "family": "a11y",
+      "title": {
+        "es": "Contraste de texto secundario",
+        "en": "Secondary text contrast"
+      },
+      "prompt": {
+        "es": "La línea de metadatos es demasiado clara sobre el fondo crema. Oscurece el texto hasta superar 4.5:1 sin cambiar la tarjeta.",
+        "en": "The metadata line is too light on the cream background. Darken the text until it exceeds 4.5:1 without changing the card."
+      },
+      "instructions": {
+        "es": [
+          "El texto de .meta debe superar 4.5:1.",
+          "El color computado debe ser #4a463c.",
+          "La regla .meta debe declarar ese color.",
+          "El fondo de la tarjeta debe seguir siendo #fffdf8."
+        ],
+        "en": [
+          "The .meta text must exceed 4.5:1.",
+          "The computed color must be #4a463c.",
+          "The .meta rule must declare that color.",
+          "The card background must remain #fffdf8."
+        ]
+      },
+      "html": "<article class=\"card\">\n  <h2 class=\"card-title\">Informe</h2>\n  <p class=\"meta\">Actualizado hace 5 minutos</p>\n</article>",
+      "css": ".card {\n  background-color: #fffdf8;\n  padding: 1rem;\n}\n\n.card-title {\n  color: #1b1a16;\n}\n\n.meta {\n  color: #a8a29a;\n  font-size: 0.875rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El texto supera el umbral AA",
+            "en": "The text meets the AA threshold"
+          },
+          "why": {
+            "es": "El texto normal necesita 4.5:1 para ser legible.",
+            "en": "Normal text needs 4.5:1 to be readable."
+          },
+          "hint": {
+            "es": "Oscurece .meta hasta superar 4.5:1.",
+            "en": "Darken .meta until it exceeds 4.5:1."
+          },
+          "check": {
+            "type": "contrast",
+            "selector": ".meta",
+            "min": 4.5
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El color computado es el esperado",
+            "en": "The computed color is the expected one"
+          },
+          "why": {
+            "es": "El cambio debe llegar al navegador, no quedarse en el texto.",
+            "en": "The change must reach the browser, not stay in the text."
+          },
+          "hint": {
+            "es": "Comprueba color en .meta.",
+            "en": "Check color on .meta."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".meta",
+            "property": "color",
+            "equals": "#4a463c"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La regla declara el nuevo color",
+            "en": "The rule declares the new color"
+          },
+          "why": {
+            "es": "La fuente debe ser explícita y fácil de mantener.",
+            "en": "The source must be explicit and easy to maintain."
+          },
+          "hint": {
+            "es": "Declara color: #4a463c en .meta.",
+            "en": "Declare color: #4a463c on .meta."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".meta",
+            "property": "color",
+            "value": "#4a463c"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La tarjeta conserva su superficie",
+            "en": "The card keeps its surface"
+          },
+          "why": {
+            "es": "El contraste se resuelve en el texto, no cambiando el fondo.",
+            "en": "Contrast is solved in the text, not by changing the background."
+          },
+          "hint": {
+            "es": "No cambies background-color en .card.",
+            "en": "Do not change background-color on .card."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "background-color",
+            "equals": "#fffdf8"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Un gris medio suele quedarse corto sobre fondos claros.",
+          "en": "A mid gray usually falls short on light backgrounds."
+        },
+        {
+          "es": "Comprueba el contraste con el color real del fondo, no con blanco puro.",
+          "en": "Check contrast against the real background color, not pure white."
+        }
+      ],
+      "solution": {
+        "css": ".card {\n  background-color: #fffdf8;\n  padding: 1rem;\n}\n\n.card-title {\n  color: #1b1a16;\n}\n\n.meta {\n  color: #4a463c;\n  font-size: 0.875rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "contraste",
+        "texto-secundario",
+        "aa"
+      ],
+      "concepts": [
+        "contraste-de-texto",
+        "legibilidad"
+      ],
+      "moduleId": "m23",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Contraste de texto secundario» sin tocar la superficie de la tarjeta.",
+          "en": "You solved “Secondary text contrast” without touching the card surface."
+        },
+        "fail": {
+          "es": "Revisa el color de .meta y comprueba el contraste contra #fffdf8. Debe superar 4.5:1.",
+          "en": "Review the .meta color and check contrast against #fffdf8. It must exceed 4.5:1."
+        }
+      }
+    },
+    {
+      "id": "ex-m23-l02-02",
+      "lessonId": "m23-l02",
+      "family": "a11y",
+      "title": {
+        "es": "Error que no depende solo del color",
+        "en": "Error that does not rely on color alone"
+      },
+      "prompt": {
+        "es": "El campo inválido solo se distingue por un borde tenue. Refuerza el borde, añade un prefijo textual al error y asegura su contraste.",
+        "en": "The invalid field is only distinguished by a faint border. Strengthen the border, add a textual prefix to the error, and ensure its contrast."
+      },
+      "instructions": {
+        "es": [
+          "El campo inválido debe usar un borde #b42318.",
+          "El mensaje debe empezar por \"Error: \" mediante ::before.",
+          "El texto del error debe superar 4.5:1.",
+          "Debe existir exactamente un campo con aria-invalid=\"true\"."
+        ],
+        "en": [
+          "The invalid field must use a #b42318 border.",
+          "The message must start with \"Error: \" through ::before.",
+          "The error text must exceed 4.5:1.",
+          "Exactly one field with aria-invalid=\"true\" must exist."
+        ]
+      },
+      "html": "<form class=\"form\">\n  <label class=\"field-label\" for=\"email\">Correo</label>\n  <input class=\"field\" id=\"email\" type=\"email\" aria-invalid=\"true\" aria-describedby=\"email-error\">\n  <p class=\"error-message\" id=\"email-error\">El correo no es válido.</p>\n</form>",
+      "css": ".form {\n  background-color: #ffffff;\n  padding: 1rem;\n}\n\n.field-label {\n  display: block;\n  color: #1b1a16;\n}\n\n.field {\n  border: 1px solid #d9d4c7;\n  padding: 0.5rem;\n}\n\n.error-message {\n  color: #a8a29a;\n  font-size: 0.875rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El campo inválido tiene un borde fuerte",
+            "en": "The invalid field has a strong border"
+          },
+          "why": {
+            "es": "El borde debe ser parte de la señal, no un detalle opcional.",
+            "en": "The border must be part of the signal, not an optional detail."
+          },
+          "hint": {
+            "es": "Declara border-color: #b42318 en .field[aria-invalid=\"true\"].",
+            "en": "Declare border-color: #b42318 on .field[aria-invalid=\"true\"]."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".field[aria-invalid=\"true\"]",
+            "property": "border-color",
+            "value": "#b42318"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El borde computado es #b42318",
+            "en": "The computed border is #b42318"
+          },
+          "why": {
+            "es": "El selector de atributo debe aplicarse al campo real.",
+            "en": "The attribute selector must apply to the real field."
+          },
+          "hint": {
+            "es": "Comprueba border-top-color en el campo.",
+            "en": "Check border-top-color on the field."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".field[aria-invalid=\"true\"]",
+            "property": "border-top-color",
+            "equals": "#b42318"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El error lleva un prefijo textual",
+            "en": "The error carries a textual prefix"
+          },
+          "why": {
+            "es": "El color por sí solo no comunica el estado a todas las personas.",
+            "en": "Color alone does not communicate the state to everyone."
+          },
+          "hint": {
+            "es": "Usa content: \"Error: \" en .error-message::before.",
+            "en": "Use content: \"Error: \" on .error-message::before."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".error-message::before",
+            "property": "content",
+            "value": {
+              "kind": "regex",
+              "value": "Error"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El mensaje de error es legible",
+            "en": "The error message is readable"
+          },
+          "why": {
+            "es": "El texto de error también debe cumplir contraste AA.",
+            "en": "Error text must also meet AA contrast."
+          },
+          "hint": {
+            "es": "Usa #b42318 sobre el fondo blanco del formulario.",
+            "en": "Use #b42318 on the form's white background."
+          },
+          "check": {
+            "type": "contrast",
+            "selector": ".error-message",
+            "min": 4.5
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "Solo hay un campo inválido",
+            "en": "There is only one invalid field"
+          },
+          "why": {
+            "es": "El estado ARIA debe describir la realidad del formulario.",
+            "en": "The ARIA state must describe the form's reality."
+          },
+          "hint": {
+            "es": "No añadas ni quites aria-invalid en el HTML.",
+            "en": "Do not add or remove aria-invalid in the HTML."
+          },
+          "check": {
+            "type": "dom",
+            "selector": "[aria-invalid=\"true\"]",
+            "count": 1
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "::before puede aportar el texto que falta sin tocar el HTML.",
+          "en": "::before can supply the missing text without touching the HTML."
+        },
+        {
+          "es": "El estado aria-invalid ya está en el campo; úsalo para el borde.",
+          "en": "The aria-invalid state is already on the field; use it for the border."
+        }
+      ],
+      "solution": {
+        "css": ".form {\n  background-color: #ffffff;\n  padding: 1rem;\n}\n\n.field-label {\n  display: block;\n  color: #1b1a16;\n}\n\n.field {\n  border: 1px solid #d9d4c7;\n  padding: 0.5rem;\n}\n\n.field[aria-invalid=\"true\"] {\n  border-color: #b42318;\n}\n\n.error-message {\n  color: #b42318;\n  font-size: 0.875rem;\n  font-weight: 600;\n}\n\n.error-message::before {\n  content: \"Error: \";\n  font-weight: 700;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "aria-invalid",
+        "contraste",
+        "error"
+      ],
+      "concepts": [
+        "estado-no-solo-color",
+        "nombre-accesible"
+      ],
+      "moduleId": "m23",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Error que no depende solo del color» con borde, prefijo y contraste.",
+          "en": "You solved “Error that does not rely on color alone” with a border, prefix, and contrast."
+        },
+        "fail": {
+          "es": "Revisa el borde del campo inválido, el content de ::before y el contraste del mensaje.",
+          "en": "Review the invalid field border, the ::before content, and the message contrast."
+        }
+      }
+    },
+    {
+      "id": "ex-m23-l03-02",
+      "lessonId": "m23-l03",
+      "family": "a11y",
+      "title": {
+        "es": "Pulso de estado detenido",
+        "en": "Stopped status pulse"
+      },
+      "prompt": {
+        "es": "El punto de estado pulsa de forma infinita. Añade una respuesta a prefers-reduced-motion que detenga el pulso y la transición, conservando el color de estado.",
+        "en": "The status dot pulses endlessly. Add a prefers-reduced-motion response that stops the pulse and the transition while keeping the status color."
+      },
+      "instructions": {
+        "es": [
+          "Debe existir una media query para prefers-reduced-motion: reduce.",
+          "El punto no debe animarse con la preferencia activa.",
+          "La etiqueta no debe transicionar en ese caso.",
+          "El punto conserva el fondo #0f766e."
+        ],
+        "en": [
+          "A media query for prefers-reduced-motion: reduce must exist.",
+          "The dot must not animate with the preference active.",
+          "The label must not transition in that case.",
+          "The dot keeps its #0f766e background."
+        ]
+      },
+      "html": "<div class=\"status\">\n  <span class=\"status-dot\" aria-hidden=\"true\"></span>\n  <p class=\"status-label\">Sincronizando</p>\n</div>",
+      "css": ".status {\n  display: flex;\n  align-items: center;\n  gap: 0.5rem;\n  background-color: #fffdf8;\n  padding: 1rem;\n}\n\n.status-dot {\n  inline-size: 0.75rem;\n  block-size: 0.75rem;\n  border-radius: 50%;\n  background-color: #0f766e;\n  animation: pulse 2s ease-in-out infinite;\n}\n\n@keyframes pulse {\n  50% {\n    opacity: 0.35;\n  }\n}\n\n.status-label {\n  margin: 0;\n  color: #1b1a16;\n  transition: color 200ms ease;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Existe la media query de movimiento reducido",
+            "en": "The reduced-motion media query exists"
+          },
+          "why": {
+            "es": "La preferencia del sistema debe tener una respuesta explícita.",
+            "en": "The system preference must have an explicit response."
+          },
+          "hint": {
+            "es": "Escribe @media (prefers-reduced-motion: reduce) { ... }.",
+            "en": "Write @media (prefers-reduced-motion: reduce) { ... }."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "media",
+            "condition": "prefers-reduced-motion: reduce"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El pulso se detiene",
+            "en": "The pulse stops"
+          },
+          "why": {
+            "es": "Un pulso infinito es movimiento no esencial.",
+            "en": "An endless pulse is non-essential motion."
+          },
+          "hint": {
+            "es": "Dentro de la media query, usa animation-name: none en .status-dot.",
+            "en": "Inside the media query, use animation-name: none on .status-dot."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".status-dot",
+            "property": "animation-name",
+            "value": "none"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La etiqueta no transiciona",
+            "en": "The label does not transition"
+          },
+          "why": {
+            "es": "El cambio de color también puede ser movimiento.",
+            "en": "A color change can also be motion."
+          },
+          "hint": {
+            "es": "Dentro de la media query, pon transition: none en .status-label.",
+            "en": "Inside the media query, set transition: none on .status-label."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".status-label",
+            "property": "transition",
+            "value": "none"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El punto conserva su color",
+            "en": "The dot keeps its color"
+          },
+          "why": {
+            "es": "Reducir movimiento no debe borrar el estado.",
+            "en": "Reducing motion must not erase the state."
+          },
+          "hint": {
+            "es": "No cambies background-color en .status-dot.",
+            "en": "Do not change background-color on .status-dot."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".status-dot",
+            "property": "background-color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El panel de estado conserva su fondo",
+            "en": "The status panel keeps its background"
+          },
+          "why": {
+            "es": "La preferencia no debe alterar la superficie.",
+            "en": "The preference must not alter the surface."
+          },
+          "hint": {
+            "es": "No cambies background-color en .status.",
+            "en": "Do not change background-color on .status."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".status",
+            "property": "background-color",
+            "equals": "#fffdf8"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "No apagues todo el documento; actúa sobre el punto y la etiqueta.",
+          "en": "Do not shut down the whole document; target the dot and the label."
+        },
+        {
+          "es": "animation-name: none detiene la animación sin borrar el elemento.",
+          "en": "animation-name: none stops the animation without deleting the element."
+        }
+      ],
+      "solution": {
+        "css": ".status {\n  display: flex;\n  align-items: center;\n  gap: 0.5rem;\n  background-color: #fffdf8;\n  padding: 1rem;\n}\n\n.status-dot {\n  inline-size: 0.75rem;\n  block-size: 0.75rem;\n  border-radius: 50%;\n  background-color: #0f766e;\n  animation: pulse 2s ease-in-out infinite;\n}\n\n@keyframes pulse {\n  50% {\n    opacity: 0.35;\n  }\n}\n\n.status-label {\n  margin: 0;\n  color: #1b1a16;\n  transition: color 200ms ease;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .status-dot {\n    animation-name: none;\n  }\n\n  .status-label {\n    transition: none;\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "prefers-reduced-motion",
+        "animation",
+        "estado"
+      ],
+      "concepts": [
+        "movimiento-reducido",
+        "overrides-especificos"
+      ],
+      "moduleId": "m23",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Pulso de estado detenido» con una respuesta específica y sin perder el color.",
+          "en": "You solved “Stopped status pulse” with a targeted response that keeps the color."
+        },
+        "fail": {
+          "es": "Revisa la media query, animation-name y transition. El estado debe seguir visible sin pulso.",
+          "en": "Review the media query, animation-name, and transition. The state must remain visible without the pulse."
+        }
+      }
+    },
+    {
+      "id": "ex-m23-l03-03",
+      "lessonId": "m23-l03",
+      "family": "a11y",
+      "title": {
+        "es": "Desplazamiento suave que se apaga",
+        "en": "Smooth scrolling that turns off"
+      },
+      "prompt": {
+        "es": "La página desplaza suavemente y el enlace del índice se transforma. Añade una respuesta de movimiento reducido que vuelva el desplazamiento instantáneo y quite la transición.",
+        "en": "The page scrolls smoothly and the index link transforms. Add a reduced-motion response that makes scrolling instant and removes the transition."
+      },
+      "instructions": {
+        "es": [
+          "Debe existir una media query para prefers-reduced-motion: reduce.",
+          "Con la preferencia activa, html debe usar scroll-behavior: auto.",
+          "El enlace del índice no debe transicionar.",
+          "El índice conserva su fondo #fffdf8."
+        ],
+        "en": [
+          "A media query for prefers-reduced-motion: reduce must exist.",
+          "With the preference active, html must use scroll-behavior: auto.",
+          "The index link must not transition.",
+          "The index keeps its #fffdf8 background."
+        ]
+      },
+      "html": "<nav class=\"toc\">\n  <a class=\"toc-link\" href=\"#uno\">Sección uno</a>\n</nav>",
+      "css": "html {\n  scroll-behavior: smooth;\n}\n\n.toc {\n  background-color: #fffdf8;\n  padding: 1rem;\n}\n\n.toc-link {\n  display: inline-block;\n  color: #0f766e;\n  transition: transform 200ms ease;\n}\n\n.toc-link:hover {\n  transform: translateX(2px);\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Existe la media query de movimiento reducido",
+            "en": "The reduced-motion media query exists"
+          },
+          "why": {
+            "es": "El desplazamiento suave también es movimiento.",
+            "en": "Smooth scrolling is motion too."
+          },
+          "hint": {
+            "es": "Escribe @media (prefers-reduced-motion: reduce) { ... }.",
+            "en": "Write @media (prefers-reduced-motion: reduce) { ... }."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "media",
+            "condition": "prefers-reduced-motion: reduce"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El desplazamiento vuelve a ser instantáneo",
+            "en": "Scrolling becomes instant"
+          },
+          "why": {
+            "es": "La preferencia debe desactivar el desplazamiento suave.",
+            "en": "The preference must disable smooth scrolling."
+          },
+          "hint": {
+            "es": "Dentro de la media query, declara html { scroll-behavior: auto; }.",
+            "en": "Inside the media query, declare html { scroll-behavior: auto; }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": "html",
+            "property": "scroll-behavior",
+            "value": "auto"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El enlace no transiciona",
+            "en": "The link does not transition"
+          },
+          "why": {
+            "es": "El desplazamiento del enlace también debe apagarse.",
+            "en": "The link movement must also turn off."
+          },
+          "hint": {
+            "es": "Dentro de la media query, pon transition: none en .toc-link.",
+            "en": "Inside the media query, set transition: none on .toc-link."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".toc-link",
+            "property": "transition",
+            "value": "none"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El índice conserva su fondo",
+            "en": "The index keeps its background"
+          },
+          "why": {
+            "es": "La preferencia no debe alterar la superficie.",
+            "en": "The preference must not alter the surface."
+          },
+          "hint": {
+            "es": "No cambies background-color en .toc.",
+            "en": "Do not change background-color on .toc."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".toc",
+            "property": "background-color",
+            "equals": "#fffdf8"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El enlace conserva su color",
+            "en": "The link keeps its color"
+          },
+          "why": {
+            "es": "Quitar movimiento no significa perder la identidad del enlace.",
+            "en": "Removing motion does not mean losing the link identity."
+          },
+          "hint": {
+            "es": "No cambies color en .toc-link.",
+            "en": "Do not change color on .toc-link."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".toc-link",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "scroll-behavior: auto es el valor instantáneo.",
+          "en": "scroll-behavior: auto is the instant value."
+        },
+        {
+          "es": "La media query solo debe tocar las piezas que se mueven.",
+          "en": "The media query should only touch the pieces that move."
+        }
+      ],
+      "solution": {
+        "css": "html {\n  scroll-behavior: smooth;\n}\n\n.toc {\n  background-color: #fffdf8;\n  padding: 1rem;\n}\n\n.toc-link {\n  display: inline-block;\n  color: #0f766e;\n  transition: transform 200ms ease;\n}\n\n.toc-link:hover {\n  transform: translateX(2px);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  html {\n    scroll-behavior: auto;\n  }\n\n  .toc-link {\n    transition: none;\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "prefers-reduced-motion",
+        "scroll-behavior",
+        "transition"
+      ],
+      "concepts": [
+        "desplazamiento-instantaneo",
+        "movimiento-reducido"
+      ],
+      "moduleId": "m23",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Desplazamiento suave que se apaga» con una respuesta localizada.",
+          "en": "You solved “Smooth scrolling that turns off” with a localized response."
+        },
+        "fail": {
+          "es": "Revisa la media query, scroll-behavior y transition. El enlace debe conservar su color.",
+          "en": "Review the media query, scroll-behavior, and transition. The link must keep its color."
+        }
+      }
+    }
+  ]
+}

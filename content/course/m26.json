@@ -1,0 +1,647 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m26",
+    "order": 26,
+    "slug": "proyectos-pagina-completa",
+    "title": {
+      "es": "Proyectos de página completa",
+      "en": "Full-page projects"
+    },
+    "summary": {
+      "es": "Del wireframe a una página coherente: estructura semántica, secciones que componen, ritmo visual y una revisión final que no se deja nada importante.",
+      "en": "From wireframe to a coherent page: semantic structure, sections that compose, visual rhythm, and a final review that misses nothing important."
+    },
+    "level": "advanced",
+    "prerequisites": [
+      "m13",
+      "m14",
+      "m15",
+      "m17"
+    ],
+    "estimatedMinutes": 90,
+    "plannedLessons": 3,
+    "tags": [
+      "proyectos",
+      "pagina-completa",
+      "layout",
+      "sistema"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m26-l01",
+      "moduleId": "m26",
+      "order": 1,
+      "title": {
+        "es": "Del wireframe al armazón",
+        "en": "From wireframe to shell"
+      },
+      "dek": {
+        "es": "Un armazón de página empieza por hitos semánticos y una cuadrícula de filas. El contenido decide la altura; la página no se inventa dimensiones.",
+        "en": "A page shell starts with semantic landmarks and a row grid. Content decides height; the page does not invent dimensions."
+      },
+      "objectives": [
+        {
+          "es": "Construir un armazón con header, main y footer.",
+          "en": "Build a shell with header, main, and footer."
+        },
+        {
+          "es": "Fijar el pie al final sin alturas mágicas.",
+          "en": "Keep the footer at the end without magic heights."
+        },
+        {
+          "es": "Usar unidades de viewport adecuadas en móvil.",
+          "en": "Use appropriate viewport units on mobile."
+        }
+      ],
+      "estimatedMinutes": 30,
+      "prerequisites": [
+        "m25-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Una página completa se apoya en hitos: header para la cabecera, main para el contenido principal, footer para el cierre. Los lectores de pantalla y los atajos de teclado pueden saltar entre ellos. Un div con clase .header no ofrece esa estructura; el elemento importa.\n\nPara que el pie quede abajo sin empujar con posiciones absolutas, una cuadrícula de tres filas con auto 1fr auto es suficiente: cabecera y pie toman su altura, y el contenido ocupa el espacio restante. min-height: 100svh usa la altura pequeña del viewport y evita los saltos de la barra del navegador móvil.",
+            "en": "A full page relies on landmarks: header for the top, main for primary content, footer for the close. Screen readers and keyboard shortcuts can jump between them. A div with a .header class does not provide that structure; the element matters.\n\nTo keep the footer at the bottom without absolute positioning, a three-row grid with auto 1fr auto is enough: header and footer take their height, and content fills the rest. min-height: 100svh uses the small viewport height and avoids mobile browser bar jumps."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Armazón de tres filas y ancho de lectura",
+            "en": "Three-row shell and reading width"
+          },
+          "code": ".page {\n  min-height: 100svh;\n  display: grid;\n  grid-template-rows: auto 1fr auto;\n}\n\n.wrap {\n  width: min(100% - 2rem, 72rem);\n  margin-inline: auto;\n}\n\n.site-header {\n  position: sticky;\n  top: 0;\n  background-color: #ffffff;\n  border-block-end: 1px solid #d9d4c7;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Hitos de la página",
+            "en": "Page landmarks"
+          },
+          "headers": [
+            {
+              "es": "Elemento",
+              "en": "Element"
+            },
+            {
+              "es": "Papel",
+              "en": "Role"
+            },
+            {
+              "es": "Cuidado",
+              "en": "Caution"
+            }
+          ],
+          "rows": [
+            [
+              "header",
+              {
+                "es": "Cabecera y navegación global.",
+                "en": "Header and global navigation."
+              },
+              {
+                "es": "No lo uses para cada tarjeta.",
+                "en": "Do not use it for every card."
+              }
+            ],
+            [
+              "main",
+              {
+                "es": "Contenido principal único.",
+                "en": "Single primary content."
+              },
+              {
+                "es": "Debe haber uno por página.",
+                "en": "There should be one per page."
+              }
+            ],
+            [
+              "footer",
+              {
+                "es": "Cierre, créditos y enlaces legales.",
+                "en": "Close, credits, and legal links."
+              },
+              {
+                "es": "No lo fijes si tapa contenido.",
+                "en": "Do not fix it if it covers content."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "vh, svh, lvh y dvh",
+            "en": "vh, svh, lvh, and dvh"
+          },
+          "body": {
+            "es": "100vh se refiere al viewport grande y puede provocar scroll en móvil. 100svh usa el tamaño pequeño, estable cuando aparecen las barras. 100dvh cambia con ellas y sirve para pantallas que deben seguirlas, pero puede causar saltos.",
+            "en": "100vh refers to the large viewport and can cause scrolling on mobile. 100svh uses the small size, stable when bars appear. 100dvh changes with them and suits screens that must follow them, but it can cause jumps."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar divs para todo",
+                "en": "Using divs for everything"
+              },
+              "body": {
+                "es": "Sin header, main y footer, la página pierde estructura para tecnologías de asistencia y para el propio equipo.",
+                "en": "Without header, main, and footer, the page loses structure for assistive technology and for the team itself."
+              }
+            },
+            {
+              "title": {
+                "es": "Fijar el pie con position: absolute",
+                "en": "Pinning the footer with position: absolute"
+              },
+              "body": {
+                "es": "Si el contenido crece, el pie lo tapa o se sale. La cuadrícula de filas resuelve el caso sin coordenadas.",
+                "en": "If content grows, the footer covers it or escapes. The row grid solves the case without coordinates."
+              }
+            },
+            {
+              "title": {
+                "es": "Anidar anchos máximos sin control",
+                "en": "Nesting max widths without control"
+              },
+              "body": {
+                "es": "Tres contenedores con 72rem, 60rem y 48rem producen márgenes impredecibles. Define un ancho de página y, si hace falta, uno de texto.",
+                "en": "Three containers at 72rem, 60rem, and 48rem produce unpredictable margins. Define one page width and, if needed, one text width."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué unidad evita el salto de la barra del navegador móvil al calcular una altura completa?",
+            "en": "Which unit avoids the mobile browser bar jump when calculating full height?"
+          },
+          "options": [
+            {
+              "es": "100vh",
+              "en": "100vh"
+            },
+            {
+              "es": "100svh",
+              "en": "100svh"
+            },
+            {
+              "es": "100%",
+              "en": "100%"
+            },
+            {
+              "es": "100ch",
+              "en": "100ch"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "svh es la altura pequeña del viewport: estable cuando las barras del navegador aparecen y desaparecen. vh usa la grande.",
+            "en": "svh is the small viewport height: stable when browser bars appear and disappear. vh uses the large one."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Los hitos semánticos son parte del layout.",
+              "en": "Semantic landmarks are part of layout."
+            },
+            {
+              "es": "auto 1fr auto mantiene el pie al final.",
+              "en": "auto 1fr auto keeps the footer at the end."
+            },
+            {
+              "es": "svh es más estable que vh en móvil.",
+              "en": "svh is more stable than vh on mobile."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m26-l01-01",
+        "ex-m26-l01-02"
+      ],
+      "relatedLessonIds": [
+        "m26-l02",
+        "m26-l03"
+      ],
+      "tags": [
+        "page-shell",
+        "landmarks",
+        "svh"
+      ]
+    },
+    {
+      "id": "m26-l02",
+      "moduleId": "m26",
+      "order": 2,
+      "title": {
+        "es": "Secciones que componen",
+        "en": "Sections that compose"
+      },
+      "dek": {
+        "es": "Una página no es una pila de bloques: es un conjunto de áreas que cambian de sitio según el espacio disponible.",
+        "en": "A page is not a stack of blocks: it is a set of areas that change position according to available space."
+      },
+      "objectives": [
+        {
+          "es": "Componer secciones con grid-template-areas.",
+          "en": "Compose sections with grid-template-areas."
+        },
+        {
+          "es": "Cambiar la disposición con una media query legible.",
+          "en": "Change layout with a readable media query."
+        },
+        {
+          "es": "Mantener el orden del DOM y la accesibilidad.",
+          "en": "Preserve DOM order and accessibility."
+        }
+      ],
+      "estimatedMinutes": 30,
+      "prerequisites": [
+        "m26-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "grid-template-areas nombra zonas con cadenas. Cada fila es una cadena y cada palabra una celda. Las áreas deben formar rectángulos y los nombres deben coincidir exactamente con grid-area en los hijos. La ventaja es que el diseño se lee casi como un esquema y el cambio responsive es una nueva declaración de áreas.\n\nEl orden visual no debe contradecir el orden del DOM. Si mueves el aside antes que el main solo con grid, el teclado y los lectores de pantalla siguen el HTML, no la cuadrícula. Para cambios importantes de orden, valora si el HTML debería cambiar también.",
+            "en": "grid-template-areas names zones with strings. Each row is a string and each word a cell. Areas must form rectangles and names must match grid-area on children exactly. The advantage is that the design reads almost like a wireframe and the responsive change is a new area declaration.\n\nVisual order must not contradict DOM order. If you move the aside before the main only with grid, keyboard and screen readers still follow the HTML, not the grid. For important order changes, consider whether the HTML should change too."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Áreas con reflujo a una columna",
+            "en": "Areas with a one-column reflow"
+          },
+          "code": ".layout {\n  display: grid;\n  gap: 1.5rem;\n  grid-template-columns: 2fr 1fr;\n  grid-template-areas: \"main aside\";\n  align-items: start;\n}\n\n.layout-main {\n  grid-area: main;\n}\n\n.layout-aside {\n  grid-area: aside;\n}\n\n@media (max-width: 48rem) {\n  .layout {\n    grid-template-columns: 1fr;\n    grid-template-areas:\n      \"main\"\n      \"aside\";\n  }\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Áreas frente a líneas",
+            "en": "Areas versus lines"
+          },
+          "headers": [
+            {
+              "es": "Enfoque",
+              "en": "Approach"
+            },
+            {
+              "es": "Ventaja",
+              "en": "Advantage"
+            },
+            {
+              "es": "Límite",
+              "en": "Limit"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "grid-template-areas",
+                "en": "grid-template-areas"
+              },
+              {
+                "es": "Se lee como un esquema.",
+                "en": "Reads like a wireframe."
+              },
+              {
+                "es": "Exige nombres consistentes.",
+                "en": "Requires consistent names."
+              }
+            ],
+            [
+              {
+                "es": "Líneas numéricas",
+                "en": "Numeric lines"
+              },
+              {
+                "es": "Preciso y compacto.",
+                "en": "Precise and compact."
+              },
+              {
+                "es": "Difícil de mantener al crecer.",
+                "en": "Hard to maintain as it grows."
+              }
+            ],
+            [
+              {
+                "es": "Flexbox",
+                "en": "Flexbox"
+              },
+              {
+                "es": "Ideal para una dimensión.",
+                "en": "Ideal for one dimension."
+              },
+              {
+                "es": "No define áreas 2D.",
+                "en": "Does not define 2D areas."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Nombres de área que no coinciden",
+                "en": "Area names that do not match"
+              },
+              "body": {
+                "es": "Un guion o una mayúscula distinta deja el hijo sin área. Revisa el nombre exacto en ambos lados.",
+                "en": "A different dash or capital letter leaves the child without an area. Check the exact name on both sides."
+              }
+            },
+            {
+              "title": {
+                "es": "Reordenar solo con grid",
+                "en": "Reordering only with grid"
+              },
+              "body": {
+                "es": "El orden visual y el del DOM pueden divergir. Si el cambio afecta a la lectura, cambia el HTML o evita el reflujo.",
+                "en": "Visual and DOM order can diverge. If the change affects reading, change the HTML or avoid the reflow."
+              }
+            },
+            {
+              "title": {
+                "es": "Breakpoints con nombres de dispositivos",
+                "en": "Breakpoints named after devices"
+              },
+              "body": {
+                "es": "Un breakpoint debe responder al contenido. 48rem puede ser correcto para una tarjeta y no para otra.",
+                "en": "A breakpoint must respond to content. 48rem may be right for one card and wrong for another."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué ventaja principal tienen las áreas con nombre?",
+            "en": "What is the main advantage of named areas?"
+          },
+          "options": [
+            {
+              "es": "Eliminan la necesidad de HTML",
+              "en": "They remove the need for HTML"
+            },
+            {
+              "es": "Hacen el layout legible y fácil de reflujo",
+              "en": "They make layout readable and easy to reflow"
+            },
+            {
+              "es": "Mejoran el contraste",
+              "en": "They improve contrast"
+            },
+            {
+              "es": "Sustituyen a las media queries",
+              "en": "They replace media queries"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "Las áreas describen la composición con nombres comprensibles y permiten cambiar la disposición reescribiendo las cadenas.",
+            "en": "Areas describe composition with understandable names and allow layout changes by rewriting the strings."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Las áreas con nombre hacen visible la composición.",
+              "en": "Named areas make composition visible."
+            },
+            {
+              "es": "El reflujo responsive puede ser otra declaración de áreas.",
+              "en": "Responsive reflow can be another area declaration."
+            },
+            {
+              "es": "El orden visual no debe romper el orden del DOM.",
+              "en": "Visual order must not break DOM order."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m26-l02-01",
+        "ex-m26-l02-02"
+      ],
+      "relatedLessonIds": [
+        "m26-l01",
+        "m26-l03"
+      ],
+      "tags": [
+        "grid-areas",
+        "responsive",
+        "composicion"
+      ]
+    },
+    {
+      "id": "m26-l03",
+      "moduleId": "m26",
+      "order": 3,
+      "title": {
+        "es": "Revisión final y coherencia",
+        "en": "Final review and coherence"
+      },
+      "dek": {
+        "es": "Una página no está terminada cuando se ve bien en tu pantalla. Está terminada cuando resiste teclado, zoom, móvil y contenido real.",
+        "en": "A page is not finished when it looks good on your screen. It is finished when it withstands keyboard, zoom, mobile, and real content."
+      },
+      "objectives": [
+        {
+          "es": "Revisar una página con una lista de comprobación.",
+          "en": "Review a page with a checklist."
+        },
+        {
+          "es": "Detectar incoherencias de escala y espaciado.",
+          "en": "Detect scale and spacing inconsistencies."
+        },
+        {
+          "es": "Verificar teclado, zoom y ancho mínimo.",
+          "en": "Verify keyboard, zoom, and minimum width."
+        }
+      ],
+      "estimatedMinutes": 30,
+      "prerequisites": [
+        "m26-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "La coherencia visual no depende de que todos los valores sean iguales, sino de que las diferencias sean intencionadas. Una escala de espacios de cuatro o cinco pasos, una escala tipográfica limitada y radios consistentes hacen que la página parezca construida y no ensamblada.\n\nLa revisión final es una prueba, no una impresión. Recorre la página con Tab, comprueba que el foco se ve, amplía al 200%, reduce el ancho a 320px, activa movimiento reducido y lee el contenido con imágenes desactivadas. Si algo falla, el problema es del diseño, no del usuario.",
+            "en": "Visual coherence does not depend on every value being equal, but on differences being intentional. A four- or five-step spacing scale, a limited type scale, and consistent radii make the page feel built rather than assembled.\n\nThe final review is a test, not an impression. Walk the page with Tab, check that focus is visible, zoom to 200%, reduce width to 320px, enable reduced motion, and read the content with images disabled. If something fails, the problem belongs to the design, not the user."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Escalas que sostienen la página",
+            "en": "Scales that hold the page together"
+          },
+          "code": ":root {\n  --step-0: 1rem;\n  --step-1: 1.25rem;\n  --step-2: 1.563rem;\n  --space-2: 0.5rem;\n  --space-4: 1rem;\n  --space-6: 1.5rem;\n  --radius: 0.75rem;\n}\n\n.section {\n  padding-block: var(--space-6);\n}\n\n.card {\n  padding: var(--space-4);\n  border-radius: var(--radius);\n}"
+        },
+        {
+          "type": "steps",
+          "title": {
+            "es": "Lista de comprobación final",
+            "en": "Final checklist"
+          },
+          "items": [
+            {
+              "title": {
+                "es": "Teclado",
+                "en": "Keyboard"
+              },
+              "body": {
+                "es": "Recorre todos los controles. El foco debe verse y el orden debe tener sentido. No debe haber trampas.",
+                "en": "Walk every control. Focus must be visible and order must make sense. There must be no traps."
+              }
+            },
+            {
+              "title": {
+                "es": "Zoom y ancho",
+                "en": "Zoom and width"
+              },
+              "body": {
+                "es": "Prueba 200% de zoom y 320px de ancho. No debe aparecer scroll horizontal ni texto cortado.",
+                "en": "Test 200% zoom and 320px width. No horizontal scroll or clipped text may appear."
+              }
+            },
+            {
+              "title": {
+                "es": "Contenido real",
+                "en": "Real content"
+              },
+              "body": {
+                "es": "Sustituye el texto de relleno por títulos largos y párrafos reales. El layout debe resistir.",
+                "en": "Replace filler text with long headings and real paragraphs. The layout must hold."
+              }
+            },
+            {
+              "title": {
+                "es": "Movimiento y contraste",
+                "en": "Motion and contrast"
+              },
+              "body": {
+                "es": "Activa reduce y comprueba que no hay animaciones esenciales. Revisa el contraste del texto secundario.",
+                "en": "Enable reduce and check that no essential animation remains. Review secondary text contrast."
+              }
+            }
+          ]
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Últimos arreglos con !important",
+                "en": "Last-minute fixes with !important"
+              },
+              "body": {
+                "es": "Suelen indicar una escala o una capa mal definida. Corrige el sistema, no el síntoma.",
+                "en": "They usually indicate a poorly defined scale or layer. Fix the system, not the symptom."
+              }
+            },
+            {
+              "title": {
+                "es": "Incoherencia de radios y sombras",
+                "en": "Inconsistent radii and shadows"
+              },
+              "body": {
+                "es": "Cinco radios distintos en una página se notan aunque no se sepa por qué. Usa tokens.",
+                "en": "Five different radii on one page are noticeable even if the reason is unclear. Use tokens."
+              }
+            },
+            {
+              "title": {
+                "es": "Olvidar el meta viewport",
+                "en": "Forgetting the viewport meta tag"
+              },
+              "body": {
+                "es": "Sin una etiqueta meta viewport que declare width=device-width e initial-scale=1, el móvil simula un ancho grande y las media queries no reflejan la realidad.",
+                "en": "Without a viewport meta tag declaring width=device-width and initial-scale=1, mobile simulates a wide screen and media queries do not reflect reality."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué comprobación detecta antes un problema de ancho en móvil?",
+            "en": "Which check catches a mobile width problem earliest?"
+          },
+          "options": [
+            {
+              "es": "Mirar la página a 1440px",
+              "en": "Looking at the page at 1440px"
+            },
+            {
+              "es": "Probar a 320px y 200% de zoom",
+              "en": "Testing at 320px and 200% zoom"
+            },
+            {
+              "es": "Cambiar el color de fondo",
+              "en": "Changing the background color"
+            },
+            {
+              "es": "Añadir más sombras",
+              "en": "Adding more shadows"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "El ancho mínimo y el zoom fuerzan el desbordamiento y los tamaños rígidos a mostrarse. A 1440px muchos problemas quedan ocultos.",
+            "en": "Minimum width and zoom force overflow and rigid sizes to show. At 1440px many problems stay hidden."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "La coherencia viene de escalas intencionadas.",
+              "en": "Coherence comes from intentional scales."
+            },
+            {
+              "es": "Revisa teclado, 320px, 200% y movimiento reducido.",
+              "en": "Review keyboard, 320px, 200%, and reduced motion."
+            },
+            {
+              "es": "El contenido real es parte de la prueba.",
+              "en": "Real content is part of the test."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m26-l03-01",
+        "ex-m26-l03-02"
+      ],
+      "relatedLessonIds": [
+        "m26-l01",
+        "m26-l02"
+      ],
+      "tags": [
+        "revision",
+        "escalas",
+        "zoom"
+      ]
+    }
+  ]
+}

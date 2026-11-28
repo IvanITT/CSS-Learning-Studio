@@ -1,0 +1,1149 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m27",
+  "exercises": [
+    {
+      "id": "ex-m27-l01-01",
+      "lessonId": "m27-l01",
+      "family": "layout",
+      "title": {
+        "es": "Galería con auto-fit",
+        "en": "Gallery with auto-fit"
+      },
+      "prompt": {
+        "es": "La galería debe crear columnas según el espacio disponible, con un mínimo seguro y sin media queries. Usa auto-fit y minmax.",
+        "en": "The gallery must create columns according to available space, with a safe minimum and no media queries. Use auto-fit and minmax."
+      },
+      "instructions": {
+        "es": [
+          "La galería debe usar display: grid.",
+          "Las columnas deben repetirse con auto-fit.",
+          "El tamaño mínimo debe usar minmax.",
+          "El espacio entre tarjetas debe ser 0.75rem."
+        ],
+        "en": [
+          "The gallery must use display: grid.",
+          "Columns must repeat with auto-fit.",
+          "The minimum size must use minmax.",
+          "The gap between tiles must be 0.75rem."
+        ]
+      },
+      "html": "<div class=\"gallery\">\n  <article class=\"tile\">Uno</article>\n  <article class=\"tile\">Dos</article>\n  <article class=\"tile\">Tres</article>\n  <article class=\"tile\">Cuatro</article>\n</div>",
+      "css": ".gallery {\n  display: block;\n}\n\n.tile {\n  padding: 1rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La galería es una cuadrícula",
+            "en": "The gallery is a grid"
+          },
+          "why": {
+            "es": "Las columnas automáticas necesitan grid.",
+            "en": "Automatic columns need grid."
+          },
+          "hint": {
+            "es": "Añade display: grid a .gallery.",
+            "en": "Add display: grid to .gallery."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".gallery",
+            "property": "display",
+            "value": "grid"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Las columnas usan auto-fit",
+            "en": "Columns use auto-fit"
+          },
+          "why": {
+            "es": "auto-fit permite que el navegador cuente las columnas.",
+            "en": "auto-fit lets the browser count the columns."
+          },
+          "hint": {
+            "es": "Usa repeat(auto-fit, ...).",
+            "en": "Use repeat(auto-fit, ...)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".gallery",
+            "property": "grid-template-columns",
+            "value": {
+              "kind": "contains",
+              "value": "auto-fit"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El tamaño mínimo usa minmax",
+            "en": "The minimum size uses minmax"
+          },
+          "why": {
+            "es": "Sin un mínimo, las columnas pueden quedar ilegibles.",
+            "en": "Without a minimum, columns can become unreadable."
+          },
+          "hint": {
+            "es": "Envuelve el mínimo en minmax(min(100%, 12rem), 1fr).",
+            "en": "Wrap the minimum in minmax(min(100%, 12rem), 1fr)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".gallery",
+            "property": "grid-template-columns",
+            "value": {
+              "kind": "contains",
+              "value": "minmax"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El espacio es 12px",
+            "en": "The gap is 12px"
+          },
+          "why": {
+            "es": "Las tarjetas necesitan separación constante.",
+            "en": "Tiles need consistent separation."
+          },
+          "hint": {
+            "es": "Usa gap: 0.75rem.",
+            "en": "Use gap: 0.75rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".gallery",
+            "property": "gap",
+            "equals": {
+              "px": 12,
+              "tolerance": 1
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El navegador calcula grid",
+            "en": "The browser computes grid"
+          },
+          "why": {
+            "es": "La cuadrícula debe estar activa, no solo escrita.",
+            "en": "The grid must be active, not merely written."
+          },
+          "hint": {
+            "es": "Comprueba display en Computed.",
+            "en": "Check display in Computed."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".gallery",
+            "property": "display",
+            "equals": "grid"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "min(100%, 12rem) evita que el mínimo desborde en un contenedor estrecho.",
+          "en": "min(100%, 12rem) prevents the minimum from overflowing in a narrow container."
+        },
+        {
+          "es": "No necesitas media queries para este patrón.",
+          "en": "You do not need media queries for this pattern."
+        }
+      ],
+      "solution": {
+        "css": ".gallery {\n  display: grid;\n  grid-template-columns: repeat(\n    auto-fit,\n    minmax(min(100%, 12rem), 1fr)\n  );\n  gap: 0.75rem;\n}\n\n.tile {\n  padding: 1rem;\n  background-color: #f0fdfa;\n  border: 1px solid #d9d4c7;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "auto-fit",
+        "minmax",
+        "grid"
+      ],
+      "concepts": [
+        "columnas-automaticas",
+        "minimo-seguro"
+      ],
+      "moduleId": "m27",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Galería con auto-fit» con columnas automáticas y un mínimo seguro.",
+          "en": "You solved “Gallery with auto-fit” with automatic columns and a safe minimum."
+        },
+        "fail": {
+          "es": "Revisa display: grid, repeat(auto-fit, minmax(...)) y el gap. Evita columnas fijas que desborden.",
+          "en": "Review display: grid, repeat(auto-fit, minmax(...)), and the gap. Avoid fixed columns that overflow."
+        }
+      }
+    },
+    {
+      "id": "ex-m27-l03-01",
+      "lessonId": "m27-l03",
+      "family": "layout",
+      "title": {
+        "es": "Cluster de etiquetas que envuelve",
+        "en": "Tag cluster that wraps"
+      },
+      "prompt": {
+        "es": "Las etiquetas se salen de su columna porque la fila no envuelve. Aplica el patrón cluster y limita el ancho para que fluyan a varias líneas.",
+        "en": "The tags escape their column because the row does not wrap. Apply the cluster pattern and limit the width so they flow onto several lines."
+      },
+      "instructions": {
+        "es": [
+          "El grupo debe usar display: flex.",
+          "Las etiquetas deben poder envolver con flex-wrap: wrap.",
+          "El espacio debe ser 0.5rem.",
+          "En un ancho de 18rem debe haber más de una fila."
+        ],
+        "en": [
+          "The group must use display: flex.",
+          "Tags must be able to wrap with flex-wrap: wrap.",
+          "The gap must be 0.5rem.",
+          "At an 18rem width there must be more than one row."
+        ]
+      },
+      "html": "<div class=\"cluster\">\n  <span class=\"tag\">Diseño</span>\n  <span class=\"tag\">CSS</span>\n  <span class=\"tag\">Accesibilidad</span>\n  <span class=\"tag\">Grid</span>\n  <span class=\"tag\">Color</span>\n  <span class=\"tag\">Tipografía</span>\n</div>",
+      "css": ".cluster {\n  display: flex;\n  gap: 0.5rem;\n  align-items: center;\n}\n\n.tag {\n  padding: 0.25rem 0.5rem;\n  background-color: #f0fdfa;\n  border: 1px solid #d9d4c7;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El grupo es flex",
+            "en": "The group is flex"
+          },
+          "why": {
+            "es": "El patrón cluster se construye con flexbox.",
+            "en": "The cluster pattern is built with flexbox."
+          },
+          "hint": {
+            "es": "Mantén display: flex en .cluster.",
+            "en": "Keep display: flex on .cluster."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".cluster",
+            "property": "display",
+            "value": "flex"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La fila permite envolver",
+            "en": "The row allows wrapping"
+          },
+          "why": {
+            "es": "Sin wrap, las etiquetas se salen del contenedor.",
+            "en": "Without wrap, tags escape the container."
+          },
+          "hint": {
+            "es": "Añade flex-wrap: wrap.",
+            "en": "Add flex-wrap: wrap."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".cluster",
+            "property": "flex-wrap",
+            "value": "wrap"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El navegador calcula el wrap",
+            "en": "The browser computes wrap"
+          },
+          "why": {
+            "es": "El valor debe aplicarse al grupo real.",
+            "en": "The value must apply to the real group."
+          },
+          "hint": {
+            "es": "Comprueba flex-wrap en Computed.",
+            "en": "Check flex-wrap in Computed."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".cluster",
+            "property": "flex-wrap",
+            "equals": "wrap"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Las etiquetas ocupan varias filas",
+            "en": "Tags occupy several rows"
+          },
+          "why": {
+            "es": "El patrón debe producir el reflujo esperado.",
+            "en": "The pattern must produce the expected reflow."
+          },
+          "hint": {
+            "es": "Limita el ancho del cluster con max-inline-size.",
+            "en": "Limit the cluster width with max-inline-size."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".cluster > .tag",
+            "metric": "wrap"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El espacio es 8px",
+            "en": "The gap is 8px"
+          },
+          "why": {
+            "es": "Las etiquetas necesitan una separación consistente.",
+            "en": "Tags need consistent separation."
+          },
+          "hint": {
+            "es": "Usa gap: 0.5rem.",
+            "en": "Use gap: 0.5rem."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".cluster",
+            "property": "gap",
+            "value": {
+              "px": 8,
+              "tolerance": 0.5
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "flex-wrap: wrap permite que los hijos pasen a otra línea.",
+          "en": "flex-wrap: wrap lets children move to another line."
+        },
+        {
+          "es": "Para forzar la prueba, limita el ancho a 18rem.",
+          "en": "To force the test, limit the width to 18rem."
+        }
+      ],
+      "solution": {
+        "css": ".cluster {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.5rem;\n  align-items: center;\n  max-inline-size: 18rem;\n}\n\n.tag {\n  padding: 0.25rem 0.5rem;\n  background-color: #f0fdfa;\n  border: 1px solid #d9d4c7;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "cluster",
+        "flex-wrap",
+        "etiquetas"
+      ],
+      "concepts": [
+        "patron-cluster",
+        "reflujo-flex"
+      ],
+      "moduleId": "m27",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Cluster de etiquetas que envuelve» con un grupo flexible y acotado.",
+          "en": "You solved “Tag cluster that wraps” with a flexible, bounded group."
+        },
+        "fail": {
+          "es": "Revisa flex-wrap, el ancho máximo y el gap. Las etiquetas deben pasar a otra fila, no salirse.",
+          "en": "Review flex-wrap, max width, and gap. Tags must move to another row, not escape."
+        }
+      }
+    },
+    {
+      "id": "ex-m27-l01-02",
+      "lessonId": "m27-l01",
+      "family": "grid",
+      "title": {
+        "es": "Rejilla segura en un panel estrecho",
+        "en": "Safe grid in a narrow panel"
+      },
+      "prompt": {
+        "es": "La cuadrícula fija tres columnas y desborda en un panel de 240px. Sustitúyela por columnas automáticas con un mínimo que nunca supere el contenedor.",
+        "en": "The grid fixes three columns and overflows in a 240px panel. Replace it with automatic columns using a minimum that never exceeds the container."
+      },
+      "instructions": {
+        "es": [
+          "Las columnas deben repetirse con auto-fit.",
+          "El tamaño debe declararse con minmax.",
+          "El mínimo debe usar la función min().",
+          "El espacio debe ser 8px.",
+          "El navegador debe calcular display: grid."
+        ],
+        "en": [
+          "Columns must repeat with auto-fit.",
+          "The size must be declared with minmax.",
+          "The minimum must use the min() function.",
+          "The gap must be 8px.",
+          "The browser must compute display: grid."
+        ]
+      },
+      "html": "<div class=\"panel\">\n  <div class=\"grid\">\n    <article class=\"cell\">Uno</article>\n    <article class=\"cell\">Dos</article>\n    <article class=\"cell\">Tres</article>\n    <article class=\"cell\">Cuatro</article>\n  </div>\n</div>",
+      "css": ".panel {\n  width: 240px;\n  background-color: #ffffff;\n}\n\n.grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 0.5rem;\n}\n\n.cell {\n  padding: 0.5rem;\n  background-color: #f0fdfa;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Las columnas usan auto-fit",
+            "en": "Columns use auto-fit"
+          },
+          "why": {
+            "es": "El navegador debe contar las columnas, no el CSS.",
+            "en": "The browser must count the columns, not the CSS."
+          },
+          "hint": {
+            "es": "Usa repeat(auto-fit, ...).",
+            "en": "Use repeat(auto-fit, ...)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".grid",
+            "property": "grid-template-columns",
+            "value": {
+              "kind": "contains",
+              "value": "auto-fit"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El tamaño usa minmax",
+            "en": "The size uses minmax"
+          },
+          "why": {
+            "es": "Sin un mínimo, la columna puede quedar ilegible.",
+            "en": "Without a minimum, the column can become unreadable."
+          },
+          "hint": {
+            "es": "Envuelve el mínimo en minmax(..., 1fr).",
+            "en": "Wrap the minimum in minmax(..., 1fr)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".grid",
+            "property": "grid-template-columns",
+            "value": {
+              "kind": "contains",
+              "value": "minmax"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El mínimo usa min()",
+            "en": "The minimum uses min()"
+          },
+          "why": {
+            "es": "min(100%, 8rem) evita que el mínimo desborde.",
+            "en": "min(100%, 8rem) prevents the minimum from overflowing."
+          },
+          "hint": {
+            "es": "Escribe minmax(min(100%, 8rem), 1fr).",
+            "en": "Write minmax(min(100%, 8rem), 1fr)."
+          },
+          "check": {
+            "type": "function-usage",
+            "name": "min",
+            "selector": ".grid",
+            "property": "grid-template-columns"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El espacio es 8px",
+            "en": "The gap is 8px"
+          },
+          "why": {
+            "es": "Las celdas necesitan una separación constante.",
+            "en": "Cells need consistent separation."
+          },
+          "hint": {
+            "es": "Mantén gap: 0.5rem.",
+            "en": "Keep gap: 0.5rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "gap",
+            "equals": {
+              "px": 8,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La cuadrícula está activa",
+            "en": "The grid is active"
+          },
+          "why": {
+            "es": "Las columnas automáticas necesitan grid real.",
+            "en": "Automatic columns need a real grid."
+          },
+          "hint": {
+            "es": "Comprueba display en Computed.",
+            "en": "Check display in Computed."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "display",
+            "equals": "grid"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "min(100%, 8rem) limita el mínimo al ancho disponible.",
+          "en": "min(100%, 8rem) caps the minimum at the available width."
+        },
+        {
+          "es": "auto-fit colapsa pistas vacías y reparte el espacio.",
+          "en": "auto-fit collapses empty tracks and distributes the space."
+        }
+      ],
+      "solution": {
+        "css": ".panel {\n  width: 240px;\n  background-color: #ffffff;\n}\n\n.grid {\n  display: grid;\n  grid-template-columns: repeat(\n    auto-fit,\n    minmax(min(100%, 8rem), 1fr)\n  );\n  gap: 0.5rem;\n}\n\n.cell {\n  padding: 0.5rem;\n  background-color: #f0fdfa;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "auto-fit",
+        "minmax",
+        "contenedor-estrecho"
+      ],
+      "concepts": [
+        "minimo-seguro",
+        "columnas-automaticas"
+      ],
+      "moduleId": "m27",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Rejilla segura en un panel estrecho» con un mínimo que respeta el contenedor.",
+          "en": "You solved “Safe grid in a narrow panel” with a minimum that respects the container."
+        },
+        "fail": {
+          "es": "Revisa repeat, minmax y min(). Tres columnas fijas no caben en 240px.",
+          "en": "Review repeat, minmax, and min(). Three fixed columns do not fit in 240px."
+        }
+      }
+    },
+    {
+      "id": "ex-m27-l02-01",
+      "lessonId": "m27-l02",
+      "family": "custom-properties",
+      "title": {
+        "es": "Variantes con custom properties locales",
+        "en": "Variants with local custom properties"
+      },
+      "prompt": {
+        "es": "La variante fantasma repite colores literales. Concentra las decisiones en --btn-bg y --btn-fg y deja que la variante solo cambie esos valores.",
+        "en": "The ghost variant repeats literal colors. Concentrate the decisions in --btn-bg and --btn-fg and let the variant change only those values."
+      },
+      "instructions": {
+        "es": [
+          "--btn-bg debe valer #0f766e en .btn y usarse allí.",
+          "--btn-fg debe valer #ffffff en .btn y usarse allí.",
+          "El fondo de .btn debe consumir var(--btn-bg).",
+          "El color de .btn debe consumir var(--btn-fg).",
+          "La variante fantasma debe calcular fondo blanco."
+        ],
+        "en": [
+          "--btn-bg must be #0f766e on .btn and be used there.",
+          "--btn-fg must be #ffffff on .btn and be used there.",
+          "The .btn background must consume var(--btn-bg).",
+          "The .btn color must consume var(--btn-fg).",
+          "The ghost variant must compute a white background."
+        ]
+      },
+      "html": "<button class=\"btn\">Principal</button>\n<button class=\"btn\" data-variant=\"ghost\">Fantasma</button>",
+      "css": ".btn {\n  background-color: #0f766e;\n  color: #ffffff;\n  border: 1px solid #0f766e;\n  padding: 0.5rem 1rem;\n}\n\n.btn[data-variant=\"ghost\"] {\n  background-color: #ffffff;\n  color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "--btn-bg vive en el componente",
+            "en": "--btn-bg lives on the component"
+          },
+          "why": {
+            "es": "La variante debe partir de una decisión local.",
+            "en": "The variant must start from a local decision."
+          },
+          "hint": {
+            "es": "Declara --btn-bg: #0f766e dentro de .btn.",
+            "en": "Declare --btn-bg: #0f766e inside .btn."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--btn-bg",
+            "value": "#0f766e",
+            "selector": ".btn",
+            "usedBy": ".btn"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "--btn-fg vive en el componente",
+            "en": "--btn-fg lives on the component"
+          },
+          "why": {
+            "es": "El color de texto también es una decisión de la variante.",
+            "en": "Text color is also a variant decision."
+          },
+          "hint": {
+            "es": "Declara --btn-fg: #ffffff dentro de .btn.",
+            "en": "Declare --btn-fg: #ffffff inside .btn."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--btn-fg",
+            "value": "#ffffff",
+            "selector": ".btn",
+            "usedBy": ".btn"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El fondo usa la variable",
+            "en": "The background uses the variable"
+          },
+          "why": {
+            "es": "La propiedad debe consumir el token local.",
+            "en": "The property must consume the local token."
+          },
+          "hint": {
+            "es": "Usa background-color: var(--btn-bg).",
+            "en": "Use background-color: var(--btn-bg)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".btn",
+            "property": "background-color",
+            "value": {
+              "kind": "contains",
+              "value": "var(--btn-bg)"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El texto usa la variable",
+            "en": "The text uses the variable"
+          },
+          "why": {
+            "es": "La variante debe poder cambiar ambos colores.",
+            "en": "The variant must be able to change both colors."
+          },
+          "hint": {
+            "es": "Usa color: var(--btn-fg).",
+            "en": "Use color: var(--btn-fg)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".btn",
+            "property": "color",
+            "value": {
+              "kind": "contains",
+              "value": "var(--btn-fg)"
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La variante fantasma es blanca",
+            "en": "The ghost variant is white"
+          },
+          "why": {
+            "es": "El cambio de token debe producir el resultado visual.",
+            "en": "The token change must produce the visual result."
+          },
+          "hint": {
+            "es": "La variante debe redefinir --btn-bg a #ffffff.",
+            "en": "The variant must redefine --btn-bg to #ffffff."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".btn[data-variant=\"ghost\"]",
+            "property": "background-color",
+            "equals": "#ffffff"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Declara las variables en .btn y úsalas con var() en las propiedades.",
+          "en": "Declare the variables on .btn and use them with var() in the properties."
+        },
+        {
+          "es": "La variante solo redefine --btn-bg y --btn-fg; no repite background-color.",
+          "en": "The variant only redefines --btn-bg and --btn-fg; it does not repeat background-color."
+        }
+      ],
+      "solution": {
+        "css": ".btn {\n  --btn-bg: #0f766e;\n  --btn-fg: #ffffff;\n  background-color: var(--btn-bg);\n  color: var(--btn-fg);\n  border: 1px solid var(--btn-bg);\n  padding: 0.5rem 1rem;\n}\n\n.btn[data-variant=\"ghost\"] {\n  --btn-bg: #ffffff;\n  --btn-fg: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "variantes",
+        "custom-properties",
+        "componentes"
+      ],
+      "concepts": [
+        "variantes-locales",
+        "tokens-de-componente"
+      ],
+      "moduleId": "m27",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Variantes con custom properties locales» con una base y dos valores intercambiables.",
+          "en": "You solved “Variants with local custom properties” with one base and two swappable values."
+        },
+        "fail": {
+          "es": "Revisa las dos custom properties y su uso con var(). La variante no debe repetir colores literales.",
+          "en": "Review the two custom properties and their use with var(). The variant must not repeat literal colors."
+        }
+      }
+    },
+    {
+      "id": "ex-m27-l02-02",
+      "lessonId": "m27-l02",
+      "family": "states",
+      "title": {
+        "es": "Estado expandido con señal adicional",
+        "en": "Expanded state with an extra signal"
+      },
+      "prompt": {
+        "es": "El botón declara aria-expanded pero no cambia visualmente. Estiliza el estado expandido con fondo y un anillo interior, sin depender solo del color.",
+        "en": "The button declares aria-expanded but does not change visually. Style the expanded state with a background and an inner ring, without relying on color alone."
+      },
+      "instructions": {
+        "es": [
+          "El estado expandido debe declarar fondo #f0fdfa.",
+          "El fondo computado del estado expandido debe ser #f0fdfa.",
+          "El estado expandido debe declarar un box-shadow interior.",
+          "El box-shadow computado debe incluir inset.",
+          "El borde base debe seguir en #d9d4c7."
+        ],
+        "en": [
+          "The expanded state must declare a #f0fdfa background.",
+          "The expanded state's computed background must be #f0fdfa.",
+          "The expanded state must declare an inset box-shadow.",
+          "The computed box-shadow must include inset.",
+          "The base border must remain #d9d4c7."
+        ]
+      },
+      "html": "<button class=\"toggle\" aria-expanded=\"true\">Secciones</button>",
+      "css": ".toggle {\n  background-color: #ffffff;\n  color: #1b1a16;\n  border: 1px solid #d9d4c7;\n  padding: 0.5rem 1rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El estado expandido tiene fondo",
+            "en": "The expanded state has a background"
+          },
+          "why": {
+            "es": "El estado debe ser visible sin abrir el inspector.",
+            "en": "The state must be visible without opening the inspector."
+          },
+          "hint": {
+            "es": "Añade .toggle[aria-expanded=\"true\"] con background-color: #f0fdfa.",
+            "en": "Add .toggle[aria-expanded=\"true\"] with background-color: #f0fdfa."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".toggle[aria-expanded=\"true\"]",
+            "property": "background-color",
+            "value": "#f0fdfa"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El fondo computado es el esperado",
+            "en": "The computed background matches"
+          },
+          "why": {
+            "es": "El estado debe aplicarse al botón real.",
+            "en": "The state must apply to the real button."
+          },
+          "hint": {
+            "es": "Comprueba background-color en Computed.",
+            "en": "Check background-color in Computed."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".toggle[aria-expanded=\"true\"]",
+            "property": "background-color",
+            "equals": "#f0fdfa"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Hay un anillo interior declarado",
+            "en": "An inner ring is declared"
+          },
+          "why": {
+            "es": "El estado no debe comunicarse solo con color.",
+            "en": "The state must not be communicated by color alone."
+          },
+          "hint": {
+            "es": "Añade box-shadow: inset 0 0 0 2px #0f766e.",
+            "en": "Add box-shadow: inset 0 0 0 2px #0f766e."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".toggle[aria-expanded=\"true\"]",
+            "property": "box-shadow",
+            "value": {
+              "kind": "contains",
+              "value": "inset"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El anillo interior se calcula",
+            "en": "The inner ring computes"
+          },
+          "why": {
+            "es": "Una declaración que no se aplica no comunica nada.",
+            "en": "A declaration that does not apply communicates nothing."
+          },
+          "hint": {
+            "es": "Comprueba box-shadow en Computed.",
+            "en": "Check box-shadow in Computed."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".toggle[aria-expanded=\"true\"]",
+            "property": "box-shadow",
+            "equals": {
+              "kind": "contains",
+              "value": "inset"
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El borde base no cambia",
+            "en": "The base border does not change"
+          },
+          "why": {
+            "es": "La variante de estado no debe redefinir el componente.",
+            "en": "The state variant must not redefine the component."
+          },
+          "hint": {
+            "es": "Mantén border: 1px solid #d9d4c7 en .toggle.",
+            "en": "Keep border: 1px solid #d9d4c7 on .toggle."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".toggle",
+            "property": "border-top-color",
+            "equals": "#d9d4c7"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "aria-expanded ya está en el HTML; solo falta el estilo del estado.",
+          "en": "aria-expanded is already in the HTML; only the state style is missing."
+        },
+        {
+          "es": "Un box-shadow inset añade una señal que no depende del color de fondo.",
+          "en": "An inset box-shadow adds a signal that does not depend on the background color."
+        }
+      ],
+      "solution": {
+        "css": ".toggle {\n  background-color: #ffffff;\n  color: #1b1a16;\n  border: 1px solid #d9d4c7;\n  padding: 0.5rem 1rem;\n}\n\n.toggle[aria-expanded=\"true\"] {\n  background-color: #f0fdfa;\n  box-shadow: inset 0 0 0 2px #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "estados",
+        "aria-expanded",
+        "box-shadow"
+      ],
+      "concepts": [
+        "estado-expandido",
+        "senal-no-cromatica"
+      ],
+      "moduleId": "m27",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Estado expandido con señal adicional» con fondo y anillo interior.",
+          "en": "You solved “Expanded state with an extra signal” with a background and an inner ring."
+        },
+        "fail": {
+          "es": "Revisa el selector [aria-expanded=\"true\"] y el box-shadow. El estado debe verse y no depender solo del color.",
+          "en": "Review the [aria-expanded=\"true\"] selector and the box-shadow. The state must be visible and not rely on color alone."
+        }
+      }
+    },
+    {
+      "id": "ex-m27-l03-02",
+      "lessonId": "m27-l03",
+      "family": "stacking",
+      "title": {
+        "es": "Escala de z-index, no una carrera",
+        "en": "A z-index scale, not an arms race"
+      },
+      "prompt": {
+        "es": "La cabecera y el desplegable compiten con números enormes. Sustitúyelos por tokens de capa y usa var() en cada componente.",
+        "en": "The header and dropdown compete with huge numbers. Replace them with layer tokens and use var() on each component."
+      },
+      "instructions": {
+        "es": [
+          "--z-header debe valer 10 y usarse en la cabecera.",
+          "--z-dropdown debe valer 20 y usarse en el desplegable.",
+          "La cabecera debe consumir var(--z-header).",
+          "El desplegable debe consumir var(--z-dropdown).",
+          "El z-index computado del desplegable debe ser 20."
+        ],
+        "en": [
+          "--z-header must be 10 and be used on the header.",
+          "--z-dropdown must be 20 and be used on the dropdown.",
+          "The header must consume var(--z-header).",
+          "The dropdown must consume var(--z-dropdown).",
+          "The dropdown's computed z-index must be 20."
+        ]
+      },
+      "html": "<header class=\"site-header\">Cabecera</header>\n<div class=\"dropdown\">Menú</div>",
+      "css": ".site-header {\n  position: sticky;\n  top: 0;\n  z-index: 9999;\n  background-color: #ffffff;\n}\n\n.dropdown {\n  position: absolute;\n  top: 3rem;\n  z-index: 99999;\n  background-color: #ffffff;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "--z-header vale 10",
+            "en": "--z-header is 10"
+          },
+          "why": {
+            "es": "La capa de la cabecera debe ser una decisión documentada.",
+            "en": "The header layer must be a documented decision."
+          },
+          "hint": {
+            "es": "Declara --z-header: 10 en :root.",
+            "en": "Declare --z-header: 10 on :root."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--z-header",
+            "value": "10",
+            "usedBy": ".site-header"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "--z-dropdown vale 20",
+            "en": "--z-dropdown is 20"
+          },
+          "why": {
+            "es": "El desplegable debe quedar por encima sin números gigantes.",
+            "en": "The dropdown must sit above without huge numbers."
+          },
+          "hint": {
+            "es": "Declara --z-dropdown: 20 en :root.",
+            "en": "Declare --z-dropdown: 20 on :root."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--z-dropdown",
+            "value": "20",
+            "usedBy": ".dropdown"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La cabecera usa su token",
+            "en": "The header uses its token"
+          },
+          "why": {
+            "es": "El token debe aplicarse, no solo existir.",
+            "en": "The token must be applied, not merely exist."
+          },
+          "hint": {
+            "es": "Usa z-index: var(--z-header).",
+            "en": "Use z-index: var(--z-header)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".site-header",
+            "property": "z-index",
+            "value": {
+              "kind": "contains",
+              "value": "var(--z-header)"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El desplegable usa su token",
+            "en": "The dropdown uses its token"
+          },
+          "why": {
+            "es": "Cada componente debe leer la escala común.",
+            "en": "Each component must read the common scale."
+          },
+          "hint": {
+            "es": "Usa z-index: var(--z-dropdown).",
+            "en": "Use z-index: var(--z-dropdown)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".dropdown",
+            "property": "z-index",
+            "value": {
+              "kind": "contains",
+              "value": "var(--z-dropdown)"
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El desplegable se calcula en 20",
+            "en": "The dropdown computes to 20"
+          },
+          "why": {
+            "es": "El resultado final debe seguir el orden de capas.",
+            "en": "The final result must follow the layer order."
+          },
+          "hint": {
+            "es": "Comprueba z-index en Computed.",
+            "en": "Check z-index in Computed."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".dropdown",
+            "property": "z-index",
+            "equals": {
+              "number": 20,
+              "tolerance": 0.01
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Declara los tokens en :root y úsalos con var() en z-index.",
+          "en": "Declare the tokens on :root and use them with var() in z-index."
+        },
+        {
+          "es": "Una escala de 10 y 20 es suficiente; los números gigantes esconden el conflicto.",
+          "en": "A scale of 10 and 20 is enough; huge numbers hide the conflict."
+        }
+      ],
+      "solution": {
+        "css": ":root {\n  --z-header: 10;\n  --z-dropdown: 20;\n}\n\n.site-header {\n  position: sticky;\n  top: 0;\n  z-index: var(--z-header);\n  background-color: #ffffff;\n}\n\n.dropdown {\n  position: absolute;\n  top: 3rem;\n  z-index: var(--z-dropdown);\n  background-color: #ffffff;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "z-index",
+        "tokens",
+        "capas"
+      ],
+      "concepts": [
+        "escala-de-capas",
+        "contexto-de-apilamiento"
+      ],
+      "moduleId": "m27",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Escala de z-index, no una carrera» con capas documentadas.",
+          "en": "You solved “A z-index scale, not an arms race” with documented layers."
+        },
+        "fail": {
+          "es": "Revisa los dos tokens y su uso con var(). 9999 y 99999 no son un sistema.",
+          "en": "Review the two tokens and their use with var(). 9999 and 99999 are not a system."
+        }
+      }
+    }
+  ]
+}

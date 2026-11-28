@@ -1,0 +1,204 @@
+/* ==========================================================================
+   Design tokens — CSS Learning Studio
+   Light is the default document theme. Dark is toggled by [data-theme="dark"].
+   The editor has its own always-dark surface tokens.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: clamp(2.1rem, 1.4rem + 2.6vw, 3.35rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 9px;
+  --radius-md: 13px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  /* Surfaces — warm editorial paper */
+  --bg: #f4f0e6;
+  --bg-deep: #ece5d6;
+  --surface: #fffdf8;
+  --surface-2: #faf6ec;
+  --surface-3: #f2ecdf;
+  --surface-inverse: #1c1c17;
+
+  --ink: #1b1a16;
+  --ink-soft: #413e36;
+  --muted: #6d6759;
+  --muted-2: #6a6355;
+  --border: #e1d8c6;
+  --border-strong: #cbbfa7;
+
+  --accent: #0f766e;
+  --accent-hover: #0b5f59;
+  --accent-ink: #ffffff;
+  --accent-soft: #d8f1ec;
+  --accent-softer: #ecfaf7;
+  --accent-border: #9bd9cf;
+
+  --ember: #b7430c;
+  --ember-soft: #fbe7d9;
+  --gold: #946200;
+  --gold-soft: #f8edcf;
+
+  --ok: #157347;
+  --ok-soft: #dff3e7;
+  --warn: #9a5b00;
+  --warn-soft: #fbeecd;
+  --danger: #b42318;
+  --danger-hover: #971d13;
+  --danger-soft: #fbe4e1;
+
+  --focus: #0f766e;
+  --ring: 0 0 0 3px rgba(15, 118, 110, 0.3);
+
+  --shadow-xs: 0 1px 2px rgba(35, 29, 17, 0.06);
+  --shadow-sm: 0 2px 8px rgba(35, 29, 17, 0.07), 0 1px 2px rgba(35, 29, 17, 0.05);
+  --shadow-md: 0 10px 30px rgba(35, 29, 17, 0.09), 0 2px 6px rgba(35, 29, 17, 0.05);
+  --shadow-lg: 0 24px 60px rgba(35, 29, 17, 0.16), 0 6px 16px rgba(35, 29, 17, 0.08);
+
+  --gradient-hero:
+    radial-gradient(120% 140% at 100% 0%, rgba(15, 118, 110, 0.14) 0%, rgba(15, 118, 110, 0) 55%),
+    radial-gradient(90% 120% at 0% 100%, rgba(183, 67, 12, 0.12) 0%, rgba(183, 67, 12, 0) 55%),
+    linear-gradient(135deg, #fffdf8 0%, #f7f1e4 100%);
+  --gradient-accent: linear-gradient(135deg, #0f766e 0%, #0b5f59 55%, #0a4f4a 100%);
+
+  /* Layout */
+  --topbar-h: 62px;
+  --sidebar-w: 286px;
+  --content-max: 1180px;
+  --reading-max: 760px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur: 190ms;
+  --dur-slow: 320ms;
+
+  /* Editor (dark surface by design) */
+  --ed-bg: #14161b;
+  --ed-bg-soft: #191c22;
+  --ed-bg-raised: #20242c;
+  --ed-border: #2b3038;
+  --ed-text: #d8dde6;
+  --ed-muted: #7f8a9c;
+  --ed-gutter: #aab4c4;
+  --ed-caret: #7dd3c7;
+  --ed-select: rgba(125, 211, 199, 0.22);
+  --ed-comment: #7d8a7a;
+  --ed-keyword: #c586c0;
+  --ed-property: #9cdcfe;
+  --ed-value: #ce9178;
+  --ed-selector: #d7ba7d;
+  --ed-number: #b5cea8;
+  --ed-string: #ce9178;
+  --ed-punct: #8b95a5;
+  --ed-at: #dcdcaa;
+  --ed-fn: #dcdcaa;
+  --ed-invalid: #f48771;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #12130f;
+  --bg-deep: #0d0e0b;
+  --surface: #1a1b16;
+  --surface-2: #201f19;
+  --surface-3: #26251e;
+  --surface-inverse: #f4efe3;
+
+  --ink: #f4efe3;
+  --ink-soft: #d8d3c6;
+  --muted: #aaa494;
+  --muted-2: #8d8778;
+  --border: #333229;
+  --border-strong: #4a483b;
+
+  --accent: #5eead4;
+  --accent-hover: #99f6e4;
+  --accent-ink: #062a26;
+  --accent-soft: #123a35;
+  --accent-softer: #0f2b27;
+  --accent-border: #1e6b62;
+
+  --ember: #fdba74;
+  --ember-soft: #3a2a1d;
+  --gold: #fcd34d;
+  --gold-soft: #3a3219;
+
+  --ok: #6ee7b7;
+  --ok-soft: #12352a;
+  --warn: #fcd34d;
+  --warn-soft: #3a3219;
+  --danger: #fca5a5;
+  --danger-hover: #fecaca;
+  --danger-soft: #3d1f1c;
+
+  --focus: #5eead4;
+  --ring: 0 0 0 3px rgba(94, 234, 212, 0.28);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.55);
+
+  --gradient-hero:
+    radial-gradient(120% 140% at 100% 0%, rgba(94, 234, 212, 0.1) 0%, rgba(94, 234, 212, 0) 55%),
+    radial-gradient(90% 120% at 0% 100%, rgba(253, 186, 116, 0.08) 0%, rgba(253, 186, 116, 0) 55%),
+    linear-gradient(135deg, #1c1d17 0%, #161712 100%);
+  --gradient-accent: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #134e4a 100%);
+}
+
+[data-editor-theme="light"] {
+  color-scheme: light;
+  --ed-bg: #fbfaf6;
+  --ed-bg-soft: #f4f1e8;
+  --ed-bg-raised: #ece8dd;
+  --ed-border: #d9d2c3;
+  --ed-text: #26251f;
+  --ed-muted: #7c7667;
+  --ed-gutter: #a49d8d;
+  --ed-caret: #0f766e;
+  --ed-select: rgba(15, 118, 110, 0.16);
+  --ed-comment: #6f7d64;
+  --ed-keyword: #8b2f86;
+  --ed-property: #0b5d8a;
+  --ed-value: #a33d1c;
+  --ed-selector: #8a5a00;
+  --ed-number: #3f6b2a;
+  --ed-string: #a33d1c;
+  --ed-punct: #797263;
+  --ed-at: #6b5300;
+  --ed-fn: #6b5300;
+  --ed-invalid: #b42318;
+}

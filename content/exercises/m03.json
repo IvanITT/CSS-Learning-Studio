@@ -1,0 +1,1314 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m03",
+  "exercises": [
+    {
+      "id": "ex-m03-l01-01",
+      "lessonId": "m03-l01",
+      "family": "declarations",
+      "title": {
+        "es": "Completa la regla",
+        "en": "Complete the rule"
+      },
+      "prompt": {
+        "es": "Una regla tiene una declaración incompleta. Complétala y añade el espaciado que falta.",
+        "en": "A rule has an incomplete declaration. Complete it and add the missing spacing."
+      },
+      "instructions": {
+        "es": [
+          "El título debe ser #0f766e y medir 1.5rem.",
+          "El padding superior del título debe ser 0.5rem.",
+          "El párrafo debe tener line-height 1.6."
+        ],
+        "en": [
+          "The heading must be #0f766e and 1.5rem.",
+          "The heading's top padding must be 0.5rem.",
+          "The paragraph must have line-height 1.6."
+        ]
+      },
+      "html": "<h2 class=\"title\">Reglas claras</h2>\n<p class=\"copy\">Cada declaración comunica una intención.</p>",
+      "css": ".title {\n  color: ;\n  font-size: 1.5rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El título es #0f766e",
+            "en": "The title is #0f766e"
+          },
+          "why": {
+            "es": "El valor completa la declaración.",
+            "en": "The value completes the declaration."
+          },
+          "hint": {
+            "es": "Sustituye el espacio vacío por #0f766e.",
+            "en": "Replace the empty space with #0f766e."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".title",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El título mide 1.5rem",
+            "en": "The title is 1.5rem"
+          },
+          "why": {
+            "es": "La jerarquía debe mantenerse.",
+            "en": "The hierarchy must remain."
+          },
+          "hint": {
+            "es": "Deja font-size: 1.5rem.",
+            "en": "Keep font-size: 1.5rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".title",
+            "property": "font-size",
+            "equals": {
+              "px": 24,
+              "tolerance": 0.6
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El título tiene 0.5rem arriba",
+            "en": "The title has 0.5rem on top"
+          },
+          "why": {
+            "es": "El espacio separa el título del texto.",
+            "en": "The space separates the heading from the text."
+          },
+          "hint": {
+            "es": "Añade padding-top: 0.5rem.",
+            "en": "Add padding-top: 0.5rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".title",
+            "property": "padding-top",
+            "equals": {
+              "px": 8,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El párrafo tiene line-height 1.6",
+            "en": "The paragraph has line-height 1.6"
+          },
+          "why": {
+            "es": "La lectura mejora.",
+            "en": "Reading improves."
+          },
+          "hint": {
+            "es": "Añade .copy con line-height: 1.6.",
+            "en": "Add .copy with line-height: 1.6."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".copy",
+            "property": "line-height",
+            "equals": {
+              "px": 25.6,
+              "tolerance": 0.8
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "La propiedad color necesita un valor después de los dos puntos.",
+          "en": "The color property needs a value after the colon."
+        },
+        {
+          "es": "Puedes añadir padding-top a la regla .title.",
+          "en": "You can add padding-top to the .title rule."
+        },
+        {
+          "es": "line-height: 1.6 se calcula sobre 16px.",
+          "en": "line-height: 1.6 is calculated on 16px."
+        }
+      ],
+      "solution": {
+        "css": ".title {\n  color: #0f766e;\n  font-size: 1.5rem;\n  padding-top: 0.5rem;\n}\n\n.copy {\n  line-height: 1.6;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "sintaxis",
+        "declaraciones"
+      ],
+      "concepts": [
+        "selector",
+        "declaracion"
+      ],
+      "moduleId": "m03",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has completado «Completa la regla» con una hoja coherente.",
+          "en": "You completed “Complete the rule” with a coherent stylesheet."
+        },
+        "fail": {
+          "es": "Todavía hay requisitos pendientes. Lee el diagnóstico y corrige una cosa cada vez.",
+          "en": "There are still pending requirements. Read the diagnosis and fix one thing at a time."
+        }
+      }
+    },
+    {
+      "id": "ex-m03-l01-02",
+      "lessonId": "m03-l01",
+      "family": "fix",
+      "title": {
+        "es": "Corrige la propiedad",
+        "en": "Fix the property"
+      },
+      "prompt": {
+        "es": "La propiedad está mal escrita y el navegador la ignora. Corrige el nombre y conserva el estilo.",
+        "en": "The property is misspelled and the browser ignores it. Fix the name and keep the style."
+      },
+      "instructions": {
+        "es": [
+          "El precio debe pesar 700.",
+          "El color del precio debe ser #b45309.",
+          "Debe existir una regla .price con font-weight."
+        ],
+        "en": [
+          "The price must weigh 700.",
+          "The price color must be #b45309.",
+          "A .price rule with font-weight must exist."
+        ]
+      },
+      "html": "<p class=\"price\">29 €</p>",
+      "css": ".price {\n  font-weigth: 700;\n  color: #b45309;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El precio pesa 700",
+            "en": "The price weighs 700"
+          },
+          "why": {
+            "es": "La propiedad debe llamarse font-weight.",
+            "en": "The property must be named font-weight."
+          },
+          "hint": {
+            "es": "Corrige font-weigth por font-weight.",
+            "en": "Change font-weigth to font-weight."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".price",
+            "property": "font-weight",
+            "equals": {
+              "number": 700,
+              "tolerance": 1
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Existe font-weight en .price",
+            "en": "font-weight exists in .price"
+          },
+          "why": {
+            "es": "El estilo debe estar en la fuente.",
+            "en": "The style must be in the source."
+          },
+          "hint": {
+            "es": "Usa el nombre correcto en la declaración.",
+            "en": "Use the correct name in the declaration."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".price",
+            "property": "font-weight",
+            "value": "700"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El color es #b45309",
+            "en": "The color is #b45309"
+          },
+          "why": {
+            "es": "El color ya era correcto.",
+            "en": "The color was already correct."
+          },
+          "hint": {
+            "es": "No cambies color.",
+            "en": "Do not change color."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".price",
+            "property": "color",
+            "equals": "#b45309"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Existe una regla .price con color",
+            "en": "A .price rule has color"
+          },
+          "why": {
+            "es": "La regla debe ser explícita.",
+            "en": "The rule must be explicit."
+          },
+          "hint": {
+            "es": "Mantén color: #b45309.",
+            "en": "Keep color: #b45309."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".price",
+            "property": "color",
+            "value": "#b45309"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Compara font-weigth con la propiedad real.",
+          "en": "Compare font-weigth with the real property."
+        },
+        {
+          "es": "El color no necesita cambios.",
+          "en": "The color does not need changes."
+        }
+      ],
+      "solution": {
+        "css": ".price {\n  font-weight: 700;\n  color: #b45309;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "sintaxis",
+        "propiedades"
+      ],
+      "concepts": [
+        "propiedad-valida"
+      ],
+      "moduleId": "m03",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has completado «Corrige la propiedad» con una hoja coherente.",
+          "en": "You completed “Fix the property” with a coherent stylesheet."
+        },
+        "fail": {
+          "es": "Todavía hay requisitos pendientes. Lee el diagnóstico y corrige una cosa cada vez.",
+          "en": "There are still pending requirements. Read the diagnosis and fix one thing at a time."
+        }
+      }
+    },
+    {
+      "id": "ex-m03-l01-03",
+      "lessonId": "m03-l01",
+      "family": "fix",
+      "title": {
+        "es": "Falta un dos puntos",
+        "en": "Missing colon"
+      },
+      "prompt": {
+        "es": "La regla parece correcta, pero el fondo no se aplica. Encuentra el error de sintaxis.",
+        "en": "The rule looks correct, but the background is not applied. Find the syntax error."
+      },
+      "instructions": {
+        "es": [
+          "El badge debe tener fondo #0f766e.",
+          "El texto debe ser blanco.",
+          "El padding superior debe ser 0.25rem."
+        ],
+        "en": [
+          "The badge must have a #0f766e background.",
+          "The text must be white.",
+          "The top padding must be 0.25rem."
+        ]
+      },
+      "html": "<span class=\"badge\">Nuevo</span>",
+      "css": ".badge {\n  background #0f766e;\n  color: #ffffff;\n  padding: 0.25rem 0.5rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El fondo es #0f766e",
+            "en": "The background is #0f766e"
+          },
+          "why": {
+            "es": "Sin dos puntos, la declaración no es válida.",
+            "en": "Without a colon, the declaration is invalid."
+          },
+          "hint": {
+            "es": "Añade : entre background y el valor.",
+            "en": "Add : between background and the value."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".badge",
+            "property": "background-color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El texto es blanco",
+            "en": "The text is white"
+          },
+          "why": {
+            "es": "El contraste debe mantenerse.",
+            "en": "Contrast must be maintained."
+          },
+          "hint": {
+            "es": "Conserva color: #ffffff.",
+            "en": "Keep color: #ffffff."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".badge",
+            "property": "color",
+            "equals": "#ffffff"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El padding superior es 4px",
+            "en": "Top padding is 4px"
+          },
+          "why": {
+            "es": "El badge necesita espacio.",
+            "en": "The badge needs spacing."
+          },
+          "hint": {
+            "es": "Conserva 0.25rem arriba.",
+            "en": "Keep 0.25rem on top."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".badge",
+            "property": "padding-top",
+            "equals": {
+              "px": 4,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Existe una regla .badge con background-color",
+            "en": "A .badge rule has background-color"
+          },
+          "why": {
+            "es": "La regla debe ser válida y explícita.",
+            "en": "The rule must be valid and explicit."
+          },
+          "hint": {
+            "es": "Corrige la declaración de fondo.",
+            "en": "Fix the background declaration."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".badge",
+            "property": "background-color",
+            "value": "#0f766e"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Mira la línea del fondo: falta un carácter.",
+          "en": "Look at the background line: a character is missing."
+        },
+        {
+          "es": "Las declaraciones usan dos puntos, no espacios.",
+          "en": "Declarations use a colon, not spaces."
+        }
+      ],
+      "solution": {
+        "css": ".badge {\n  background-color: #0f766e;\n  color: #ffffff;\n  padding: 0.25rem 0.5rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "sintaxis",
+        "dos-puntos"
+      ],
+      "concepts": [
+        "declaracion-valida"
+      ],
+      "moduleId": "m03",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has completado «Falta un dos puntos» con una hoja coherente.",
+          "en": "You completed “Missing colon” with a coherent stylesheet."
+        },
+        "fail": {
+          "es": "Todavía hay requisitos pendientes. Lee el diagnóstico y corrige una cosa cada vez.",
+          "en": "There are still pending requirements. Read the diagnosis and fix one thing at a time."
+        }
+      }
+    },
+    {
+      "id": "ex-m03-l02-01",
+      "lessonId": "m03-l02",
+      "family": "units",
+      "title": {
+        "es": "rem en el componente",
+        "en": "rem in the component"
+      },
+      "prompt": {
+        "es": "La tarjeta usa píxeles fijos. Convierte su tipografía y su padding a rem para que responda a la base del documento.",
+        "en": "The card uses fixed pixels. Convert its typography and padding to rem so it responds to the document base."
+      },
+      "instructions": {
+        "es": [
+          "La tarjeta debe medir 1.125rem.",
+          "El padding debe ser 1.5rem.",
+          "Debes usar rem, no px."
+        ],
+        "en": [
+          "The card must be 1.125rem.",
+          "Padding must be 1.5rem.",
+          "You must use rem, not px."
+        ]
+      },
+      "html": "<article class=\"card\">\n  <h2>Componente</h2>\n  <p>Escala con la base del documento.</p>\n</article>",
+      "css": ".card {\n  font-size: 14px;\n  padding: 12px;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La tarjeta mide 18px",
+            "en": "The card is 18px"
+          },
+          "why": {
+            "es": "1.125rem equivale a 18px.",
+            "en": "1.125rem equals 18px."
+          },
+          "hint": {
+            "es": "Usa font-size: 1.125rem.",
+            "en": "Use font-size: 1.125rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "font-size",
+            "equals": {
+              "px": 18,
+              "tolerance": 0.6
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El padding superior es 24px",
+            "en": "Top padding is 24px"
+          },
+          "why": {
+            "es": "1.5rem equivale a 24px.",
+            "en": "1.5rem equals 24px."
+          },
+          "hint": {
+            "es": "Usa padding: 1.5rem.",
+            "en": "Use padding: 1.5rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "padding-top",
+            "equals": {
+              "px": 24,
+              "tolerance": 0.6
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Se usa la unidad rem",
+            "en": "The rem unit is used"
+          },
+          "why": {
+            "es": "La base debe poder escalar.",
+            "en": "The base must be able to scale."
+          },
+          "hint": {
+            "es": "Escribe al menos un valor en rem.",
+            "en": "Write at least one value in rem."
+          },
+          "check": {
+            "type": "unit-usage",
+            "unit": "rem"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El padding está declarado en rem",
+            "en": "Padding is declared in rem"
+          },
+          "why": {
+            "es": "La intención debe verse en la fuente.",
+            "en": "The intention must be visible in the source."
+          },
+          "hint": {
+            "es": "Usa padding: 1.5rem.",
+            "en": "Use padding: 1.5rem."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "padding",
+            "value": {
+              "px": 24,
+              "tolerance": 0.6
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "1.125 × 16 = 18.",
+          "en": "1.125 × 16 = 18."
+        },
+        {
+          "es": "1.5 × 16 = 24.",
+          "en": "1.5 × 16 = 24."
+        },
+        {
+          "es": "Sustituye los valores px por rem.",
+          "en": "Replace the px values with rem."
+        }
+      ],
+      "solution": {
+        "css": ".card {\n  font-size: 1.125rem;\n  padding: 1.5rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "unidades",
+        "rem"
+      ],
+      "concepts": [
+        "rem",
+        "escalabilidad"
+      ],
+      "moduleId": "m03",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has completado «rem en el componente» con una hoja coherente.",
+          "en": "You completed “rem in the component” with a coherent stylesheet."
+        },
+        "fail": {
+          "es": "Todavía hay requisitos pendientes. Lee el diagnóstico y corrige una cosa cada vez.",
+          "en": "There are still pending requirements. Read the diagnosis and fix one thing at a time."
+        }
+      }
+    },
+    {
+      "id": "ex-m03-l02-02",
+      "lessonId": "m03-l02",
+      "family": "units",
+      "title": {
+        "es": "Suma con calc()",
+        "en": "Add with calc()"
+      },
+      "prompt": {
+        "es": "El panel necesita un padding que combine una medida relativa y un ajuste fijo. Exprésalo con calc().",
+        "en": "The panel needs padding that combines a relative measure and a fixed adjustment. Express it with calc()."
+      },
+      "instructions": {
+        "es": [
+          "El padding debe ser calc(1rem + 4px).",
+          "El padding superior computado debe ser 20px.",
+          "El panel debe tener un radio de 0.5rem."
+        ],
+        "en": [
+          "Padding must be calc(1rem + 4px).",
+          "Computed top padding must be 20px.",
+          "The panel must have a 0.5rem radius."
+        ]
+      },
+      "html": "<section class=\"panel\">\n  <p>Un ajuste calculado, no un número mágico.</p>\n</section>",
+      "css": ".panel {\n  padding: 16px;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El padding superior es 20px",
+            "en": "Top padding is 20px"
+          },
+          "why": {
+            "es": "1rem + 4px = 20px.",
+            "en": "1rem + 4px = 20px."
+          },
+          "hint": {
+            "es": "Usa calc(1rem + 4px).",
+            "en": "Use calc(1rem + 4px)."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "padding-top",
+            "equals": {
+              "px": 20,
+              "tolerance": 0.6
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Se usa calc() en padding",
+            "en": "calc() is used in padding"
+          },
+          "why": {
+            "es": "La relación debe quedar explícita.",
+            "en": "The relationship must be explicit."
+          },
+          "hint": {
+            "es": "Envuelve la suma en calc().",
+            "en": "Wrap the sum in calc()."
+          },
+          "check": {
+            "type": "function-usage",
+            "name": "calc",
+            "property": "padding"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Existe calc() en la regla .panel",
+            "en": "calc() exists in the .panel rule"
+          },
+          "why": {
+            "es": "El estilo debe estar en la fuente.",
+            "en": "The style must be in the source."
+          },
+          "hint": {
+            "es": "Declara padding con calc().",
+            "en": "Declare padding with calc()."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel",
+            "property": "padding",
+            "value": {
+              "kind": "function",
+              "name": "calc"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El radio es 8px",
+            "en": "The radius is 8px"
+          },
+          "why": {
+            "es": "0.5rem equivale a 8px.",
+            "en": "0.5rem equals 8px."
+          },
+          "hint": {
+            "es": "Añade border-radius: 0.5rem.",
+            "en": "Add border-radius: 0.5rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "border-top-left-radius",
+            "equals": {
+              "px": 8,
+              "tolerance": 0.6
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "calc() necesita espacios alrededor del operador.",
+          "en": "calc() needs spaces around the operator."
+        },
+        {
+          "es": "No calcules 20px a mano si puedes expresar la relación.",
+          "en": "Do not calculate 20px by hand if you can express the relationship."
+        }
+      ],
+      "solution": {
+        "css": ".panel {\n  padding: calc(1rem + 4px);\n  border-radius: 0.5rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "calc",
+        "unidades"
+      ],
+      "concepts": [
+        "funciones-css",
+        "calculo"
+      ],
+      "moduleId": "m03",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has completado «Suma con calc()» con una hoja coherente.",
+          "en": "You completed “Add with calc()” with a coherent stylesheet."
+        },
+        "fail": {
+          "es": "Todavía hay requisitos pendientes. Lee el diagnóstico y corrige una cosa cada vez.",
+          "en": "There are still pending requirements. Read the diagnosis and fix one thing at a time."
+        }
+      }
+    },
+    {
+      "id": "ex-m03-l02-03",
+      "lessonId": "m03-l02",
+      "family": "units",
+      "title": {
+        "es": "Limita el titular con clamp()",
+        "en": "Limit the heading with clamp()"
+      },
+      "prompt": {
+        "es": "El titular debe crecer con la pantalla, pero nunca bajar de 1.5rem ni superar 2.5rem. Usa clamp().",
+        "en": "The heading must grow with the screen, but never go below 1.5rem or above 2.5rem. Use clamp()."
+      },
+      "instructions": {
+        "es": [
+          "Usa font-size: clamp(1.5rem, 4vw, 2.5rem).",
+          "A 1024px el titular debe medir 40px.",
+          "El color debe ser #0f766e."
+        ],
+        "en": [
+          "Use font-size: clamp(1.5rem, 4vw, 2.5rem).",
+          "At 1024px the heading must be 40px.",
+          "The color must be #0f766e."
+        ]
+      },
+      "html": "<h1 class=\"headline\">Diseño que se adapta</h1>",
+      "css": ".headline {\n  font-size: 2rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Se usa clamp() en font-size",
+            "en": "clamp() is used in font-size"
+          },
+          "why": {
+            "es": "El tamaño debe tener límites.",
+            "en": "The size must have limits."
+          },
+          "hint": {
+            "es": "Aplica clamp() a font-size.",
+            "en": "Apply clamp() to font-size."
+          },
+          "check": {
+            "type": "function-usage",
+            "name": "clamp",
+            "property": "font-size"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El titular mide 40px a 1024px",
+            "en": "The heading is 40px at 1024px"
+          },
+          "why": {
+            "es": "4vw supera el máximo, así que gana 2.5rem.",
+            "en": "4vw exceeds the maximum, so 2.5rem wins."
+          },
+          "hint": {
+            "es": "Usa 2.5rem como máximo.",
+            "en": "Use 2.5rem as the maximum."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".headline",
+            "property": "font-size",
+            "equals": {
+              "px": 40,
+              "tolerance": 1
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Existe clamp() en la regla",
+            "en": "clamp() exists in the rule"
+          },
+          "why": {
+            "es": "El estilo debe estar en la fuente.",
+            "en": "The style must be in the source."
+          },
+          "hint": {
+            "es": "Declara el font-size con clamp().",
+            "en": "Declare font-size with clamp()."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".headline",
+            "property": "font-size",
+            "value": {
+              "kind": "function",
+              "name": "clamp"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El color es #0f766e",
+            "en": "The color is #0f766e"
+          },
+          "why": {
+            "es": "El titular mantiene la identidad.",
+            "en": "The heading keeps the identity."
+          },
+          "hint": {
+            "es": "Añade color: #0f766e.",
+            "en": "Add color: #0f766e."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".headline",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El mínimo va primero, el valor fluido después y el máximo al final.",
+          "en": "The minimum comes first, the fluid value next, and the maximum last."
+        },
+        {
+          "es": "2.5rem es 40px.",
+          "en": "2.5rem is 40px."
+        }
+      ],
+      "solution": {
+        "css": ".headline {\n  font-size: clamp(1.5rem, 4vw, 2.5rem);\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "clamp",
+        "tipografia"
+      ],
+      "concepts": [
+        "funciones-css",
+        "responsive"
+      ],
+      "moduleId": "m03",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has completado «Limita el titular con clamp()» con una hoja coherente.",
+          "en": "You completed “Limit the heading with clamp()” with a coherent stylesheet."
+        },
+        "fail": {
+          "es": "Todavía hay requisitos pendientes. Lee el diagnóstico y corrige una cosa cada vez.",
+          "en": "There are still pending requirements. Read the diagnosis and fix one thing at a time."
+        }
+      }
+    },
+    {
+      "id": "ex-m03-l03-01",
+      "lessonId": "m03-l03",
+      "family": "fix",
+      "title": {
+        "es": "Corrige la llave",
+        "en": "Fix the brace"
+      },
+      "prompt": {
+        "es": "La tarjeta tiene un bloque sin cerrar y arrastra el resto de la hoja. Repara la estructura.",
+        "en": "The card has an unclosed block and drags the rest of the sheet with it. Repair the structure."
+      },
+      "instructions": {
+        "es": [
+          "El bloque .card debe estar cerrado.",
+          "El color debe ser #0f766e y el padding 1rem.",
+          "El párrafo interior no debe tener margen superior."
+        ],
+        "en": [
+          "The .card block must be closed.",
+          "Color must be #0f766e and padding 1rem.",
+          "The inner paragraph must have no top margin."
+        ]
+      },
+      "html": "<article class=\"card\">\n  <h2>Estructura primero</h2>\n  <p>Un bloque mal cerrado afecta a lo que viene.</p>\n</article>",
+      "css": ".card {\n  color: #0f766e;\n  padding: 1rem;\n\n.card p {\n  margin-top: 0;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La hoja no tiene errores de sintaxis",
+            "en": "The sheet has no syntax errors"
+          },
+          "why": {
+            "es": "La estructura debe ser válida.",
+            "en": "The structure must be valid."
+          },
+          "hint": {
+            "es": "Cierra el bloque .card antes de la regla .card p.",
+            "en": "Close the .card block before the .card p rule."
+          },
+          "check": {
+            "type": "syntax"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El texto es #0f766e",
+            "en": "The text is #0f766e"
+          },
+          "why": {
+            "es": "La tarjeta conserva su color.",
+            "en": "The card keeps its color."
+          },
+          "hint": {
+            "es": "Mantén color: #0f766e.",
+            "en": "Keep color: #0f766e."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El padding superior es 16px",
+            "en": "Top padding is 16px"
+          },
+          "why": {
+            "es": "La tarjeta conserva su espacio.",
+            "en": "The card keeps its spacing."
+          },
+          "hint": {
+            "es": "Mantén padding: 1rem.",
+            "en": "Keep padding: 1rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "padding-top",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El párrafo no tiene margen superior",
+            "en": "The paragraph has no top margin"
+          },
+          "why": {
+            "es": "La regla interior debe aplicarse.",
+            "en": "The inner rule must apply."
+          },
+          "hint": {
+            "es": "Comprueba que .card p quede fuera del bloque .card.",
+            "en": "Ensure .card p is outside the .card block."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card p",
+            "property": "margin-top",
+            "equals": {
+              "px": 0,
+              "tolerance": 0.5
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Cuenta las llaves: falta una de cierre.",
+          "en": "Count the braces: one closing brace is missing."
+        },
+        {
+          "es": "La regla .card p debe ser independiente.",
+          "en": "The .card p rule must be independent."
+        }
+      ],
+      "solution": {
+        "css": ".card {\n  color: #0f766e;\n  padding: 1rem;\n}\n\n.card p {\n  margin-top: 0;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "sintaxis",
+        "llaves"
+      ],
+      "concepts": [
+        "recuperacion-errores"
+      ],
+      "moduleId": "m03",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has completado «Corrige la llave» con una hoja coherente.",
+          "en": "You completed “Fix the brace” with a coherent stylesheet."
+        },
+        "fail": {
+          "es": "Todavía hay requisitos pendientes. Lee el diagnóstico y corrige una cosa cada vez.",
+          "en": "There are still pending requirements. Read the diagnosis and fix one thing at a time."
+        }
+      }
+    },
+    {
+      "id": "ex-m03-l03-02",
+      "lessonId": "m03-l03",
+      "family": "fix",
+      "title": {
+        "es": "Descarta la propiedad inválida",
+        "en": "Discard the invalid property"
+      },
+      "prompt": {
+        "es": "Hay una propiedad que el navegador ignora y un color que no es el esperado. Limpia la regla.",
+        "en": "A property is ignored by the browser and a color is not what is expected. Clean up the rule."
+      },
+      "instructions": {
+        "es": [
+          "Elimina la propiedad colr.",
+          "El color debe ser #0f766e.",
+          "El texto debe medir 1.125rem."
+        ],
+        "en": [
+          "Remove the colr property.",
+          "Color must be #0f766e.",
+          "Text must be 1.125rem."
+        ]
+      },
+      "html": "<p class=\"note\">Menos ruido, más intención.</p>",
+      "css": ".note {\n  colr: #0f766e;\n  color: #b42318;\n  font-size: 1rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "No queda la propiedad colr",
+            "en": "The colr property is gone"
+          },
+          "why": {
+            "es": "Una propiedad inválida solo añade ruido.",
+            "en": "An invalid property only adds noise."
+          },
+          "hint": {
+            "es": "Borra la línea colr.",
+            "en": "Delete the colr line."
+          },
+          "check": {
+            "type": "prohibited",
+            "property": "colr"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El texto es #0f766e",
+            "en": "The text is #0f766e"
+          },
+          "why": {
+            "es": "El color correcto debe ganar.",
+            "en": "The correct color must win."
+          },
+          "hint": {
+            "es": "Cambia #b42318 por #0f766e.",
+            "en": "Change #b42318 to #0f766e."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".note",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La regla .note declara #0f766e",
+            "en": "The .note rule declares #0f766e"
+          },
+          "why": {
+            "es": "La fuente debe ser coherente.",
+            "en": "The source must be coherent."
+          },
+          "hint": {
+            "es": "Actualiza el color en .note.",
+            "en": "Update the color in .note."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".note",
+            "property": "color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El texto mide 18px",
+            "en": "The text is 18px"
+          },
+          "why": {
+            "es": "1.125rem equivale a 18px.",
+            "en": "1.125rem equals 18px."
+          },
+          "hint": {
+            "es": "Usa font-size: 1.125rem.",
+            "en": "Use font-size: 1.125rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".note",
+            "property": "font-size",
+            "equals": {
+              "px": 18,
+              "tolerance": 0.6
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "colr no es una propiedad CSS.",
+          "en": "colr is not a CSS property."
+        },
+        {
+          "es": "1.125rem equivale a 18px.",
+          "en": "1.125rem equals 18px."
+        }
+      ],
+      "solution": {
+        "css": ".note {\n  color: #0f766e;\n  font-size: 1.125rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "errores",
+        "propiedades",
+        "limpieza"
+      ],
+      "concepts": [
+        "propiedad-invalida"
+      ],
+      "moduleId": "m03",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has completado «Descarta la propiedad inválida» con una hoja coherente.",
+          "en": "You completed “Discard the invalid property” with a coherent stylesheet."
+        },
+        "fail": {
+          "es": "Todavía hay requisitos pendientes. Lee el diagnóstico y corrige una cosa cada vez.",
+          "en": "There are still pending requirements. Read the diagnosis and fix one thing at a time."
+        }
+      }
+    }
+  ]
+}

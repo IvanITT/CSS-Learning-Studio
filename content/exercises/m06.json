@@ -1,0 +1,1616 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m06",
+  "exercises": [
+    {
+      "id": "ex-m06-l01-01",
+      "lessonId": "m06-l01",
+      "family": "cascade",
+      "title": {
+        "es": "El último gana",
+        "en": "The last one wins"
+      },
+      "prompt": {
+        "es": "Dos reglas idénticas declaran colores distintos para la misma nota. Conserva ambas y haz que gane #0f766e cambiando solo el orden.",
+        "en": "Two identical rules declare different colors for the same note. Keep both and make #0f766e win by changing only the order."
+      },
+      "instructions": {
+        "es": [
+          "Mantén las dos declaraciones de .note.",
+          "La declaración con #0f766e debe quedar al final.",
+          "La nota secundaria .meta debe conservar #6b6b6b.",
+          "No uses !important."
+        ],
+        "en": [
+          "Keep both .note declarations.",
+          "The #0f766e declaration must come last.",
+          "The secondary .meta note must keep #6b6b6b.",
+          "Do not use !important."
+        ]
+      },
+      "html": "<p class=\"note\">La cascada decide con reglas, no con intuición.</p>\n<p class=\"meta\">Nota secundaria</p>",
+      "css": ".note {\n  color: #0f766e;\n}\n\n.note {\n  color: #b45309;\n}\n\n.meta {\n  color: #6b6b6b;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La nota se ve #0f766e",
+            "en": "The note renders #0f766e"
+          },
+          "why": {
+            "es": "Con la misma especificidad, la última declaración gana.",
+            "en": "With equal specificity, the last declaration wins."
+          },
+          "hint": {
+            "es": "Mueve la regla #0f766e debajo de #b45309.",
+            "en": "Move the #0f766e rule below #b45309."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".note",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Sigue existiendo la declaración #b45309",
+            "en": "The #b45309 declaration still exists"
+          },
+          "why": {
+            "es": "El ejercicio es sobre orden, no sobre borrar la otra regla.",
+            "en": "This exercise is about order, not deleting the other rule."
+          },
+          "hint": {
+            "es": "No elimines la regla con #b45309.",
+            "en": "Do not remove the #b45309 rule."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".note",
+            "property": "color",
+            "value": "#b45309"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Existe una declaración .note #0f766e",
+            "en": "A .note #0f766e declaration exists"
+          },
+          "why": {
+            "es": "La fuente debe contener el color ganador.",
+            "en": "The source must contain the winning color."
+          },
+          "hint": {
+            "es": "Escribe .note { color: #0f766e; } al final.",
+            "en": "Write .note { color: #0f766e; } last."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".note",
+            "property": "color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La nota secundaria conserva #6b6b6b",
+            "en": "The secondary note keeps #6b6b6b"
+          },
+          "why": {
+            "es": "El cambio de orden no debe afectar a otras clases.",
+            "en": "The reordering must not affect other classes."
+          },
+          "hint": {
+            "es": "No toques la regla .meta.",
+            "en": "Do not touch the .meta rule."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".meta",
+            "property": "color",
+            "equals": "#6b6b6b"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "La cascada desempata por orden cuando la especificidad es igual.",
+          "en": "The cascade breaks ties by order when specificity is equal."
+        },
+        {
+          "es": "No necesitas cambiar selectores ni valores: solo mover dos bloques.",
+          "en": "You do not need to change selectors or values: just move two blocks."
+        }
+      ],
+      "solution": {
+        "css": ".note {\n  color: #b45309;\n}\n\n.note {\n  color: #0f766e;\n}\n\n.meta {\n  color: #6b6b6b;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "cascada",
+        "orden"
+      ],
+      "concepts": [
+        "orden-de-aparicion"
+      ],
+      "moduleId": "m06",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «El último gana» con los valores y relaciones correctos.",
+          "en": "You solved “The last one wins” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m06-l01-02",
+      "lessonId": "m06-l01",
+      "family": "cascade",
+      "title": {
+        "es": "Retirar el !important",
+        "en": "Remove the !important"
+      },
+      "prompt": {
+        "es": "Un aviso antiguo usa !important y bloquea el color nuevo. Retira esa marca y deja que la declaración posterior gane sin añadir otra importancia.",
+        "en": "An old notice uses !important and blocks the new color. Remove that flag and let the later declaration win without adding more importance."
+      },
+      "instructions": {
+        "es": [
+          "Quita el !important de .banner.",
+          "El aviso debe quedar #0f766e.",
+          "No debe quedar ningún !important en .banner.",
+          "El texto normal .fine debe conservar #413e36."
+        ],
+        "en": [
+          "Remove !important from .banner.",
+          "The notice must render #0f766e.",
+          "No !important may remain on .banner.",
+          "The normal text .fine must keep #413e36."
+        ]
+      },
+      "html": "<div class=\"banner\">Aviso importante</div>\n<p class=\"fine\">Texto normal de la página.</p>",
+      "css": ".banner {\n  color: #b45309 !important;\n}\n\n.banner {\n  color: #0f766e;\n}\n\n.fine {\n  color: #413e36;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El aviso es #0f766e",
+            "en": "The notice is #0f766e"
+          },
+          "why": {
+            "es": "Sin !important, la última declaración equivalente gana.",
+            "en": "Without !important, the last equivalent declaration wins."
+          },
+          "hint": {
+            "es": "Elimina el !important de la primera regla.",
+            "en": "Remove !important from the first rule."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".banner",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "No queda !important en .banner",
+            "en": "No !important remains on .banner"
+          },
+          "why": {
+            "es": "La solución debe reducir la deuda, no trasladarla.",
+            "en": "The solution must reduce debt, not move it."
+          },
+          "hint": {
+            "es": "No añadas !important a la segunda regla.",
+            "en": "Do not add !important to the second rule."
+          },
+          "check": {
+            "type": "important",
+            "selector": ".banner",
+            "expected": false
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Existe .banner con #0f766e",
+            "en": "A .banner rule with #0f766e exists"
+          },
+          "why": {
+            "es": "El color ganador debe estar declarado.",
+            "en": "The winning color must be declared."
+          },
+          "hint": {
+            "es": "Mantén .banner { color: #0f766e; }.",
+            "en": "Keep .banner { color: #0f766e; }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".banner",
+            "property": "color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El texto normal conserva #413e36",
+            "en": "The normal text keeps #413e36"
+          },
+          "why": {
+            "es": "El cambio debe ser local al aviso.",
+            "en": "The change must stay local to the notice."
+          },
+          "hint": {
+            "es": "No cambies .fine.",
+            "en": "Do not change .fine."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".fine",
+            "property": "color",
+            "equals": "#413e36"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "!important gana incluso a una declaración posterior.",
+          "en": "!important wins even over a later declaration."
+        },
+        {
+          "es": "La idea es eliminar la excepción, no compensarla con otra.",
+          "en": "The goal is to remove the exception, not compensate with another."
+        }
+      ],
+      "solution": {
+        "css": ".banner {\n  color: #b45309;\n}\n\n.banner {\n  color: #0f766e;\n}\n\n.fine {\n  color: #413e36;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "important",
+        "cascada"
+      ],
+      "concepts": [
+        "importancia"
+      ],
+      "moduleId": "m06",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el conflicto retirando la importancia en lugar de añadir más.",
+          "en": "You solved the conflict by removing importance instead of adding more."
+        },
+        "fail": {
+          "es": "Comprueba si queda algún !important y si la declaración #0f766e es la última equivalente.",
+          "en": "Check whether any !important remains and whether the #0f766e declaration is the last equivalent one."
+        }
+      }
+    },
+    {
+      "id": "ex-m06-l01-03",
+      "lessonId": "m06-l01",
+      "family": "cascade",
+      "title": {
+        "es": "Ordenar capas",
+        "en": "Order the layers"
+      },
+      "prompt": {
+        "es": "Las capas base y theme compiten por el fondo de la tarjeta. Declara su orden para que theme gane, sin cambiar los colores ni la especificidad.",
+        "en": "The base and theme layers compete for the card background. Declare their order so theme wins, without changing colors or specificity."
+      },
+      "instructions": {
+        "es": [
+          "Declara el orden @layer base, theme.",
+          "El fondo de .card debe ser #f0fdfa.",
+          "La regla de theme debe seguir usando #f0fdfa.",
+          "No añadas !important."
+        ],
+        "en": [
+          "Declare the order @layer base, theme.",
+          "The .card background must be #f0fdfa.",
+          "The theme rule must keep using #f0fdfa.",
+          "Do not add !important."
+        ]
+      },
+      "html": "<article class=\"card\">Tarjeta con capas</article>",
+      "css": "@layer theme {\n  .card {\n    background-color: #f0fdfa;\n  }\n}\n\n@layer base {\n  .card {\n    background-color: #d9d4c7;\n  }\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Existe el orden base, theme",
+            "en": "The order base, theme exists"
+          },
+          "why": {
+            "es": "La declaración de orden fija qué capa es más fuerte.",
+            "en": "The order statement decides which layer is stronger."
+          },
+          "hint": {
+            "es": "Añade @layer base, theme; antes de los bloques.",
+            "en": "Add @layer base, theme; before the blocks."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "layer",
+            "condition": "base,theme"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El fondo calculado es #f0fdfa",
+            "en": "The computed background is #f0fdfa"
+          },
+          "why": {
+            "es": "La capa theme debe ganar a base.",
+            "en": "The theme layer must beat base."
+          },
+          "hint": {
+            "es": "Declara primero el orden de las capas.",
+            "en": "Declare the layer order first."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "background-color",
+            "equals": "#f0fdfa"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La capa theme declara #f0fdfa",
+            "en": "The theme layer declares #f0fdfa"
+          },
+          "why": {
+            "es": "El valor debe seguir en la capa correcta.",
+            "en": "The value must stay in the right layer."
+          },
+          "hint": {
+            "es": "No muevas el color a base.",
+            "en": "Do not move the color to base."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "background-color",
+            "value": "#f0fdfa"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El CSS no tiene errores de sintaxis",
+            "en": "The CSS has no syntax errors"
+          },
+          "why": {
+            "es": "Una llave sin cerrar cambia el significado del archivo.",
+            "en": "An unclosed brace changes the meaning of the file."
+          },
+          "hint": {
+            "es": "Revisa las llaves y el punto y coma de @layer.",
+            "en": "Check the braces and the @layer semicolon."
+          },
+          "check": {
+            "type": "syntax"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Sin declaración de orden, las capas se ordenan por primera aparición.",
+          "en": "Without an order statement, layers are ordered by first appearance."
+        },
+        {
+          "es": "@layer base, theme; debe ir antes de los bloques para fijar la prioridad.",
+          "en": "@layer base, theme; must come before the blocks to set priority."
+        }
+      ],
+      "solution": {
+        "css": "@layer base, theme;\n\n@layer theme {\n  .card {\n    background-color: #f0fdfa;\n  }\n}\n\n@layer base {\n  .card {\n    background-color: #d9d4c7;\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "layer",
+        "cascada"
+      ],
+      "concepts": [
+        "capas-cascada"
+      ],
+      "moduleId": "m06",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has ordenado las capas y el tema gana sin subir la especificidad.",
+          "en": "You ordered the layers and the theme wins without raising specificity."
+        },
+        "fail": {
+          "es": "Comprueba que la declaración @layer base, theme; exista antes de los bloques y que theme contenga #f0fdfa.",
+          "en": "Check that @layer base, theme; exists before the blocks and that theme contains #f0fdfa."
+        }
+      }
+    },
+    {
+      "id": "ex-m06-l01-04",
+      "lessonId": "m06-l01",
+      "family": "cascade",
+      "title": {
+        "es": "Abreviada y larga",
+        "en": "Shorthand and longhand"
+      },
+      "prompt": {
+        "es": "El panel declara background y background-color en un orden que produce el color equivocado. Ajusta el orden para que el fondo sea #0f766e y el texto blanco.",
+        "en": "The panel declares background and background-color in an order that produces the wrong color. Adjust the order so the background is #0f766e and the text is white."
+      },
+      "instructions": {
+        "es": [
+          "Mantén la abreviatura background con #f0fdfa.",
+          "El fondo final debe ser #0f766e.",
+          "El texto debe ser #ffffff.",
+          "No cambies los valores, solo su orden."
+        ],
+        "en": [
+          "Keep the background shorthand with #f0fdfa.",
+          "The final background must be #0f766e.",
+          "The text must be #ffffff.",
+          "Do not change values, only their order."
+        ]
+      },
+      "html": "<section class=\"panel\">Panel de control</section>",
+      "css": ".panel {\n  background-color: #0f766e;\n  background: #f0fdfa;\n  color: #ffffff;\n  padding: 1rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El fondo final es #0f766e",
+            "en": "The final background is #0f766e"
+          },
+          "why": {
+            "es": "background es una abreviatura y restablece background-color.",
+            "en": "background is a shorthand and resets background-color."
+          },
+          "hint": {
+            "es": "Coloca background-color después de background.",
+            "en": "Place background-color after background."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "background-color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La abreviatura sigue declarando #f0fdfa",
+            "en": "The shorthand still declares #f0fdfa"
+          },
+          "why": {
+            "es": "El ejercicio trata sobre el orden, no sobre borrar la abreviatura.",
+            "en": "The exercise is about order, not removing the shorthand."
+          },
+          "hint": {
+            "es": "Mantén background: #f0fdfa;.",
+            "en": "Keep background: #f0fdfa;."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel",
+            "property": "background",
+            "value": "#f0fdfa"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Existe background-color: #0f766e",
+            "en": "background-color: #0f766e exists"
+          },
+          "why": {
+            "es": "La forma larga debe ser explícita.",
+            "en": "The longhand must be explicit."
+          },
+          "hint": {
+            "es": "Declara background-color: #0f766e después.",
+            "en": "Declare background-color: #0f766e afterwards."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel",
+            "property": "background-color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El texto es blanco",
+            "en": "The text is white"
+          },
+          "why": {
+            "es": "El contraste debe mantenerse.",
+            "en": "Contrast must be preserved."
+          },
+          "hint": {
+            "es": "Conserva color: #ffffff.",
+            "en": "Keep color: #ffffff."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "color",
+            "equals": "#ffffff"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "La abreviatura background incluye el color de fondo.",
+          "en": "The background shorthand includes the background color."
+        },
+        {
+          "es": "Lo que se declara después gana si la especificidad es la misma.",
+          "en": "What is declared later wins when specificity is equal."
+        }
+      ],
+      "solution": {
+        "css": ".panel {\n  background: #f0fdfa;\n  background-color: #0f766e;\n  color: #ffffff;\n  padding: 1rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "background",
+        "abreviadas"
+      ],
+      "concepts": [
+        "propiedad-abreviada"
+      ],
+      "moduleId": "m06",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Abreviada y larga» con los valores y relaciones correctos.",
+          "en": "You solved “Shorthand and longhand” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m06-l02-01",
+      "lessonId": "m06-l02",
+      "family": "inheritance",
+      "title": {
+        "es": "Deja que el color baje",
+        "en": "Let the color flow down"
+      },
+      "prompt": {
+        "es": "El contenedor ya tiene el color de marca, pero el párrafo lo bloquea. Elimina esa excepción para que el texto herede el color del contenedor.",
+        "en": "The container already has the brand color, but the paragraph blocks it. Remove that exception so the text inherits the container color."
+      },
+      "instructions": {
+        "es": [
+          "El párrafo .body debe mostrar #0f766e.",
+          "El título .heading también debe heredarlo.",
+          "El contenedor .note debe conservar #0f766e.",
+          "No debe quedar una regla .body."
+        ],
+        "en": [
+          "The .body paragraph must render #0f766e.",
+          "The .heading must inherit it too.",
+          "The .note container must keep #0f766e.",
+          "No .body rule may remain."
+        ]
+      },
+      "html": "<section class=\"note\">\n  <h2 class=\"heading\">Recordatorio</h2>\n  <p class=\"body\">Este texto debe heredar el color del contenedor.</p>\n</section>",
+      "css": ".note {\n  color: #0f766e;\n}\n\n.body {\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El párrafo es #0f766e",
+            "en": "The paragraph is #0f766e"
+          },
+          "why": {
+            "es": "color es una propiedad heredable.",
+            "en": "color is an inheritable property."
+          },
+          "hint": {
+            "es": "Elimina la regla .body.",
+            "en": "Remove the .body rule."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".body",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El título también hereda #0f766e",
+            "en": "The heading inherits #0f766e too"
+          },
+          "why": {
+            "es": "La herencia alcanza a todos los descendientes sin color propio.",
+            "en": "Inheritance reaches every descendant without its own color."
+          },
+          "hint": {
+            "es": "No declares color en .heading.",
+            "en": "Do not declare color on .heading."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".heading",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El contenedor declara #0f766e",
+            "en": "The container declares #0f766e"
+          },
+          "why": {
+            "es": "La fuente de la herencia debe ser visible.",
+            "en": "The source of inheritance must be visible."
+          },
+          "hint": {
+            "es": "Conserva .note { color: #0f766e; }.",
+            "en": "Keep .note { color: #0f766e; }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".note",
+            "property": "color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "No existe una regla .body",
+            "en": "No .body rule exists"
+          },
+          "why": {
+            "es": "La excepción debe desaparecer, no quedar oculta.",
+            "en": "The exception must disappear, not hide."
+          },
+          "hint": {
+            "es": "Borra el bloque .body completo.",
+            "en": "Delete the entire .body block."
+          },
+          "check": {
+            "type": "selector-usage",
+            "selector": ".body",
+            "present": false
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "No hace falta repetir el color en el párrafo.",
+          "en": "You do not need to repeat the color on the paragraph."
+        },
+        {
+          "es": "Eliminar la regla es más claro que escribir color: inherit.",
+          "en": "Removing the rule is clearer than writing color: inherit."
+        }
+      ],
+      "solution": {
+        "css": ".note {\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "herencia",
+        "color"
+      ],
+      "concepts": [
+        "herencia-color"
+      ],
+      "moduleId": "m06",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Deja que el color baje» con los valores y relaciones correctos.",
+          "en": "You solved “Let the color flow down” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m06-l02-02",
+      "lessonId": "m06-l02",
+      "family": "inheritance",
+      "title": {
+        "es": "Borde heredado con intención",
+        "en": "Border inherited on purpose"
+      },
+      "prompt": {
+        "es": "El borde no se hereda por defecto. Haz que el borde interior tome el color del borde exterior usando la palabra clave inherit, sin repetir el valor hexadecimal.",
+        "en": "Borders do not inherit by default. Make the inner border take the outer border color with the inherit keyword, without repeating the hex value."
+      },
+      "instructions": {
+        "es": [
+          "La regla .inner debe usar border-color: inherit.",
+          "El borde interior debe medir 2px y ser sólido.",
+          "Su color calculado debe ser #0f766e.",
+          "El borde exterior .card debe conservar #0f766e."
+        ],
+        "en": [
+          "The .inner rule must use border-color: inherit.",
+          "The inner border must be 2px and solid.",
+          "Its computed color must be #0f766e.",
+          "The outer .card border must keep #0f766e."
+        ]
+      },
+      "html": "<article class=\"card\">\n  <div class=\"inner\">Contenido con borde propio</div>\n</article>",
+      "css": ".card {\n  border: 2px solid #0f766e;\n  padding: 1rem;\n}\n\n.inner {\n  border: 2px solid #d9d4c7;\n  padding: 0.75rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Existe border-color: inherit en .inner",
+            "en": "border-color: inherit exists on .inner"
+          },
+          "why": {
+            "es": "inherit recupera el color calculado del padre.",
+            "en": "inherit recovers the parent's computed color."
+          },
+          "hint": {
+            "es": "Añade border-color: inherit a .inner.",
+            "en": "Add border-color: inherit to .inner."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".inner",
+            "property": "border-color",
+            "value": "inherit"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El borde interior es #0f766e",
+            "en": "The inner border is #0f766e"
+          },
+          "why": {
+            "es": "El valor heredado debe aplicarse de verdad.",
+            "en": "The inherited value must actually apply."
+          },
+          "hint": {
+            "es": "Asegúrate de que .card tenga #0f766e.",
+            "en": "Make sure .card has #0f766e."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".inner",
+            "property": "border-top-color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El borde interior mide 2px",
+            "en": "The inner border is 2px"
+          },
+          "why": {
+            "es": "La herencia del color no cambia el grosor.",
+            "en": "Color inheritance does not change thickness."
+          },
+          "hint": {
+            "es": "Conserva border: 2px solid.",
+            "en": "Keep border: 2px solid."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".inner",
+            "property": "border-top-width",
+            "equals": {
+              "px": 2,
+              "tolerance": 0.2
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El borde exterior sigue en #0f766e",
+            "en": "The outer border stays #0f766e"
+          },
+          "why": {
+            "es": "La fuente del valor no debe alterarse.",
+            "en": "The value source must not change."
+          },
+          "hint": {
+            "es": "No modifiques .card.",
+            "en": "Do not modify .card."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "border-top-color",
+            "equals": "#0f766e"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "border es una abreviatura; border-color es la parte que quieres heredar.",
+          "en": "border is a shorthand; border-color is the part you want to inherit."
+        },
+        {
+          "es": "Puedes escribir border: 2px solid; y después border-color: inherit.",
+          "en": "You can write border: 2px solid; and then border-color: inherit."
+        }
+      ],
+      "solution": {
+        "css": ".card {\n  border: 2px solid #0f766e;\n  padding: 1rem;\n}\n\n.inner {\n  border: 2px solid;\n  border-color: inherit;\n  padding: 0.75rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "herencia",
+        "border"
+      ],
+      "concepts": [
+        "herencia-border-color"
+      ],
+      "moduleId": "m06",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Borde heredado con intención» con los valores y relaciones correctos.",
+          "en": "You solved “Border inherited on purpose” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m06-l02-03",
+      "lessonId": "m06-l02",
+      "family": "inheritance",
+      "title": {
+        "es": "Un botón que hereda tipografía",
+        "en": "A button that inherits type"
+      },
+      "prompt": {
+        "es": "El botón se ve más pequeño y con otro color que el campo que lo contiene. Alinea su tipografía y color con el contenedor usando inherit.",
+        "en": "The button looks smaller and differently colored than the field containing it. Align its typography and color with the container using inherit."
+      },
+      "instructions": {
+        "es": [
+          "El campo .field debe medir 20px y usar #0f766e.",
+          "La regla .btn debe declarar font-size: inherit.",
+          "El botón debe medir 20px y mostrar #0f766e.",
+          "No cambies el HTML."
+        ],
+        "en": [
+          "The .field must be 20px and use #0f766e.",
+          "The .btn rule must declare font-size: inherit.",
+          "The button must be 20px and render #0f766e.",
+          "Do not change the HTML."
+        ]
+      },
+      "html": "<div class=\"field\">\n  <label class=\"label\" for=\"email\">Correo</label>\n  <button class=\"btn\" id=\"email\">Enviar</button>\n</div>",
+      "css": ".field {\n  color: #0f766e;\n  font-size: 20px;\n}\n\n.btn {\n  color: #1b1a16;\n  font-size: 14px;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El campo mide 20px",
+            "en": "The field is 20px"
+          },
+          "why": {
+            "es": "Es la referencia de la herencia.",
+            "en": "It is the inheritance reference."
+          },
+          "hint": {
+            "es": "Conserva font-size: 20px en .field.",
+            "en": "Keep font-size: 20px on .field."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".field",
+            "property": "font-size",
+            "equals": {
+              "px": 20,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El botón usa font-size: inherit",
+            "en": "The button uses font-size: inherit"
+          },
+          "why": {
+            "es": "Los controles no siempre heredan la fuente.",
+            "en": "Controls do not always inherit type."
+          },
+          "hint": {
+            "es": "Añade font-size: inherit a .btn.",
+            "en": "Add font-size: inherit to .btn."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".btn",
+            "property": "font-size",
+            "value": "inherit"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El botón mide 20px",
+            "en": "The button is 20px"
+          },
+          "why": {
+            "es": "El valor heredado debe llegar al control.",
+            "en": "The inherited value must reach the control."
+          },
+          "hint": {
+            "es": "Comprueba que .field tenga 20px.",
+            "en": "Check that .field is 20px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".btn",
+            "property": "font-size",
+            "equals": {
+              "px": 20,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El botón muestra #0f766e",
+            "en": "The button renders #0f766e"
+          },
+          "why": {
+            "es": "También puede recuperar el color del contenedor.",
+            "en": "It can recover the container color too."
+          },
+          "hint": {
+            "es": "Añade color: inherit a .btn.",
+            "en": "Add color: inherit to .btn."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".btn",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El botón declara color: inherit",
+            "en": "The button declares color: inherit"
+          },
+          "why": {
+            "es": "La fuente debe expresar la intención.",
+            "en": "The source must express the intent."
+          },
+          "hint": {
+            "es": "Escribe color: inherit en .btn.",
+            "en": "Write color: inherit in .btn."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".btn",
+            "property": "color",
+            "value": "inherit"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "button no hereda automáticamente la tipografía en muchos navegadores.",
+          "en": "button does not automatically inherit typography in many browsers."
+        },
+        {
+          "es": "inherit usa el valor calculado del padre, no un valor fijo.",
+          "en": "inherit uses the parent's computed value, not a fixed one."
+        }
+      ],
+      "solution": {
+        "css": ".field {\n  color: #0f766e;\n  font-size: 20px;\n}\n\n.btn {\n  color: inherit;\n  font-size: inherit;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "inherit",
+        "formularios"
+      ],
+      "concepts": [
+        "herencia-controles"
+      ],
+      "moduleId": "m06",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Un botón que hereda tipografía» con los valores y relaciones correctos.",
+          "en": "You solved “A button that inherits type” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m06-l03-01",
+      "lessonId": "m06-l03",
+      "family": "specificity",
+      "title": {
+        "es": "La clase gana al tipo",
+        "en": "The class beats the type"
+      },
+      "prompt": {
+        "es": "Todos los párrafos comparten un color base, pero la introducción debe destacar. Ajusta la clase .intro para que gane sin usar !important.",
+        "en": "All paragraphs share a base color, but the introduction must stand out. Adjust the .intro class so it wins without !important."
+      },
+      "instructions": {
+        "es": [
+          "Los p deben conservar #b45309.",
+          "La clase .intro debe declarar #0f766e.",
+          "La introducción debe mostrarse #0f766e.",
+          "El párrafo normal debe seguir #b45309."
+        ],
+        "en": [
+          "Paragraphs must keep #b45309.",
+          "The .intro class must declare #0f766e.",
+          "The introduction must render #0f766e.",
+          "The normal paragraph must stay #b45309."
+        ]
+      },
+      "html": "<p class=\"intro\">Introducción destacada.</p>\n<p class=\"plain\">Texto normal del artículo.</p>",
+      "css": "p {\n  color: #b45309;\n}\n\n.intro {\n  color: #b45309;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La regla p conserva #b45309",
+            "en": "The p rule keeps #b45309"
+          },
+          "why": {
+            "es": "La base debe seguir siendo visible.",
+            "en": "The base must remain visible."
+          },
+          "hint": {
+            "es": "No cambies la regla p.",
+            "en": "Do not change the p rule."
+          },
+          "check": {
+            "type": "rule",
+            "selector": "p",
+            "property": "color",
+            "value": "#b45309"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La clase .intro declara #0f766e",
+            "en": "The .intro class declares #0f766e"
+          },
+          "why": {
+            "es": "Una clase (0,1,0) gana a un tipo (0,0,1).",
+            "en": "A class (0,1,0) beats a type (0,0,1)."
+          },
+          "hint": {
+            "es": "Cambia el color de .intro a #0f766e.",
+            "en": "Change .intro color to #0f766e."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".intro",
+            "property": "color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La introducción es #0f766e",
+            "en": "The introduction is #0f766e"
+          },
+          "why": {
+            "es": "El resultado debe confirmar la victoria de la clase.",
+            "en": "The result must confirm the class wins."
+          },
+          "hint": {
+            "es": "Comprueba .intro en el navegador.",
+            "en": "Check .intro in the browser."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".intro",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El párrafo normal sigue #b45309",
+            "en": "The normal paragraph stays #b45309"
+          },
+          "why": {
+            "es": "El cambio no debe alcanzar a todos los párrafos.",
+            "en": "The change must not reach every paragraph."
+          },
+          "hint": {
+            "es": "No uses p como selector del nuevo color.",
+            "en": "Do not use p as the new color selector."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".plain",
+            "property": "color",
+            "equals": "#b45309"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Cuenta IDs, clases y tipos para comparar los dos selectores.",
+          "en": "Count IDs, classes, and types to compare the two selectors."
+        },
+        {
+          "es": "No necesitas subir la especificidad: la clase ya es suficiente.",
+          "en": "You do not need to raise specificity: the class is already enough."
+        }
+      ],
+      "solution": {
+        "css": "p {\n  color: #b45309;\n}\n\n.intro {\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "especificidad",
+        "clases"
+      ],
+      "concepts": [
+        "especificidad-clase"
+      ],
+      "moduleId": "m06",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «La clase gana al tipo» con los valores y relaciones correctos.",
+          "en": "You solved “The class beats the type” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m06-l03-02",
+      "lessonId": "m06-l03",
+      "family": "specificity",
+      "title": {
+        "es": "El ID manda",
+        "en": "The ID rules"
+      },
+      "prompt": {
+        "es": "La tarjeta dentro de #main sigue mostrando el color antiguo. La regla con ID es la que gana; actualiza su valor para que el resultado sea #0f766e.",
+        "en": "The card inside #main still shows the old color. The ID rule is the winner; update its value so the result is #0f766e."
+      },
+      "instructions": {
+        "es": [
+          "La regla #main .card debe declarar #0f766e.",
+          "La tarjeta .card debe mostrarse #0f766e.",
+          "El párrafo .other debe conservar #1b1a16.",
+          "No uses !important."
+        ],
+        "en": [
+          "The #main .card rule must declare #0f766e.",
+          "The .card must render #0f766e.",
+          "The .other paragraph must keep #1b1a16.",
+          "Do not use !important."
+        ]
+      },
+      "html": "<main id=\"main\">\n  <p class=\"card\">Tarjeta destacada</p>\n  <p class=\"other\">Texto secundario</p>\n</main>",
+      "css": "#main .card {\n  color: #b45309;\n}\n\n.card {\n  color: #0f766e;\n}\n\n.other {\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "#main .card declara #0f766e",
+            "en": "#main .card declares #0f766e"
+          },
+          "why": {
+            "es": "La regla ganadora debe contener el color correcto.",
+            "en": "The winning rule must contain the right color."
+          },
+          "hint": {
+            "es": "Cambia #b45309 por #0f766e en #main .card.",
+            "en": "Change #b45309 to #0f766e in #main .card."
+          },
+          "check": {
+            "type": "rule",
+            "selector": "#main .card",
+            "property": "color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La tarjeta se ve #0f766e",
+            "en": "The card renders #0f766e"
+          },
+          "why": {
+            "es": "Un ID gana a una clase aunque la clase esté después.",
+            "en": "An ID beats a class even if the class comes later."
+          },
+          "hint": {
+            "es": "Actualiza el valor de la regla con ID.",
+            "en": "Update the value in the ID rule."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El texto secundario conserva #1b1a16",
+            "en": "The secondary text keeps #1b1a16"
+          },
+          "why": {
+            "es": "La solución debe ser local a la tarjeta.",
+            "en": "The solution must stay local to the card."
+          },
+          "hint": {
+            "es": "No cambies .other.",
+            "en": "Do not change .other."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".other",
+            "property": "color",
+            "equals": "#1b1a16"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El CSS no tiene errores de sintaxis",
+            "en": "The CSS has no syntax errors"
+          },
+          "why": {
+            "es": "Un selector mal cerrado puede invalidar la regla.",
+            "en": "A badly closed selector can invalidate the rule."
+          },
+          "hint": {
+            "es": "Revisa llaves y puntos y coma.",
+            "en": "Check braces and semicolons."
+          },
+          "check": {
+            "type": "syntax"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "#main .card tiene un ID y una clase: pesa más que .card.",
+          "en": "#main .card has an ID and a class: it weighs more than .card."
+        },
+        {
+          "es": "No intentes ganar con otra clase; corrige la regla que ya gana.",
+          "en": "Do not try to win with another class; fix the rule that already wins."
+        }
+      ],
+      "solution": {
+        "css": "#main .card {\n  color: #0f766e;\n}\n\n.card {\n  color: #0f766e;\n}\n\n.other {\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "especificidad",
+        "id"
+      ],
+      "concepts": [
+        "especificidad-id"
+      ],
+      "moduleId": "m06",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «El ID manda» con los valores y relaciones correctos.",
+          "en": "You solved “The ID rules” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m06-l03-03",
+      "lessonId": "m06-l03",
+      "family": "specificity",
+      "title": {
+        "es": "Base con :where()",
+        "en": "A base with :where()"
+      },
+      "prompt": {
+        "es": "El enlace destacado no puede ganar al estilo base de .prose. Reescribe la base con :where() para que aporte cero especificidad y deja que .link decida.",
+        "en": "The highlighted link cannot beat the .prose base style. Rewrite the base with :where() so it contributes zero specificity and let .link decide."
+      },
+      "instructions": {
+        "es": [
+          "La base debe ser :where(.prose) a.",
+          "El enlace .link debe ser #0f766e.",
+          "La base debe seguir declarando #b45309.",
+          "El enlace normal debe conservar #b45309."
+        ],
+        "en": [
+          "The base must be :where(.prose) a.",
+          "The .link must be #0f766e.",
+          "The base must still declare #b45309.",
+          "The plain link must keep #b45309."
+        ]
+      },
+      "html": "<div class=\"prose\">\n  <p><a class=\"link\" href=\"#\">Enlace destacado</a></p>\n  <p><a href=\"#\">Enlace normal</a></p>\n</div>",
+      "css": ".prose a {\n  color: #b45309;\n}\n\n.link {\n  color: #b45309;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Existe :where(.prose) a",
+            "en": ":where(.prose) a exists"
+          },
+          "why": {
+            "es": "La base debe envolver el contenedor en :where().",
+            "en": "The base must wrap the container in :where()."
+          },
+          "hint": {
+            "es": "Sustituye .prose a por :where(.prose) a.",
+            "en": "Replace .prose a with :where(.prose) a."
+          },
+          "check": {
+            "type": "selector-usage",
+            "selector": ":where(.prose) a",
+            "present": true
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El enlace destacado es #0f766e",
+            "en": "The highlighted link is #0f766e"
+          },
+          "why": {
+            "es": "Con la base a cero, la clase .link gana.",
+            "en": "With the base at zero, the .link class wins."
+          },
+          "hint": {
+            "es": "Cambia el color de .link.",
+            "en": "Change the .link color."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".link",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La base conserva #b45309",
+            "en": "The base keeps #b45309"
+          },
+          "why": {
+            "es": "El estilo base debe seguir existiendo para el resto.",
+            "en": "The base style must remain for the rest."
+          },
+          "hint": {
+            "es": "No borres el color de la base.",
+            "en": "Do not delete the base color."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ":where(.prose) a",
+            "property": "color",
+            "value": "#b45309"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El enlace normal es #b45309",
+            "en": "The plain link is #b45309"
+          },
+          "why": {
+            "es": "La clase no debe alcanzar a todos los enlaces.",
+            "en": "The class must not reach every link."
+          },
+          "hint": {
+            "es": "No apliques .link al segundo enlace.",
+            "en": "Do not apply .link to the second link."
+          },
+          "check": {
+            "type": "computed",
+            "selector": "a:not(.link)",
+            "property": "color",
+            "equals": "#b45309"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": ":where() aporta cero a los tres contadores de especificidad.",
+          "en": ":where() contributes zero to all three specificity counters."
+        },
+        {
+          "es": "No hace falta !important: baja el peso de la base.",
+          "en": "You do not need !important: lower the base weight."
+        }
+      ],
+      "solution": {
+        "css": ":where(.prose) a {\n  color: #b45309;\n}\n\n.link {\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "where",
+        "especificidad"
+      ],
+      "concepts": [
+        "especificidad-cero"
+      ],
+      "moduleId": "m06",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Base con :where()» con los valores y relaciones correctos.",
+          "en": "You solved “A base with :where()” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    }
+  ]
+}

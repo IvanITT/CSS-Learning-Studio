@@ -1,0 +1,1479 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m18",
+  "exercises": [
+    {
+      "id": "ex-m18-l01-01",
+      "lessonId": "m18-l01",
+      "family": "color",
+      "title": {
+        "es": "Acento en oklch y mezcla",
+        "en": "oklch accent and mixing"
+      },
+      "prompt": {
+        "es": "La insignia debe usar un color definido en oklch con texto blanco legible. La etiqueta secundaria debe obtener su fondo con color-mix a partir del verde de marca.",
+        "en": "The badge must use an oklch color with readable white text. The secondary chip must derive its background with color-mix from the brand green."
+      },
+      "instructions": {
+        "es": [
+          "El fondo de .badge debe declararse en oklch y el texto debe quedar blanco.",
+          "El contraste de .badge debe ser al menos 4.5:1.",
+          "El fondo de .chip debe usar color-mix en un espacio de color."
+        ],
+        "en": [
+          "The .badge background must be declared in oklch and its text must be white.",
+          "The .badge contrast must be at least 4.5:1.",
+          "The .chip background must use color-mix in a color space."
+        ]
+      },
+      "html": "<p class=\"badge\">Nuevo</p>\n<p class=\"chip\">Beta</p>",
+      "css": ".badge {\n  background-color: #0f766e;\n  color: #ffffff;\n  padding: 4px 8px;\n}\n\n.chip {\n  background-color: #f0fdfa;\n  color: #0f766e;\n  padding: 4px 8px;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El fondo se declara con oklch",
+            "en": "The background is declared with oklch"
+          },
+          "why": {
+            "es": "La notación debe estar en la fuente, no solo en el resultado.",
+            "en": "The notation must be in the source, not only the result."
+          },
+          "hint": {
+            "es": "Usa background-color: oklch(0.45 0.09 195).",
+            "en": "Use background-color: oklch(0.45 0.09 195)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".badge",
+            "property": "background-color",
+            "value": {
+              "kind": "function",
+              "name": "oklch"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El navegador calcula el fondo en oklch",
+            "en": "The browser computes the background in oklch"
+          },
+          "why": {
+            "es": "La notación debe ser válida y aplicarse.",
+            "en": "The notation must be valid and applied."
+          },
+          "hint": {
+            "es": "Comprueba que el valor no sea inválido.",
+            "en": "Check that the value is not invalid."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".badge",
+            "property": "background-color",
+            "equals": {
+              "kind": "function",
+              "name": "oklch"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El texto de la insignia contrasta",
+            "en": "The badge text has enough contrast"
+          },
+          "why": {
+            "es": "El blanco debe destacar sobre el fondo oscuro.",
+            "en": "White must stand out on the dark background."
+          },
+          "hint": {
+            "es": "Baja la luminosidad de oklch si el contraste falla.",
+            "en": "Lower the oklch lightness if contrast fails."
+          },
+          "check": {
+            "type": "contrast",
+            "selector": ".badge",
+            "min": 4.5
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La etiqueta usa color-mix",
+            "en": "The chip uses color-mix"
+          },
+          "why": {
+            "es": "La mezcla debe existir en el CSS.",
+            "en": "The mix must exist in the CSS."
+          },
+          "hint": {
+            "es": "Usa color-mix(in oklab, #0f766e 30%, #ffffff).",
+            "en": "Use color-mix(in oklab, #0f766e 30%, #ffffff)."
+          },
+          "check": {
+            "type": "function-usage",
+            "name": "color-mix",
+            "selector": ".chip"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La declaración de color-mix está en el fondo",
+            "en": "The color-mix declaration is on the background"
+          },
+          "why": {
+            "es": "La mezcla debe aplicarse al color correcto.",
+            "en": "The mix must apply to the right color."
+          },
+          "hint": {
+            "es": "Declara background-color con color-mix.",
+            "en": "Declare background-color with color-mix."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".chip",
+            "property": "background-color",
+            "value": {
+              "kind": "contains",
+              "value": "color-mix"
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "oklch(L C H): L es 0–1, C es croma y H es un ángulo.",
+          "en": "oklch(L C H): L is 0–1, C is chroma, and H is an angle."
+        },
+        {
+          "es": "color-mix exige in <espacio> antes de los colores.",
+          "en": "color-mix requires in <space> before the colors."
+        }
+      ],
+      "solution": {
+        "css": ".badge {\n  background-color: oklch(0.45 0.09 195);\n  color: #ffffff;\n  padding: 4px 8px;\n}\n\n.chip {\n  background-color: color-mix(in oklab, #0f766e 30%, #ffffff);\n  color: #0f766e;\n  padding: 4px 8px;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "oklch",
+        "color-mix",
+        "contraste"
+      ],
+      "concepts": [
+        "espacios-de-color",
+        "color-mix"
+      ],
+      "moduleId": "m18",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Acento en oklch y mezcla» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “oklch accent and mixing” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m18-l02-01",
+      "lessonId": "m18-l02",
+      "family": "color",
+      "title": {
+        "es": "Aviso translúcido sin opacity",
+        "en": "Translucent notice without opacity"
+      },
+      "prompt": {
+        "es": "El aviso debe tener un fondo verde tenue que deje ver la página, pero el texto debe mantenerse opaco. La etiqueta debe mezclar el verde de marca con blanco.",
+        "en": "The notice must have a subtle green background that lets the page show through, but its text must remain opaque. The chip must mix the brand green with white."
+      },
+      "instructions": {
+        "es": [
+          "El fondo de .note debe usar un color con alpha, no opacity.",
+          "El texto .note-text debe conservar #1b1a16.",
+          "El fondo de .chip debe usar color-mix, no un hex plano."
+        ],
+        "en": [
+          "The .note background must use a color with alpha, not opacity.",
+          "The .note-text must keep #1b1a16.",
+          "The .chip background must use color-mix, not a flat hex."
+        ]
+      },
+      "html": "<div class=\"note\">\n  <p class=\"note-text\">Aviso importante</p>\n</div>\n<p class=\"chip\">Beta</p>",
+      "css": ".note {\n  opacity: 0.5;\n  background-color: #0f766e;\n  padding: 12px;\n}\n\n.note-text {\n  color: #1b1a16;\n}\n\n.chip {\n  background-color: #f0fdfa;\n  color: #0f766e;\n  padding: 4px 8px;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El fondo del aviso es translúcido",
+            "en": "The notice background is translucent"
+          },
+          "why": {
+            "es": "El alpha debe estar en el color, no en la caja.",
+            "en": "Alpha must be in the color, not the box."
+          },
+          "hint": {
+            "es": "Usa background-color: rgb(15 118 110 / 0.12).",
+            "en": "Use background-color: rgb(15 118 110 / 0.12)."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".note",
+            "property": "background-color",
+            "equals": "rgba(15, 118, 110, 0.12)"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "No se usa opacity en el aviso",
+            "en": "No opacity is used on the notice"
+          },
+          "why": {
+            "es": "opacity desvanecería también el texto.",
+            "en": "opacity would fade the text too."
+          },
+          "hint": {
+            "es": "Elimina opacity y pon el alpha en el color.",
+            "en": "Remove opacity and put alpha in the color."
+          },
+          "check": {
+            "type": "prohibited",
+            "property": "opacity"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El texto del aviso es opaco",
+            "en": "The notice text is opaque"
+          },
+          "why": {
+            "es": "El contenido no debe heredar transparencia.",
+            "en": "The content must not inherit transparency."
+          },
+          "hint": {
+            "es": "Mantén color: #1b1a16 en .note-text.",
+            "en": "Keep color: #1b1a16 on .note-text."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".note-text",
+            "property": "color",
+            "equals": "#1b1a16"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La etiqueta usa color-mix",
+            "en": "The chip uses color-mix"
+          },
+          "why": {
+            "es": "La mezcla debe estar en la fuente.",
+            "en": "The mix must be in the source."
+          },
+          "hint": {
+            "es": "Usa color-mix(in oklab, #0f766e 30%, #ffffff).",
+            "en": "Use color-mix(in oklab, #0f766e 30%, #ffffff)."
+          },
+          "check": {
+            "type": "function-usage",
+            "name": "color-mix",
+            "selector": ".chip"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La mezcla se aplica al fondo",
+            "en": "The mix applies to the background"
+          },
+          "why": {
+            "es": "El color mezclado debe ser el del fondo.",
+            "en": "The mixed color must be the background one."
+          },
+          "hint": {
+            "es": "Declara background-color con color-mix en .chip.",
+            "en": "Declare background-color with color-mix on .chip."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".chip",
+            "property": "background-color",
+            "value": {
+              "kind": "contains",
+              "value": "color-mix"
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "rgb(15 118 110 / 0.12) aplica alpha solo al color.",
+          "en": "rgb(15 118 110 / 0.12) applies alpha only to the color."
+        },
+        {
+          "es": "color-mix(in oklab, A 30%, B) mezcla A al 30% con B.",
+          "en": "color-mix(in oklab, A 30%, B) mixes A at 30% with B."
+        }
+      ],
+      "solution": {
+        "css": ".note {\n  background-color: rgb(15 118 110 / 0.12);\n  padding: 12px;\n}\n\n.note-text {\n  color: #1b1a16;\n}\n\n.chip {\n  background-color: color-mix(in oklab, #0f766e 30%, #ffffff);\n  color: #0f766e;\n  padding: 4px 8px;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "alpha",
+        "color-mix",
+        "currentColor"
+      ],
+      "concepts": [
+        "transparencia",
+        "color-mix"
+      ],
+      "moduleId": "m18",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Aviso translúcido sin opacity» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Translucent notice without opacity” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m18-l01-02",
+      "lessonId": "m18-l01",
+      "family": "color",
+      "title": {
+        "es": "Insignia con hsl y contraste",
+        "en": "Badge with hsl and contrast"
+      },
+      "prompt": {
+        "es": "La insignia debe declarar su fondo en hsl y mantener el texto blanco. El contraste debe alcanzar 4.5:1 y el relleno debe conservarse.",
+        "en": "The badge must declare its background in hsl and keep white text. Contrast must reach 4.5:1 and the padding must be preserved."
+      },
+      "instructions": {
+        "es": [
+          "Declara background-color con hsl() en .tag.",
+          "Mantén color: #ffffff y comprueba el contraste.",
+          "Conserva padding: 4px 10px."
+        ],
+        "en": [
+          "Declare background-color with hsl() on .tag.",
+          "Keep color: #ffffff and check the contrast.",
+          "Preserve padding: 4px 10px."
+        ]
+      },
+      "html": "<p class=\"tag\">Nuevo</p>",
+      "css": ".tag {\n  display: inline-block;\n  padding: 4px 10px;\n  border-radius: 999px;\n  background-color: #94a3b8;\n  color: #ffffff;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El fondo se declara en hsl",
+            "en": "The background is declared in hsl"
+          },
+          "why": {
+            "es": "La notación debe estar en la fuente.",
+            "en": "The notation must be in the source."
+          },
+          "hint": {
+            "es": "Usa hsl(175 70% 30%).",
+            "en": "Use hsl(175 70% 30%)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".tag",
+            "property": "background-color",
+            "value": {
+              "kind": "function",
+              "name": "hsl"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El texto sigue siendo blanco",
+            "en": "The text remains white"
+          },
+          "why": {
+            "es": "El contraste depende de la pareja.",
+            "en": "Contrast depends on the pair."
+          },
+          "hint": {
+            "es": "Mantén color: #ffffff.",
+            "en": "Keep color: #ffffff."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".tag",
+            "property": "color",
+            "equals": "#ffffff"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El contraste llega a 4.5:1",
+            "en": "Contrast reaches 4.5:1"
+          },
+          "why": {
+            "es": "El texto debe ser legible.",
+            "en": "The text must be readable."
+          },
+          "hint": {
+            "es": "Oscurece el hsl si el contraste falla.",
+            "en": "Darken the hsl if contrast fails."
+          },
+          "check": {
+            "type": "contrast",
+            "selector": ".tag",
+            "min": 4.5
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El relleno se conserva",
+            "en": "The padding is preserved"
+          },
+          "why": {
+            "es": "El cambio de color no debe romper la forma.",
+            "en": "The color change must not break the shape."
+          },
+          "hint": {
+            "es": "Mantén padding: 4px 10px.",
+            "en": "Keep padding: 4px 10px."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".tag",
+            "property": "padding",
+            "value": "4px 10px"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El relleno superior es 4 px",
+            "en": "The top padding is 4 px"
+          },
+          "why": {
+            "es": "La forma debe seguir siendo compacta.",
+            "en": "The shape must remain compact."
+          },
+          "hint": {
+            "es": "Comprueba padding-top.",
+            "en": "Check padding-top."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".tag",
+            "property": "padding-top",
+            "equals": {
+              "px": 4,
+              "tolerance": 0.6
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "hsl(hue saturation lightness) separa tono, saturación y luminosidad.",
+          "en": "hsl(hue saturation lightness) separates hue, saturation, and lightness."
+        },
+        {
+          "es": "Bajar la luminosidad suele aumentar el contraste con blanco.",
+          "en": "Lowering lightness usually increases contrast with white."
+        }
+      ],
+      "solution": {
+        "css": ".tag {\n  display: inline-block;\n  padding: 4px 10px;\n  border-radius: 999px;\n  background-color: hsl(175 70% 30%);\n  color: #ffffff;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "hsl",
+        "contraste",
+        "color"
+      ],
+      "concepts": [
+        "notacion-hsl",
+        "contraste"
+      ],
+      "moduleId": "m18",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Insignia con hsl y contraste» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Badge with hsl and contrast” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m18-l01-03",
+      "lessonId": "m18-l01",
+      "family": "color",
+      "title": {
+        "es": "Precio en oklch legible",
+        "en": "Readable oklch price"
+      },
+      "prompt": {
+        "es": "El precio debe declarar su color en oklch y mantener un contraste suficiente sobre blanco. El precio anterior debe quedar atenuado pero no desaparecer.",
+        "en": "The price must declare its color in oklch and keep enough contrast on white. The old price must be muted but not disappear."
+      },
+      "instructions": {
+        "es": [
+          "Declara color: oklch(0.45 0.12 30) en .price.",
+          "El contraste de .price debe ser al menos 4.5:1.",
+          "El precio anterior debe conservar su color gris y el tachado."
+        ],
+        "en": [
+          "Declare color: oklch(0.45 0.12 30) on .price.",
+          "The .price contrast must be at least 4.5:1.",
+          "The old price must keep its gray color and line-through."
+        ]
+      },
+      "html": "<p class=\"price\">$29</p>\n<p class=\"old\">$39</p>",
+      "css": ".price {\n  font-size: 2rem;\n  font-weight: 700;\n  color: #f59e0b;\n}\n\n.old {\n  color: #6b7280;\n  text-decoration: line-through;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El color se declara con oklch",
+            "en": "The color is declared with oklch"
+          },
+          "why": {
+            "es": "La notación debe estar en la fuente.",
+            "en": "The notation must be in the source."
+          },
+          "hint": {
+            "es": "Usa oklch(0.45 0.12 30).",
+            "en": "Use oklch(0.45 0.12 30)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".price",
+            "property": "color",
+            "value": {
+              "kind": "function",
+              "name": "oklch"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El navegador computa oklch",
+            "en": "The browser computes oklch"
+          },
+          "why": {
+            "es": "La notación debe ser válida.",
+            "en": "The notation must be valid."
+          },
+          "hint": {
+            "es": "Comprueba que el color no sea inválido.",
+            "en": "Check that the color is not invalid."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".price",
+            "property": "color",
+            "equals": {
+              "kind": "function",
+              "name": "oklch"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El precio contrasta sobre blanco",
+            "en": "The price contrasts on white"
+          },
+          "why": {
+            "es": "La luminosidad debe ser suficiente.",
+            "en": "The lightness must be sufficient."
+          },
+          "hint": {
+            "es": "Baja la L si el contraste falla.",
+            "en": "Lower L if contrast fails."
+          },
+          "check": {
+            "type": "contrast",
+            "selector": ".price",
+            "min": 4.5
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El precio sigue en negrita",
+            "en": "The price remains bold"
+          },
+          "why": {
+            "es": "El cambio de color no debe quitar jerarquía.",
+            "en": "The color change must not remove hierarchy."
+          },
+          "hint": {
+            "es": "Mantén font-weight: 700.",
+            "en": "Keep font-weight: 700."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".price",
+            "property": "font-weight",
+            "equals": "700"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "No hay !important",
+            "en": "There is no !important"
+          },
+          "why": {
+            "es": "La solución debe ser limpia.",
+            "en": "The solution must be clean."
+          },
+          "hint": {
+            "es": "Elimina cualquier !important.",
+            "en": "Remove any !important."
+          },
+          "check": {
+            "type": "prohibited",
+            "important": true
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "En oklch, L va de 0 a 1 y controla la luminosidad percibida.",
+          "en": "In oklch, L goes from 0 to 1 and controls perceived lightness."
+        },
+        {
+          "es": "Un naranja muy claro puede fallar el contraste sobre blanco.",
+          "en": "A very light orange can fail contrast on white."
+        }
+      ],
+      "solution": {
+        "css": ".price {\n  font-size: 2rem;\n  font-weight: 700;\n  color: oklch(0.45 0.12 30);\n}\n\n.old {\n  color: #6b7280;\n  text-decoration: line-through;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "oklch",
+        "contraste",
+        "tipografia"
+      ],
+      "concepts": [
+        "oklch",
+        "contraste"
+      ],
+      "moduleId": "m18",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Precio en oklch legible» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Readable oklch price” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m18-l02-02",
+      "lessonId": "m18-l02",
+      "family": "color",
+      "title": {
+        "es": "Borde y sombra con currentColor",
+        "en": "Border and shadow with currentColor"
+      },
+      "prompt": {
+        "es": "El botón debe heredar el color del borde desde su propio texto y usar una sombra verde con alpha. No debe declarar el borde con un hex duplicado.",
+        "en": "The button must inherit its border color from its own text and use a green shadow with alpha. It must not declare the border with a duplicated hex."
+      },
+      "instructions": {
+        "es": [
+          "El borde debe ser 1px solid currentColor.",
+          "La sombra debe usar rgb(15 118 110 / 0.25).",
+          "El color del texto debe ser #0f766e."
+        ],
+        "en": [
+          "The border must be 1px solid currentColor.",
+          "The shadow must use rgb(15 118 110 / 0.25).",
+          "The text color must be #0f766e."
+        ]
+      },
+      "html": "<button class=\"btn\" type=\"button\">Reservar</button>",
+      "css": ".btn {\n  padding: 8px 14px;\n  border: 1px solid #cbd5e1;\n  background-color: #ffffff;\n  color: #0f766e;\n  box-shadow: 0 2px 8px #94a3b8;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El borde usa currentColor",
+            "en": "The border uses currentColor"
+          },
+          "why": {
+            "es": "El color debe venir del texto.",
+            "en": "The color must come from the text."
+          },
+          "hint": {
+            "es": "Usa border: 1px solid currentColor.",
+            "en": "Use border: 1px solid currentColor."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".btn",
+            "property": "border",
+            "value": {
+              "kind": "contains",
+              "value": "currentColor"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El borde computado es verde",
+            "en": "The computed border is green"
+          },
+          "why": {
+            "es": "currentColor debe resolver al texto.",
+            "en": "currentColor must resolve to the text color."
+          },
+          "hint": {
+            "es": "Comprueba border-top-color.",
+            "en": "Check border-top-color."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".btn",
+            "property": "border-top-color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La sombra tiene alpha",
+            "en": "The shadow has alpha"
+          },
+          "why": {
+            "es": "La sombra debe dejar pasar el fondo.",
+            "en": "The shadow must let the background through."
+          },
+          "hint": {
+            "es": "Incluye 0.25 en rgb().",
+            "en": "Include 0.25 in rgb()."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".btn",
+            "property": "box-shadow",
+            "value": {
+              "kind": "contains",
+              "value": "0.25"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El texto es verde",
+            "en": "The text is green"
+          },
+          "why": {
+            "es": "El color base alimenta el borde.",
+            "en": "The base color feeds the border."
+          },
+          "hint": {
+            "es": "Usa color: #0f766e.",
+            "en": "Use color: #0f766e."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".btn",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La sombra usa rgb()",
+            "en": "The shadow uses rgb()"
+          },
+          "why": {
+            "es": "La notación funcional debe estar en la fuente.",
+            "en": "The functional notation must be in the source."
+          },
+          "hint": {
+            "es": "Escribe rgb(15 118 110 / 0.25).",
+            "en": "Write rgb(15 118 110 / 0.25)."
+          },
+          "check": {
+            "type": "function-usage",
+            "name": "rgb",
+            "selector": ".btn"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "currentColor toma el valor computado de color en el mismo elemento.",
+          "en": "currentColor takes the computed color value on the same element."
+        },
+        {
+          "es": "rgb(15 118 110 / 0.25) aplica alpha solo a la sombra.",
+          "en": "rgb(15 118 110 / 0.25) applies alpha only to the shadow."
+        }
+      ],
+      "solution": {
+        "css": ".btn {\n  padding: 8px 14px;\n  border: 1px solid currentColor;\n  background-color: #ffffff;\n  color: #0f766e;\n  box-shadow: 0 2px 8px rgb(15 118 110 / 0.25);\n}\n",
+        "html": null
+      },
+      "tags": [
+        "currentColor",
+        "alpha",
+        "box-shadow"
+      ],
+      "concepts": [
+        "currentcolor",
+        "sombra-con-alpha"
+      ],
+      "moduleId": "m18",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Borde y sombra con currentColor» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Border and shadow with currentColor” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m18-l02-03",
+      "lessonId": "m18-l02",
+      "family": "color",
+      "title": {
+        "es": "Capa mezclada con transparente",
+        "en": "Layer mixed with transparent"
+      },
+      "prompt": {
+        "es": "La capa debe teñir el fondo sin ocultarlo, mezclando el verde de marca con transparente. El texto debe seguir opaco y no debe usarse opacity en la caja.",
+        "en": "The layer must tint the background without hiding it, mixing the brand green with transparent. The text must remain opaque and no box opacity may be used."
+      },
+      "instructions": {
+        "es": [
+          "Usa color-mix(in srgb, #0f766e 18%, transparent) en el fondo.",
+          "Mantén el texto en #1b1a16.",
+          "No uses opacity en .overlay."
+        ],
+        "en": [
+          "Use color-mix(in srgb, #0f766e 18%, transparent) on the background.",
+          "Keep the text at #1b1a16.",
+          "Do not use opacity on .overlay."
+        ]
+      },
+      "html": "<div class=\"hero\">\n  <div class=\"overlay\">\n    <p class=\"overlay-text\">Oferta de temporada</p>\n  </div>\n</div>",
+      "css": ".hero {\n  padding: 24px;\n  background-color: #f8f5ec;\n}\n\n.overlay {\n  padding: 12px;\n  background-color: #0f766e;\n  color: #1b1a16;\n  opacity: 0.35;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La capa usa color-mix",
+            "en": "The layer uses color-mix"
+          },
+          "why": {
+            "es": "La mezcla debe existir en la fuente.",
+            "en": "The mix must exist in the source."
+          },
+          "hint": {
+            "es": "Usa color-mix(in srgb, …).",
+            "en": "Use color-mix(in srgb, …)."
+          },
+          "check": {
+            "type": "function-usage",
+            "name": "color-mix",
+            "selector": ".overlay"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La mezcla incluye transparente",
+            "en": "The mix includes transparent"
+          },
+          "why": {
+            "es": "El fondo debe dejar pasar la página.",
+            "en": "The background must let the page through."
+          },
+          "hint": {
+            "es": "Añade transparent como segundo color.",
+            "en": "Add transparent as the second color."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".overlay",
+            "property": "background-color",
+            "value": {
+              "kind": "contains",
+              "value": "transparent"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El fondo computado tiene alpha 0.18",
+            "en": "The computed background has alpha 0.18"
+          },
+          "why": {
+            "es": "La proporción debe llegar al navegador.",
+            "en": "The proportion must reach the browser."
+          },
+          "hint": {
+            "es": "Comprueba que el alpha sea 0.18.",
+            "en": "Check that the alpha is 0.18."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".overlay",
+            "property": "background-color",
+            "equals": {
+              "kind": "regex",
+              "value": "0\\.18"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El texto sigue oscuro",
+            "en": "The text remains dark"
+          },
+          "why": {
+            "es": "El contenido no debe teñirse.",
+            "en": "The content must not be tinted."
+          },
+          "hint": {
+            "es": "Mantén color: #1b1a16.",
+            "en": "Keep color: #1b1a16."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".overlay",
+            "property": "color",
+            "equals": "#1b1a16"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "No se usa opacity",
+            "en": "No opacity is used"
+          },
+          "why": {
+            "es": "opacity afectaría también al texto.",
+            "en": "opacity would affect the text too."
+          },
+          "hint": {
+            "es": "Elimina opacity de .overlay.",
+            "en": "Remove opacity from .overlay."
+          },
+          "check": {
+            "type": "prohibited",
+            "property": "opacity"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "color-mix(in srgb, color 18%, transparent) conserva el tono y baja el alpha.",
+          "en": "color-mix(in srgb, color 18%, transparent) keeps the hue and lowers alpha."
+        },
+        {
+          "es": "El alpha en el color no afecta a los hijos.",
+          "en": "Alpha in the color does not affect children."
+        }
+      ],
+      "solution": {
+        "css": ".hero {\n  padding: 24px;\n  background-color: #f8f5ec;\n}\n\n.overlay {\n  padding: 12px;\n  background-color: color-mix(in srgb, #0f766e 18%, transparent);\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "color-mix",
+        "transparencia",
+        "alpha"
+      ],
+      "concepts": [
+        "color-mix",
+        "transparencia"
+      ],
+      "moduleId": "m18",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Capa mezclada con transparente» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Layer mixed with transparent” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m18-l03-01",
+      "lessonId": "m18-l03",
+      "family": "color",
+      "title": {
+        "es": "Enlace accesible con foco visible",
+        "en": "Accessible link with visible focus"
+      },
+      "prompt": {
+        "es": "El enlace debe ser legible sobre blanco y conservar el subrayado. Al recibir foco debe mostrar un contorno verde claro, no eliminarlo.",
+        "en": "The link must be readable on white and keep its underline. When focused it must show a clear green outline, not remove it."
+      },
+      "instructions": {
+        "es": [
+          "Usa color: #0f766e y text-decoration: underline en .link.",
+          "Añade un contorno de 2px solid #0f766e en :focus.",
+          "El contraste debe ser al menos 4.5:1."
+        ],
+        "en": [
+          "Use color: #0f766e and text-decoration: underline on .link.",
+          "Add a 2px solid #0f766e outline on :focus.",
+          "Contrast must be at least 4.5:1."
+        ]
+      },
+      "html": "<p class=\"copy\">Lee la <a class=\"link\" href=\"#guia\">guía completa</a> antes de empezar.</p>",
+      "css": ".copy {\n  color: #1b1a16;\n  font-size: 1rem;\n}\n\n.link {\n  color: #94a3b8;\n  text-decoration: none;\n}\n\n.link:focus {\n  outline: none;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El enlace usa el verde accesible",
+            "en": "The link uses accessible green"
+          },
+          "why": {
+            "es": "El color debe destacar sobre blanco.",
+            "en": "The color must stand out on white."
+          },
+          "hint": {
+            "es": "Usa color: #0f766e.",
+            "en": "Use color: #0f766e."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".link",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El enlace contrasta",
+            "en": "The link has enough contrast"
+          },
+          "why": {
+            "es": "El texto debe cumplir AA.",
+            "en": "The text must meet AA."
+          },
+          "hint": {
+            "es": "Oscurece el color si el contraste falla.",
+            "en": "Darken the color if contrast fails."
+          },
+          "check": {
+            "type": "contrast",
+            "selector": ".link",
+            "min": 4.5
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El subrayado está presente",
+            "en": "The underline is present"
+          },
+          "why": {
+            "es": "El enlace no debe depender solo del color.",
+            "en": "The link must not rely on color alone."
+          },
+          "hint": {
+            "es": "Usa text-decoration: underline.",
+            "en": "Use text-decoration: underline."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".link",
+            "property": "text-decoration-line",
+            "equals": "underline"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El foco muestra un contorno verde",
+            "en": "Focus shows a green outline"
+          },
+          "why": {
+            "es": "El teclado necesita una pista visible.",
+            "en": "Keyboard users need a visible cue."
+          },
+          "hint": {
+            "es": "Añade outline: 2px solid #0f766e a .link:focus.",
+            "en": "Add outline: 2px solid #0f766e to .link:focus."
+          },
+          "check": {
+            "type": "a11y-focus",
+            "selector": ".link",
+            "property": "outline-color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La fuente declara el subrayado",
+            "en": "The source declares the underline"
+          },
+          "why": {
+            "es": "La intención debe ser explícita.",
+            "en": "The intent must be explicit."
+          },
+          "hint": {
+            "es": "Escribe text-decoration: underline en .link.",
+            "en": "Write text-decoration: underline on .link."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".link",
+            "property": "text-decoration",
+            "value": "underline"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El color por sí solo no basta para identificar un enlace.",
+          "en": "Color alone is not enough to identify a link."
+        },
+        {
+          "es": "outline no ocupa espacio y es ideal para el foco.",
+          "en": "outline takes no space and is ideal for focus."
+        }
+      ],
+      "solution": {
+        "css": ".copy {\n  color: #1b1a16;\n  font-size: 1rem;\n}\n\n.link {\n  color: #0f766e;\n  text-decoration: underline;\n  text-underline-offset: 2px;\n}\n\n.link:focus {\n  outline: 2px solid #0f766e;\n  outline-offset: 2px;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "contraste",
+        "foco",
+        "accesibilidad"
+      ],
+      "concepts": [
+        "contraste-aa",
+        "foco-visible"
+      ],
+      "moduleId": "m18",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Enlace accesible con foco visible» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Accessible link with visible focus” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m18-l03-02",
+      "lessonId": "m18-l03",
+      "family": "color",
+      "title": {
+        "es": "Pareja de superficie y tinta",
+        "en": "Surface and ink pair"
+      },
+      "prompt": {
+        "es": "El panel debe declarar fondo y texto en oklch y alcanzar un contraste alto de 7:1. La pareja debe funcionar como sistema, no como dos colores aislados.",
+        "en": "The panel must declare background and text in oklch and reach a high 7:1 contrast. The pair must work as a system, not as two isolated colors."
+      },
+      "instructions": {
+        "es": [
+          "El fondo debe usar oklch(0.97 0.01 180).",
+          "El texto debe usar oklch(0.3 0.02 180).",
+          "El contraste de .surface debe ser al menos 7:1."
+        ],
+        "en": [
+          "The background must use oklch(0.97 0.01 180).",
+          "The text must use oklch(0.3 0.02 180).",
+          "The .surface contrast must be at least 7:1."
+        ]
+      },
+      "html": "<section class=\"surface\">\n  <h2 class=\"surface-title\">Panel</h2>\n  <p class=\"surface-copy\">Texto con contraste alto.</p>\n</section>",
+      "css": ".surface {\n  padding: 20px;\n  background-color: #f0fdfa;\n  color: #a7f3d0;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El fondo se declara en oklch",
+            "en": "The background is declared in oklch"
+          },
+          "why": {
+            "es": "La superficie debe usar el espacio moderno.",
+            "en": "The surface must use the modern space."
+          },
+          "hint": {
+            "es": "Usa background-color: oklch(0.97 0.01 180).",
+            "en": "Use background-color: oklch(0.97 0.01 180)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".surface",
+            "property": "background-color",
+            "value": {
+              "kind": "function",
+              "name": "oklch"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El texto se declara en oklch",
+            "en": "The text is declared in oklch"
+          },
+          "why": {
+            "es": "La tinta también forma parte del sistema.",
+            "en": "The ink is also part of the system."
+          },
+          "hint": {
+            "es": "Usa color: oklch(0.3 0.02 180).",
+            "en": "Use color: oklch(0.3 0.02 180)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".surface",
+            "property": "color",
+            "value": {
+              "kind": "function",
+              "name": "oklch"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El contraste llega a 7:1",
+            "en": "Contrast reaches 7:1"
+          },
+          "why": {
+            "es": "La pareja debe ser de alto contraste.",
+            "en": "The pair must be high contrast."
+          },
+          "hint": {
+            "es": "Aumenta la diferencia de luminosidad.",
+            "en": "Increase the lightness difference."
+          },
+          "check": {
+            "type": "contrast",
+            "selector": ".surface",
+            "min": 7
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El navegador computa el fondo",
+            "en": "The browser computes the background"
+          },
+          "why": {
+            "es": "La notación debe ser válida y aplicarse.",
+            "en": "The notation must be valid and applied."
+          },
+          "hint": {
+            "es": "Comprueba que el valor no sea inválido.",
+            "en": "Check that the value is not invalid."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".surface",
+            "property": "background-color",
+            "equals": {
+              "kind": "function",
+              "name": "oklch"
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El navegador computa la tinta",
+            "en": "The browser computes the ink"
+          },
+          "why": {
+            "es": "El texto debe resolver el color.",
+            "en": "The text must resolve the color."
+          },
+          "hint": {
+            "es": "Comprueba el color computado.",
+            "en": "Check the computed color."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".surface",
+            "property": "color",
+            "equals": {
+              "kind": "function",
+              "name": "oklch"
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "oklch permite ajustar luminosidad y croma por separado.",
+          "en": "oklch lets you adjust lightness and chroma separately."
+        },
+        {
+          "es": "Un contraste 7:1 va más allá del mínimo AA de 4.5:1.",
+          "en": "A 7:1 contrast goes beyond the AA minimum of 4.5:1."
+        }
+      ],
+      "solution": {
+        "css": ".surface {\n  padding: 20px;\n  background-color: oklch(0.97 0.01 180);\n  color: oklch(0.3 0.02 180);\n}\n",
+        "html": null
+      },
+      "tags": [
+        "oklch",
+        "contraste",
+        "sistemas-de-color"
+      ],
+      "concepts": [
+        "pareja-superficie-tinta",
+        "contraste-alto"
+      ],
+      "moduleId": "m18",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Pareja de superficie y tinta» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Surface and ink pair” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    }
+  ]
+}

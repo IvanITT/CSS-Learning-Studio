@@ -1,0 +1,728 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m25",
+    "order": 25,
+    "slug": "depurar-css-devtools",
+    "title": {
+      "es": "Depurar CSS con DevTools",
+      "en": "Debugging CSS with DevTools"
+    },
+    "summary": {
+      "es": "Inspecciona en lugar de adivinar. El modelo de caja, la pestaña Computed y la cascada explican la mayoría de los misterios de CSS.",
+      "en": "Inspect instead of guessing. The box model, the Computed tab, and the cascade explain most CSS mysteries."
+    },
+    "level": "intermediate",
+    "prerequisites": [
+      "m06",
+      "m10",
+      "m12",
+      "m24"
+    ],
+    "estimatedMinutes": 75,
+    "plannedLessons": 3,
+    "tags": [
+      "devtools",
+      "depuracion",
+      "cascada",
+      "desbordamiento"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m25-l01",
+      "moduleId": "m25",
+      "order": 1,
+      "title": {
+        "es": "Inspeccionar antes de tocar",
+        "en": "Inspect before editing"
+      },
+      "dek": {
+        "es": "DevTools muestra qué regla gana, qué valor se calcula y qué caja ocupa el elemento. Esa información ahorra cambios a ciegas.",
+        "en": "DevTools shows which rule wins, which value is computed, and which box the element occupies. That information saves blind changes."
+      },
+      "objectives": [
+        {
+          "es": "Leer el modelo de caja y la pestaña Computed.",
+          "en": "Read the box model and the Computed tab."
+        },
+        {
+          "es": "Identificar reglas anuladas y estados forzados.",
+          "en": "Identify overridden rules and forced states."
+        },
+        {
+          "es": "Seguir un proceso de depuración reproducible.",
+          "en": "Follow a reproducible debugging process."
+        }
+      ],
+      "estimatedMinutes": 25,
+      "prerequisites": [
+        "m24-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "El inspector de elementos separa tres preguntas: qué reglas afectan al elemento (Styles), qué valor final tiene cada propiedad (Computed) y qué espacio ocupa (Layout y el diagrama de caja). Si una regla aparece tachada, otra con más prioridad la anuló; el panel muestra el orden y el archivo.\n\nAntes de cambiar el CSS, reproduce el problema en un ancho concreto. Después inspecciona el elemento, identifica la regla ganadora y desactiva declaraciones una a una. Cuando entiendas la causa, aplica el cambio mínimo en el código fuente y vuelve a comprobar el mismo escenario.",
+            "en": "The element inspector separates three questions: which rules affect the element (Styles), what final value each property has (Computed), and how much space it occupies (Layout and the box diagram). If a rule appears struck through, another with higher priority overrode it; the panel shows the order and the file.\n\nBefore changing CSS, reproduce the problem at a specific width. Then inspect the element, identify the winning rule, and disable declarations one at a time. When you understand the cause, apply the smallest change in the source and re-check the same scenario."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Dos reglas, un mismo elemento",
+            "en": "Two rules, one element"
+          },
+          "code": ".btn {\n  color: #0f766e;\n  background-color: #f0fdfa;\n}\n\n.cta {\n  color: #ffffff;\n  background-color: #b45309;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Paneles y preguntas",
+            "en": "Panels and questions"
+          },
+          "headers": [
+            {
+              "es": "Panel",
+              "en": "Panel"
+            },
+            {
+              "es": "Qué responde",
+              "en": "What it answers"
+            },
+            {
+              "es": "Uso",
+              "en": "Use"
+            }
+          ],
+          "rows": [
+            [
+              "Styles",
+              {
+                "es": "Qué reglas se aplican y cuáles se anulan.",
+                "en": "Which rules apply and which are overridden."
+              },
+              {
+                "es": "Cambiar o desactivar declaraciones.",
+                "en": "Change or disable declarations."
+              }
+            ],
+            [
+              "Computed",
+              {
+                "es": "El valor final resuelto.",
+                "en": "The final resolved value."
+              },
+              {
+                "es": "Comprobar píxeles y colores reales.",
+                "en": "Check real pixels and colors."
+              }
+            ],
+            [
+              "Layout",
+              {
+                "es": "Grid, flex y desbordamiento.",
+                "en": "Grid, flex, and overflow."
+              },
+              {
+                "es": "Ver tracks y áreas.",
+                "en": "See tracks and areas."
+              }
+            ],
+            [
+              {
+                "es": "Modelo de caja",
+                "en": "Box model"
+              },
+              {
+                "es": "Contenido, relleno, borde y margen.",
+                "en": "Content, padding, border, and margin."
+              },
+              {
+                "es": "Detectar tamaños inesperados.",
+                "en": "Spot unexpected sizes."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "steps",
+          "title": {
+            "es": "Un proceso de depuración",
+            "en": "A debugging process"
+          },
+          "items": [
+            {
+              "title": {
+                "es": "1. Reproduce",
+                "en": "1. Reproduce"
+              },
+              "body": {
+                "es": "Fija el ancho, el estado y el navegador. Un problema que no se reproduce no se puede verificar.",
+                "en": "Fix the width, state, and browser. A problem that cannot be reproduced cannot be verified."
+              }
+            },
+            {
+              "title": {
+                "es": "2. Inspecciona",
+                "en": "2. Inspect"
+              },
+              "body": {
+                "es": "Selecciona el elemento, revisa las reglas tachadas y mira el valor en Computed. Fuerza :hover o :focus si hace falta.",
+                "en": "Select the element, review struck-through rules, and read the value in Computed. Force :hover or :focus if needed."
+              }
+            },
+            {
+              "title": {
+                "es": "3. Aísla",
+                "en": "3. Isolate"
+              },
+              "body": {
+                "es": "Desactiva una declaración cada vez. Si el problema desaparece, ya tienes una causa probable.",
+                "en": "Disable one declaration at a time. If the problem disappears, you have a likely cause."
+              }
+            },
+            {
+              "title": {
+                "es": "4. Verifica",
+                "en": "4. Verify"
+              },
+              "body": {
+                "es": "Aplica el cambio en el archivo y repite el escenario. Comprueba también teclado y otro ancho.",
+                "en": "Apply the change in the file and repeat the scenario. Also check keyboard and another width."
+              }
+            }
+          ]
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Adivinar y acumular parches",
+                "en": "Guessing and piling up patches"
+              },
+              "body": {
+                "es": "Cada prueba a ciegas añade ruido. Inspecciona primero qué regla gana.",
+                "en": "Every blind attempt adds noise. First inspect which rule wins."
+              }
+            },
+            {
+              "title": {
+                "es": "Arreglar con !important",
+                "en": "Fixing with !important"
+              },
+              "body": {
+                "es": "!important oculta el conflicto y lo traslada al siguiente cambio. Corrige el orden o la especificidad.",
+                "en": "!important hides the conflict and moves it to the next change. Fix order or specificity."
+              }
+            },
+            {
+              "title": {
+                "es": "Editar solo en el navegador",
+                "en": "Editing only in the browser"
+              },
+              "body": {
+                "es": "Los cambios del inspector se pierden al recargar. Úsalos para diagnosticar; luego escribe la corrección en el archivo.",
+                "en": "Inspector changes are lost on reload. Use them to diagnose; then write the fix in the file."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Dónde ves el valor final de color de un elemento?",
+            "en": "Where do you see an element's final color value?"
+          },
+          "options": [
+            {
+              "es": "En la pestaña Computed",
+              "en": "In the Computed tab"
+            },
+            {
+              "es": "En el HTML",
+              "en": "In the HTML"
+            },
+            {
+              "es": "En la consola de red",
+              "en": "In the network console"
+            },
+            {
+              "es": "En el título del documento",
+              "en": "In the document title"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "es": "Computed muestra el valor resuelto tras la cascada, la herencia y las unidades. Styles muestra las candidatas.",
+            "en": "Computed shows the resolved value after cascade, inheritance, and units. Styles shows the candidates."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Styles muestra candidatas; Computed muestra el resultado.",
+              "en": "Styles shows candidates; Computed shows the result."
+            },
+            {
+              "es": "Una regla tachada fue anulada por otra de más prioridad.",
+              "en": "A struck-through rule was overridden by a higher-priority one."
+            },
+            {
+              "es": "Reproduce, inspecciona, aísla y verifica.",
+              "en": "Reproduce, inspect, isolate, and verify."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m25-l01-01",
+        "ex-m25-l01-02"
+      ],
+      "relatedLessonIds": [
+        "m25-l02",
+        "m25-l03"
+      ],
+      "tags": [
+        "devtools",
+        "computed",
+        "modelo-de-caja"
+      ]
+    },
+    {
+      "id": "m25-l02",
+      "moduleId": "m25",
+      "order": 2,
+      "title": {
+        "es": "Cascada, especificidad y herencia",
+        "en": "Cascade, specificity, and inheritance"
+      },
+      "dek": {
+        "es": "Cuando dos reglas compiten, la cascada decide con origen, capa, especificidad y orden. La herencia solo actúa si ninguna declara.",
+        "en": "When two rules compete, the cascade decides by origin, layer, specificity, and order. Inheritance only acts when none declares."
+      },
+      "objectives": [
+        {
+          "es": "Calcular qué regla gana en un conflicto.",
+          "en": "Determine which rule wins in a conflict."
+        },
+        {
+          "es": "Usar inherit, initial, unset y revert con intención.",
+          "en": "Use inherit, initial, unset, and revert intentionally."
+        },
+        {
+          "es": "Reducir especificidad en lugar de escalarla.",
+          "en": "Reduce specificity instead of escalating it."
+        }
+      ],
+      "estimatedMinutes": 25,
+      "prerequisites": [
+        "m25-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "La especificidad se representa como tres columnas: IDs, clases/atributos/pseudo-clases y elementos/pseudo-elementos. Un selector con una clase gana a otro con solo un elemento, sin importar el orden. Si la especificidad empata, gana la declaración que aparece después, salvo que las capas o !important cambien la regla.\n\nLa herencia no compite: si ninguna regla declara una propiedad heredable, el elemento recibe el valor de su padre. inherit fuerza ese valor; initial vuelve al valor inicial de la propiedad; unset se comporta como inherit si la propiedad es heredable y como initial si no; revert deshace el origen actual y revert-layer deshace la capa.",
+            "en": "Specificity is represented as three columns: IDs, classes/attributes/pseudo-classes, and elements/pseudo-elements. A selector with one class beats one with only an element, regardless of order. If specificity ties, the declaration that appears later wins, unless layers or !important change the rule.\n\nInheritance does not compete: if no rule declares an inheritable property, the element receives its parent's value. inherit forces that value; initial returns to the property's initial value; unset behaves like inherit for inheritable properties and like initial otherwise; revert rolls back the current origin and revert-layer rolls back the layer."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Especificidad y una alternativa de baja prioridad",
+            "en": "Specificity and a low-priority alternative"
+          },
+          "code": ".title {\n  color: #0f766e;\n}\n\n.card .title {\n  color: #b45309;\n}\n\n:where(.card) .title {\n  color: #1b1a16;\n}\n\n.inherit-color {\n  color: inherit;\n}\n\n.reset-all {\n  all: unset;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Palabras clave de cascada",
+            "en": "Cascade keywords"
+          },
+          "headers": [
+            {
+              "es": "Valor",
+              "en": "Value"
+            },
+            {
+              "es": "Efecto",
+              "en": "Effect"
+            },
+            {
+              "es": "Ejemplo",
+              "en": "Example"
+            }
+          ],
+          "rows": [
+            [
+              "inherit",
+              {
+                "es": "Toma el valor del padre.",
+                "en": "Takes the parent's value."
+              },
+              {
+                "es": "color: inherit",
+                "en": "color: inherit"
+              }
+            ],
+            [
+              "initial",
+              {
+                "es": "Vuelve al valor inicial de la propiedad.",
+                "en": "Returns to the property's initial value."
+              },
+              {
+                "es": "all: initial",
+                "en": "all: initial"
+              }
+            ],
+            [
+              "unset",
+              {
+                "es": "Herencia si aplica; si no, inicial.",
+                "en": "Inherit if applicable; otherwise initial."
+              },
+              {
+                "es": "all: unset",
+                "en": "all: unset"
+              }
+            ],
+            [
+              "revert",
+              {
+                "es": "Deshace el origen actual.",
+                "en": "Rolls back the current origin."
+              },
+              {
+                "es": "color: revert",
+                "en": "color: revert"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "Los atajos también reinician",
+            "en": "Shorthands reset too"
+          },
+          "body": {
+            "es": "font: 1rem/1.5 sans-serif reinicia font-style, font-weight y otras subpropiedades a sus valores iniciales. background: #fff borra imagen, posición y repetición. Depura el atajo antes de culpar a otra regla.",
+            "en": "font: 1rem/1.5 sans-serif resets font-style, font-weight, and other subproperties to their initial values. background: #fff clears image, position, and repeat. Debug the shorthand before blaming another rule."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Escalar con IDs y !important",
+                "en": "Escalating with IDs and !important"
+              },
+              "body": {
+                "es": "Cada escalada hace el siguiente cambio más difícil. Baja la especificidad del selector que estorba.",
+                "en": "Each escalation makes the next change harder. Lower the specificity of the selector in the way."
+              }
+            },
+            {
+              "title": {
+                "es": "Creer que todo se hereda",
+                "en": "Assuming everything inherits"
+              },
+              "body": {
+                "es": "Las propiedades de caja no se heredan. Si un hijo no toma el color, revisa si hay una regla directa.",
+                "en": "Box properties do not inherit. If a child does not take the color, check for a direct rule."
+              }
+            },
+            {
+              "title": {
+                "es": "Olvidar el orden de las capas",
+                "en": "Forgetting layer order"
+              },
+              "body": {
+                "es": "Una regla con más especificidad puede perder frente a una capa posterior o un estilo sin capa. Revisa la cascada completa.",
+                "en": "A higher-specificity rule can lose to a later layer or an unlayered style. Review the whole cascade."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "Dos reglas tienen la misma especificidad y ninguna capa. ¿Cuál gana?",
+            "en": "Two rules have equal specificity and no layers. Which wins?"
+          },
+          "options": [
+            {
+              "es": "La primera",
+              "en": "The first"
+            },
+            {
+              "es": "La última",
+              "en": "The last"
+            },
+            {
+              "es": "La que tenga más propiedades",
+              "en": "The one with more properties"
+            },
+            {
+              "es": "Ninguna",
+              "en": "Neither"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "Con la misma especificidad y el mismo origen, la declaración posterior gana. Es la base del orden de la fuente.",
+            "en": "With equal specificity and origin, the later declaration wins. That is the basis of source order."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Especificidad: IDs, clases, elementos.",
+              "en": "Specificity: IDs, classes, elements."
+            },
+            {
+              "es": "Si empatan, gana la última declaración.",
+              "en": "If they tie, the last declaration wins."
+            },
+            {
+              "es": "Baja la especificidad antes de añadir !important.",
+              "en": "Lower specificity before adding !important."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m25-l02-01",
+        "ex-m25-l02-02"
+      ],
+      "relatedLessonIds": [
+        "m25-l01",
+        "m25-l03"
+      ],
+      "tags": [
+        "especificidad",
+        "herencia",
+        "cascada"
+      ]
+    },
+    {
+      "id": "m25-l03",
+      "moduleId": "m25",
+      "order": 3,
+      "title": {
+        "es": "Desbordamiento y layout",
+        "en": "Overflow and layout"
+      },
+      "dek": {
+        "es": "El desbordamiento casi siempre tiene un culpable concreto: un hijo que no puede encogerse, una palabra larga o una suma de tamaños.",
+        "en": "Overflow almost always has a specific culprit: a child that cannot shrink, a long word, or a sum of sizes."
+      },
+      "objectives": [
+        {
+          "es": "Localizar el elemento que desborda.",
+          "en": "Locate the element that overflows."
+        },
+        {
+          "es": "Permitir que flex y grid encojan sin romper el contenido.",
+          "en": "Let flex and grid shrink without breaking content."
+        },
+        {
+          "es": "Distinguir ocultar el síntoma de corregir la causa.",
+          "en": "Distinguish hiding the symptom from fixing the cause."
+        }
+      ],
+      "estimatedMinutes": 25,
+      "prerequisites": [
+        "m25-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "En flexbox, un hijo tiene min-width: auto por defecto: no puede encogerse por debajo del tamaño de su contenido mínimo. Una palabra larga o un texto sin espacios puede empujar la fila y crear scroll horizontal. La solución habitual es min-width: 0 en el hijo flexible y overflow-wrap: anywhere en el texto.\n\nEn grid ocurre algo parecido con min-width: auto en las pistas. Si el contenido no puede partirse, la pista crece. Para diagnosticar, inspecciona el ancho real de cada hijo y busca el que supera al padre. Ocultar el overflow con overflow-x: hidden tapa la señal, pero no reduce el tamaño.",
+            "en": "In flexbox, a child has min-width: auto by default: it cannot shrink below its minimum content size. A long word or unbroken text can push the row and create horizontal scroll. The usual fix is min-width: 0 on the flexible child and overflow-wrap: anywhere on the text.\n\nGrid behaves similarly with min-width: auto on tracks. If content cannot break, the track grows. To diagnose, inspect each child's real width and find the one that exceeds its parent. Hiding overflow with overflow-x: hidden covers the signal but does not reduce the size."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Un hijo flexible que sí puede encoger",
+            "en": "A flexible child that can actually shrink"
+          },
+          "code": ".row {\n  display: flex;\n  gap: 1rem;\n}\n\n.panel {\n  flex: 1 1 0;\n  min-width: 0;\n  overflow-wrap: anywhere;\n}\n\n.aside {\n  flex: 0 0 200px;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Síntoma, causa y arreglo",
+            "en": "Symptom, cause, and fix"
+          },
+          "headers": [
+            {
+              "es": "Síntoma",
+              "en": "Symptom"
+            },
+            {
+              "es": "Causa probable",
+              "en": "Likely cause"
+            },
+            {
+              "es": "Arreglo",
+              "en": "Fix"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Scroll horizontal en una fila flex",
+                "en": "Horizontal scroll in a flex row"
+              },
+              {
+                "es": "Hijo con min-width: auto y contenido largo.",
+                "en": "Child with min-width: auto and long content."
+              },
+              {
+                "es": "min-width: 0 y overflow-wrap.",
+                "en": "min-width: 0 and overflow-wrap."
+              }
+            ],
+            [
+              {
+                "es": "Texto que se sale de su tarjeta",
+                "en": "Text escaping its card"
+              },
+              {
+                "es": "Palabra sin puntos de corte.",
+                "en": "A word with no break points."
+              },
+              {
+                "es": "overflow-wrap: anywhere.",
+                "en": "overflow-wrap: anywhere."
+              }
+            ],
+            [
+              {
+                "es": "Ancho mayor que el contenedor",
+                "en": "Width larger than the container"
+              },
+              {
+                "es": "width: 100% más padding.",
+                "en": "width: 100% plus padding."
+              },
+              {
+                "es": "box-sizing: border-box.",
+                "en": "box-sizing: border-box."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Ocultar con overflow-x: hidden",
+                "en": "Hiding with overflow-x: hidden"
+              },
+              "body": {
+                "es": "El contenido sigue siendo demasiado ancho y puede quedar inaccesible. Corrige el tamaño del hijo.",
+                "en": "The content is still too wide and may become inaccessible. Fix the child's size."
+              }
+            },
+            {
+              "title": {
+                "es": "Fijar alturas y anchos rígidos",
+                "en": "Hardcoding heights and widths"
+              },
+              "body": {
+                "es": "El contenido traducido o ampliado necesita crecer. Usa mínimos y deja que el contenido empuje.",
+                "en": "Translated or zoomed content needs to grow. Use minimums and let content push."
+              }
+            },
+            {
+              "title": {
+                "es": "Probar solo a 1280px",
+                "en": "Testing only at 1280px"
+              },
+              "body": {
+                "es": "El desbordamiento aparece en anchos pequeños o con zoom. Prueba 320px y 200% de zoom.",
+                "en": "Overflow appears at small widths or with zoom. Test 320px and 200% zoom."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "Un hijo flex no encoge y desborda. ¿Qué propiedad suele desbloquearlo?",
+            "en": "A flex child will not shrink and overflows. Which property usually unblocks it?"
+          },
+          "options": [
+            {
+              "es": "min-width: 0",
+              "en": "min-width: 0"
+            },
+            {
+              "es": "max-width: 100%",
+              "en": "max-width: 100%"
+            },
+            {
+              "es": "overflow: hidden en el padre",
+              "en": "overflow: hidden on the parent"
+            },
+            {
+              "es": "z-index: 1",
+              "en": "z-index: 1"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "es": "min-width: auto impide que el hijo baje de su tamaño mínimo de contenido. min-width: 0 elimina ese límite.",
+            "en": "min-width: auto prevents the child from going below its minimum content size. min-width: 0 removes that limit."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Busca el hijo cuyo ancho real supera al padre.",
+              "en": "Find the child whose real width exceeds its parent."
+            },
+            {
+              "es": "min-width: 0 permite encoger en flex y grid.",
+              "en": "min-width: 0 allows shrinking in flex and grid."
+            },
+            {
+              "es": "No confundas ocultar el overflow con arreglarlo.",
+              "en": "Do not confuse hiding overflow with fixing it."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m25-l03-01",
+        "ex-m25-l03-02"
+      ],
+      "relatedLessonIds": [
+        "m25-l01",
+        "m25-l02"
+      ],
+      "tags": [
+        "overflow",
+        "flexbox",
+        "min-width"
+      ]
+    }
+  ]
+}

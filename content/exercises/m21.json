@@ -1,0 +1,1110 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m21",
+  "exercises": [
+    {
+      "id": "ex-m21-l01-01",
+      "lessonId": "m21-l01",
+      "family": "layout",
+      "title": {
+        "es": "Tarjeta con espaciado lógico",
+        "en": "Card with logical spacing"
+      },
+      "prompt": {
+        "es": "La tarjeta usa márgenes y rellenos físicos. Reescríbela con propiedades lógicas para que siga funcionando en RTL, manteniendo el borde de 4px.",
+        "en": "The card uses physical margins and padding. Rewrite it with logical properties so it keeps working in RTL, while keeping the 4px border."
+      },
+      "instructions": {
+        "es": [
+          "El relleno lateral debe ser 1.5rem en ambos lados.",
+          "El borde debe declararse con border-inline-start.",
+          "El centrado horizontal debe usar margin-inline.",
+          "No debe quedar ningún margin-left físico."
+        ],
+        "en": [
+          "Horizontal padding must be 1.5rem on both sides.",
+          "The border must be declared with border-inline-start.",
+          "Horizontal centering must use margin-inline.",
+          "No physical margin-left may remain."
+        ]
+      },
+      "html": "<article class=\"card\">\n  <h2 class=\"card-title\">Informe trimestral</h2>\n  <p class=\"card-body\">Resumen de avances y próximos pasos.</p>\n</article>",
+      "css": ".card {\n  width: 100%;\n  max-width: 40rem;\n  margin-left: auto;\n  margin-right: auto;\n  padding-left: 16px;\n  padding-right: 16px;\n  border-left: 4px solid #0f766e;\n  background-color: #ffffff;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El relleno izquierdo resuelve a 24px",
+            "en": "The left padding resolves to 24px"
+          },
+          "why": {
+            "es": "El ancho de lectura debe tener aire suficiente.",
+            "en": "The reading width needs enough breathing room."
+          },
+          "hint": {
+            "es": "Usa padding-inline: 1.5rem en .card.",
+            "en": "Use padding-inline: 1.5rem on .card."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "padding-left",
+            "equals": {
+              "px": 24,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El borde usa border-inline-start",
+            "en": "The border uses border-inline-start"
+          },
+          "why": {
+            "es": "El borde debe seguir el inicio del texto, no la izquierda.",
+            "en": "The border must follow the text start, not the left."
+          },
+          "hint": {
+            "es": "Declara border-inline-start: 4px solid #0f766e.",
+            "en": "Declare border-inline-start: 4px solid #0f766e."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "border-inline-start",
+            "value": {
+              "kind": "contains",
+              "value": "#0f766e"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El borde se calcula a 4px",
+            "en": "The border computes to 4px"
+          },
+          "why": {
+            "es": "La propiedad lógica debe producir el borde visible.",
+            "en": "The logical property must produce the visible border."
+          },
+          "hint": {
+            "es": "Comprueba el grosor del borde en el navegador.",
+            "en": "Check the border width in the browser."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "border-left-width",
+            "equals": {
+              "px": 4,
+              "tolerance": 0.3
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El centrado usa margin-inline",
+            "en": "Centering uses margin-inline"
+          },
+          "why": {
+            "es": "El centrado debe ser independiente de la dirección.",
+            "en": "Centering must be independent of direction."
+          },
+          "hint": {
+            "es": "Añade margin-inline: auto.",
+            "en": "Add margin-inline: auto."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "margin-inline",
+            "value": "auto"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "No queda margin-left",
+            "en": "No margin-left remains"
+          },
+          "why": {
+            "es": "Mezclar modelos rompe el comportamiento en RTL.",
+            "en": "Mixing models breaks behavior in RTL."
+          },
+          "hint": {
+            "es": "Elimina la declaración margin-left.",
+            "en": "Remove the margin-left declaration."
+          },
+          "check": {
+            "type": "prohibited",
+            "property": "margin-left"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Sustituye width por max-inline-size si quieres que el componente sea coherente.",
+          "en": "Replace width with max-inline-size if you want the component to stay coherent."
+        },
+        {
+          "es": "margin-inline: auto centra igual que margin-left y margin-right en auto.",
+          "en": "margin-inline: auto centers just like margin-left and margin-right set to auto."
+        }
+      ],
+      "solution": {
+        "css": ".card {\n  max-inline-size: 40rem;\n  margin-inline: auto;\n  padding-inline: 1.5rem;\n  border-inline-start: 4px solid #0f766e;\n  background-color: #ffffff;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "margin-inline",
+        "padding-inline",
+        "border-inline-start"
+      ],
+      "concepts": [
+        "propiedades-logicas",
+        "centrado-logico"
+      ],
+      "moduleId": "m21",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Tarjeta con espaciado lógico» sin depender de izquierda ni derecha.",
+          "en": "You solved “Card with logical spacing” without depending on left or right."
+        },
+        "fail": {
+          "es": "Revisa padding-inline, border-inline-start y margin-inline. Elimina las declaraciones físicas que dupliquen el efecto.",
+          "en": "Review padding-inline, border-inline-start, and margin-inline. Remove the physical declarations that duplicate the effect."
+        }
+      }
+    },
+    {
+      "id": "ex-m21-l02-01",
+      "lessonId": "m21-l02",
+      "family": "typography",
+      "title": {
+        "es": "Rótulo vertical y nota bilingüe",
+        "en": "Vertical label and bilingual note"
+      },
+      "prompt": {
+        "es": "El rótulo debe leerse en vertical de verdad, no girado con transform. La nota debe usar relleno lógico para que funcione en RTL.",
+        "en": "The label must read vertically for real, not rotated with transform. The note must use logical padding so it works in RTL."
+      },
+      "instructions": {
+        "es": [
+          "El rótulo debe usar writing-mode: vertical-rl.",
+          "Los caracteres deben usar text-orientation: mixed.",
+          "La nota debe tener padding-inline-start de 1rem.",
+          "El relleno izquierdo debe resolverse a 16px en LTR."
+        ],
+        "en": [
+          "The label must use writing-mode: vertical-rl.",
+          "Characters must use text-orientation: mixed.",
+          "The note must have padding-inline-start of 1rem.",
+          "The left padding must resolve to 16px in LTR."
+        ]
+      },
+      "html": "<div class=\"panel\">\n  <p class=\"label\">ARCHIVO</p>\n  <p class=\"note\">Nota para el equipo.</p>\n</div>",
+      "css": ".label {\n  transform: rotate(90deg);\n  color: #0f766e;\n}\n\n.note {\n  padding-left: 1rem;\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El rótulo fluye en vertical",
+            "en": "The label flows vertically"
+          },
+          "why": {
+            "es": "writing-mode cambia el flujo real y la selección del texto.",
+            "en": "writing-mode changes real flow and text selection."
+          },
+          "hint": {
+            "es": "Añade writing-mode: vertical-rl a .label.",
+            "en": "Add writing-mode: vertical-rl to .label."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".label",
+            "property": "writing-mode",
+            "equals": "vertical-rl"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La orientación es mixta",
+            "en": "Orientation is mixed"
+          },
+          "why": {
+            "es": "Los caracteres latinos deben girar, pero los ideogramas no.",
+            "en": "Latin characters must rotate, but ideograms must not."
+          },
+          "hint": {
+            "es": "Añade text-orientation: mixed.",
+            "en": "Add text-orientation: mixed."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".label",
+            "property": "text-orientation",
+            "value": "mixed"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La nota usa relleno lógico",
+            "en": "The note uses logical padding"
+          },
+          "why": {
+            "es": "El relleno debe seguir el inicio del texto.",
+            "en": "Padding must follow the text start."
+          },
+          "hint": {
+            "es": "Usa padding-inline-start: 1rem.",
+            "en": "Use padding-inline-start: 1rem."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".note",
+            "property": "padding-inline-start",
+            "value": {
+              "px": 16,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El relleno izquierdo resuelve a 16px",
+            "en": "The left padding resolves to 16px"
+          },
+          "why": {
+            "es": "En LTR, el inicio en línea es la izquierda y el relleno se refleja.",
+            "en": "In LTR, the inline start is the left and the padding mirrors."
+          },
+          "hint": {
+            "es": "Comprueba el padding izquierdo tras aplicar la propiedad lógica.",
+            "en": "Check the left padding after applying the logical property."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".note",
+            "property": "padding-left",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.5
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "transform no cambia el flujo del texto; solo lo pinta girado.",
+          "en": "transform does not change text flow; it only paints it rotated."
+        },
+        {
+          "es": "En LTR, padding-inline-start se aplica al lado izquierdo.",
+          "en": "In LTR, padding-inline-start applies to the left side."
+        }
+      ],
+      "solution": {
+        "css": ".label {\n  writing-mode: vertical-rl;\n  text-orientation: mixed;\n  color: #0f766e;\n}\n\n.note {\n  padding-inline-start: 1rem;\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "writing-mode",
+        "text-orientation",
+        "padding-inline-start"
+      ],
+      "concepts": [
+        "escritura-vertical",
+        "direccion-rtl"
+      ],
+      "moduleId": "m21",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Rótulo vertical y nota bilingüe» con flujo vertical real y espaciado lógico.",
+          "en": "You solved “Vertical label and bilingual note” with real vertical flow and logical spacing."
+        },
+        "fail": {
+          "es": "Revisa writing-mode, text-orientation y padding-inline-start. Girar con transform no sustituye al modo de escritura.",
+          "en": "Review writing-mode, text-orientation, and padding-inline-start. Rotating with transform does not replace writing mode."
+        }
+      }
+    },
+    {
+      "id": "ex-m21-l01-02",
+      "lessonId": "m21-l01",
+      "family": "layout",
+      "title": {
+        "es": "Insignia con espaciado lógico en RTL",
+        "en": "Badge with logical spacing in RTL"
+      },
+      "prompt": {
+        "es": "La insignia está en un bloque RTL y usa relleno y borde físicos. Reescríbela con propiedades lógicas para que el inicio sea la derecha.",
+        "en": "The badge sits in an RTL block and uses physical padding and border. Rewrite it with logical properties so the start is on the right."
+      },
+      "instructions": {
+        "es": [
+          "El relleno inicial debe ser 1.25rem.",
+          "El borde inicial debe medir 3px y ser #b45309.",
+          "En RTL, el relleno derecho debe resolver a 20px.",
+          "No debe quedar padding-left físico."
+        ],
+        "en": [
+          "The inline-start padding must be 1.25rem.",
+          "The inline-start border must be 3px and #b45309.",
+          "In RTL, the right padding must resolve to 20px.",
+          "No physical padding-left may remain."
+        ]
+      },
+      "html": "<div class=\"wrap\" dir=\"rtl\">\n  <p class=\"notice\">Pago recibido</p>\n</div>",
+      "css": ".wrap {\n  background-color: #fffdf8;\n  padding: 1rem;\n}\n\n.notice {\n  padding-left: 1.25rem;\n  border-left: 3px solid #b45309;\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El relleno usa el inicio lógico",
+            "en": "Padding uses the logical start"
+          },
+          "why": {
+            "es": "El relleno debe seguir el inicio del texto, no la izquierda de la pantalla.",
+            "en": "Padding must follow the text start, not the screen left."
+          },
+          "hint": {
+            "es": "Declara padding-inline-start: 1.25rem.",
+            "en": "Declare padding-inline-start: 1.25rem."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".notice",
+            "property": "padding-inline-start",
+            "value": {
+              "px": 20,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "En RTL el relleno cae a la derecha",
+            "en": "In RTL the padding falls on the right"
+          },
+          "why": {
+            "es": "El eje en línea se invierte con la dirección.",
+            "en": "The inline axis flips with direction."
+          },
+          "hint": {
+            "es": "Comprueba padding-right en el bloque RTL.",
+            "en": "Check padding-right inside the RTL block."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".notice",
+            "property": "padding-right",
+            "equals": {
+              "px": 20,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El borde usa el inicio lógico",
+            "en": "The border uses the logical start"
+          },
+          "why": {
+            "es": "El borde debe quedar del lado por el que empieza la lectura.",
+            "en": "The border must sit on the side where reading starts."
+          },
+          "hint": {
+            "es": "Declara border-inline-start: 3px solid #b45309.",
+            "en": "Declare border-inline-start: 3px solid #b45309."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".notice",
+            "property": "border-inline-start",
+            "value": {
+              "kind": "contains",
+              "value": "#b45309"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El borde se refleja a la derecha",
+            "en": "The border mirrors to the right"
+          },
+          "why": {
+            "es": "En RTL, el inicio en línea es el borde derecho.",
+            "en": "In RTL, the inline start is the right border."
+          },
+          "hint": {
+            "es": "Comprueba border-right-width en el navegador.",
+            "en": "Check border-right-width in the browser."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".notice",
+            "property": "border-right-width",
+            "equals": {
+              "px": 3,
+              "tolerance": 0.3
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "No queda relleno físico",
+            "en": "No physical padding remains"
+          },
+          "why": {
+            "es": "Mezclar padding-left con propiedades lógicas rompe el reflejo.",
+            "en": "Mixing padding-left with logical properties breaks the mirroring."
+          },
+          "hint": {
+            "es": "Elimina padding-left de .notice.",
+            "en": "Remove padding-left from .notice."
+          },
+          "check": {
+            "type": "prohibited",
+            "property": "padding-left"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "dir=\"rtl\" en el contenedor cambia el inicio del eje en línea.",
+          "en": "dir=\"rtl\" on the container changes the inline-axis start."
+        },
+        {
+          "es": "padding-inline-start se refleja automáticamente; no necesitas una regla extra para RTL.",
+          "en": "padding-inline-start mirrors automatically; you do not need an extra RTL rule."
+        }
+      ],
+      "solution": {
+        "css": ".wrap {\n  background-color: #fffdf8;\n  padding: 1rem;\n}\n\n.notice {\n  padding-inline-start: 1.25rem;\n  border-inline-start: 3px solid #b45309;\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "rtl",
+        "padding-inline-start",
+        "border-inline-start"
+      ],
+      "concepts": [
+        "propiedades-logicas",
+        "direccion-rtl"
+      ],
+      "moduleId": "m21",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Insignia con espaciado lógico en RTL» con un inicio que se refleja.",
+          "en": "You solved “Badge with logical spacing in RTL” with a start that mirrors."
+        },
+        "fail": {
+          "es": "Revisa padding-inline-start y border-inline-start; en RTL deben caer a la derecha.",
+          "en": "Review padding-inline-start and border-inline-start; in RTL they must fall on the right."
+        }
+      }
+    },
+    {
+      "id": "ex-m21-l02-02",
+      "lessonId": "m21-l02",
+      "family": "typography",
+      "title": {
+        "es": "Título vertical con tamaño de bloque",
+        "en": "Vertical title with block size"
+      },
+      "prompt": {
+        "es": "El lomo del informe está girado con transform y mide mal. Haz que fluya en vertical de verdad y controla su anchura con block-size.",
+        "en": "The report spine is rotated with transform and measures wrong. Make it flow vertically for real and control its width with block-size."
+      },
+      "instructions": {
+        "es": [
+          "El texto debe usar writing-mode: vertical-rl.",
+          "Los caracteres deben usar text-orientation: upright.",
+          "El block-size debe ser 12rem.",
+          "La anchura computada debe ser 192px y no debe quedar transform."
+        ],
+        "en": [
+          "The text must use writing-mode: vertical-rl.",
+          "Characters must use text-orientation: upright.",
+          "The block-size must be 12rem.",
+          "The computed width must be 192px and no transform may remain."
+        ]
+      },
+      "html": "<div class=\"rack\">\n  <p class=\"spine\">INFORME</p>\n</div>",
+      "css": ".rack {\n  background-color: #fffdf8;\n  padding: 1rem;\n}\n\n.spine {\n  transform: rotate(-90deg);\n  inline-size: 10rem;\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El texto fluye en vertical",
+            "en": "The text flows vertically"
+          },
+          "why": {
+            "es": "writing-mode cambia el flujo, la selección y los ejes.",
+            "en": "writing-mode changes flow, selection, and axes."
+          },
+          "hint": {
+            "es": "Añade writing-mode: vertical-rl a .spine.",
+            "en": "Add writing-mode: vertical-rl to .spine."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".spine",
+            "property": "writing-mode",
+            "equals": "vertical-rl"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La orientación es upright",
+            "en": "The orientation is upright"
+          },
+          "why": {
+            "es": "Los caracteres deben quedar rectos en el lomo.",
+            "en": "Characters must stay upright on the spine."
+          },
+          "hint": {
+            "es": "Declara text-orientation: upright.",
+            "en": "Declare text-orientation: upright."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".spine",
+            "property": "text-orientation",
+            "value": "upright"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El tamaño de bloque es 12rem",
+            "en": "The block size is 12rem"
+          },
+          "why": {
+            "es": "En vertical, block-size controla la anchura física.",
+            "en": "In vertical writing, block-size controls physical width."
+          },
+          "hint": {
+            "es": "Declara block-size: 12rem.",
+            "en": "Declare block-size: 12rem."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".spine",
+            "property": "block-size",
+            "value": {
+              "px": 192,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La anchura computada es 192px",
+            "en": "The computed width is 192px"
+          },
+          "why": {
+            "es": "El eje de bloque se refleja en la anchura real.",
+            "en": "The block axis is reflected in the real width."
+          },
+          "hint": {
+            "es": "Comprueba width en el navegador.",
+            "en": "Check width in the browser."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".spine",
+            "property": "width",
+            "equals": {
+              "px": 192,
+              "tolerance": 1
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "No se usa transform para girar",
+            "en": "transform is not used to rotate"
+          },
+          "why": {
+            "es": "transform pinta girado pero no cambia el flujo.",
+            "en": "transform paints rotated but does not change flow."
+          },
+          "hint": {
+            "es": "Elimina transform de .spine.",
+            "en": "Remove transform from .spine."
+          },
+          "check": {
+            "type": "prohibited",
+            "property": "transform"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "En vertical-rl el eje de bloque avanza de derecha a izquierda.",
+          "en": "In vertical-rl the block axis advances right to left."
+        },
+        {
+          "es": "block-size no es lo mismo que height cuando cambia el modo de escritura.",
+          "en": "block-size is not the same as height when writing mode changes."
+        }
+      ],
+      "solution": {
+        "css": ".rack {\n  background-color: #fffdf8;\n  padding: 1rem;\n}\n\n.spine {\n  writing-mode: vertical-rl;\n  text-orientation: upright;\n  block-size: 12rem;\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "writing-mode",
+        "block-size",
+        "text-orientation"
+      ],
+      "concepts": [
+        "escritura-vertical",
+        "tamano-logico"
+      ],
+      "moduleId": "m21",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Título vertical con tamaño de bloque» con flujo real y anchura lógica.",
+          "en": "You solved “Vertical title with block size” with real flow and logical width."
+        },
+        "fail": {
+          "es": "Revisa writing-mode, text-orientation y block-size. Girar con transform no sustituye al flujo vertical.",
+          "en": "Review writing-mode, text-orientation, and block-size. Rotating with transform does not replace vertical flow."
+        }
+      }
+    },
+    {
+      "id": "ex-m21-l03-01",
+      "lessonId": "m21-l03",
+      "family": "layout",
+      "title": {
+        "es": "Panel que no desborda",
+        "en": "Panel that does not overflow"
+      },
+      "prompt": {
+        "es": "El panel suma su relleno al 100% y desborda el contenedor. Cambia a tamaño lógico con border-box para que el ancho final sea 40rem.",
+        "en": "The panel adds its padding to 100% and overflows the container. Switch to logical sizing with border-box so the final width is 40rem."
+      },
+      "instructions": {
+        "es": [
+          "El panel debe usar box-sizing: border-box.",
+          "El tamaño en línea debe ser 100% y el máximo 40rem.",
+          "El ancho real debe ser 640px.",
+          "No debe quedar width físico."
+        ],
+        "en": [
+          "The panel must use box-sizing: border-box.",
+          "The inline size must be 100% and the maximum 40rem.",
+          "The real width must be 640px.",
+          "No physical width may remain."
+        ]
+      },
+      "html": "<section class=\"panel\">\n  <h2>Informe de área</h2>\n  <p>Contenido con relleno lateral.</p>\n</section>",
+      "css": ".panel {\n  width: 100%;\n  max-width: 40rem;\n  padding: 1.5rem;\n  background-color: #fffdf8;\n  border: 1px solid #d9d4c7;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El modelo de caja incluye el relleno",
+            "en": "The box model includes padding"
+          },
+          "why": {
+            "es": "border-box evita que el relleno se sume al tamaño declarado.",
+            "en": "border-box prevents padding from being added to the declared size."
+          },
+          "hint": {
+            "es": "Añade box-sizing: border-box a .panel.",
+            "en": "Add box-sizing: border-box to .panel."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel",
+            "property": "box-sizing",
+            "value": "border-box"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El tamaño usa el eje en línea",
+            "en": "Sizing uses the inline axis"
+          },
+          "why": {
+            "es": "inline-size sigue el eje del texto y el máximo lógico lo limita.",
+            "en": "inline-size follows the text axis and the logical maximum limits it."
+          },
+          "hint": {
+            "es": "Usa inline-size: 100% y max-inline-size: 40rem.",
+            "en": "Use inline-size: 100% and max-inline-size: 40rem."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel",
+            "property": "inline-size",
+            "value": "100%"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El relleno lateral es 24px",
+            "en": "The side padding is 24px"
+          },
+          "why": {
+            "es": "El relleno debe seguir presente y ser el mismo en ambos lados.",
+            "en": "Padding must remain and be equal on both sides."
+          },
+          "hint": {
+            "es": "Declara padding-inline: 1.5rem.",
+            "en": "Declare padding-inline: 1.5rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "padding-left",
+            "equals": {
+              "px": 24,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El ancho real no supera 640px",
+            "en": "The real width does not exceed 640px"
+          },
+          "why": {
+            "es": "El borde y el relleno no deben añadirse por fuera del límite.",
+            "en": "Border and padding must not be added outside the limit."
+          },
+          "hint": {
+            "es": "Comprueba la caja completa, no solo el contenido.",
+            "en": "Check the full box, not only the content."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".panel",
+            "metric": "width",
+            "px": 640,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "No queda width físico",
+            "en": "No physical width remains"
+          },
+          "why": {
+            "es": "Mezclar width con inline-size duplica la decisión.",
+            "en": "Mixing width with inline-size duplicates the decision."
+          },
+          "hint": {
+            "es": "Elimina width y max-width de .panel.",
+            "en": "Remove width and max-width from .panel."
+          },
+          "check": {
+            "type": "prohibited",
+            "property": "width"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El máximo lógico se declara con max-inline-size.",
+          "en": "The logical maximum is declared with max-inline-size."
+        },
+        {
+          "es": "El desbordamiento se mide en la caja completa, no en el contenido.",
+          "en": "Overflow is measured on the full box, not the content."
+        }
+      ],
+      "solution": {
+        "css": ".panel {\n  box-sizing: border-box;\n  inline-size: 100%;\n  max-inline-size: 40rem;\n  margin-inline: auto;\n  padding-inline: 1.5rem;\n  background-color: #fffdf8;\n  border: 1px solid #d9d4c7;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "box-sizing",
+        "inline-size",
+        "desbordamiento"
+      ],
+      "concepts": [
+        "tamano-logico",
+        "modelo-de-caja"
+      ],
+      "moduleId": "m21",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Panel que no desborda» con un ancho lógico y border-box.",
+          "en": "You solved “Panel that does not overflow” with logical width and border-box."
+        },
+        "fail": {
+          "es": "Revisa box-sizing, inline-size y padding-inline. El ancho completo debe quedar en 640px.",
+          "en": "Review box-sizing, inline-size, and padding-inline. The full width must stay at 640px."
+        }
+      }
+    },
+    {
+      "id": "ex-m21-l03-02",
+      "lessonId": "m21-l03",
+      "family": "layout",
+      "title": {
+        "es": "Altura mínima para contenido variable",
+        "en": "Minimum height for variable content"
+      },
+      "prompt": {
+        "es": "La nota tiene una altura fija que recorta el texto. Cámbiala por una altura mínima lógica y deja que el contenido empuje.",
+        "en": "The note has a fixed height that clips the text. Replace it with a logical minimum height and let the content push."
+      },
+      "instructions": {
+        "es": [
+          "La nota debe usar min-block-size: 6rem.",
+          "La altura mínima computada debe ser 96px.",
+          "No debe quedar height fijo.",
+          "El desbordamiento debe ser visible."
+        ],
+        "en": [
+          "The note must use min-block-size: 6rem.",
+          "The computed minimum height must be 96px.",
+          "No fixed height may remain.",
+          "Overflow must be visible."
+        ]
+      },
+      "html": "<aside class=\"note\">\n  <p>Una nota que puede crecer cuando el texto se traduce.</p>\n</aside>",
+      "css": ".note {\n  height: 96px;\n  overflow: hidden;\n  padding: 1rem;\n  background-color: #fffdf8;\n  border: 1px solid #d9d4c7;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La nota usa un mínimo lógico",
+            "en": "The note uses a logical minimum"
+          },
+          "why": {
+            "es": "min-block-size permite crecer sin perder el tamaño base.",
+            "en": "min-block-size allows growth without losing the base size."
+          },
+          "hint": {
+            "es": "Declara min-block-size: 6rem.",
+            "en": "Declare min-block-size: 6rem."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".note",
+            "property": "min-block-size",
+            "value": {
+              "px": 96,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La altura mínima computada es 96px",
+            "en": "The computed minimum height is 96px"
+          },
+          "why": {
+            "es": "El mínimo debe llegar al navegador como altura mínima.",
+            "en": "The minimum must reach the browser as a minimum height."
+          },
+          "hint": {
+            "es": "Comprueba min-height en .note.",
+            "en": "Check min-height on .note."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".note",
+            "property": "min-height",
+            "equals": {
+              "px": 96,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "No queda una altura fija",
+            "en": "No fixed height remains"
+          },
+          "why": {
+            "es": "Una altura fija recorta o desborda con contenido variable.",
+            "en": "A fixed height clips or overflows with variable content."
+          },
+          "hint": {
+            "es": "Elimina height de .note.",
+            "en": "Remove height from .note."
+          },
+          "check": {
+            "type": "prohibited",
+            "property": "height"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El contenido puede desbordar sin ocultarse",
+            "en": "Content can overflow without being hidden"
+          },
+          "why": {
+            "es": "Ocultar el desbordamiento tapa el problema en lugar de resolverlo.",
+            "en": "Hiding overflow masks the problem instead of solving it."
+          },
+          "hint": {
+            "es": "Cambia overflow a visible.",
+            "en": "Change overflow to visible."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".note",
+            "property": "overflow",
+            "equals": "visible"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La nota conserva su fondo",
+            "en": "The note keeps its background"
+          },
+          "why": {
+            "es": "El cambio de altura no debe alterar la superficie.",
+            "en": "The height change must not alter the surface."
+          },
+          "hint": {
+            "es": "No cambies background-color en .note.",
+            "en": "Do not change background-color on .note."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".note",
+            "property": "background-color",
+            "equals": "#fffdf8"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "min-block-size es el equivalente lógico de min-height.",
+          "en": "min-block-size is the logical equivalent of min-height."
+        },
+        {
+          "es": "El contenido debe poder empujar la caja; no lo encierres con overflow: hidden.",
+          "en": "Content must be able to push the box; do not trap it with overflow: hidden."
+        }
+      ],
+      "solution": {
+        "css": ".note {\n  min-block-size: 6rem;\n  overflow: visible;\n  padding: 1rem;\n  background-color: #fffdf8;\n  border: 1px solid #d9d4c7;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "min-block-size",
+        "overflow",
+        "contenido-variable"
+      ],
+      "concepts": [
+        "altura-minima",
+        "crecimiento-del-contenido"
+      ],
+      "moduleId": "m21",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Altura mínima para contenido variable» dejando que la nota crezca.",
+          "en": "You solved “Minimum height for variable content” by letting the note grow."
+        },
+        "fail": {
+          "es": "Revisa min-block-size y elimina height. El desbordamiento debe quedar visible.",
+          "en": "Review min-block-size and remove height. Overflow must remain visible."
+        }
+      }
+    }
+  ]
+}

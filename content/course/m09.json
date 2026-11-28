@@ -1,0 +1,796 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m09",
+    "order": 9,
+    "slug": "tipografia-y-texto",
+    "title": {
+      "es": "Tipografía y texto",
+      "en": "Typography and text"
+    },
+    "summary": {
+      "es": "Una buena tipografía no es solo elegir una fuente. Es construir una pila con respaldo, ajustar tamaño y línea, medir la longitud de lectura y controlar mayúsculas, decoración y saltos de línea.",
+      "en": "Good typography is not just choosing a font. It means building a fallback stack, adjusting size and line height, measuring reading length, and controlling case, decoration, and line breaks."
+    },
+    "level": "intermediate",
+    "prerequisites": [
+      "m08"
+    ],
+    "estimatedMinutes": 65,
+    "plannedLessons": 3,
+    "tags": [
+      "tipografia",
+      "fuentes",
+      "texto"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m09-l01",
+      "moduleId": "m09",
+      "order": 1,
+      "title": {
+        "es": "Fuentes y pilas de respaldo",
+        "en": "Fonts and fallback stacks"
+      },
+      "dek": {
+        "es": "Una pila de fuentes empieza por la preferida y termina en una familia genérica. Así el texto sigue siendo legible aunque una fuente no esté disponible.",
+        "en": "A font stack starts with the preferred face and ends in a generic family. That keeps text readable even when a font is unavailable."
+      },
+      "objectives": [
+        {
+          "es": "Escribir una pila de fuentes con un respaldo genérico.",
+          "en": "Write a font stack with a generic fallback."
+        },
+        {
+          "es": "Controlar peso, estilo y variantes numéricas.",
+          "en": "Control the weight, style, and numeric variants."
+        },
+        {
+          "es": "Evitar dependencias de fuentes remotas en el material local.",
+          "en": "Avoid remote font dependencies in local material."
+        }
+      ],
+      "estimatedMinutes": 21,
+      "prerequisites": [
+        "m08-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "`font-family` acepta una lista ordenada de familias. El navegador usa la primera que encuentra instalada. La lista debe terminar en una familia genérica (`serif`, `sans-serif`, `monospace`, `system-ui`) para que nunca quede sin una opción razonable. Los nombres con espacios se escriben entre comillas: `\"Times New Roman\"`.\n\nEl peso (`font-weight`) y el estilo (`font-style`) eligen una variante dentro de la familia. No todas las familias tienen todos los pesos; si pides 700 y solo existe 400, el navegador puede sintetizar una negrita. Para datos numéricos, `font-variant-numeric: tabular-nums` alinea las cifras en columnas, algo esencial en tablas y contadores.",
+            "en": "`font-family` accepts an ordered list of families. The browser uses the first one it finds installed. The list must end in a generic family (`serif`, `sans-serif`, `monospace`, `system-ui`) so it never runs out of a reasonable option. Names with spaces go in quotes: `\"Times New Roman\"`.\n\nWeight (`font-weight`) and style (`font-style`) choose a variant within the family. Not every family has every weight; if you ask for 700 and only 400 exists, the browser may synthesize bold. For numeric data, `font-variant-numeric: tabular-nums` aligns digits in columns, which is essential in tables and counters."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Una pila completa y una monoespaciada",
+            "en": "A complete stack and a monospaced one"
+          },
+          "code": ".article {\n  font-family: Georgia, \"Times New Roman\", serif;\n}\n\n.code {\n  font-family: ui-monospace, \"Cascadia Code\", monospace;\n}\n\n.quote {\n  font-weight: 700;\n  font-style: italic;\n}\n\n.numbers {\n  font-variant-numeric: tabular-nums;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Partes de la tipografía",
+            "en": "Parts of typography"
+          },
+          "headers": [
+            {
+              "es": "Propiedad",
+              "en": "Property"
+            },
+            {
+              "es": "Qué controla",
+              "en": "What it controls"
+            },
+            {
+              "es": "Valor típico",
+              "en": "Typical value"
+            }
+          ],
+          "rows": [
+            [
+              "font-family",
+              {
+                "es": "La pila de fuentes",
+                "en": "The font stack"
+              },
+              "Georgia, serif"
+            ],
+            [
+              "font-weight",
+              {
+                "es": "Grosor de los trazos",
+                "en": "Stroke weight"
+              },
+              "400, 600, 700"
+            ],
+            [
+              "font-style",
+              {
+                "es": "Inclinación o cursiva",
+                "en": "Slant or italic"
+              },
+              "normal, italic"
+            ],
+            [
+              "font-variant-numeric",
+              {
+                "es": "Forma de las cifras",
+                "en": "Digit shapes"
+              },
+              "tabular-nums"
+            ]
+          ]
+        },
+        {
+          "type": "comparison",
+          "title": {
+            "es": "Una sola fuente o una pila",
+            "en": "A single font or a stack"
+          },
+          "bad": {
+            "label": {
+              "es": "Sin respaldo",
+              "en": "No fallback"
+            },
+            "code": "body {\n  font-family: Georgia;\n}",
+            "note": {
+              "es": "Si Georgia no está disponible, el navegador usa su fuente por defecto. El resultado queda fuera de tu control.",
+              "en": "If Georgia is unavailable, the browser uses its default font. The result is outside your control."
+            }
+          },
+          "good": {
+            "label": {
+              "es": "Con respaldo genérico",
+              "en": "With a generic fallback"
+            },
+            "code": "body {\n  font-family: Georgia, \"Times New Roman\", serif;\n}",
+            "note": {
+              "es": "La segunda opción y la familia genérica mantienen el carácter tipográfico.",
+              "en": "The second option and the generic family preserve the typographic character."
+            }
+          }
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "El material es local",
+            "en": "The material is local"
+          },
+          "body": {
+            "es": "Estos ejercicios no cargan fuentes remotas. Una pila con familias del sistema es suficiente y funciona sin conexión. Si algún día añades una fuente propia, incluye el archivo y declara `@font-face` con una ruta local.",
+            "en": "These exercises do not load remote fonts. A stack of system families is enough and works offline. If you ever add a custom font, include the file and declare `@font-face` with a local path."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Terminar la pila en una fuente concreta",
+                "en": "Ending the stack in a concrete font"
+              },
+              "body": {
+                "es": "Si la última opción no existe, el navegador elige cualquier fuente. Termina siempre en una familia genérica.",
+                "en": "If the last option does not exist, the browser picks any font. Always end in a generic family."
+              }
+            },
+            {
+              "title": {
+                "es": "Olvidar las comillas en nombres con espacios",
+                "en": "Forgetting quotes around names with spaces"
+              },
+              "body": {
+                "es": "`Times New Roman` sin comillas se interpreta como varias familias. Escribe `\"Times New Roman\"`.",
+                "en": "`Times New Roman` without quotes is read as several families. Write `\"Times New Roman\"`."
+              }
+            },
+            {
+              "title": {
+                "es": "Pedir un peso que la familia no tiene",
+                "en": "Requesting a weight the family lacks"
+              },
+              "body": {
+                "es": "El navegador puede sintetizar el grosor y el resultado se ve distinto. Comprueba las variantes disponibles o usa dos familias.",
+                "en": "The browser may synthesize the weight and the result looks different. Check available variants or use two families."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Por qué conviene terminar font-family en serif, sans-serif o monospace?",
+            "en": "Why should font-family end in serif, sans-serif, or monospace?"
+          },
+          "options": [
+            {
+              "es": "Para que la página cargue más rápido.",
+              "en": "To make the page load faster."
+            },
+            {
+              "es": "Para garantizar una opción genérica si las anteriores no existen.",
+              "en": "To guarantee a generic option if the earlier ones do not exist."
+            },
+            {
+              "es": "Porque CSS lo exige en todas las propiedades.",
+              "en": "Because CSS requires it in every property."
+            },
+            {
+              "es": "Para evitar las comillas.",
+              "en": "To avoid quotes."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "La familia genérica es el último respaldo. Sin ella, el navegador decide por su cuenta y el diseño pierde control.",
+            "en": "The generic family is the last fallback. Without it, the browser decides on its own and the design loses control."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Una pila de fuentes ordena preferencias y termina en una familia genérica.",
+              "en": "A font stack orders preferences and ends in a generic family."
+            },
+            {
+              "es": "Peso y estilo seleccionan variantes; no todas las familias las incluyen.",
+              "en": "Weight and style select variants; not every family includes them."
+            },
+            {
+              "es": "tabular-nums alinea cifras para tablas y datos.",
+              "en": "tabular-nums aligns digits for tables and data."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m09-l01-01",
+        "ex-m09-l01-02",
+        "ex-m09-l01-03"
+      ],
+      "relatedLessonIds": [
+        "m09-l02",
+        "m09-l03"
+      ],
+      "tags": [
+        "font-family",
+        "font-weight",
+        "fuentes"
+      ]
+    },
+    {
+      "id": "m09-l02",
+      "moduleId": "m09",
+      "order": 2,
+      "title": {
+        "es": "Tamaño, línea y ritmo",
+        "en": "Size, line, and rhythm"
+      },
+      "dek": {
+        "es": "El tamaño de fuente, la altura de línea, el espaciado entre letras y la longitud de la medida construyen el ritmo de lectura. Son decisiones relacionadas, no valores aislados.",
+        "en": "Font size, line height, letter spacing, and measure length build reading rhythm. They are related decisions, not isolated values."
+      },
+      "objectives": [
+        {
+          "es": "Elegir un tamaño de texto y una altura de línea coherentes.",
+          "en": "Choose a coherent text size and line height."
+        },
+        {
+          "es": "Usar la unidad ch para limitar la longitud de lectura.",
+          "en": "Use the ch unit to limit reading length."
+        },
+        {
+          "es": "Ajustar espaciado y alineación sin romper la legibilidad.",
+          "en": "Adjust spacing and alignment without breaking readability."
+        }
+      ],
+      "estimatedMinutes": 22,
+      "prerequisites": [
+        "m09-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Para texto corrido, un tamaño entre 16px y 20px suele funcionar, pero el número importa menos que la relación con la línea. `line-height: 1.5` o `1.6` da aire suficiente sin separar demasiado las líneas. Al aumentar el tamaño, la altura de línea debe acompañar; por eso conviene usar un número sin unidad, que se multiplica por el tamaño de fuente.\n\nLa longitud de línea también afecta la lectura. Una medida de 45 a 75 caracteres es cómoda; `max-width: 60ch` es una forma directa de acercarse. `ch` representa el ancho del carácter cero en la fuente actual, así que la medida se adapta a la tipografía. El espaciado entre letras (`letter-spacing`) debe ser sutil en texto normal y puede ser mayor en etiquetas cortas en mayúsculas.",
+            "en": "For body text, a size between 16px and 20px usually works, but the number matters less than its relation to the line. `line-height: 1.5` or `1.6` gives enough air without separating lines too much. As size increases, line height should follow; that is why a unitless number, multiplied by the font size, is preferable.\n\nLine length also affects reading. A measure of 45 to 75 characters is comfortable; `max-width: 60ch` is a direct way to get close. `ch` represents the width of the zero character in the current font, so the measure adapts to the typeface. Letter spacing (`letter-spacing`) should be subtle in body text and can be larger in short uppercase labels."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Un párrafo con ritmo",
+            "en": "A paragraph with rhythm"
+          },
+          "code": ".prose {\n  max-width: 60ch;\n  font-size: 1.125rem;   /* 18px con raíz de 16px */\n  line-height: 1.6;      /* 28.8px */\n  letter-spacing: 0.01em;\n  text-align: left;\n}\n\n.eyebrow {\n  font-size: 0.875rem;\n  letter-spacing: 0.1em;\n  text-align: center;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Decisiones de ritmo",
+            "en": "Rhythm decisions"
+          },
+          "headers": [
+            {
+              "es": "Propiedad",
+              "en": "Property"
+            },
+            {
+              "es": "Efecto",
+              "en": "Effect"
+            },
+            {
+              "es": "Consejo",
+              "en": "Advice"
+            }
+          ],
+          "rows": [
+            [
+              "font-size",
+              {
+                "es": "Tamaño base del texto",
+                "en": "Base text size"
+              },
+              {
+                "es": "Usa rem para respetar la raíz",
+                "en": "Use rem to respect the root"
+              }
+            ],
+            [
+              "line-height",
+              {
+                "es": "Distancia entre líneas",
+                "en": "Distance between lines"
+              },
+              {
+                "es": "Sin unidad, entre 1.4 y 1.7",
+                "en": "Unitless, between 1.4 and 1.7"
+              }
+            ],
+            [
+              "letter-spacing",
+              {
+                "es": "Espacio entre letras",
+                "en": "Space between letters"
+              },
+              {
+                "es": "Sutil en texto; mayor en etiquetas",
+                "en": "Subtle in text; larger in labels"
+              }
+            ],
+            [
+              "max-width en ch",
+              {
+                "es": "Longitud de la línea",
+                "en": "Line length"
+              },
+              {
+                "es": "Entre 45ch y 75ch",
+                "en": "Between 45ch and 75ch"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "steps",
+          "title": {
+            "es": "Construir una escala legible",
+            "en": "Build a readable scale"
+          },
+          "items": [
+            {
+              "title": {
+                "es": "Fija el tamaño del texto base",
+                "en": "Set the body size"
+              },
+              "body": {
+                "es": "Empieza con 1rem o 1.125rem. Comprueba cómo se ve en una pantalla real, no solo en el editor.",
+                "en": "Start with 1rem or 1.125rem. Check how it looks on a real screen, not only in the editor."
+              }
+            },
+            {
+              "title": {
+                "es": "Ajusta la altura de línea",
+                "en": "Adjust line height"
+              },
+              "body": {
+                "es": "Para texto corrido, prueba 1.5 o 1.6 sin unidad. Los títulos pueden usar 1.1 o 1.2.",
+                "en": "For body text, try 1.5 or 1.6 unitless. Headings can use 1.1 or 1.2."
+              }
+            },
+            {
+              "title": {
+                "es": "Limita la medida",
+                "en": "Limit the measure"
+              },
+              "body": {
+                "es": "Añade max-width en ch al contenedor de lectura. No limits el ancho de toda la página si hay componentes que necesitan más espacio.",
+                "en": "Add max-width in ch to the reading container. Do not limit the whole page width if some components need more room."
+              }
+            },
+            {
+              "title": {
+                "es": "Revisa el espaciado",
+                "en": "Review spacing"
+              },
+              "body": {
+                "es": "Ajusta letter-spacing solo si la fuente lo necesita. Un valor excesivo separa palabras y rompe la lectura.",
+                "en": "Adjust letter-spacing only if the font needs it. An excessive value separates words and breaks reading."
+              }
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "line-height con unidad no escala",
+            "en": "Unit line-height does not scale"
+          },
+          "body": {
+            "es": "`line-height: 1.6rem` fija la línea en 25.6px. Si luego subes el texto a 20px, la línea se queda corta. `line-height: 1.6` se recalcula y mantiene la proporción.",
+            "en": "`line-height: 1.6rem` fixes the line at 25.6px. If you later raise the text to 20px, the line becomes too short. `line-height: 1.6` recalculates and keeps the proportion."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar línea demasiado apretada",
+                "en": "Using a line that is too tight"
+              },
+              "body": {
+                "es": "Un `line-height` de 1.1 en texto corrido hace que las líneas se toquen. Reserva valores bajos para titulares.",
+                "en": "A `line-height` of 1.1 in body text makes lines touch. Reserve low values for headlines."
+              }
+            },
+            {
+              "title": {
+                "es": "Medir la línea en píxeles",
+                "en": "Measuring the line in pixels"
+              },
+              "body": {
+                "es": "Un ancho fijo no se adapta a la fuente ni al tamaño. `ch` sigue el ancho del carácter de la tipografía actual.",
+                "en": "A fixed width does not adapt to the font or size. `ch` follows the current typeface's character width."
+              }
+            },
+            {
+              "title": {
+                "es": "Espaciar todas las letras",
+                "en": "Spacing every letter"
+              },
+              "body": {
+                "es": "`letter-spacing` grande en párrafos dificulta la lectura. Úsalo en etiquetas cortas o para corregir una fuente concreta.",
+                "en": "Large `letter-spacing` in paragraphs makes reading harder. Use it on short labels or to correct a specific font."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué valor de line-height se adapta mejor a un cambio de font-size?",
+            "en": "Which line-height value adapts best to a font-size change?"
+          },
+          "options": [
+            {
+              "es": "1.6rem",
+              "en": "1.6rem"
+            },
+            {
+              "es": "24px",
+              "en": "24px"
+            },
+            {
+              "es": "1.6",
+              "en": "1.6"
+            },
+            {
+              "es": "16pt",
+              "en": "16pt"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "es": "El número sin unidad se multiplica por el tamaño de fuente actual. Las longitudes fijas no cambian cuando el texto crece.",
+            "en": "The unitless number multiplies the current font size. Fixed lengths do not change when the text grows."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Tamaño y altura de línea forman una relación, no dos valores aislados.",
+              "en": "Size and line height form a relationship, not two isolated values."
+            },
+            {
+              "es": "Un line-height sin unidad escala con el texto.",
+              "en": "A unitless line-height scales with the text."
+            },
+            {
+              "es": "max-width en ch limita la medida de lectura de forma proporcional a la fuente.",
+              "en": "max-width in ch limits reading measure in proportion to the font."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m09-l02-01",
+        "ex-m09-l02-02",
+        "ex-m09-l02-03"
+      ],
+      "relatedLessonIds": [
+        "m09-l01",
+        "m09-l03"
+      ],
+      "tags": [
+        "line-height",
+        "medida",
+        "ritmo"
+      ]
+    },
+    {
+      "id": "m09-l03",
+      "moduleId": "m09",
+      "order": 3,
+      "title": {
+        "es": "Mayúsculas, decoración y saltos",
+        "en": "Case, decoration, and breaks"
+      },
+      "dek": {
+        "es": "text-transform cambia la presentación sin tocar el HTML; text-decoration añade líneas con control de color y grosor; overflow-wrap decide qué ocurre con cadenas que no caben.",
+        "en": "text-transform changes presentation without touching HTML; text-decoration adds lines with controlled color and thickness; overflow-wrap decides what happens to strings that do not fit."
+      },
+      "objectives": [
+        {
+          "es": "Usar text-transform y letter-spacing en etiquetas.",
+          "en": "Use text-transform and letter-spacing in labels."
+        },
+        {
+          "es": "Controlar el color y el grosor de una decoración de texto.",
+          "en": "Control the color and thickness of text decoration."
+        },
+        {
+          "es": "Evitar desbordamientos con overflow-wrap y white-space.",
+          "en": "Prevent overflow with overflow-wrap and white-space."
+        }
+      ],
+      "estimatedMinutes": 21,
+      "prerequisites": [
+        "m09-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "`text-transform: uppercase` muestra el texto en mayúsculas sin modificar el contenido del HTML. Es útil para etiquetas visuales, pero no debe usarse para cambiar el significado ni para escribir siglas que ya tienen su forma correcta. El texto original sigue disponible para copiar, buscar y leer con un lector de pantalla.\n\n`text-decoration` añade líneas al texto. Puedes controlar la línea (`underline`, `line-through`), el color, el grosor y la separación con `text-underline-offset`. Para cadenas largas sin espacios, `overflow-wrap: anywhere` permite romperlas y evita que ensanchen la caja; `white-space: nowrap` hace lo contrario y puede provocar desbordamiento. Elige la estrategia según el contenido, no por costumbre.",
+            "en": "`text-transform: uppercase` displays text in uppercase without changing the HTML content. It is useful for visual labels, but it should not be used to change meaning or to write acronyms that already have a correct form. The original text remains available to copy, search, and screen readers.\n\n`text-decoration` adds lines to text. You can control the line (`underline`, `line-through`), color, thickness, and distance with `text-underline-offset`. For long strings without spaces, `overflow-wrap: anywhere` allows breaking and prevents them from widening the box; `white-space: nowrap` does the opposite and can cause overflow. Choose the strategy based on the content, not habit."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Etiqueta, enlace y cadena larga",
+            "en": "Label, link, and long string"
+          },
+          "code": ".label {\n  text-transform: uppercase;\n  letter-spacing: 0.1em;\n}\n\n.link {\n  color: #0f766e;\n  text-decoration-line: underline;\n  text-decoration-color: #0f766e;\n  text-decoration-thickness: 2px;\n  text-underline-offset: 3px;\n}\n\n.token {\n  overflow-wrap: anywhere;\n  white-space: normal;\n  hyphens: auto;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Control del texto",
+            "en": "Text control"
+          },
+          "headers": [
+            {
+              "es": "Propiedad",
+              "en": "Property"
+            },
+            {
+              "es": "Uso",
+              "en": "Use"
+            },
+            {
+              "es": "Riesgo",
+              "en": "Risk"
+            }
+          ],
+          "rows": [
+            [
+              "text-transform",
+              {
+                "es": "Mayúsculas o minúsculas visuales",
+                "en": "Visual upper or lower case"
+              },
+              {
+                "es": "Puede alterar siglas o nombres propios",
+                "en": "Can alter acronyms or proper names"
+              }
+            ],
+            [
+              "text-decoration-color",
+              {
+                "es": "Color de la línea",
+                "en": "Line color"
+              },
+              {
+                "es": "Un color con poco contraste se pierde",
+                "en": "A low-contrast color gets lost"
+              }
+            ],
+            [
+              "overflow-wrap",
+              {
+                "es": "Rompe palabras largas",
+                "en": "Breaks long words"
+              },
+              {
+                "es": "Puede partir palabras en lugares raros",
+                "en": "Can split words in odd places"
+              }
+            ],
+            [
+              "white-space",
+              {
+                "es": "Controla espacios y saltos",
+                "en": "Controls spaces and breaks"
+              },
+              {
+                "es": "nowrap puede desbordar la caja",
+                "en": "nowrap can overflow the box"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "comparison",
+          "title": {
+            "es": "Desbordar o romper",
+            "en": "Overflow or break"
+          },
+          "bad": {
+            "label": {
+              "es": "nowrap fuerza el desbordamiento",
+              "en": "nowrap forces overflow"
+            },
+            "code": ".token {\n  white-space: nowrap;\n}",
+            "note": {
+              "es": "Una cadena sin espacios empuja el ancho y puede salirse del contenedor.",
+              "en": "A string without spaces pushes the width and can leave the container."
+            }
+          },
+          "good": {
+            "label": {
+              "es": "anywhere permite romper",
+              "en": "anywhere allows breaking"
+            },
+            "code": ".token {\n  overflow-wrap: anywhere;\n  white-space: normal;\n}",
+            "note": {
+              "es": "La cadena se parte para caber. Es la opción segura para URLs o identificadores largos.",
+              "en": "The string breaks to fit. It is the safe choice for long URLs or identifiers."
+            }
+          }
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "La decoración no sustituye al significado",
+            "en": "Decoration does not replace meaning"
+          },
+          "body": {
+            "es": "Un enlace subrayado se reconoce mejor, pero el subrayado por sí solo no explica el destino. Mantén el texto del enlace descriptivo y usa la decoración como refuerzo visual, no como única señal.",
+            "en": "An underlined link is easier to recognize, but the underline alone does not explain the destination. Keep link text descriptive and use decoration as visual reinforcement, not the only signal."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar text-transform para escribir siglas",
+                "en": "Using text-transform to write acronyms"
+              },
+              "body": {
+                "es": "El HTML conserva el texto original. Si una sigla debe verse en mayúsculas, escríbela así en el contenido cuando sea parte del nombre.",
+                "en": "HTML keeps the original text. If an acronym should appear uppercase, write it that way in the content when it is part of the name."
+              }
+            },
+            {
+              "title": {
+                "es": "Poner white-space: nowrap en todo",
+                "en": "Putting white-space: nowrap everywhere"
+              },
+              "body": {
+                "es": "Evita saltos donde no deben existir, pero también puede desbordar tablas y tarjetas. Aplícalo solo a fragmentos cortos.",
+                "en": "It prevents breaks where none should exist, but it can also overflow tables and cards. Apply it only to short fragments."
+              }
+            },
+            {
+              "title": {
+                "es": "Quitar el subrayado sin otra señal",
+                "en": "Removing the underline without another signal"
+              },
+              "body": {
+                "es": "Un enlace que solo se distingue por color puede ser difícil de identificar. Si quitas el subrayado, refuérzalo con peso o borde.",
+                "en": "A link distinguished only by color can be hard to identify. If you remove the underline, reinforce it with weight or a border."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué propiedad permite que una cadena larga sin espacios se parta para caber?",
+            "en": "Which property lets a long string without spaces break to fit?"
+          },
+          "options": [
+            {
+              "es": "text-transform",
+              "en": "text-transform"
+            },
+            {
+              "es": "overflow-wrap",
+              "en": "overflow-wrap"
+            },
+            {
+              "es": "letter-spacing",
+              "en": "letter-spacing"
+            },
+            {
+              "es": "font-variant-numeric",
+              "en": "font-variant-numeric"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "`overflow-wrap: anywhere` permite romper una palabra cuando no cabe. `white-space: nowrap` haría lo contrario.",
+            "en": "`overflow-wrap: anywhere` allows a word to break when it does not fit. `white-space: nowrap` would do the opposite."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "text-transform cambia la presentación sin modificar el HTML.",
+              "en": "text-transform changes presentation without modifying HTML."
+            },
+            {
+              "es": "text-decoration permite ajustar línea, color, grosor y separación.",
+              "en": "text-decoration lets you adjust line, color, thickness, and offset."
+            },
+            {
+              "es": "overflow-wrap protege la caja frente a cadenas largas; white-space nowrap puede desbordar.",
+              "en": "overflow-wrap protects the box from long strings; white-space nowrap can overflow."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m09-l03-01",
+        "ex-m09-l03-02",
+        "ex-m09-l03-03"
+      ],
+      "relatedLessonIds": [
+        "m09-l01",
+        "m09-l02"
+      ],
+      "tags": [
+        "text-transform",
+        "text-decoration",
+        "overflow-wrap"
+      ]
+    }
+  ]
+}

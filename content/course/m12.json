@@ -1,0 +1,793 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m12",
+    "order": 12,
+    "slug": "posicionamiento-bloques-apilamiento",
+    "title": {
+      "es": "Posicionamiento, bloques contenedores y apilamiento",
+      "en": "Positioning, containing blocks, and stacking"
+    },
+    "summary": {
+      "es": "Cómo salir del flujo, contra qué rectángulo se mide cada caja y en qué orden se pinta. Tres capas del mismo sistema de layout.",
+      "en": "How to leave the flow, which rectangle each box is measured against, and in what order it paints. Three layers of the same layout system."
+    },
+    "level": "intermediate",
+    "prerequisites": [
+      "m10",
+      "m11"
+    ],
+    "estimatedMinutes": 60,
+    "plannedLessons": 3,
+    "tags": [
+      "position",
+      "containing-block",
+      "z-index",
+      "sticky"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m12-l01",
+      "moduleId": "m12",
+      "order": 1,
+      "title": {
+        "es": "Flujo normal y position",
+        "en": "Normal flow and position"
+      },
+      "dek": {
+        "es": "position responde a una pregunta: ¿esta caja sigue en el flujo o sale de él? Los cinco valores cambian el espacio que ocupa, su referencia y su comportamiento al hacer scroll.",
+        "en": "position answers one question: does this box stay in the flow or leave it? The five values change the space it takes, its reference, and its behavior when scrolling."
+      },
+      "objectives": [
+        {
+          "es": "Distinguir qué valores sacan la caja del flujo.",
+          "en": "Tell which values take the box out of the flow."
+        },
+        {
+          "es": "Usar inset en lugar de top, right, bottom y left.",
+          "en": "Use inset instead of top, right, bottom, and left."
+        },
+        {
+          "es": "Reconocer cuándo sticky necesita un umbral y un ancestro con scroll.",
+          "en": "Recognize when sticky needs a threshold and a scrolling ancestor."
+        }
+      ],
+      "estimatedMinutes": 20,
+      "prerequisites": [
+        "m11-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "En flujo normal, las cajas de bloque se apilan y las de línea fluyen con el texto. position: static es el valor inicial y hace que top, right, bottom, left y z-index no tengan efecto. position: relative mantiene la caja en el flujo y la desplaza visualmente: el hueco original se conserva.\n\nposition: absolute saca la caja del flujo y la coloca respecto a su bloque contenedor. position: fixed también la saca, pero se ancla al viewport y no se mueve al hacer scroll, salvo que un ancestro cree un bloque contenedor especial. position: sticky es un híbrido: la caja permanece en el flujo hasta que cruza el umbral indicado con top, bottom, left o right, y entonces se pega dentro de su bloque contenedor.",
+            "en": "In normal flow, block boxes stack and inline boxes flow with the text. position: static is the initial value and makes top, right, bottom, left, and z-index have no effect. position: relative keeps the box in the flow and shifts it visually: its original slot is preserved.\n\nposition: absolute takes the box out of the flow and places it against its containing block. position: fixed also takes it out, but anchors it to the viewport and does not move on scroll, unless an ancestor creates a special containing block. position: sticky is a hybrid: the box stays in the flow until it crosses the threshold set with top, bottom, left, or right, and then sticks inside its containing block."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Cinco posiciones en contexto",
+            "en": "Five positions in context"
+          },
+          "code": ".card {\n  position: relative;\n}\n\n.card .badge {\n  position: absolute;\n  inset: 0 0 auto auto;\n}\n\n.topbar {\n  position: fixed;\n  inset: 0 0 auto 0;\n}\n\n.sidebar .toc {\n  position: sticky;\n  top: 1rem;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Comportamiento de cada valor",
+            "en": "Behavior of each value"
+          },
+          "headers": [
+            {
+              "es": "Valor",
+              "en": "Value"
+            },
+            {
+              "es": "¿En el flujo?",
+              "en": "In flow?"
+            },
+            {
+              "es": "Se referencia a",
+              "en": "Referenced to"
+            },
+            {
+              "es": "Al hacer scroll",
+              "en": "On scroll"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "static",
+                "en": "static"
+              },
+              {
+                "es": "Sí",
+                "en": "Yes"
+              },
+              {
+                "es": "Flujo normal",
+                "en": "Normal flow"
+              },
+              {
+                "es": "Se desplaza",
+                "en": "Scrolls away"
+              }
+            ],
+            [
+              {
+                "es": "relative",
+                "en": "relative"
+              },
+              {
+                "es": "Sí",
+                "en": "Yes"
+              },
+              {
+                "es": "Su posición original",
+                "en": "Its original position"
+              },
+              {
+                "es": "Se desplaza",
+                "en": "Scrolls away"
+              }
+            ],
+            [
+              {
+                "es": "absolute",
+                "en": "absolute"
+              },
+              {
+                "es": "No",
+                "en": "No"
+              },
+              {
+                "es": "Bloque contenedor posicionado",
+                "en": "Positioned containing block"
+              },
+              {
+                "es": "Se desplaza",
+                "en": "Scrolls away"
+              }
+            ],
+            [
+              {
+                "es": "fixed",
+                "en": "fixed"
+              },
+              {
+                "es": "No",
+                "en": "No"
+              },
+              {
+                "es": "Viewport",
+                "en": "Viewport"
+              },
+              {
+                "es": "Permanece",
+                "en": "Stays"
+              }
+            ],
+            [
+              {
+                "es": "sticky",
+                "en": "sticky"
+              },
+              {
+                "es": "Sí, hasta el umbral",
+                "en": "Yes, until the threshold"
+              },
+              {
+                "es": "Ancestro con scroll",
+                "en": "Scrolling ancestor"
+              },
+              {
+                "es": "Se pega",
+                "en": "Sticks"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "relative no mueve a los hermanos",
+            "en": "relative does not move siblings"
+          },
+          "body": {
+            "es": "Al desplazar una caja con position: relative, el espacio que ocupaba se queda donde estaba. Por eso sirve para ajustes finos y para crear el bloque contenedor de un hijo absoluto, no para reorganizar una fila.",
+            "en": "When you shift a box with position: relative, the space it occupied stays put. That is why it works for fine adjustments and for creating the containing block of an absolute child, not for rearranging a row."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Poner top y left sobre static",
+                "en": "Setting top and left on static"
+              },
+              "body": {
+                "es": "Sin position, los offsets se ignoran. Si el elemento no se mueve, comprueba que position sea relative, absolute, fixed o sticky.",
+                "en": "Without position, offsets are ignored. If the element does not move, check that position is relative, absolute, fixed, or sticky."
+              }
+            },
+            {
+              "title": {
+                "es": "Esperar que sticky funcione sin umbral",
+                "en": "Expecting sticky to work without a threshold"
+              },
+              "body": {
+                "es": "sticky necesita al menos un inset distinto de auto, como top: 1rem, y un ancestro con scroll. Sin eso se comporta como relative.",
+                "en": "sticky needs at least one inset other than auto, such as top: 1rem, and a scrolling ancestor. Without that it behaves like relative."
+              }
+            },
+            {
+              "title": {
+                "es": "Usar absolute para centrar sin contenedor",
+                "en": "Using absolute to center without a container"
+              },
+              "body": {
+                "es": "Un absoluto sin ancestro posicionado se referencia al bloque inicial de la página. Declara position: relative en el contenedor correcto.",
+                "en": "An absolute box with no positioned ancestor references the page's initial containing block. Declare position: relative on the right container."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué valor mantiene la caja en el flujo y a la vez crea un bloque contenedor para hijos absolutos?",
+            "en": "Which value keeps the box in the flow and at the same time creates a containing block for absolute children?"
+          },
+          "options": [
+            {
+              "es": "static",
+              "en": "static"
+            },
+            {
+              "es": "relative",
+              "en": "relative"
+            },
+            {
+              "es": "absolute",
+              "en": "absolute"
+            },
+            {
+              "es": "fixed",
+              "en": "fixed"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "relative conserva el hueco en el flujo y, al estar posicionado, sirve de referencia para descendientes absolutos.",
+            "en": "relative keeps its slot in the flow and, being positioned, serves as a reference for absolute descendants."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "static y relative permanecen en el flujo; absolute y fixed salen de él.",
+              "en": "static and relative stay in flow; absolute and fixed leave it."
+            },
+            {
+              "es": "relative conserva el espacio y sirve de bloque contenedor.",
+              "en": "relative keeps the space and serves as a containing block."
+            },
+            {
+              "es": "sticky necesita un umbral y un ancestro con scroll.",
+              "en": "sticky needs a threshold and a scrolling ancestor."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m12-l01-01",
+        "ex-m12-l01-02",
+        "ex-m12-l01-03"
+      ],
+      "relatedLessonIds": [
+        "m11-l03",
+        "m12-l02"
+      ],
+      "tags": [
+        "position",
+        "inset",
+        "sticky"
+      ]
+    },
+    {
+      "id": "m12-l02",
+      "moduleId": "m12",
+      "order": 2,
+      "title": {
+        "es": "Bloques contenedores",
+        "en": "Containing blocks"
+      },
+      "dek": {
+        "es": "Todo elemento posicionado se mide respecto a un bloque contenedor. Saber cuál es explica por qué un absolute aparece en el sitio equivocado y por qué inset: 0 a veces no cubre lo que esperas.",
+        "en": "Every positioned element is measured against a containing block. Knowing which one explains why an absolute box appears in the wrong place and why inset: 0 sometimes does not cover what you expect."
+      },
+      "objectives": [
+        {
+          "es": "Identificar el bloque contenedor de absolute y fixed.",
+          "en": "Identify the containing block of absolute and fixed."
+        },
+        {
+          "es": "Resolver porcentajes de inset y tamaño.",
+          "en": "Resolve inset and size percentages."
+        },
+        {
+          "es": "Reconocer ancestros que atrapan fixed.",
+          "en": "Recognize ancestors that trap fixed."
+        }
+      ],
+      "estimatedMinutes": 20,
+      "prerequisites": [
+        "m12-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Un bloque contenedor es el rectángulo contra el que se resuelven los offsets, los porcentajes de tamaño y, en parte, el tamaño de la caja. Para position: static y relative, el bloque contenedor es la caja de contenido del ancestro de bloque más cercano. Para position: absolute, es la caja de padding del ancestro más cercano que tenga position distinta de static.\n\nPara position: fixed, el bloque contenedor es el viewport. Sin embargo, un ancestro con transform, perspective, filter, backdrop-filter, contain o will-change puede convertirse en bloque contenedor de fixed. Ese detalle explica los modales que dejan de estar centrados en la pantalla cuando uno de sus padres tiene una transformación.",
+            "en": "A containing block is the rectangle against which offsets, size percentages, and part of the box's sizing are resolved. For position: static and relative, the containing block is the content box of the nearest block ancestor. For position: absolute, it is the padding box of the nearest ancestor whose position is not static.\n\nFor position: fixed, the containing block is the viewport. However, an ancestor with transform, perspective, filter, backdrop-filter, contain, or will-change can become the containing block for fixed. That detail explains modals that stop being centered on screen when one of their parents has a transformation."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Un marco y una capa que lo cubre",
+            "en": "A frame and a layer that covers it"
+          },
+          "code": ".frame {\n  position: relative;\n  padding: 24px;\n  height: 240px;\n}\n\n.frame .cover {\n  position: absolute;\n  inset: 0;\n}\n\n.dialog {\n  position: fixed;\n  inset: 0;\n  margin: auto;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Bloque contenedor según position",
+            "en": "Containing block by position"
+          },
+          "headers": [
+            {
+              "es": "position",
+              "en": "position"
+            },
+            {
+              "es": "Bloque contenedor",
+              "en": "Containing block"
+            },
+            {
+              "es": "Los porcentajes se resuelven contra",
+              "en": "Percentages resolve against"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "static / relative",
+                "en": "static / relative"
+              },
+              {
+                "es": "Ancestro de bloque más cercano",
+                "en": "Nearest block ancestor"
+              },
+              {
+                "es": "Su caja de contenido",
+                "en": "Its content box"
+              }
+            ],
+            [
+              {
+                "es": "absolute",
+                "en": "absolute"
+              },
+              {
+                "es": "Ancestro posicionado más cercano",
+                "en": "Nearest positioned ancestor"
+              },
+              {
+                "es": "Su caja de padding",
+                "en": "Its padding box"
+              }
+            ],
+            [
+              {
+                "es": "fixed",
+                "en": "fixed"
+              },
+              {
+                "es": "Viewport",
+                "en": "Viewport"
+              },
+              {
+                "es": "El viewport, salvo ancestro especial",
+                "en": "The viewport, unless a special ancestor exists"
+              }
+            ],
+            [
+              {
+                "es": "sticky",
+                "en": "sticky"
+              },
+              {
+                "es": "Ancestro de bloque y su scroll",
+                "en": "Block ancestor and its scrollport"
+              },
+              {
+                "es": "La caja de contenido del ancestro",
+                "en": "The ancestor's content box"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "Un transform cambia la referencia de fixed",
+            "en": "A transform changes the reference for fixed"
+          },
+          "body": {
+            "es": "Si un modal fixed se recorta o se desplaza con su padre, busca transform, filter o contain en los ancestros. No es un fallo del navegador: ese ancestro se ha convertido en su bloque contenedor.",
+            "en": "If a fixed modal is clipped or moves with its parent, look for transform, filter, or contain on ancestors. It is not a browser bug: that ancestor has become its containing block."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Contar con que absolute se centra solo",
+                "en": "Expecting absolute to center by itself"
+              },
+              "body": {
+                "es": "inset: 0 con width y height automáticos estira la caja; para centrar necesitas márgenes automáticos o grid. Comprueba ambos ejes.",
+                "en": "inset: 0 with auto width and height stretches the box; to center you need auto margins or grid. Check both axes."
+              }
+            },
+            {
+              "title": {
+                "es": "Poner height: 100% sin altura en el padre",
+                "en": "Setting height: 100% without a parent height"
+              },
+              "body": {
+                "es": "El porcentaje necesita una altura definida en el bloque contenedor. Si el padre depende del contenido, el 100% no tiene base.",
+                "en": "The percentage needs a definite height on the containing block. If the parent depends on its content, 100% has no base."
+              }
+            },
+            {
+              "title": {
+                "es": "Olvidar el padding del contenedor",
+                "en": "Forgetting the container's padding"
+              },
+              "body": {
+                "es": "Un absolute se mide contra la caja de padding, no la de contenido. inset: 0 llega hasta el borde interior, no hasta el texto.",
+                "en": "An absolute box is measured against the padding box, not the content box. inset: 0 reaches the inner border, not the text."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "Para position: absolute, ¿cuál es el bloque contenedor habitual?",
+            "en": "For position: absolute, what is the usual containing block?"
+          },
+          "options": [
+            {
+              "es": "El viewport siempre",
+              "en": "The viewport always"
+            },
+            {
+              "es": "La caja de contenido del padre directo",
+              "en": "The direct parent's content box"
+            },
+            {
+              "es": "La caja de padding del ancestro posicionado más cercano",
+              "en": "The padding box of the nearest positioned ancestor"
+            },
+            {
+              "es": "El elemento html",
+              "en": "The html element"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "es": "absolute se mide contra el ancestro más cercano con position distinta de static, usando su caja de padding. Sin tal ancestro, usa el bloque contenedor inicial.",
+            "en": "absolute is measured against the nearest ancestor with a position other than static, using its padding box. Without such an ancestor, it uses the initial containing block."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Cada position tiene un bloque contenedor distinto.",
+              "en": "Each position has a different containing block."
+            },
+            {
+              "es": "absolute usa la caja de padding del ancestro posicionado.",
+              "en": "absolute uses the padding box of the positioned ancestor."
+            },
+            {
+              "es": "transform o contain en un ancestro atrapan fixed.",
+              "en": "transform or contain on an ancestor traps fixed."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m12-l02-01",
+        "ex-m12-l02-02",
+        "ex-m12-l02-03"
+      ],
+      "relatedLessonIds": [
+        "m12-l01",
+        "m12-l03"
+      ],
+      "tags": [
+        "bloque-contenedor",
+        "absolute",
+        "fixed",
+        "porcentajes"
+      ]
+    },
+    {
+      "id": "m12-l03",
+      "moduleId": "m12",
+      "order": 3,
+      "title": {
+        "es": "Apilamiento y z-index",
+        "en": "Stacking and z-index"
+      },
+      "dek": {
+        "es": "z-index no es una escala global: ordena dentro de un contexto de apilamiento. Cuando aparece un contexto nuevo, sus hijos quedan encerrados y ningún 9999 los saca de ahí.",
+        "en": "z-index is not a global scale: it orders within a stacking context. When a new context appears, its children are enclosed and no 9999 gets them out."
+      },
+      "objectives": [
+        {
+          "es": "Reconocer qué propiedades crean un contexto de apilamiento.",
+          "en": "Recognize which properties create a stacking context."
+        },
+        {
+          "es": "Ordenar capas sin subir z-index sin control.",
+          "en": "Order layers without escalating z-index."
+        },
+        {
+          "es": "Usar isolation para aislar un componente.",
+          "en": "Use isolation to isolate a component."
+        }
+      ],
+      "estimatedMinutes": 20,
+      "prerequisites": [
+        "m12-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "El apilamiento se resuelve por contextos. El documento tiene un contexto raíz; dentro de él, las cajas se pintan en un orden: fondos y bordes del contexto, hijos con z-index negativo, contenido en flujo, flotantes, líneas y, por último, elementos posicionados con z-index cero o positivo.\n\nUn contexto de apilamiento lo crea, entre otros, un elemento posicionado con z-index distinto de auto, un elemento con opacity menor que 1, transform, filter, perspective, contain: paint o isolation: isolate. Los ítems flex y grid también aceptan z-index sin position. Cuando un elemento crea contexto, todos sus descendientes se ordenan dentro de él: el z-index de un hijo nunca compite con el de un hermano del padre.",
+            "en": "Stacking is resolved by contexts. The document has a root context; inside it, boxes paint in an order: the context's backgrounds and borders, negative z-index children, in-flow content, floats, lines, and finally positioned elements with zero or positive z-index.\n\nA stacking context is created by, among others, a positioned element with z-index other than auto, an element with opacity less than 1, transform, filter, perspective, contain: paint, or isolation: isolate. Flex and grid items also accept z-index without position. When an element creates a context, all its descendants are ordered inside it: a child's z-index never competes with that of a sibling of the parent."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Un componente aislado con dos capas",
+            "en": "An isolated component with two layers"
+          },
+          "code": ".shell {\n  isolation: isolate;\n}\n\n.shell .back {\n  position: relative;\n  z-index: 1;\n}\n\n.shell .front {\n  position: relative;\n  z-index: 2;\n}\n\n.shell .badge {\n  position: absolute;\n  z-index: 3;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "¿Qué crea un contexto?",
+            "en": "What creates a context?"
+          },
+          "headers": [
+            {
+              "es": "Declaración",
+              "en": "Declaration"
+            },
+            {
+              "es": "¿Contexto?",
+              "en": "Context?"
+            },
+            {
+              "es": "Detalle",
+              "en": "Detail"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "position: relative; z-index: 1",
+                "en": "position: relative; z-index: 1"
+              },
+              {
+                "es": "Sí",
+                "en": "Yes"
+              },
+              {
+                "es": "El caso clásico.",
+                "en": "The classic case."
+              }
+            ],
+            [
+              {
+                "es": "opacity: 0.99",
+                "en": "opacity: 0.99"
+              },
+              {
+                "es": "Sí",
+                "en": "Yes"
+              },
+              {
+                "es": "Aunque el cambio sea casi invisible.",
+                "en": "Even if the change is almost invisible."
+              }
+            ],
+            [
+              {
+                "es": "transform: translateX(0)",
+                "en": "transform: translateX(0)"
+              },
+              {
+                "es": "Sí",
+                "en": "Yes"
+              },
+              {
+                "es": "También atrapa descendientes fixed.",
+                "en": "It also traps fixed descendants."
+              }
+            ],
+            [
+              {
+                "es": "isolation: isolate",
+                "en": "isolation: isolate"
+              },
+              {
+                "es": "Sí",
+                "en": "Yes"
+              },
+              {
+                "es": "Aísla sin cambiar la pintura del elemento.",
+                "en": "Isolates without changing the element's paint."
+              }
+            ],
+            [
+              {
+                "es": "z-index: 5 sobre static",
+                "en": "z-index: 5 on static"
+              },
+              {
+                "es": "No",
+                "en": "No"
+              },
+              {
+                "es": "Se ignora salvo en ítems flex o grid.",
+                "en": "Ignored except on flex or grid items."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "Contextos anidados, no una guerra de números",
+            "en": "Nested contexts, not a number war"
+          },
+          "body": {
+            "es": "Si un hijo con z-index: 9999 queda debajo de otro componente, probablemente su padre ya está en un contexto inferior. Sube el z-index del padre o reestructura las capas; seguir subiendo el del hijo no cambiará nada.",
+            "en": "If a child with z-index: 9999 sits below another component, its parent is probably already in a lower context. Raise the parent's z-index or restructure the layers; raising the child's further will change nothing."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar z-index en elementos static",
+                "en": "Using z-index on static elements"
+              },
+              "body": {
+                "es": "Sin position, z-index se ignora en flujo normal. Añade position: relative o usa un ítem flex o grid.",
+                "en": "Without position, z-index is ignored in normal flow. Add position: relative or use a flex or grid item."
+              }
+            },
+            {
+              "title": {
+                "es": "Crear contextos sin querer con opacity",
+                "en": "Creating contexts accidentally with opacity"
+              },
+              "body": {
+                "es": "Una animación de opacidad puede encerrar un tooltip. Si necesitas transparencia sin contexto, revisa la estructura o usa color con alpha.",
+                "en": "An opacity animation can enclose a tooltip. If you need transparency without a context, review the structure or use a color with alpha."
+              }
+            },
+            {
+              "title": {
+                "es": "Poner isolation en todos los componentes",
+                "en": "Putting isolation on every component"
+              },
+              "body": {
+                "es": "Aislar de más impide que un descendiente legítimo se pinte por encima de un hermano del contenedor. Aísla solo donde el componente deba ser una unidad.",
+                "en": "Over-isolating prevents a legitimate descendant from painting above a sibling of the container. Isolate only where the component must be a unit."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué declaración crea un contexto de apilamiento sin posicionar el elemento?",
+            "en": "Which declaration creates a stacking context without positioning the element?"
+          },
+          "options": [
+            {
+              "es": "z-index: 9999",
+              "en": "z-index: 9999"
+            },
+            {
+              "es": "isolation: isolate",
+              "en": "isolation: isolate"
+            },
+            {
+              "es": "display: block",
+              "en": "display: block"
+            },
+            {
+              "es": "overflow: visible",
+              "en": "overflow: visible"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "isolation: isolate crea un contexto de apilamiento sin cambiar position ni la pintura. z-index necesita position o ser ítem flex/grid.",
+            "en": "isolation: isolate creates a stacking context without changing position or the element's paint. z-index needs position or a flex/grid item."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "z-index ordena dentro de un contexto, no en toda la página.",
+              "en": "z-index orders within a context, not across the page."
+            },
+            {
+              "es": "opacity, transform e isolation crean contextos nuevos.",
+              "en": "opacity, transform, and isolation create new contexts."
+            },
+            {
+              "es": "isolation: isolate encierra un componente de forma deliberada.",
+              "en": "isolation: isolate deliberately encloses a component."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m12-l03-01",
+        "ex-m12-l03-02",
+        "ex-m12-l03-03",
+        "ex-m12-l03-04"
+      ],
+      "relatedLessonIds": [
+        "m12-l01",
+        "m12-l02"
+      ],
+      "tags": [
+        "z-index",
+        "apilamiento",
+        "isolation"
+      ]
+    }
+  ]
+}

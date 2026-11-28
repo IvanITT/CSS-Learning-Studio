@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="figTitle figDesc">
+  <title id="figTitle">HTML, CSS and the rendered page</title>
+  <desc id="figDesc">HTML describes structure, CSS describes presentation, and the browser combines both into the rendered page.</desc>
+
+  <rect width="960" height="440" rx="24" fill="#fbf7ee"/>
+  <rect x="0.5" y="0.5" width="959" height="439" rx="23.5" fill="none" stroke="#e1d8c6"/>
+
+  <!-- HTML card -->
+  <g>
+    <rect x="48" y="58" width="330" height="128" rx="14" fill="#fffdf8" stroke="#e1d8c6"/>
+    <rect x="48" y="58" width="330" height="34" rx="14" fill="#f2ecdf"/>
+    <rect x="48" y="78" width="330" height="14" fill="#f2ecdf"/>
+    <circle cx="70" cy="75" r="4" fill="#c2410c" opacity=".7"/>
+    <circle cx="84" cy="75" r="4" fill="#a16207" opacity=".7"/>
+    <circle cx="98" cy="75" r="4" fill="#0f766e" opacity=".7"/>
+    <text x="122" y="79" font-family="Consolas, monospace" font-size="12" fill="#6d6759">index.html</text>
+    <text x="72" y="118" font-family="Consolas, monospace" font-size="13" fill="#0f766e">&lt;h1&gt;</text>
+    <text x="112" y="118" font-family="Consolas, monospace" font-size="13" fill="#413e36">CSS Learning Studio</text>
+    <text x="294" y="118" font-family="Consolas, monospace" font-size="13" fill="#0f766e">&lt;/h1&gt;</text>
+    <text x="72" y="142" font-family="Consolas, monospace" font-size="13" fill="#0f766e">&lt;p class=</text>
+    <text x="156" y="142" font-family="Consolas, monospace" font-size="13" fill="#a33d1c">"lead"</text>
+    <text x="196" y="142" font-family="Consolas, monospace" font-size="13" fill="#0f766e">&gt;</text>
+    <text x="208" y="142" font-family="Consolas, monospace" font-size="13" fill="#413e36">Structure and meaning</text>
+    <text x="72" y="164" font-family="Consolas, monospace" font-size="13" fill="#0f766e">&lt;/p&gt;</text>
+    <text x="48" y="216" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.6" fill="#6d6759">HTML · STRUCTURE</text>
+  </g>
+
+  <!-- CSS card -->
+  <g>
+    <rect x="48" y="252" width="330" height="130" rx="14" fill="#14161b" stroke="#2b3038"/>
+    <rect x="48" y="252" width="330" height="34" rx="14" fill="#191c22"/>
+    <rect x="48" y="272" width="330" height="14" fill="#191c22"/>
+    <text x="72" y="273" font-family="Consolas, monospace" font-size="12" fill="#8f9bad">styles.css</text>
+    <text x="72" y="312" font-family="Consolas, monospace" font-size="13" fill="#d7ba7d">h1</text>
+    <text x="92" y="312" font-family="Consolas, monospace" font-size="13" fill="#8b95a5">{</text>
+    <text x="92" y="332" font-family="Consolas, monospace" font-size="13" fill="#9cdcfe">  color</text>
+    <text x="140" y="332" font-family="Consolas, monospace" font-size="13" fill="#8b95a5">:</text>
+    <text x="150" y="332" font-family="Consolas, monospace" font-size="13" fill="#ce9178"> #0f766e</text>
+    <text x="222" y="332" font-family="Consolas, monospace" font-size="13" fill="#8b95a5">;</text>
+    <text x="92" y="352" font-family="Consolas, monospace" font-size="13" fill="#9cdcfe">  font-size</text>
+    <text x="168" y="352" font-family="Consolas, monospace" font-size="13" fill="#8b95a5">:</text>
+    <text x="178" y="352" font-family="Consolas, monospace" font-size="13" fill="#b5cea8"> 2rem</text>
+    <text x="226" y="352" font-family="Consolas, monospace" font-size="13" fill="#8b95a5">;</text>
+    <text x="92" y="372" font-family="Consolas, monospace" font-size="13" fill="#8b95a5">}</text>
+    <text x="48" y="412" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.6" fill="#6d6759">CSS · PRESENTATION</text>
+  </g>
+
+  <!-- Arrow -->
+  <g>
+    <path d="M408 220h76" fill="none" stroke="#9bd9cf" stroke-width="2" stroke-linecap="round"/>
+    <path d="m474 211 10 9-10 9" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="414" y="204" font-family="system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#6d6759">COMPUTE</text>
+  </g>
+
+  <!-- Browser frame -->
+  <g>
+    <rect x="516" y="58" width="396" height="330" rx="16" fill="#fffdf8" stroke="#e1d8c6"/>
+    <rect x="516" y="58" width="396" height="38" rx="16" fill="#f2ecdf"/>
+    <rect x="516" y="80" width="396" height="16" fill="#f2ecdf"/>
+    <circle cx="540" cy="77" r="4.5" fill="#c2410c" opacity=".65"/>
+    <circle cx="556" cy="77" r="4.5" fill="#a16207" opacity=".65"/>
+    <circle cx="572" cy="77" r="4.5" fill="#0f766e" opacity=".65"/>
+    <rect x="596" y="69" width="270" height="16" rx="8" fill="#fffdf8" stroke="#e1d8c6"/>
+    <text x="608" y="81" font-family="Consolas, monospace" font-size="9" fill="#8a8374">localhost:4173/#/lesson/m01-l01</text>
+
+    <rect x="550" y="132" width="328" height="188" rx="12" fill="#f0fdfa" stroke="#9bd9cf"/>
+    <text x="576" y="166" font-family="system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="1.4" fill="#0f766e">LESSON 1</text>
+    <text x="576" y="204" font-family="Georgia, serif" font-size="30" fill="#0f766e">CSS Learning Studio</text>
+    <text x="576" y="234" font-family="system-ui, sans-serif" font-size="12" fill="#413e36">The same HTML, a different presentation.</text>
+    <text x="576" y="256" font-family="system-ui, sans-serif" font-size="12" fill="#413e36">Rules are computed, then painted.</text>
+    <rect x="576" y="278" width="86" height="24" rx="12" fill="#fffdf8" stroke="#9bd9cf"/>
+    <text x="592" y="294" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#0f766e">RUN + OBSERVE</text>
+
+    <text x="516" y="412" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1.6" fill="#6d6759">BROWSER · RENDERED PAGE</text>
+  </g>
+</svg>

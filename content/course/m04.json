@@ -1,0 +1,698 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m04",
+    "order": 4,
+    "slug": "selectores",
+    "title": {
+      "es": "Selectores",
+      "en": "Selectors"
+    },
+    "summary": {
+      "es": "Cómo elegir elementos con precisión: tipo, clase, ID, atributos y combinadores. Menos selectores frágiles, más intención.",
+      "en": "How to choose elements precisely: type, class, ID, attributes, and combinators. Fewer fragile selectors, more intention."
+    },
+    "level": "beginner",
+    "prerequisites": [
+      "m03"
+    ],
+    "estimatedMinutes": 60,
+    "plannedLessons": 3,
+    "tags": [
+      "selectores",
+      "atributos",
+      "combinadores"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m04-l01",
+      "moduleId": "m04",
+      "order": 1,
+      "title": {
+        "es": "Selectores básicos",
+        "en": "Basic selectors"
+      },
+      "dek": {
+        "es": "Tipo, clase, ID y agrupación son la base. La clave no es memorizar sintaxis, sino elegir el selector que expresa mejor la relación con el HTML.",
+        "en": "Type, class, ID, and grouping are the foundation. The key is not memorizing syntax, but choosing the selector that best expresses the relationship with the HTML."
+      },
+      "objectives": [
+        {
+          "es": "Seleccionar por tipo, clase e ID.",
+          "en": "Select by type, class, and ID."
+        },
+        {
+          "es": "Agrupar selectores que comparten declaraciones.",
+          "en": "Group selectors that share declarations."
+        },
+        {
+          "es": "Preferir clases reutilizables frente a IDs únicos.",
+          "en": "Prefer reusable classes over unique IDs."
+        }
+      ],
+      "estimatedMinutes": 18,
+      "prerequisites": [
+        "m03-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Un selector de tipo elige todas las etiquetas de ese nombre: p, h1, button. Un selector de clase empieza por punto y elige todos los elementos con esa clase: .card. Un selector de ID empieza por # y elige el elemento con ese identificador: #site-title.\n\nLas clases están pensadas para reutilizarse y tienen una especificidad moderada. Los IDs son únicos y tienen una especificidad alta, lo que dificulta sobrescribirlos. Para estilos, empieza por clases; reserva los IDs para anclas y relaciones concretas.",
+            "en": "A type selector chooses every element with that tag: p, h1, button. A class selector starts with a dot and chooses every element with that class: .card. An ID selector starts with # and chooses the element with that identifier: #site-title.\n\nClasses are meant to be reused and have moderate specificity. IDs are unique and have high specificity, making them hard to override. For styling, start with classes; reserve IDs for anchors and specific relationships."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Cuatro formas de elegir",
+            "en": "Four ways to choose"
+          },
+          "code": "p { color: #413e36; }\n\n.highlight { background: #f8edcf; }\n\n#site-title { color: #0f766e; }\n\nh1, h2 { line-height: 1.2; }"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Alcance y especificidad",
+            "en": "Scope and specificity"
+          },
+          "headers": [
+            {
+              "es": "Selector",
+              "en": "Selector"
+            },
+            {
+              "es": "Alcance",
+              "en": "Scope"
+            },
+            {
+              "es": "Consejo",
+              "en": "Advice"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "p",
+                "en": "p"
+              },
+              {
+                "es": "Todos los párrafos",
+                "en": "All paragraphs"
+              },
+              {
+                "es": "Útil para bases",
+                "en": "Useful for bases"
+              }
+            ],
+            [
+              {
+                "es": ".card",
+                "en": ".card"
+              },
+              {
+                "es": "Todos los elementos con la clase",
+                "en": "All elements with the class"
+              },
+              {
+                "es": "Opción por defecto para componentes",
+                "en": "Default for components"
+              }
+            ],
+            [
+              {
+                "es": "#site-title",
+                "en": "#site-title"
+              },
+              {
+                "es": "Un único elemento",
+                "en": "A single element"
+              },
+              {
+                "es": "Evítalo para estilos reutilizables",
+                "en": "Avoid for reusable styles"
+              }
+            ],
+            [
+              {
+                "es": "h1, h2",
+                "en": "h1, h2"
+              },
+              {
+                "es": "Ambos grupos",
+                "en": "Both groups"
+              },
+              {
+                "es": "Evita duplicar declaraciones",
+                "en": "Avoid duplicating declarations"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": {
+            "es": "Una clase puede aparecer muchas veces",
+            "en": "A class can appear many times"
+          },
+          "body": {
+            "es": "Dos elementos con class=\"card\" comparten la regla .card. Eso no es un accidente: es el mecanismo que hace que un componente sea reutilizable. Si dos tarjetas necesitan diferencias, añade una segunda clase modificadora.",
+            "en": "Two elements with class=\"card\" share the .card rule. That is not an accident: it is what makes a component reusable. If two cards need differences, add a second modifier class."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar ID para todo",
+                "en": "Using IDs for everything"
+              },
+              "body": {
+                "es": "Los IDs ganan demasiado y obligan a selectores más complejos para sobrescribirlos.",
+                "en": "IDs win too much and force more complex selectors to override them."
+              }
+            },
+            {
+              "title": {
+                "es": "Nombrar clases por apariencia",
+                "en": "Naming classes by appearance"
+              },
+              "body": {
+                "es": ".red-box se rompe cuando el tema cambia. .alert describe el papel.",
+                "en": ".red-box breaks when the theme changes. .alert describes the role."
+              }
+            },
+            {
+              "title": {
+                "es": "Olvidar el punto de la clase",
+                "en": "Forgetting the class dot"
+              },
+              "body": {
+                "es": "card selecciona la etiqueta card, no la clase .card.",
+                "en": "card selects the card tag, not the .card class."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué elementos selecciona `.card`?",
+            "en": "Which elements does `.card` select?"
+          },
+          "options": [
+            {
+              "es": "La etiqueta <card>",
+              "en": "The <card> tag"
+            },
+            {
+              "es": "Todos los elementos con class=\"card\"",
+              "en": "All elements with class=\"card\""
+            },
+            {
+              "es": "El elemento con id=\"card\"",
+              "en": "The element with id=\"card\""
+            },
+            {
+              "es": "Solo el primer .card",
+              "en": "Only the first .card"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "El punto indica clase; todos los elementos con esa clase reciben el estilo.",
+            "en": "The dot indicates a class; every element with that class receives the style."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "El tipo elige etiquetas; la clase elige grupos reutilizables.",
+              "en": "Type chooses tags; class chooses reusable groups."
+            },
+            {
+              "es": "El ID es único y tiene alta especificidad.",
+              "en": "ID is unique and has high specificity."
+            },
+            {
+              "es": "Agrupa selectores para compartir declaraciones.",
+              "en": "Group selectors to share declarations."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m04-l01-01",
+        "ex-m04-l01-02",
+        "ex-m04-l01-03",
+        "ex-m04-l01-04"
+      ],
+      "relatedLessonIds": [
+        "m04-l02"
+      ],
+      "tags": [
+        "tipo",
+        "clase",
+        "id",
+        "agrupacion"
+      ]
+    },
+    {
+      "id": "m04-l02",
+      "moduleId": "m04",
+      "order": 2,
+      "title": {
+        "es": "Atributos y combinadores",
+        "en": "Attributes and combinators"
+      },
+      "dek": {
+        "es": "El HTML contiene más información que etiquetas y clases. Los atributos permiten seleccionar por estado o tipo, y los combinadores expresan relaciones de estructura.",
+        "en": "HTML contains more information than tags and classes. Attributes let you select by state or type, and combinators express structural relationships."
+      },
+      "objectives": [
+        {
+          "es": "Seleccionar por presencia y valor de atributo.",
+          "en": "Select by attribute presence and value."
+        },
+        {
+          "es": "Distinguir descendiente de hijo directo.",
+          "en": "Distinguish descendant from direct child."
+        },
+        {
+          "es": "Elegir el combinador que refleja la estructura real.",
+          "en": "Choose the combinator that reflects the real structure."
+        }
+      ],
+      "estimatedMinutes": 20,
+      "prerequisites": [
+        "m04-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Los selectores de atributo se escriben entre corchetes. [disabled] elige elementos que tienen el atributo; [type=\"email\"] elige los que tienen exactamente ese valor. Son útiles para formularios y estados que ya existen en el HTML.\n\nLos combinadores conectan selectores. Un espacio significa descendiente: .nav a elige cualquier enlace dentro de .nav, a cualquier profundidad. El signo > significa hijo directo: .menu > li solo elige los li que son hijos inmediatos de .menu.",
+            "en": "Attribute selectors are written in brackets. [disabled] chooses elements that have the attribute; [type=\"email\"] chooses those with exactly that value. They are useful for forms and states that already exist in the HTML.\n\nCombinators connect selectors. A space means descendant: .nav a chooses any link inside .nav at any depth. The > sign means direct child: .menu > li chooses only li elements that are immediate children of .menu."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Atributos y relaciones",
+            "en": "Attributes and relationships"
+          },
+          "code": "input[type=\"email\"] {\n  border-color: #0f766e;\n}\n\n[disabled] {\n  opacity: 0.6;\n}\n\n.nav a {\n  color: #0f766e;\n}\n\n.menu > li {\n  background: #f0fdfa;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Combinadores esenciales",
+            "en": "Essential combinators"
+          },
+          "headers": [
+            {
+              "es": "Sintaxis",
+              "en": "Syntax"
+            },
+            {
+              "es": "Relación",
+              "en": "Relationship"
+            },
+            {
+              "es": "Ejemplo",
+              "en": "Example"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "A B",
+                "en": "A B"
+              },
+              {
+                "es": "Descendiente a cualquier profundidad",
+                "en": "Descendant at any depth"
+              },
+              {
+                "es": ".nav a",
+                "en": ".nav a"
+              }
+            ],
+            [
+              {
+                "es": "A > B",
+                "en": "A > B"
+              },
+              {
+                "es": "Hijo directo",
+                "en": "Direct child"
+              },
+              {
+                "es": ".menu > li",
+                "en": ".menu > li"
+              }
+            ],
+            [
+              {
+                "es": "A + B",
+                "en": "A + B"
+              },
+              {
+                "es": "Hermano inmediatamente siguiente",
+                "en": "Immediately following sibling"
+              },
+              {
+                "es": "h2 + p",
+                "en": "h2 + p"
+              }
+            ],
+            [
+              {
+                "es": "A ~ B",
+                "en": "A ~ B"
+              },
+              {
+                "es": "Cualquier hermano posterior",
+                "en": "Any later sibling"
+              },
+              {
+                "es": "h2 ~ p",
+                "en": "h2 ~ p"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "El atributo no siempre es un estado",
+            "en": "An attribute is not always a state"
+          },
+          "body": {
+            "es": "Un checkbox marcado puede tener el atributo checked, pero el usuario puede cambiarlo sin que el atributo cambie. Para estados dinámicos, las pseudo-clases como :checked suelen ser más adecuadas. Los selectores de atributo describen lo que está escrito en el HTML.",
+            "en": "A checked checkbox may have the checked attribute, but the user can change it without the attribute changing. For dynamic states, pseudo-classes like :checked are usually better. Attribute selectors describe what is written in the HTML."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Confundir espacio con >",
+                "en": "Confusing space with >"
+              },
+              "body": {
+                "es": ".nav a llega a todos los niveles; .nav > a solo a los hijos directos.",
+                "en": ".nav a reaches every level; .nav > a only direct children."
+              }
+            },
+            {
+              "title": {
+                "es": "Seleccionar por un atributo que cambia",
+                "en": "Selecting by an attribute that changes"
+              },
+              "body": {
+                "es": "Si el valor lo actualiza JavaScript, el selector puede dejar de coincidir.",
+                "en": "If JavaScript updates the value, the selector may stop matching."
+              }
+            },
+            {
+              "title": {
+                "es": "Usar comillas innecesarias mal puestas",
+                "en": "Using quotes incorrectly"
+              },
+              "body": {
+                "es": "[type=email] suele funcionar, pero [type=\"email\"] es más claro y seguro.",
+                "en": "[type=email] often works, but [type=\"email\"] is clearer and safer."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué elige `.menu > li`?",
+            "en": "What does `.menu > li` choose?"
+          },
+          "options": [
+            {
+              "es": "Cualquier li dentro de .menu",
+              "en": "Any li inside .menu"
+            },
+            {
+              "es": "Solo los li hijos directos de .menu",
+              "en": "Only li elements that are direct children of .menu"
+            },
+            {
+              "es": "El primer li de la página",
+              "en": "The first li on the page"
+            },
+            {
+              "es": "Todos los li de la página",
+              "en": "All li elements on the page"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "> limita la relación a hijo directo; un li dentro de un ul anidado no coincide.",
+            "en": "> limits the relationship to a direct child; an li inside a nested ul does not match."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Los atributos permiten seleccionar estados y tipos del HTML.",
+              "en": "Attributes let you select states and types from the HTML."
+            },
+            {
+              "es": "El espacio es descendiente; > es hijo directo.",
+              "en": "Space is descendant; > is direct child."
+            },
+            {
+              "es": "Elige el combinador que describa la estructura real.",
+              "en": "Choose the combinator that describes the real structure."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m04-l02-01",
+        "ex-m04-l02-02",
+        "ex-m04-l02-03",
+        "ex-m04-l02-04"
+      ],
+      "relatedLessonIds": [
+        "m04-l01",
+        "m04-l03"
+      ],
+      "tags": [
+        "atributos",
+        "descendiente",
+        "hijo"
+      ]
+    },
+    {
+      "id": "m04-l03",
+      "moduleId": "m04",
+      "order": 3,
+      "title": {
+        "es": "Combinadores avanzados",
+        "en": "Advanced combinators"
+      },
+      "dek": {
+        "es": "Los hermanos y los selectores compuestos permiten estilizar relaciones sin añadir clases a cada elemento. La precisión importa: un selector demasiado amplio cambia más de lo que esperas.",
+        "en": "Siblings and compound selectors let you style relationships without adding a class to every element. Precision matters: an overly broad selector changes more than you expect."
+      },
+      "objectives": [
+        {
+          "es": "Usar + y ~ para hermanos.",
+          "en": "Use + and ~ for siblings."
+        },
+        {
+          "es": "Combinar tipo, clase y atributo en un selector compuesto.",
+          "en": "Combine type, class, and attribute in a compound selector."
+        },
+        {
+          "es": "Evitar selectores que dependan del orden accidental.",
+          "en": "Avoid selectors that depend on accidental order."
+        }
+      ],
+      "estimatedMinutes": 18,
+      "prerequisites": [
+        "m04-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "El combinador + elige el hermano que viene inmediatamente después. El combinador ~ elige todos los hermanos posteriores que coinciden. Ambos comparten padre; no atraviesan hacia dentro ni hacia fuera del contenedor.\n\nUn selector compuesto une condiciones sin espacios: article.card[data-state=\"draft\"] exige que el mismo elemento sea article, tenga la clase card y el atributo indicado. Es potente, pero conviene no convertir cada estilo en una adivinanza.",
+            "en": "The + combinator chooses the sibling that comes immediately after. The ~ combinator chooses all later siblings that match. Both share a parent; they do not cross into or out of the container.\n\nA compound selector joins conditions without spaces: article.card[data-state=\"draft\"] requires the same element to be an article, have the card class, and the indicated attribute. It is powerful, but do not turn every style into a puzzle."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Hermanos y compuestos",
+            "en": "Siblings and compounds"
+          },
+          "code": "h2 + p {\n  margin-top: 0.5rem;\n}\n\nh2 ~ p {\n  color: #413e36;\n}\n\narticle.card[data-state=\"draft\"] {\n  border-color: #b45309;\n}"
+        },
+        {
+          "type": "steps",
+          "title": {
+            "es": "Elegir el combinador",
+            "en": "Choose the combinator"
+          },
+          "items": [
+            {
+              "title": {
+                "es": "Pregunta por la relación",
+                "en": "Ask about the relationship"
+              },
+              "body": {
+                "es": "¿Es un descendiente, un hijo directo o un hermano? La respuesta suele estar en el HTML, no en el CSS.",
+                "en": "Is it a descendant, a direct child, or a sibling? The answer is usually in the HTML, not the CSS."
+              }
+            },
+            {
+              "title": {
+                "es": "Empieza por lo más específico",
+                "en": "Start with the most specific"
+              },
+              "body": {
+                "es": "Si solo necesitas el hijo directo, usa >. Si necesitas cualquiera dentro, usa el espacio.",
+                "en": "If you only need the direct child, use >. If you need anything inside, use the space."
+              }
+            },
+            {
+              "title": {
+                "es": "Comprueba el alcance",
+                "en": "Check the scope"
+              },
+              "body": {
+                "es": "Añade un elemento temporal y observa si el selector lo alcanza por accidente.",
+                "en": "Add a temporary element and see whether the selector reaches it by accident."
+              }
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "El orden del HTML es parte del contrato",
+            "en": "HTML order is part of the contract"
+          },
+          "body": {
+            "es": "h2 + p solo funciona si el p es el siguiente hermano. Si mañana se inserta un div entre ambos, deja de aplicarse. Es una herramienta precisa, no una forma de evitar pensar en la estructura.",
+            "en": "h2 + p only works if the p is the next sibling. If a div is inserted between them tomorrow, it stops applying. It is a precise tool, not a way to avoid thinking about structure."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar + cuando hay un elemento intermedio",
+                "en": "Using + when an element sits between"
+              },
+              "body": {
+                "es": "Si el hermano inmediato no es el que buscas, el selector no coincide.",
+                "en": "If the immediate sibling is not the target, the selector does not match."
+              }
+            },
+            {
+              "title": {
+                "es": "Abusar de selectores compuestos",
+                "en": "Overusing compound selectors"
+              },
+              "body": {
+                "es": "article.card[data-state] es claro una vez; repetido en toda la hoja se vuelve frágil.",
+                "en": "article.card[data-state] is clear once; repeated across the sheet it becomes fragile."
+              }
+            },
+            {
+              "title": {
+                "es": "Confundir hermano con descendiente",
+                "en": "Confusing sibling with descendant"
+              },
+              "body": {
+                "es": "+ y ~ no miran dentro del elemento; solo hermanos del mismo padre.",
+                "en": "+ and ~ do not look inside the element; only siblings with the same parent."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué elige `h2 + p`?",
+            "en": "What does `h2 + p` choose?"
+          },
+          "options": [
+            {
+              "es": "Todos los p después de cualquier h2",
+              "en": "All p elements after any h2"
+            },
+            {
+              "es": "Solo el p inmediatamente siguiente a un h2",
+              "en": "Only the p immediately after an h2"
+            },
+            {
+              "es": "El p dentro de h2",
+              "en": "The p inside h2"
+            },
+            {
+              "es": "Todos los hermanos de h2",
+              "en": "All siblings of h2"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "+ exige que el p sea el siguiente hermano inmediato del h2.",
+            "en": "+ requires the p to be the immediate next sibling of the h2."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "+ elige el siguiente hermano; ~ elige todos los posteriores.",
+              "en": "+ chooses the next sibling; ~ chooses all later ones."
+            },
+            {
+              "es": "Un selector compuesto exige que todas las condiciones se cumplan en el mismo elemento.",
+              "en": "A compound selector requires every condition to match the same element."
+            },
+            {
+              "es": "La precisión evita efectos laterales.",
+              "en": "Precision prevents side effects."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m04-l03-01",
+        "ex-m04-l03-02"
+      ],
+      "relatedLessonIds": [
+        "m04-l01",
+        "m04-l02"
+      ],
+      "tags": [
+        "hermanos",
+        "compuestos",
+        "combinadores"
+      ]
+    }
+  ]
+}

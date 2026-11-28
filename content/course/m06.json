@@ -1,0 +1,816 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m06",
+    "order": 6,
+    "slug": "cascada-herencia-especificidad",
+    "title": {
+      "es": "Cascada, herencia y especificidad",
+      "en": "Cascade, inheritance, and specificity"
+    },
+    "summary": {
+      "es": "Cuando dos reglas discrepan, el navegador no adivina: aplica un orden. Aprende a leer ese orden, a heredar lo que tiene sentido y a resolver conflictos sin recurrir a !important.",
+      "en": "When two rules disagree, the browser does not guess: it follows an order. Learn to read that order, inherit what makes sense, and resolve conflicts without reaching for !important."
+    },
+    "level": "intermediate",
+    "prerequisites": [
+      "m04"
+    ],
+    "estimatedMinutes": 65,
+    "plannedLessons": 3,
+    "tags": [
+      "cascada",
+      "herencia",
+      "especificidad"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m06-l01",
+      "moduleId": "m06",
+      "order": 1,
+      "title": {
+        "es": "La cascada en orden",
+        "en": "The cascade in order"
+      },
+      "dek": {
+        "es": "La cascada decide qué declaración gana cuando varias apuntan al mismo elemento. El origen, la importancia, las capas y el orden de aparición forman una secuencia concreta.",
+        "en": "The cascade decides which declaration wins when several target the same element. Origin, importance, layers, and source order form a concrete sequence."
+      },
+      "objectives": [
+        {
+          "es": "Leer el orden de la cascada y explicar qué declaración gana.",
+          "en": "Read the cascade order and explain which declaration wins."
+        },
+        {
+          "es": "Usar @layer para ordenar grupos de reglas sin pelear con la especificidad.",
+          "en": "Use @layer to order groups of rules without fighting specificity."
+        },
+        {
+          "es": "Detectar conflictos de orden entre una propiedad abreviada y su forma larga.",
+          "en": "Spot order conflicts between a shorthand and its longhand."
+        }
+      ],
+      "estimatedMinutes": 22,
+      "prerequisites": [
+        "m05-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "La cascada es el algoritmo que combina todas las declaraciones que afectan a un elemento y elige un valor para cada propiedad. No gana simplemente la regla escrita más abajo: primero se comparan el origen y la importancia, después las capas, después la especificidad y, solo al final, el orden de aparición. Entender esa secuencia evita muchos cambios a ciegas.\n\nEl origen distingue estilos del navegador, del autor y del usuario. La importancia separa las declaraciones normales de las que llevan !important, y en ese caso el orden se invierte: una declaración importante del usuario puede superar a la del autor. En el trabajo cotidiano casi todo es origen autor, así que las decisiones prácticas suelen estar entre capas, especificidad y orden.",
+            "en": "The cascade is the algorithm that combines every declaration affecting an element and picks one value per property. The rule written furthest down does not simply win: origin and importance are compared first, then layers, then specificity, and only at the end source order. Understanding that sequence prevents a lot of blind edits.\n\nOrigin distinguishes browser, author, and user styles. Importance separates normal declarations from those marked !important, and there the order flips: an important user declaration can beat an author one. In everyday work almost everything is author origin, so practical decisions usually sit between layers, specificity, and order."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Dos reglas, un ganador",
+            "en": "Two rules, one winner"
+          },
+          "code": ".notice {\n  color: #b45309;\n}\n\n.notice {\n  color: #0f766e;\n}\n\n/* Misma especificidad: gana la última declaración. */\n/* Same specificity: the last declaration wins. */"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Orden de la cascada",
+            "en": "Cascade order"
+          },
+          "headers": [
+            {
+              "es": "Paso",
+              "en": "Step"
+            },
+            {
+              "es": "Qué compara",
+              "en": "What it compares"
+            },
+            {
+              "es": "Ejemplo",
+              "en": "Example"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "1. Origen e importancia",
+                "en": "1. Origin and importance"
+              },
+              {
+                "es": "Navegador, autor, usuario; normal o importante",
+                "en": "Browser, author, user; normal or important"
+              },
+              "!important"
+            ],
+            [
+              {
+                "es": "2. Capas",
+                "en": "2. Layers"
+              },
+              {
+                "es": "El orden declarado con @layer",
+                "en": "The order declared with @layer"
+              },
+              "@layer base, theme;"
+            ],
+            [
+              {
+                "es": "3. Especificidad",
+                "en": "3. Specificity"
+              },
+              {
+                "es": "IDs, clases, tipos",
+                "en": "IDs, classes, types"
+              },
+              "#main .card"
+            ],
+            [
+              {
+                "es": "4. Orden",
+                "en": "4. Order"
+              },
+              {
+                "es": "La última declaración equivalente",
+                "en": "The last equivalent declaration"
+              },
+              {
+                "es": "later rule",
+                "en": "later rule"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "steps",
+          "title": {
+            "es": "Cómo depurar un conflicto",
+            "en": "How to debug a conflict"
+          },
+          "items": [
+            {
+              "title": {
+                "es": "Inspecciona el elemento",
+                "en": "Inspect the element"
+              },
+              "body": {
+                "es": "Abre las herramientas del navegador y mira todas las declaraciones de la propiedad, no solo la que crees que aplica.",
+                "en": "Open the browser tools and look at every declaration for the property, not only the one you think applies."
+              }
+            },
+            {
+              "title": {
+                "es": "Localiza la declaración ganadora",
+                "en": "Find the winning declaration"
+              },
+              "body": {
+                "es": "La que aparece sin tachado es la que gana. Comprueba si viene de una capa, de una regla más específica o de una hoja posterior.",
+                "en": "The one shown without a strike-through wins. Check whether it comes from a layer, a more specific rule, or a later sheet."
+              }
+            },
+            {
+              "title": {
+                "es": "Reduce el conflicto",
+                "en": "Reduce the conflict"
+              },
+              "body": {
+                "es": "Si puedes, baja la especificidad o mueve el estilo base a una capa anterior en lugar de añadir otra regla.",
+                "en": "If possible, lower specificity or move the base style to an earlier layer instead of adding another rule."
+              }
+            },
+            {
+              "title": {
+                "es": "Verifica el resultado",
+                "en": "Verify the result"
+              },
+              "body": {
+                "es": "Confirma el valor calculado y repite el caso en otro estado, como hover o foco.",
+                "en": "Confirm the computed value and repeat the case in another state, such as hover or focus."
+              }
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "El orden del archivo no lo explica todo",
+            "en": "File order does not explain everything"
+          },
+          "body": {
+            "es": "Dos reglas pueden estar en el mismo archivo y aun así decidirse por especificidad o por capas. Y una propiedad abreviada puede restablecer una larga escrita antes: `background` vuelve a fijar `background-color`. Cuando el resultado sorprende, revisa la secuencia completa.",
+            "en": "Two rules can live in the same file and still be decided by specificity or layers. A shorthand can also reset a longhand written earlier: `background` sets `background-color` again. When the result surprises you, review the whole sequence."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Añadir !important para tapar un conflicto",
+                "en": "Adding !important to cover up a conflict"
+              },
+              "body": {
+                "es": "Gana la batalla inmediata y crea una deuda que obliga a más !important después. Primero identifica qué paso de la cascada está decidiendo.",
+                "en": "It wins the immediate battle and creates debt that forces more !important later. First identify which cascade step is deciding."
+              }
+            },
+            {
+              "title": {
+                "es": "Confiar solo en el orden de las líneas",
+                "en": "Relying only on line order"
+              },
+              "body": {
+                "es": "Una regla con un ID gana a una clase aunque esté antes. La posición solo desempata cuando especificidad y capas coinciden.",
+                "en": "A rule with an ID beats a class even if it comes first. Position only breaks ties when specificity and layers match."
+              }
+            },
+            {
+              "title": {
+                "es": "Mezclar abreviadas y largas sin orden",
+                "en": "Mixing shorthands and longhands without order"
+              },
+              "body": {
+                "es": "`background: ...; background-color: ...` produce un resultado distinto de `background-color: ...; background: ...`. Elige un orden y sé consistente.",
+                "en": "`background: ...; background-color: ...` behaves differently from `background-color: ...; background: ...`. Pick an order and stay consistent."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "Dos reglas con la misma especificidad declaran color para el mismo elemento. ¿Cuál gana?",
+            "en": "Two rules with the same specificity declare color for the same element. Which one wins?"
+          },
+          "options": [
+            {
+              "es": "La que aparece primero en el archivo.",
+              "en": "The one that appears first in the file."
+            },
+            {
+              "es": "La que aparece última en el archivo.",
+              "en": "The one that appears last in the file."
+            },
+            {
+              "es": "Siempre la que usa una clase.",
+              "en": "Always the one that uses a class."
+            },
+            {
+              "es": "Ninguna; el navegador ignora ambas.",
+              "en": "Neither; the browser ignores both."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "Con origen, importancia, capas y especificidad iguales, la última declaración del autor gana. Por eso el orden importa cuando el resto empata.",
+            "en": "When origin, importance, layers, and specificity are equal, the last author declaration wins. That is why order matters when everything else ties."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "La cascada compara origen, importancia, capas, especificidad y orden, en ese orden.",
+              "en": "The cascade compares origin, importance, layers, specificity, and order, in that order."
+            },
+            {
+              "es": "Las capas permiten ordenar grupos de reglas sin subir la especificidad.",
+              "en": "Layers let you order groups of rules without raising specificity."
+            },
+            {
+              "es": "Las propiedades abreviadas pueden restablecer largas; el orden entre ambas cambia el resultado.",
+              "en": "Shorthands can reset longhands; the order between them changes the result."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m06-l01-01",
+        "ex-m06-l01-02",
+        "ex-m06-l01-03",
+        "ex-m06-l01-04"
+      ],
+      "relatedLessonIds": [
+        "m06-l02",
+        "m06-l03"
+      ],
+      "tags": [
+        "cascada",
+        "capas",
+        "orden"
+      ]
+    },
+    {
+      "id": "m06-l02",
+      "moduleId": "m06",
+      "order": 2,
+      "title": {
+        "es": "Herencia: lo que baja por el árbol",
+        "en": "Inheritance: what flows down the tree"
+      },
+      "dek": {
+        "es": "Algunas propiedades pasan del padre al hijo y otras no. La herencia reduce repetición, pero también puede ocultar de dónde viene un valor.",
+        "en": "Some properties pass from parent to child and others do not. Inheritance reduces repetition, but it can also hide where a value comes from."
+      },
+      "objectives": [
+        {
+          "es": "Distinguir propiedades heredadas de las que no lo son.",
+          "en": "Tell inherited properties apart from those that are not."
+        },
+        {
+          "es": "Usar inherit, initial, unset y revert con intención.",
+          "en": "Use inherit, initial, unset, and revert intentionally."
+        },
+        {
+          "es": "Resolver el caso de controles de formulario que no heredan tipografía.",
+          "en": "Solve the case of form controls that do not inherit typography."
+        }
+      ],
+      "estimatedMinutes": 21,
+      "prerequisites": [
+        "m06-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "La herencia es un mecanismo distinto de la cascada. Cuando ninguna declaración gana para una propiedad heredable, el elemento toma el valor calculado de su padre. `color`, `font-family`, `font-size`, `line-height` y `visibility` se heredan; `margin`, `padding`, `border`, `background` y `display` no. Si un hijo no tiene borde, no es porque herede `none`: simplemente el valor inicial ya es `none`.\n\nLa diferencia importa porque heredar no es lo mismo que copiar. El hijo recibe el valor calculado, no la regla. Si el padre cambia, el hijo cambia con él. Eso es útil para temas y para texto, pero peligroso cuando un contenedor impone un color o un tamaño que no debería alcanzar a todo su contenido.",
+            "en": "Inheritance is a mechanism separate from the cascade. When no declaration wins for an inheritable property, the element takes its parent's computed value. `color`, `font-family`, `font-size`, `line-height`, and `visibility` inherit; `margin`, `padding`, `border`, `background`, and `display` do not. If a child has no border, it is not because it inherited `none`: the initial value is already `none`.\n\nThe difference matters because inheriting is not copying. The child receives the computed value, not the rule. If the parent changes, the child changes with it. That is useful for themes and text, but risky when a container imposes a color or size that should not reach all of its content."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Heredar, restablecer y recuperar",
+            "en": "Inherit, reset, and restore"
+          },
+          "code": ".note {\n  color: #0f766e;\n  font-size: 1.125rem;\n}\n\n.note .meta {\n  color: #6b6b6b;      /* corta la herencia */\n}\n\n.btn {\n  font-size: inherit;  /* recupera el tamaño del padre */\n  color: inherit;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Propiedades y herencia",
+            "en": "Properties and inheritance"
+          },
+          "headers": [
+            {
+              "es": "Propiedad",
+              "en": "Property"
+            },
+            {
+              "es": "¿Se hereda?",
+              "en": "Inherits?"
+            },
+            {
+              "es": "Consecuencia",
+              "en": "Consequence"
+            }
+          ],
+          "rows": [
+            [
+              "color",
+              {
+                "es": "Sí",
+                "en": "Yes"
+              },
+              {
+                "es": "El texto de los hijos comparte el color si no se declara otro.",
+                "en": "Child text shares the color unless another is declared."
+              }
+            ],
+            [
+              "font-size",
+              {
+                "es": "Sí",
+                "en": "Yes"
+              },
+              {
+                "es": "Los hijos escalan con el padre; em se calcula con ese tamaño.",
+                "en": "Children scale with the parent; em resolves against that size."
+              }
+            ],
+            [
+              "border",
+              {
+                "es": "No",
+                "en": "No"
+              },
+              {
+                "es": "Cada caja necesita su propio borde.",
+                "en": "Each box needs its own border."
+              }
+            ],
+            [
+              "background",
+              {
+                "es": "No",
+                "en": "No"
+              },
+              {
+                "es": "El fondo no baja al contenido.",
+                "en": "The background does not flow into content."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "comparison",
+          "title": {
+            "es": "Repetir el color o heredarlo",
+            "en": "Repeat the color or inherit it"
+          },
+          "bad": {
+            "label": {
+              "es": "Repetición innecesaria",
+              "en": "Unnecessary repetition"
+            },
+            "code": ".card { color: #0f766e; }\n.card h2 { color: #0f766e; }\n.card p { color: #0f766e; }",
+            "note": {
+              "es": "Si mañana cambia el color de la tarjeta, hay tres lugares que actualizar y uno puede quedar desincronizado.",
+              "en": "If the card color changes tomorrow, three places need updating and one may fall out of sync."
+            }
+          },
+          "good": {
+            "label": {
+              "es": "Herencia con una excepción",
+              "en": "Inheritance with one exception"
+            },
+            "code": ".card { color: #0f766e; }\n.card .meta { color: #6b6b6b; }",
+            "note": {
+              "es": "El color baja solo; la excepción es explícita y local.",
+              "en": "The color flows down on its own; the exception is explicit and local."
+            }
+          }
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "Los controles de formulario tienen sus propios estilos",
+            "en": "Form controls bring their own styles"
+          },
+          "body": {
+            "es": "Muchos navegadores aplican una fuente y un color propios a `button`, `input` y `select`. Aunque el contenedor tenga `font-size`, el control puede no heredarlo. `font: inherit` o `font-size: inherit` y `color: inherit` alinean el control con el texto que lo rodea.",
+            "en": "Many browsers apply their own font and color to `button`, `input`, and `select`. Even if the container has a `font-size`, the control may not inherit it. `font: inherit` or `font-size: inherit` and `color: inherit` align the control with the surrounding text."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Poner color en el contenedor y esperar que solo cambie un hijo",
+                "en": "Setting color on the container and expecting only one child to change"
+              },
+              "body": {
+                "es": "Todos los descendientes sin color propio lo heredan. Si solo quieres un elemento, selecciónalo o corta la herencia en los demás.",
+                "en": "Every descendant without its own color inherits it. If you want only one element, select it or cut inheritance on the others."
+              }
+            },
+            {
+              "title": {
+                "es": "Creer que margin o padding se heredan",
+                "en": "Thinking margin or padding inherit"
+              },
+              "body": {
+                "es": "No lo hacen. Un hijo con márgenes propios puede sorprender si asumes que el espaciado del padre baja.",
+                "en": "They do not. A child with its own margins can surprise you if you assume the parent's spacing flows down."
+              }
+            },
+            {
+              "title": {
+                "es": "Usar initial cuando querías heredar",
+                "en": "Using initial when you meant inherit"
+              },
+              "body": {
+                "es": "`initial` devuelve el valor inicial de la propiedad, no el del padre. Para recuperar el valor paterno, usa `inherit`.",
+                "en": "`initial` returns the property's initial value, not the parent's. To recover the parent value, use `inherit`."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "`border` no se hereda. ¿Qué recibe un hijo si no declara borde?",
+            "en": "`border` does not inherit. What does a child get if it declares no border?"
+          },
+          "options": [
+            {
+              "es": "El borde del padre.",
+              "en": "The parent's border."
+            },
+            {
+              "es": "El valor inicial, que equivale a no mostrar borde.",
+              "en": "The initial value, which means no visible border."
+            },
+            {
+              "es": "Un borde negro de 1px.",
+              "en": "A 1px black border."
+            },
+            {
+              "es": "Un error de estilo.",
+              "en": "A style error."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "Al no haber herencia ni declaración, se aplica el valor inicial de `border`, que no dibuja un borde visible.",
+            "en": "With neither inheritance nor a declaration, the initial `border` value applies, which draws no visible border."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "La herencia transmite valores calculados de propiedades heredables.",
+              "en": "Inheritance passes computed values of inheritable properties."
+            },
+            {
+              "es": "Texto, fuente y color suelen heredarse; caja, fondo y borde no.",
+              "en": "Text, font, and color usually inherit; box, background, and border do not."
+            },
+            {
+              "es": "inherit recupera el valor del padre; initial vuelve al valor inicial.",
+              "en": "inherit recovers the parent value; initial returns to the initial value."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m06-l02-01",
+        "ex-m06-l02-02",
+        "ex-m06-l02-03"
+      ],
+      "relatedLessonIds": [
+        "m06-l01",
+        "m06-l03"
+      ],
+      "tags": [
+        "herencia",
+        "inherit",
+        "tipografia"
+      ]
+    },
+    {
+      "id": "m06-l03",
+      "moduleId": "m06",
+      "order": 3,
+      "title": {
+        "es": "Especificidad sin guerras",
+        "en": "Specificity without wars"
+      },
+      "dek": {
+        "es": "La especificidad es un peso, no una medida de calidad. Aprende a calcularla, a empatar con orden y a bajarla con :where() cuando un estilo base debe ser fácil de sobrescribir.",
+        "en": "Specificity is a weight, not a measure of quality. Learn to calculate it, break ties with order, and lower it with :where() when a base style should be easy to override."
+      },
+      "objectives": [
+        {
+          "es": "Calcular la especificidad de selectores habituales.",
+          "en": "Calculate the specificity of common selectors."
+        },
+        {
+          "es": "Explicar por qué una clase puede perder frente a un selector con ID.",
+          "en": "Explain why a class can lose to a selector with an ID."
+        },
+        {
+          "es": "Usar :where() para crear estilos base con especificidad cero.",
+          "en": "Use :where() to create base styles with zero specificity."
+        }
+      ],
+      "estimatedMinutes": 22,
+      "prerequisites": [
+        "m06-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "La especificidad se representa con tres contadores: IDs, clases/atributos/pseudo-clases y tipos/pseudo-elementos. `#main .card` suma (1,1,0); `.card` suma (0,1,0); `article.card` suma (0,1,1). Se compara primero el número de IDs, luego el de clases y por último el de tipos. Un solo ID gana a cualquier cantidad de clases, aunque el selector sea menos legible.\n\nCuando dos selectores tienen la misma especificidad, decide el orden. Por eso reordenar reglas puede resolver un conflicto sin tocar el HTML. La buena práctica no es subir la especificidad hasta ganar, sino mantenerla baja y predecible: clases para componentes, selectores de tipo para bases y `:where()` cuando quieres que una capa de estilos sea deliberadamente fácil de sustituir.",
+            "en": "Specificity is represented with three counters: IDs, classes/attributes/pseudo-classes, and types/pseudo-elements. `#main .card` adds up to (1,1,0); `.card` is (0,1,0); `article.card` is (0,1,1). IDs are compared first, then classes, then types. A single ID beats any number of classes, even when the selector is less readable.\n\nWhen two selectors have equal specificity, order decides. That is why reordering rules can solve a conflict without touching the HTML. Good practice is not to raise specificity until you win, but to keep it low and predictable: classes for components, type selectors for bases, and `:where()` when you want a style layer that is deliberately easy to replace."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Tres niveles de peso",
+            "en": "Three levels of weight"
+          },
+          "code": "p {\n  color: #413e36;        /* (0,0,1) */\n}\n\n.intro {\n  color: #0f766e;        /* (0,1,0) gana al tipo */\n}\n\n#main .intro {\n  color: #b45309;        /* (1,1,0) gana a la clase */\n}\n\n:where(.prose) a {\n  color: #0f766e;        /* (0,0,1): cero para :where */\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Especificidad de un vistazo",
+            "en": "Specificity at a glance"
+          },
+          "headers": [
+            {
+              "es": "Selector",
+              "en": "Selector"
+            },
+            {
+              "es": "IDs",
+              "en": "IDs"
+            },
+            {
+              "es": "Clases",
+              "en": "Classes"
+            },
+            {
+              "es": "Tipos",
+              "en": "Types"
+            }
+          ],
+          "rows": [
+            [
+              "p",
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              ".card",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "#main .card",
+              "1",
+              "1",
+              "0"
+            ],
+            [
+              "article.card > p",
+              "0",
+              "1",
+              "2"
+            ]
+          ]
+        },
+        {
+          "type": "steps",
+          "title": {
+            "es": "Bajar la especificidad sin romper el diseño",
+            "en": "Lower specificity without breaking the design"
+          },
+          "items": [
+            {
+              "title": {
+                "es": "Empieza por el selector más simple",
+                "en": "Start with the simplest selector"
+              },
+              "body": {
+                "es": "Si una clase basta, no añadas el contenedor. `.card` es más reutilizable que `#page .content .card`.",
+                "en": "If a class is enough, do not add the container. `.card` is more reusable than `#page .content .card`."
+              }
+            },
+            {
+              "title": {
+                "es": "Reserva los IDs para anclas y JavaScript",
+                "en": "Reserve IDs for anchors and JavaScript"
+              },
+              "body": {
+                "es": "Estilizar por ID crea un peso difícil de sobrescribir. Prefiere clases para la presentación.",
+                "en": "Styling by ID creates weight that is hard to override. Prefer classes for presentation."
+              }
+            },
+            {
+              "title": {
+                "es": "Envuelve las bases en :where()",
+                "en": "Wrap bases in :where()"
+              },
+              "body": {
+                "es": "Una regla como `:where(.prose) a` aporta cero de especificidad y se puede sustituir con una clase normal.",
+                "en": "A rule such as `:where(.prose) a` contributes zero specificity and can be replaced by an ordinary class."
+              }
+            },
+            {
+              "title": {
+                "es": "Comprueba el resultado en cascada",
+                "en": "Check the cascaded result"
+              },
+              "body": {
+                "es": "No basta con que el selector exista: el valor calculado debe ser el esperado en todos los estados.",
+                "en": "It is not enough for the selector to exist: the computed value must be the expected one in every state."
+              }
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "!important no es una herramienta de arquitectura",
+            "en": "!important is not an architecture tool"
+          },
+          "body": {
+            "es": "Si una regla no gana, añadir `!important` desplaza el problema: la siguiente vez hará falta otro. Úsalo solo para utilidades muy acotadas o para sobrescribir estilos de terceros que no controlas, y documenta por qué.",
+            "en": "If a rule does not win, adding `!important` moves the problem: next time another one will be needed. Use it only for tightly scoped utilities or to override third-party styles you do not control, and document why."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Contar solo clases e ignorar los IDs",
+                "en": "Counting only classes and ignoring IDs"
+              },
+              "body": {
+                "es": "Un ID pesa más que todas las clases de un selector. Si el resultado no cambia, revisa si hay un ID en el ganador.",
+                "en": "An ID weighs more than all the classes in a selector. If the result does not change, check whether the winner contains an ID."
+              }
+            },
+            {
+              "title": {
+                "es": "Anidar selectores para parecer más preciso",
+                "en": "Nesting selectors to look more precise"
+              },
+              "body": {
+                "es": "`.page .content .card .title` es frágil y difícil de reutilizar. Casi siempre una clase directa comunica mejor.",
+                "en": "`.page .content .card .title` is fragile and hard to reuse. A direct class almost always communicates better."
+              }
+            },
+            {
+              "title": {
+                "es": "Esperar que :where() gane conflictos",
+                "en": "Expecting :where() to win conflicts"
+              },
+              "body": {
+                "es": ":where() aporta cero. Es ideal para bases, pero no para imponer un estilo sobre un componente que ya tiene clase.",
+                "en": ":where() contributes zero. It is ideal for bases, but not for imposing a style over a component that already has a class."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué selector tiene mayor especificidad?",
+            "en": "Which selector has the highest specificity?"
+          },
+          "options": [
+            {
+              "es": "article .card p",
+              "en": "article .card p"
+            },
+            {
+              "es": ".card .title",
+              "en": ".card .title"
+            },
+            {
+              "es": "#main .card",
+              "en": "#main .card"
+            },
+            {
+              "es": ":where(.card) p",
+              "en": ":where(.card) p"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "es": "`#main .card` incluye un ID, así que gana a cualquier combinación de clases y tipos sin ID. `:where()` aporta cero.",
+            "en": "`#main .card` includes an ID, so it beats any combination of classes and types without one. `:where()` contributes zero."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "La especificidad se compara por IDs, después clases y después tipos.",
+              "en": "Specificity is compared by IDs, then classes, then types."
+            },
+            {
+              "es": "El orden desempata selectores con el mismo peso.",
+              "en": "Order breaks ties between selectors of equal weight."
+            },
+            {
+              "es": "Bajar la especificidad con clases y :where() suele ser más sostenible que subirla.",
+              "en": "Lowering specificity with classes and :where() is usually more sustainable than raising it."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m06-l03-01",
+        "ex-m06-l03-02",
+        "ex-m06-l03-03"
+      ],
+      "relatedLessonIds": [
+        "m06-l01",
+        "m06-l02"
+      ],
+      "tags": [
+        "especificidad",
+        "where",
+        "conflictos"
+      ]
+    }
+  ]
+}

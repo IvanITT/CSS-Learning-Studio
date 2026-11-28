@@ -1,0 +1,1473 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m17",
+  "exercises": [
+    {
+      "id": "ex-m17-l01-01",
+      "lessonId": "m17-l01",
+      "family": "custom-properties",
+      "title": {
+        "es": "Botón con token de marca",
+        "en": "Button with a brand token"
+      },
+      "prompt": {
+        "es": "El botón debe tomar su color de un token global y el texto debe tener una reserva clara. El valor no debe quedar repetido en la regla del componente.",
+        "en": "The button must take its color from a global token and the text must have a clear fallback. The value must not be repeated in the component rule."
+      },
+      "instructions": {
+        "es": [
+          "Declara --brand: #0f766e en :root.",
+          "El fondo de .btn debe usar var(--brand).",
+          "El texto debe ser blanco con var(--on-brand, #ffffff)."
+        ],
+        "en": [
+          "Declare --brand: #0f766e on :root.",
+          "The .btn background must use var(--brand).",
+          "The text must be white with var(--on-brand, #ffffff)."
+        ]
+      },
+      "html": "<button class=\"btn\" type=\"button\">Guardar</button>",
+      "css": ".btn {\n  background-color: #0f766e;\n  color: #ffffff;\n  padding: 8px 16px;\n  border: 0;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El token de marca existe",
+            "en": "The brand token exists"
+          },
+          "why": {
+            "es": "El valor debe vivir en un solo sitio.",
+            "en": "The value must live in one place."
+          },
+          "hint": {
+            "es": "Añade :root { --brand: #0f766e; }.",
+            "en": "Add :root { --brand: #0f766e; }."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--brand",
+            "selector": ":root",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El botón consume el token",
+            "en": "The button consumes the token"
+          },
+          "why": {
+            "es": "La regla del componente debe referenciar la variable.",
+            "en": "The component rule must reference the variable."
+          },
+          "hint": {
+            "es": "Usa background-color: var(--brand).",
+            "en": "Use background-color: var(--brand)."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--brand",
+            "usedBy": ".btn"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El fondo computado es #0f766e",
+            "en": "The computed background is #0f766e"
+          },
+          "why": {
+            "es": "La variable debe resolver al color esperado.",
+            "en": "The variable must resolve to the expected color."
+          },
+          "hint": {
+            "es": "Comprueba que --brand esté definida en un ancestro.",
+            "en": "Check that --brand is defined on an ancestor."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".btn",
+            "property": "background-color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El texto computado es blanco",
+            "en": "The computed text is white"
+          },
+          "why": {
+            "es": "La reserva debe cubrir el caso sin --on-brand.",
+            "en": "The fallback must cover the case without --on-brand."
+          },
+          "hint": {
+            "es": "Usa var(--on-brand, #ffffff).",
+            "en": "Use var(--on-brand, #ffffff)."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".btn",
+            "property": "color",
+            "equals": "#ffffff"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El fondo usa var() en la fuente",
+            "en": "The background uses var() in the source"
+          },
+          "why": {
+            "es": "El resultado correcto debe venir del token, no de un valor duplicado.",
+            "en": "The correct result must come from the token, not a duplicated value."
+          },
+          "hint": {
+            "es": "Escribe background-color: var(--brand) en .btn.",
+            "en": "Write background-color: var(--brand) on .btn."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".btn",
+            "property": "background-color",
+            "value": {
+              "kind": "function",
+              "name": "var"
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": ":root es el ámbito global habitual para tokens.",
+          "en": ":root is the usual global scope for tokens."
+        },
+        {
+          "es": "El segundo argumento de var() se usa si la variable no existe.",
+          "en": "The second var() argument is used when the variable is missing."
+        }
+      ],
+      "solution": {
+        "css": ":root {\n  --brand: #0f766e;\n}\n\n.btn {\n  background-color: var(--brand);\n  color: var(--on-brand, #ffffff);\n  padding: 8px 16px;\n  border: 0;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "custom-properties",
+        "var",
+        "tokens"
+      ],
+      "concepts": [
+        "custom-property",
+        "valor-de-reserva"
+      ],
+      "moduleId": "m17",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Botón con token de marca» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Button with a brand token” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m17-l02-01",
+      "lessonId": "m17-l02",
+      "family": "design-tokens",
+      "title": {
+        "es": "Tema oscuro con tokens semánticos",
+        "en": "Dark theme with semantic tokens"
+      },
+      "prompt": {
+        "es": "La tarjeta debe usar tokens semánticos de superficie y texto. El tema oscuro debe reasignar esos tokens sin tocar la regla de la tarjeta.",
+        "en": "The card must use semantic surface and text tokens. The dark theme must reassign those tokens without touching the card rule."
+      },
+      "instructions": {
+        "es": [
+          "En :root, --surface debe ser #ffffff y --ink #1b1a16.",
+          "En [data-theme=\"dark\"], --surface debe ser #10231f y --ink #f0fdfa.",
+          "La tarjeta debe consumir ambos tokens."
+        ],
+        "en": [
+          "On :root, --surface must be #ffffff and --ink #1b1a16.",
+          "On [data-theme=\"dark\"], --surface must be #10231f and --ink #f0fdfa.",
+          "The card must consume both tokens."
+        ]
+      },
+      "html": "<article class=\"card\" data-theme=\"dark\">\n  <h2 class=\"card-title\">Modo oscuro</h2>\n  <p class=\"card-copy\">Tokens semánticos.</p>\n</article>",
+      "css": ".card {\n  background-color: #ffffff;\n  color: #1b1a16;\n  padding: 16px;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El tema base define la superficie",
+            "en": "The base theme defines the surface"
+          },
+          "why": {
+            "es": "El caso claro debe tener un valor explícito.",
+            "en": "The light case must have an explicit value."
+          },
+          "hint": {
+            "es": "Añade :root { --surface: #ffffff; }.",
+            "en": "Add :root { --surface: #ffffff; }."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--surface",
+            "selector": ":root",
+            "value": "#ffffff"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El tema oscuro redefine la superficie",
+            "en": "The dark theme overrides the surface"
+          },
+          "why": {
+            "es": "El tema se activa con el atributo data-theme.",
+            "en": "The theme is activated by the data-theme attribute."
+          },
+          "hint": {
+            "es": "Añade [data-theme=\"dark\"] { --surface: #10231f; }.",
+            "en": "Add [data-theme=\"dark\"] { --surface: #10231f; }."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--surface",
+            "selector": "[data-theme=\"dark\"]",
+            "value": "#10231f"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La tarjeta consume --surface",
+            "en": "The card consumes --surface"
+          },
+          "why": {
+            "es": "El componente no debe conocer el valor del tema.",
+            "en": "The component must not know the theme's value."
+          },
+          "hint": {
+            "es": "Usa background-color: var(--surface) en .card.",
+            "en": "Use background-color: var(--surface) on .card."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--surface",
+            "usedBy": ".card"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La tarjeta renderiza la superficie oscura",
+            "en": "The card renders the dark surface"
+          },
+          "why": {
+            "es": "El token debe resolver al valor del tema activo.",
+            "en": "The token must resolve to the active theme's value."
+          },
+          "hint": {
+            "es": "Comprueba que el atributo y el token estén en el mismo subárbol.",
+            "en": "Check that the attribute and token are in the same subtree."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "background-color",
+            "equals": "#10231f"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El texto oscuro es legible",
+            "en": "The dark text is readable"
+          },
+          "why": {
+            "es": "El token de tinta debe acompañar al fondo.",
+            "en": "The ink token must accompany the background."
+          },
+          "hint": {
+            "es": "Usa color: var(--ink) y define --ink en el tema oscuro.",
+            "en": "Use color: var(--ink) and define --ink in the dark theme."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "color",
+            "equals": "#f0fdfa"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Los tokens semánticos describen papeles: --surface, --ink.",
+          "en": "Semantic tokens describe roles: --surface, --ink."
+        },
+        {
+          "es": "Cambia la pareja completa, no solo el fondo.",
+          "en": "Change the whole pair, not just the background."
+        }
+      ],
+      "solution": {
+        "css": ":root {\n  --surface: #ffffff;\n  --ink: #1b1a16;\n}\n\n[data-theme=\"dark\"] {\n  --surface: #10231f;\n  --ink: #f0fdfa;\n}\n\n.card {\n  background-color: var(--surface);\n  color: var(--ink);\n  padding: 16px;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "design-tokens",
+        "temas",
+        "data-theme"
+      ],
+      "concepts": [
+        "tokens-semanticos",
+        "tema-oscuro"
+      ],
+      "moduleId": "m17",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Tema oscuro con tokens semánticos» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Dark theme with semantic tokens” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m17-l01-02",
+      "lessonId": "m17-l01",
+      "family": "custom-properties",
+      "title": {
+        "es": "Escala de espaciado con calc",
+        "en": "Spacing scale with calc"
+      },
+      "prompt": {
+        "es": "El espaciado debe derivarse de un único token de 8 px. La tarjeta debe duplicarlo y el párrafo usarlo tal cual, sin repetir valores mágicos.",
+        "en": "Spacing must derive from a single 8 px token. The card must double it and the paragraph must use it as is, without repeating magic values."
+      },
+      "instructions": {
+        "es": [
+          "Declara --space: 8px en :root.",
+          "El relleno de .card debe ser calc(var(--space) * 2).",
+          "El margen superior de .copy debe ser var(--space)."
+        ],
+        "en": [
+          "Declare --space: 8px on :root.",
+          "The .card padding must be calc(var(--space) * 2).",
+          "The .copy top margin must be var(--space)."
+        ]
+      },
+      "html": "<article class=\"card\">\n  <h2 class=\"card-title\">Plan</h2>\n  <p class=\"copy\">Texto con ritmo constante.</p>\n</article>",
+      "css": ".card {\n  padding: 14px;\n  background-color: #f8f5ec;\n  color: #10231f;\n}\n\n.copy {\n  margin-top: 10px;\n  font-size: 1rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El token de espacio existe",
+            "en": "The space token exists"
+          },
+          "why": {
+            "es": "El valor debe vivir en un solo sitio.",
+            "en": "The value must live in one place."
+          },
+          "hint": {
+            "es": "Añade :root { --space: 8px; }.",
+            "en": "Add :root { --space: 8px; }."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--space",
+            "selector": ":root",
+            "value": "8px"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La tarjeta consume el token",
+            "en": "The card consumes the token"
+          },
+          "why": {
+            "es": "El componente debe referenciar la variable.",
+            "en": "The component must reference the variable."
+          },
+          "hint": {
+            "es": "Usa var(--space) dentro de .card.",
+            "en": "Use var(--space) inside .card."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--space",
+            "usedBy": ".card"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El relleno usa calc",
+            "en": "The padding uses calc"
+          },
+          "why": {
+            "es": "El token se multiplica sin perder legibilidad.",
+            "en": "The token is multiplied without losing readability."
+          },
+          "hint": {
+            "es": "Escribe padding: calc(var(--space) * 2).",
+            "en": "Write padding: calc(var(--space) * 2)."
+          },
+          "check": {
+            "type": "function-usage",
+            "name": "calc",
+            "selector": ".card"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El relleno computado es 16 px",
+            "en": "The computed padding is 16 px"
+          },
+          "why": {
+            "es": "Dos pasos de 8 px deben dar 16 px.",
+            "en": "Two 8 px steps must give 16 px."
+          },
+          "hint": {
+            "es": "Comprueba el resultado de calc.",
+            "en": "Check the calc result."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "padding-top",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.6
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El margen del párrafo es 8 px",
+            "en": "The paragraph margin is 8 px"
+          },
+          "why": {
+            "es": "El mismo token debe servir para otro ritmo.",
+            "en": "The same token must serve another rhythm."
+          },
+          "hint": {
+            "es": "Usa margin-top: var(--space).",
+            "en": "Use margin-top: var(--space)."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".copy",
+            "property": "margin-top",
+            "equals": {
+              "px": 8,
+              "tolerance": 0.6
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Un token de espaciado evita números sueltos en cada componente.",
+          "en": "A spacing token avoids loose numbers in every component."
+        },
+        {
+          "es": "calc puede multiplicar una longitud por un número sin unidades.",
+          "en": "calc can multiply a length by a unitless number."
+        }
+      ],
+      "solution": {
+        "css": ":root {\n  --space: 8px;\n}\n\n.card {\n  padding: calc(var(--space) * 2);\n  background-color: #f8f5ec;\n  color: #10231f;\n}\n\n.copy {\n  margin-top: var(--space);\n  font-size: 1rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "custom-properties",
+        "calc",
+        "espaciado"
+      ],
+      "concepts": [
+        "token-de-espaciado",
+        "calc"
+      ],
+      "moduleId": "m17",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Escala de espaciado con calc» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Spacing scale with calc” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m17-l01-03",
+      "lessonId": "m17-l01",
+      "family": "custom-properties",
+      "title": {
+        "es": "Herencia con acento local",
+        "en": "Inheritance with a local accent"
+      },
+      "prompt": {
+        "es": "El contenedor debe definir el acento base. La etiqueta normal lo hereda y la de alerta lo sobrescribe en su propia regla, sin duplicar la declaración de fondo.",
+        "en": "The container must define the base accent. The normal chip inherits it and the alert badge overrides it in its own rule, without duplicating the background declaration."
+      },
+      "instructions": {
+        "es": [
+          "Declara --accent: #0f766e en .theme.",
+          "El fondo de .chip debe usar var(--accent).",
+          "En .badge, redefine --accent como #b45309."
+        ],
+        "en": [
+          "Declare --accent: #0f766e on .theme.",
+          "The .chip background must use var(--accent).",
+          "On .badge, redefine --accent as #b45309."
+        ]
+      },
+      "html": "<div class=\"theme\">\n  <span class=\"chip\">Base</span>\n  <span class=\"badge\">Alerta</span>\n</div>",
+      "css": ".theme {\n  --accent: #0f766e;\n}\n\n.chip {\n  display: inline-block;\n  padding: 4px 8px;\n  color: #ffffff;\n  background-color: var(--accent);\n}\n\n.badge {\n  display: inline-block;\n  padding: 4px 8px;\n  color: #ffffff;\n  background-color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El tema define el acento base",
+            "en": "The theme defines the base accent"
+          },
+          "why": {
+            "es": "El valor compartido debe estar en el ancestro.",
+            "en": "The shared value must be on the ancestor."
+          },
+          "hint": {
+            "es": "Añade --accent: #0f766e a .theme.",
+            "en": "Add --accent: #0f766e to .theme."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--accent",
+            "selector": ".theme",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La alerta redefine el acento",
+            "en": "The alert overrides the accent"
+          },
+          "why": {
+            "es": "La herencia debe poder sobrescribirse.",
+            "en": "Inheritance must be overridable."
+          },
+          "hint": {
+            "es": "Añade --accent: #b45309 a .badge.",
+            "en": "Add --accent: #b45309 to .badge."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--accent",
+            "selector": ".badge",
+            "value": "#b45309"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La etiqueta hereda el verde",
+            "en": "The chip inherits green"
+          },
+          "why": {
+            "es": "Sin redefinición debe usar el valor del ancestro.",
+            "en": "Without an override it must use the ancestor value."
+          },
+          "hint": {
+            "es": "Comprueba el fondo de .chip.",
+            "en": "Check the .chip background."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".chip",
+            "property": "background-color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La alerta usa el ámbar",
+            "en": "The alert uses amber"
+          },
+          "why": {
+            "es": "La regla local debe ganar en su subárbol.",
+            "en": "The local rule must win in its subtree."
+          },
+          "hint": {
+            "es": "Comprueba el fondo de .badge.",
+            "en": "Check the .badge background."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".badge",
+            "property": "background-color",
+            "equals": "#b45309"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El fondo de la etiqueta usa var()",
+            "en": "The chip background uses var()"
+          },
+          "why": {
+            "es": "El resultado debe venir del token.",
+            "en": "The result must come from the token."
+          },
+          "hint": {
+            "es": "Escribe background-color: var(--accent) en .chip.",
+            "en": "Write background-color: var(--accent) on .chip."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".chip",
+            "property": "background-color",
+            "value": {
+              "kind": "function",
+              "name": "var"
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Las custom properties se heredan como cualquier propiedad heredable.",
+          "en": "Custom properties inherit like any inherited property."
+        },
+        {
+          "es": "Una declaración en el propio elemento gana sobre el valor heredado.",
+          "en": "A declaration on the element itself wins over the inherited value."
+        }
+      ],
+      "solution": {
+        "css": ".theme {\n  --accent: #0f766e;\n}\n\n.chip {\n  display: inline-block;\n  padding: 4px 8px;\n  color: #ffffff;\n  background-color: var(--accent);\n}\n\n.badge {\n  --accent: #b45309;\n  display: inline-block;\n  padding: 4px 8px;\n  color: #ffffff;\n  background-color: var(--accent);\n}\n",
+        "html": null
+      },
+      "tags": [
+        "custom-properties",
+        "herencia",
+        "componentes"
+      ],
+      "concepts": [
+        "herencia",
+        "sobrescritura-local"
+      ],
+      "moduleId": "m17",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Herencia con acento local» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Inheritance with a local accent” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m17-l02-02",
+      "lessonId": "m17-l02",
+      "family": "design-tokens",
+      "title": {
+        "es": "Radio registrado con @property",
+        "en": "Registered radius with @property"
+      },
+      "prompt": {
+        "es": "El radio de la tarjeta debe salir de un token registrado como longitud, con valor inicial de 8 px. La regla del componente solo debe consumir la variable.",
+        "en": "The card radius must come from a token registered as a length, with an 8 px initial value. The component rule must only consume the variable."
+      },
+      "instructions": {
+        "es": [
+          "Registra @property --radius con syntax \"<length>\".",
+          "Declara --radius: 8px en :root.",
+          "El radio de .card debe usar var(--radius)."
+        ],
+        "en": [
+          "Register @property --radius with syntax \"<length>\".",
+          "Declare --radius: 8px on :root.",
+          "The .card radius must use var(--radius)."
+        ]
+      },
+      "html": "<article class=\"card\">\n  <h2 class=\"card-title\">Plan</h2>\n  <p class=\"card-copy\">Radio consistente.</p>\n</article>",
+      "css": ".card {\n  padding: 16px;\n  border: 1px solid #d6d3c4;\n  border-radius: 4px;\n  background-color: #f8f5ec;\n  color: #10231f;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El token está registrado",
+            "en": "The token is registered"
+          },
+          "why": {
+            "es": "@property declara el tipo y el valor inicial.",
+            "en": "@property declares the type and initial value."
+          },
+          "hint": {
+            "es": "Añade @property --radius { syntax: \"<length>\"; inherits: false; initial-value: 8px; }.",
+            "en": "Add @property --radius { syntax: \"<length>\"; inherits: false; initial-value: 8px; }."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "property",
+            "condition": "--radius"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El token vale 8 px",
+            "en": "The token is 8 px"
+          },
+          "why": {
+            "es": "El valor global debe ser explícito.",
+            "en": "The global value must be explicit."
+          },
+          "hint": {
+            "es": "Añade :root { --radius: 8px; }.",
+            "en": "Add :root { --radius: 8px; }."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--radius",
+            "selector": ":root",
+            "value": "8px"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La tarjeta consume el token",
+            "en": "The card consumes the token"
+          },
+          "why": {
+            "es": "La regla no debe repetir el valor.",
+            "en": "The rule must not repeat the value."
+          },
+          "hint": {
+            "es": "Usa var(--radius) en .card.",
+            "en": "Use var(--radius) on .card."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--radius",
+            "usedBy": ".card"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El radio se declara con var()",
+            "en": "The radius is declared with var()"
+          },
+          "why": {
+            "es": "La fuente debe mostrar la dependencia.",
+            "en": "The source must show the dependency."
+          },
+          "hint": {
+            "es": "Escribe border-radius: var(--radius).",
+            "en": "Write border-radius: var(--radius)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "border-radius",
+            "value": {
+              "kind": "function",
+              "name": "var"
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El radio computado es 8 px",
+            "en": "The computed radius is 8 px"
+          },
+          "why": {
+            "es": "El token debe resolverse en el navegador.",
+            "en": "The token must resolve in the browser."
+          },
+          "hint": {
+            "es": "Comprueba border-top-left-radius.",
+            "en": "Check border-top-left-radius."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "border-top-left-radius",
+            "equals": {
+              "px": 8,
+              "tolerance": 0.6
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "@property permite que el navegador conozca el tipo del token.",
+          "en": "@property lets the browser know the token's type."
+        },
+        {
+          "es": "syntax \"<length>\" rechaza valores que no sean longitudes.",
+          "en": "syntax \"<length>\" rejects values that are not lengths."
+        }
+      ],
+      "solution": {
+        "css": "@property --radius {\n  syntax: \"<length>\";\n  inherits: false;\n  initial-value: 8px;\n}\n\n:root {\n  --radius: 8px;\n}\n\n.card {\n  padding: 16px;\n  border: 1px solid #d6d3c4;\n  border-radius: var(--radius);\n  background-color: #f8f5ec;\n  color: #10231f;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "design-tokens",
+        "@property",
+        "border-radius"
+      ],
+      "concepts": [
+        "property-at-rule",
+        "token-registrado"
+      ],
+      "moduleId": "m17",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Radio registrado con @property» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Registered radius with @property” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m17-l02-03",
+      "lessonId": "m17-l02",
+      "family": "design-tokens",
+      "title": {
+        "es": "Escala tipográfica con tokens",
+        "en": "Type scale with tokens"
+      },
+      "prompt": {
+        "es": "El título y el párrafo deben tomar su tamaño de dos pasos de una escala declarada en :root. Ninguna regla de texto debe contener tamaños literales.",
+        "en": "The title and paragraph must take their size from two steps of a scale declared on :root. No text rule may contain literal sizes."
+      },
+      "instructions": {
+        "es": [
+          "Declara --step-0: 1rem y --step-1: 1.25rem en :root.",
+          "El título debe usar var(--step-1) y el párrafo var(--step-0).",
+          "El título debe medir 20 px y el párrafo 16 px."
+        ],
+        "en": [
+          "Declare --step-0: 1rem and --step-1: 1.25rem on :root.",
+          "The title must use var(--step-1) and the paragraph var(--step-0).",
+          "The title must measure 20 px and the paragraph 16 px."
+        ]
+      },
+      "html": "<h1 class=\"title\">Título</h1>\n<p class=\"copy\">Un párrafo con el paso base.</p>",
+      "css": ".title {\n  font-size: 1.5rem;\n  color: #1b1a16;\n}\n\n.copy {\n  font-size: 0.875rem;\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Existe el paso base",
+            "en": "The base step exists"
+          },
+          "why": {
+            "es": "La escala necesita un punto de partida.",
+            "en": "The scale needs a starting point."
+          },
+          "hint": {
+            "es": "Añade --step-0: 1rem en :root.",
+            "en": "Add --step-0: 1rem on :root."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--step-0",
+            "selector": ":root",
+            "value": "1rem"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Existe el paso ampliado",
+            "en": "The larger step exists"
+          },
+          "why": {
+            "es": "La escala debe tener al menos dos pasos.",
+            "en": "The scale must have at least two steps."
+          },
+          "hint": {
+            "es": "Añade --step-1: 1.25rem en :root.",
+            "en": "Add --step-1: 1.25rem on :root."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--step-1",
+            "selector": ":root",
+            "value": "1.25rem"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El título consume el paso ampliado",
+            "en": "The title consumes the larger step"
+          },
+          "why": {
+            "es": "La regla debe referenciar el token.",
+            "en": "The rule must reference the token."
+          },
+          "hint": {
+            "es": "Usa font-size: var(--step-1) en .title.",
+            "en": "Use font-size: var(--step-1) on .title."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--step-1",
+            "usedBy": ".title"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El título mide 20 px",
+            "en": "The title is 20 px"
+          },
+          "why": {
+            "es": "1.25rem equivale a 20 px con la raíz de 16 px.",
+            "en": "1.25rem equals 20 px with a 16 px root."
+          },
+          "hint": {
+            "es": "Comprueba el tamaño computado.",
+            "en": "Check the computed size."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".title",
+            "property": "font-size",
+            "equals": {
+              "px": 20,
+              "tolerance": 0.6
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El párrafo mide 16 px",
+            "en": "The paragraph is 16 px"
+          },
+          "why": {
+            "es": "El paso base debe llegar al texto.",
+            "en": "The base step must reach the text."
+          },
+          "hint": {
+            "es": "Usa font-size: var(--step-0) en .copy.",
+            "en": "Use font-size: var(--step-0) on .copy."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".copy",
+            "property": "font-size",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.6
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Una escala de dos pasos basta para ordenar título y cuerpo.",
+          "en": "A two-step scale is enough to order title and body."
+        },
+        {
+          "es": "Los tokens deben describir pasos, no componentes concretos.",
+          "en": "Tokens should describe steps, not specific components."
+        }
+      ],
+      "solution": {
+        "css": ":root {\n  --step-0: 1rem;\n  --step-1: 1.25rem;\n}\n\n.title {\n  font-size: var(--step-1);\n  color: #1b1a16;\n}\n\n.copy {\n  font-size: var(--step-0);\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "design-tokens",
+        "tipografia",
+        "escala"
+      ],
+      "concepts": [
+        "escala-tipografica",
+        "tokens"
+      ],
+      "moduleId": "m17",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Escala tipográfica con tokens» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Type scale with tokens” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m17-l03-01",
+      "lessonId": "m17-l03",
+      "family": "custom-properties",
+      "title": {
+        "es": "Token local con reserva",
+        "en": "Local token with fallback"
+      },
+      "prompt": {
+        "es": "El componente debe declarar su propio relleno y usar una reserva para el borde. Si el token de borde falta, el color debe seguir siendo visible.",
+        "en": "The component must declare its own padding and use a fallback for the border. If the border token is missing, the color must still be visible."
+      },
+      "instructions": {
+        "es": [
+          "Declara --pad: 20px en .promo.",
+          "Usa padding: var(--pad, 12px).",
+          "El borde debe usar var(--edge, #0f766e)."
+        ],
+        "en": [
+          "Declare --pad: 20px on .promo.",
+          "Use padding: var(--pad, 12px).",
+          "The border must use var(--edge, #0f766e)."
+        ]
+      },
+      "html": "<article class=\"promo\">\n  <h2 class=\"promo-title\">Oferta</h2>\n</article>",
+      "css": ".promo {\n  padding: 20px;\n  border: 2px solid #1b1a16;\n  background-color: #f8f5ec;\n  color: #10231f;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El componente declara su relleno",
+            "en": "The component declares its padding"
+          },
+          "why": {
+            "es": "El token local agrupa la decisión.",
+            "en": "The local token groups the decision."
+          },
+          "hint": {
+            "es": "Añade --pad: 20px a .promo.",
+            "en": "Add --pad: 20px to .promo."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--pad",
+            "selector": ".promo",
+            "value": "20px"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El relleno consume el token local",
+            "en": "The padding consumes the local token"
+          },
+          "why": {
+            "es": "La regla debe referenciar la variable.",
+            "en": "The rule must reference the variable."
+          },
+          "hint": {
+            "es": "Usa var(--pad, 12px).",
+            "en": "Use var(--pad, 12px)."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--pad",
+            "usedBy": ".promo"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El relleno computado es 20 px",
+            "en": "The computed padding is 20 px"
+          },
+          "why": {
+            "es": "El token local debe resolver.",
+            "en": "The local token must resolve."
+          },
+          "hint": {
+            "es": "Comprueba padding-top.",
+            "en": "Check padding-top."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".promo",
+            "property": "padding-top",
+            "equals": {
+              "px": 20,
+              "tolerance": 0.6
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El borde usa la reserva verde",
+            "en": "The border uses the green fallback"
+          },
+          "why": {
+            "es": "Sin --edge debe aparecer el color de reserva.",
+            "en": "Without --edge the fallback color must appear."
+          },
+          "hint": {
+            "es": "Usa var(--edge, #0f766e) en border.",
+            "en": "Use var(--edge, #0f766e) in border."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".promo",
+            "property": "border-top-color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El relleno se declara con var()",
+            "en": "The padding is declared with var()"
+          },
+          "why": {
+            "es": "La fuente debe mostrar el token.",
+            "en": "The source must show the token."
+          },
+          "hint": {
+            "es": "Escribe padding: var(--pad, 12px).",
+            "en": "Write padding: var(--pad, 12px)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".promo",
+            "property": "padding",
+            "value": {
+              "kind": "function",
+              "name": "var"
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El segundo argumento de var() solo se usa si la variable no existe.",
+          "en": "The second var() argument is only used when the variable is missing."
+        },
+        {
+          "es": "Un token local puede convivir con tokens globales.",
+          "en": "A local token can coexist with global tokens."
+        }
+      ],
+      "solution": {
+        "css": ".promo {\n  --pad: 20px;\n  padding: var(--pad, 12px);\n  border: 2px solid var(--edge, #0f766e);\n  background-color: #f8f5ec;\n  color: #10231f;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "custom-properties",
+        "valor-de-reserva",
+        "componentes"
+      ],
+      "concepts": [
+        "token-local",
+        "valor-de-reserva"
+      ],
+      "moduleId": "m17",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Token local con reserva» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Local token with fallback” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m17-l03-02",
+      "lessonId": "m17-l03",
+      "family": "custom-properties",
+      "title": {
+        "es": "Progreso calculado con un token",
+        "en": "Progress calculated with a token"
+      },
+      "prompt": {
+        "es": "La barra debe calcular su ancho a partir de un número guardado en una custom property. El color debe tener una reserva y la altura debe ser la del carril.",
+        "en": "The bar must calculate its width from a number stored in a custom property. The color must have a fallback and the height must match the track."
+      },
+      "instructions": {
+        "es": [
+          "Declara --fill: 60 en .meter.",
+          "Calcula el ancho con calc(var(--fill) * 1%).",
+          "El color debe usar var(--bar, #0f766e) y la altura debe ser 100%."
+        ],
+        "en": [
+          "Declare --fill: 60 on .meter.",
+          "Calculate the width with calc(var(--fill) * 1%).",
+          "The color must use var(--bar, #0f766e) and the height must be 100%."
+        ]
+      },
+      "html": "<div class=\"track\">\n  <div class=\"meter\"></div>\n</div>",
+      "css": ".track {\n  width: 400px;\n  height: 12px;\n  background-color: #e2e8f0;\n}\n\n.meter {\n  width: 50%;\n  height: 10px;\n  background-color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El token de progreso existe",
+            "en": "The progress token exists"
+          },
+          "why": {
+            "es": "El porcentaje no debe estar enterrado en el ancho.",
+            "en": "The percentage must not be buried in the width."
+          },
+          "hint": {
+            "es": "Añade --fill: 60 a .meter.",
+            "en": "Add --fill: 60 to .meter."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--fill",
+            "selector": ".meter",
+            "value": "60"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El ancho usa calc",
+            "en": "The width uses calc"
+          },
+          "why": {
+            "es": "La unidad se añade en el cálculo.",
+            "en": "The unit is added in the calculation."
+          },
+          "hint": {
+            "es": "Usa calc(var(--fill) * 1%).",
+            "en": "Use calc(var(--fill) * 1%)."
+          },
+          "check": {
+            "type": "function-usage",
+            "name": "calc",
+            "selector": ".meter"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El ancho computado es 240 px",
+            "en": "The computed width is 240 px"
+          },
+          "why": {
+            "es": "60% de 400 px debe dar 240 px.",
+            "en": "60% of 400 px must give 240 px."
+          },
+          "hint": {
+            "es": "Comprueba el ancho dentro del carril.",
+            "en": "Check the width inside the track."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".meter",
+            "property": "width",
+            "equals": {
+              "px": 240,
+              "tolerance": 1
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La altura es la del carril",
+            "en": "The height matches the track"
+          },
+          "why": {
+            "es": "La barra debe llenar los 12 px.",
+            "en": "The bar must fill the 12 px."
+          },
+          "hint": {
+            "es": "Usa height: 100%.",
+            "en": "Use height: 100%."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".meter",
+            "property": "height",
+            "equals": {
+              "px": 12,
+              "tolerance": 0.6
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El color usa la reserva",
+            "en": "The color uses the fallback"
+          },
+          "why": {
+            "es": "Sin --bar debe aparecer el verde.",
+            "en": "Without --bar green must appear."
+          },
+          "hint": {
+            "es": "Usa background-color: var(--bar, #0f766e).",
+            "en": "Use background-color: var(--bar, #0f766e)."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".meter",
+            "property": "background-color",
+            "equals": "#0f766e"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Un número sin unidad se puede multiplicar por 1% dentro de calc.",
+          "en": "A unitless number can be multiplied by 1% inside calc."
+        },
+        {
+          "es": "height: 100% toma la altura del carril.",
+          "en": "height: 100% takes the track height."
+        }
+      ],
+      "solution": {
+        "css": ".track {\n  width: 400px;\n  height: 12px;\n  background-color: #e2e8f0;\n}\n\n.meter {\n  --fill: 60;\n  width: calc(var(--fill) * 1%);\n  height: 100%;\n  background-color: var(--bar, #0f766e);\n}\n",
+        "html": null
+      },
+      "tags": [
+        "custom-properties",
+        "calc",
+        "progreso"
+      ],
+      "concepts": [
+        "token-numerico",
+        "calc"
+      ],
+      "moduleId": "m17",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Progreso calculado con un token» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Progress calculated with a token” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    }
+  ]
+}

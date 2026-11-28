@@ -1,0 +1,1589 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m05",
+  "exercises": [
+    {
+      "id": "ex-m05-l01-01",
+      "lessonId": "m05-l01",
+      "family": "states",
+      "title": {
+        "es": "Estado hover del botón",
+        "en": "Button hover state"
+      },
+      "prompt": {
+        "es": "El botón necesita una respuesta clara al pasar el puntero, manteniendo una base legible.",
+        "en": "The button needs a clear response on hover while keeping a readable base."
+      },
+      "instructions": {
+        "es": [
+          "La base .btn debe tener fondo #f0fdfa y texto #0f766e.",
+          "En :hover, el fondo debe ser #0f766e y el texto blanco.",
+          "No cambies el tamaño del botón."
+        ],
+        "en": [
+          "The .btn base must have a #f0fdfa background and #0f766e text.",
+          "On :hover, the background must be #0f766e and the text white.",
+          "Do not change the button size."
+        ]
+      },
+      "html": "<button class=\"btn\">Guardar cambios</button>",
+      "css": ".btn {\n  border: 1px solid #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La base tiene fondo #f0fdfa",
+            "en": "The base has a #f0fdfa background"
+          },
+          "why": {
+            "es": "El estado normal debe ser legible.",
+            "en": "The normal state must be readable."
+          },
+          "hint": {
+            "es": "Añade background-color a .btn.",
+            "en": "Add background-color to .btn."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".btn",
+            "property": "background-color",
+            "equals": "#f0fdfa"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La base tiene texto #0f766e",
+            "en": "The base has #0f766e text"
+          },
+          "why": {
+            "es": "El contraste acompaña al fondo.",
+            "en": "Contrast supports the background."
+          },
+          "hint": {
+            "es": "Añade color: #0f766e.",
+            "en": "Add color: #0f766e."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".btn",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Existe .btn:hover con fondo #0f766e",
+            "en": ".btn:hover has a #0f766e background"
+          },
+          "why": {
+            "es": "El estado debe estar definido en la fuente.",
+            "en": "The state must be defined in the source."
+          },
+          "hint": {
+            "es": "Escribe .btn:hover { background: #0f766e; }.",
+            "en": "Write .btn:hover { background: #0f766e; }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".btn:hover",
+            "property": "background-color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "En hover el texto es blanco",
+            "en": "On hover the text is white"
+          },
+          "why": {
+            "es": "El contraste se invierte.",
+            "en": "Contrast is inverted."
+          },
+          "hint": {
+            "es": "Añade color: #ffffff a .btn:hover.",
+            "en": "Add color: #ffffff to .btn:hover."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".btn:hover",
+            "property": "color",
+            "value": "#ffffff"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Define primero la base y después el estado.",
+          "en": "Define the base first and the state second."
+        },
+        {
+          "es": "El selector de estado es .btn:hover.",
+          "en": "The state selector is .btn:hover."
+        }
+      ],
+      "solution": {
+        "css": ".btn {\n  border: 1px solid #0f766e;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n\n.btn:hover {\n  background-color: #0f766e;\n  color: #ffffff;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "hover",
+        "botones"
+      ],
+      "concepts": [
+        "pseudo-clase-hover"
+      ],
+      "moduleId": "m05",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Estado hover del botón» con estados y relaciones bien definidos.",
+          "en": "You solved “Button hover state” with well-defined states and relationships."
+        },
+        "fail": {
+          "es": "Revisa el selector, el estado y el resultado. Los pseudo-elementos y las pseudo-clases también cuentan.",
+          "en": "Review the selector, state, and result. Pseudo-elements and pseudo-classes count too."
+        }
+      }
+    },
+    {
+      "id": "ex-m05-l01-02",
+      "lessonId": "m05-l01",
+      "family": "a11y",
+      "title": {
+        "es": "Foco visible",
+        "en": "Visible focus"
+      },
+      "prompt": {
+        "es": "El enlace no debe quedarse sin foco. Define un anillo visible para :focus-visible y retira la regla que lo oculta.",
+        "en": "The link must not be left without focus. Define a visible ring for :focus-visible and remove the rule that hides it."
+      },
+      "instructions": {
+        "es": [
+          "El foco debe tener un outline de 2px sólido #0f766e.",
+          "El outline debe separarse 2px.",
+          "No debe quedar un outline: none global."
+        ],
+        "en": [
+          "Focus must have a 2px solid #0f766e outline.",
+          "The outline must be offset by 2px.",
+          "There must be no global outline: none."
+        ]
+      },
+      "html": "<p><a class=\"link\" href=\"#\">Leer la guía</a></p>",
+      "css": "a:focus {\n  outline: none;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El foco es visible para teclado",
+            "en": "Focus is visible for keyboard"
+          },
+          "why": {
+            "es": "La accesibilidad no es opcional.",
+            "en": "Accessibility is not optional."
+          },
+          "hint": {
+            "es": "Define .link:focus-visible.",
+            "en": "Define .link:focus-visible."
+          },
+          "check": {
+            "type": "a11y-focus",
+            "selector": ".link"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El outline es de 2px",
+            "en": "The outline is 2px"
+          },
+          "why": {
+            "es": "El anillo debe ser perceptible.",
+            "en": "The ring must be perceptible."
+          },
+          "hint": {
+            "es": "Usa outline: 2px solid #0f766e.",
+            "en": "Use outline: 2px solid #0f766e."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".link:focus-visible",
+            "property": "outline-width",
+            "value": {
+              "px": 2,
+              "tolerance": 0.2
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El outline es #0f766e",
+            "en": "The outline is #0f766e"
+          },
+          "why": {
+            "es": "El color debe contrastar.",
+            "en": "The color must contrast."
+          },
+          "hint": {
+            "es": "Añade outline-color: #0f766e.",
+            "en": "Add outline-color: #0f766e."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".link:focus-visible",
+            "property": "outline-color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El outline se separa 2px",
+            "en": "The outline is offset by 2px"
+          },
+          "why": {
+            "es": "La separación evita que se confunda con el borde.",
+            "en": "The offset keeps it from blending with the border."
+          },
+          "hint": {
+            "es": "Añade outline-offset: 2px.",
+            "en": "Add outline-offset: 2px."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".link:focus-visible",
+            "property": "outline-offset",
+            "value": {
+              "px": 2,
+              "tolerance": 0.2
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "No uses outline: none sin reemplazo.",
+          "en": "Do not use outline: none without a replacement."
+        },
+        {
+          "es": ":focus-visible es más específico que un focus global.",
+          "en": ":focus-visible is more specific than a global focus rule."
+        }
+      ],
+      "solution": {
+        "css": ".link:focus-visible {\n  outline-width: 2px;\n  outline-style: solid;\n  outline-color: #0f766e;\n  outline-offset: 2px;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "focus-visible",
+        "accesibilidad"
+      ],
+      "concepts": [
+        "foco-visible"
+      ],
+      "moduleId": "m05",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Foco visible» con estados y relaciones bien definidos.",
+          "en": "You solved “Visible focus” with well-defined states and relationships."
+        },
+        "fail": {
+          "es": "Revisa el selector, el estado y el resultado. Los pseudo-elementos y las pseudo-clases también cuentan.",
+          "en": "Review the selector, state, and result. Pseudo-elements and pseudo-classes count too."
+        }
+      }
+    },
+    {
+      "id": "ex-m05-l01-03",
+      "lessonId": "m05-l01",
+      "family": "states",
+      "title": {
+        "es": "Primero y último",
+        "en": "First and last"
+      },
+      "prompt": {
+        "es": "El primer y el último elemento de la lista deben destacar con colores distintos, sin añadir clases.",
+        "en": "The first and last list items must stand out with different colors, without adding classes."
+      },
+      "instructions": {
+        "es": [
+          "El primer li debe ser #0f766e.",
+          "El último li debe ser #b45309.",
+          "El li intermedio debe conservar #1b1a16."
+        ],
+        "en": [
+          "The first li must be #0f766e.",
+          "The last li must be #b45309.",
+          "The middle li must keep #1b1a16."
+        ]
+      },
+      "html": "<ul class=\"list\">\n  <li class=\"first\">Inicio</li>\n  <li class=\"middle\">Progreso</li>\n  <li class=\"last\">Final</li>\n</ul>",
+      "css": ".list li {\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El primer li es #0f766e",
+            "en": "The first li is #0f766e"
+          },
+          "why": {
+            "es": ":first-child apunta al primero.",
+            "en": ":first-child targets the first."
+          },
+          "hint": {
+            "es": "Usa .list li:first-child.",
+            "en": "Use .list li:first-child."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".first",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El último li es #b45309",
+            "en": "The last li is #b45309"
+          },
+          "why": {
+            "es": ":last-child apunta al último.",
+            "en": ":last-child targets the last."
+          },
+          "hint": {
+            "es": "Usa .list li:last-child.",
+            "en": "Use .list li:last-child."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".last",
+            "property": "color",
+            "equals": "#b45309"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Existe .list li:first-child",
+            "en": ".list li:first-child exists"
+          },
+          "why": {
+            "es": "La regla debe expresar la posición.",
+            "en": "The rule must express the position."
+          },
+          "hint": {
+            "es": "Escribe .list li:first-child { ... }.",
+            "en": "Write .list li:first-child { ... }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".list li:first-child",
+            "property": "color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El li intermedio conserva su color",
+            "en": "The middle li keeps its color"
+          },
+          "why": {
+            "es": "El estilo no debe alcanzar a todos.",
+            "en": "The style must not reach every item."
+          },
+          "hint": {
+            "es": "No cambies .list li.",
+            "en": "Do not change .list li."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".middle",
+            "property": "color",
+            "equals": "#1b1a16"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "No necesitas clases para posiciones.",
+          "en": "You do not need classes for positions."
+        },
+        {
+          "es": "Puedes usar :first-child y :last-child.",
+          "en": "You can use :first-child and :last-child."
+        }
+      ],
+      "solution": {
+        "css": ".list li {\n  color: #1b1a16;\n}\n\n.list li:first-child {\n  color: #0f766e;\n}\n\n.list li:last-child {\n  color: #b45309;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "first-child",
+        "last-child"
+      ],
+      "concepts": [
+        "pseudo-clase-estructural"
+      ],
+      "moduleId": "m05",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Primero y último» con estados y relaciones bien definidos.",
+          "en": "You solved “First and last” with well-defined states and relationships."
+        },
+        "fail": {
+          "es": "Revisa el selector, el estado y el resultado. Los pseudo-elementos y las pseudo-clases también cuentan.",
+          "en": "Review the selector, state, and result. Pseudo-elements and pseudo-classes count too."
+        }
+      }
+    },
+    {
+      "id": "ex-m05-l01-04",
+      "lessonId": "m05-l01",
+      "family": "states",
+      "title": {
+        "es": "Filas alternas",
+        "en": "Alternating rows"
+      },
+      "prompt": {
+        "es": "La lista debe alternar el fondo de las filas pares usando :nth-child, sin añadir clases a cada elemento.",
+        "en": "The list must alternate the background of even rows using :nth-child, without adding classes to each element."
+      },
+      "instructions": {
+        "es": [
+          "Los li pares deben tener fondo #f0fdfa.",
+          "Los impares deben quedar transparentes.",
+          "La regla debe usar :nth-child(even)."
+        ],
+        "en": [
+          "Even li elements must have a #f0fdfa background.",
+          "Odd ones must stay transparent.",
+          "The rule must use :nth-child(even)."
+        ]
+      },
+      "html": "<ul class=\"rows\">\n  <li class=\"row-one\">Fila uno</li>\n  <li class=\"row-two\">Fila dos</li>\n  <li class=\"row-three\">Fila tres</li>\n  <li class=\"row-four\">Fila cuatro</li>\n</ul>",
+      "css": ".rows li {\n  padding: 0.5rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La segunda fila tiene fondo #f0fdfa",
+            "en": "The second row has a #f0fdfa background"
+          },
+          "why": {
+            "es": ":nth-child(even) selecciona las pares.",
+            "en": ":nth-child(even) selects the even ones."
+          },
+          "hint": {
+            "es": "Usa .rows li:nth-child(even).",
+            "en": "Use .rows li:nth-child(even)."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".row-two",
+            "property": "background-color",
+            "equals": "#f0fdfa"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La cuarta fila también",
+            "en": "The fourth row too"
+          },
+          "why": {
+            "es": "El patrón debe repetirse.",
+            "en": "The pattern must repeat."
+          },
+          "hint": {
+            "es": "Comprueba la cuarta fila.",
+            "en": "Check the fourth row."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".row-four",
+            "property": "background-color",
+            "equals": "#f0fdfa"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La primera fila no tiene fondo",
+            "en": "The first row has no background"
+          },
+          "why": {
+            "es": "Las impares no deben recibir el color.",
+            "en": "Odd rows must not receive the color."
+          },
+          "hint": {
+            "es": "No uses :nth-child(odd).",
+            "en": "Do not use :nth-child(odd)."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".row-one",
+            "property": "background-color",
+            "equals": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Existe la regla :nth-child(even)",
+            "en": "The :nth-child(even) rule exists"
+          },
+          "why": {
+            "es": "La fuente debe expresar el patrón.",
+            "en": "The source must express the pattern."
+          },
+          "hint": {
+            "es": "Escribe .rows li:nth-child(even) { ... }.",
+            "en": "Write .rows li:nth-child(even) { ... }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".rows li:nth-child(even)",
+            "property": "background-color",
+            "value": "#f0fdfa"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "even significa pares.",
+          "en": "even means even."
+        },
+        {
+          "es": "No añadas clases a los li.",
+          "en": "Do not add classes to the li elements."
+        }
+      ],
+      "solution": {
+        "css": ".rows li {\n  padding: 0.5rem;\n}\n\n.rows li:nth-child(even) {\n  background-color: #f0fdfa;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "nth-child",
+        "filas"
+      ],
+      "concepts": [
+        "pseudo-clase-estructural"
+      ],
+      "moduleId": "m05",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Filas alternas» con estados y relaciones bien definidos.",
+          "en": "You solved “Alternating rows” with well-defined states and relationships."
+        },
+        "fail": {
+          "es": "Revisa el selector, el estado y el resultado. Los pseudo-elementos y las pseudo-clases también cuentan.",
+          "en": "Review the selector, state, and result. Pseudo-elements and pseudo-classes count too."
+        }
+      }
+    },
+    {
+      "id": "ex-m05-l02-01",
+      "lessonId": "m05-l02",
+      "family": "pseudo-elements",
+      "title": {
+        "es": "Comillas decorativas",
+        "en": "Decorative quotes"
+      },
+      "prompt": {
+        "es": "Añade una comilla decorativa antes de la cita con ::before, sin modificar el HTML.",
+        "en": "Add a decorative quote before the blockquote with ::before, without changing the HTML."
+      },
+      "instructions": {
+        "es": [
+          "::before debe tener content: \"“\".",
+          "El color debe ser #0f766e y el tamaño 2rem.",
+          "La cita debe conservar #1b1a16."
+        ],
+        "en": [
+          "::before must have content: \"“\".",
+          "Color must be #0f766e and size 2rem.",
+          "The quote must keep #1b1a16."
+        ]
+      },
+      "html": "<blockquote class=\"quote\">La claridad es una forma de respeto.</blockquote>",
+      "css": ".quote {\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "::before tiene contenido",
+            "en": "::before has content"
+          },
+          "why": {
+            "es": "Sin content no aparece.",
+            "en": "Without content it does not appear."
+          },
+          "hint": {
+            "es": "Añade .quote::before { content: \"“\"; }.",
+            "en": "Add .quote::before { content: \"“\"; }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".quote::before",
+            "property": "content",
+            "value": "\"“\""
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La comilla es #0f766e",
+            "en": "The quote is #0f766e"
+          },
+          "why": {
+            "es": "El adorno comparte la identidad.",
+            "en": "The ornament shares the identity."
+          },
+          "hint": {
+            "es": "Añade color al pseudo-elemento.",
+            "en": "Add color to the pseudo-element."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".quote::before",
+            "property": "color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La comilla mide 2rem",
+            "en": "The quote is 2rem"
+          },
+          "why": {
+            "es": "El adorno debe tener presencia.",
+            "en": "The ornament needs presence."
+          },
+          "hint": {
+            "es": "Añade font-size: 2rem.",
+            "en": "Add font-size: 2rem."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".quote::before",
+            "property": "font-size",
+            "value": {
+              "px": 32,
+              "tolerance": 0.6
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La cita conserva su color",
+            "en": "The quote keeps its color"
+          },
+          "why": {
+            "es": "El pseudo-elemento no debe teñir el texto.",
+            "en": "The pseudo-element must not tint the text."
+          },
+          "hint": {
+            "es": "No cambies color en .quote.",
+            "en": "Do not change color in .quote."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".quote",
+            "property": "color",
+            "equals": "#1b1a16"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "::before necesita content para existir.",
+          "en": "::before needs content to exist."
+        },
+        {
+          "es": "El tamaño del pseudo-elemento no cambia el del blockquote.",
+          "en": "The pseudo-element size does not change the blockquote's."
+        }
+      ],
+      "solution": {
+        "css": ".quote {\n  color: #1b1a16;\n}\n\n.quote::before {\n  content: \"“\";\n  color: #0f766e;\n  font-size: 2rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "before",
+        "citas"
+      ],
+      "concepts": [
+        "pseudo-elemento-before"
+      ],
+      "moduleId": "m05",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Comillas decorativas» con estados y relaciones bien definidos.",
+          "en": "You solved “Decorative quotes” with well-defined states and relationships."
+        },
+        "fail": {
+          "es": "Revisa el selector, el estado y el resultado. Los pseudo-elementos y las pseudo-clases también cuentan.",
+          "en": "Review the selector, state, and result. Pseudo-elements and pseudo-classes count too."
+        }
+      }
+    },
+    {
+      "id": "ex-m05-l02-02",
+      "lessonId": "m05-l02",
+      "family": "pseudo-elements",
+      "title": {
+        "es": "Marca después del estado",
+        "en": "Mark after the status"
+      },
+      "prompt": {
+        "es": "Añade una marca decorativa después del texto de estado con ::after. El contenido debe seguir siendo legible sin ella.",
+        "en": "Add a decorative mark after the status text with ::after. The content must remain readable without it."
+      },
+      "instructions": {
+        "es": [
+          "::after debe tener content: \" ✓\".",
+          "El color debe ser #0f766e.",
+          "El estado debe conservar su color."
+        ],
+        "en": [
+          "::after must have content: \" ✓\".",
+          "The color must be #0f766e.",
+          "The status must keep its color."
+        ]
+      },
+      "html": "<p class=\"status\">Guardado</p>",
+      "css": ".status {\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "::after tiene contenido",
+            "en": "::after has content"
+          },
+          "why": {
+            "es": "El pseudo-elemento necesita content.",
+            "en": "The pseudo-element needs content."
+          },
+          "hint": {
+            "es": "Añade .status::after { content: \" ✓\"; }.",
+            "en": "Add .status::after { content: \" ✓\"; }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".status::after",
+            "property": "content",
+            "value": "\" ✓\""
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La marca es #0f766e",
+            "en": "The mark is #0f766e"
+          },
+          "why": {
+            "es": "El color transmite éxito.",
+            "en": "The color conveys success."
+          },
+          "hint": {
+            "es": "Añade color: #0f766e al pseudo-elemento.",
+            "en": "Add color: #0f766e to the pseudo-element."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".status::after",
+            "property": "color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Existe un margen izquierdo de 0.25rem",
+            "en": "A left margin of 0.25rem exists"
+          },
+          "why": {
+            "es": "La marca no debe pegarse al texto.",
+            "en": "The mark must not stick to the text."
+          },
+          "hint": {
+            "es": "Añade margin-left: 0.25rem.",
+            "en": "Add margin-left: 0.25rem."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".status::after",
+            "property": "margin-left",
+            "value": {
+              "px": 4,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El texto conserva su color",
+            "en": "The text keeps its color"
+          },
+          "why": {
+            "es": "El adorno no sustituye al texto.",
+            "en": "The ornament does not replace the text."
+          },
+          "hint": {
+            "es": "No cambies color en .status.",
+            "en": "Do not change color in .status."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".status",
+            "property": "color",
+            "equals": "#1b1a16"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "La marca es decorativa; no pongas ahí el único mensaje.",
+          "en": "The mark is decorative; do not put the only message there."
+        },
+        {
+          "es": "El espacio dentro de content separa la marca.",
+          "en": "The space inside content separates the mark."
+        }
+      ],
+      "solution": {
+        "css": ".status {\n  color: #1b1a16;\n}\n\n.status::after {\n  content: \" ✓\";\n  color: #0f766e;\n  margin-left: 0.25rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "after",
+        "estado"
+      ],
+      "concepts": [
+        "pseudo-elemento-after"
+      ],
+      "moduleId": "m05",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Marca después del estado» con estados y relaciones bien definidos.",
+          "en": "You solved “Mark after the status” with well-defined states and relationships."
+        },
+        "fail": {
+          "es": "Revisa el selector, el estado y el resultado. Los pseudo-elementos y las pseudo-clases también cuentan.",
+          "en": "Review the selector, state, and result. Pseudo-elements and pseudo-classes count too."
+        }
+      }
+    },
+    {
+      "id": "ex-m05-l02-03",
+      "lessonId": "m05-l02",
+      "family": "pseudo-elements",
+      "title": {
+        "es": "Viñetas con carácter",
+        "en": "Character bullets"
+      },
+      "prompt": {
+        "es": "Personaliza las viñetas de la lista sin imágenes externas. Usa ::marker y mantén el texto legible.",
+        "en": "Customize the list bullets without external images. Use ::marker and keep the text readable."
+      },
+      "instructions": {
+        "es": [
+          "::marker debe ser #b45309.",
+          "::marker debe pesar 700.",
+          "El texto de los li debe ser #1b1a16."
+        ],
+        "en": [
+          "::marker must be #b45309.",
+          "::marker must weigh 700.",
+          "The li text must be #1b1a16."
+        ]
+      },
+      "html": "<ul class=\"list\">\n  <li>Comprender</li>\n  <li>Practicar</li>\n  <li>Revisar</li>\n</ul>",
+      "css": ".list li {\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La viñeta es #b45309",
+            "en": "The bullet is #b45309"
+          },
+          "why": {
+            "es": "::marker estiliza la viñeta.",
+            "en": "::marker styles the bullet."
+          },
+          "hint": {
+            "es": "Añade .list li::marker { color: #b45309; }.",
+            "en": "Add .list li::marker { color: #b45309; }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".list li::marker",
+            "property": "color",
+            "value": "#b45309"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La viñeta pesa 700",
+            "en": "The bullet weighs 700"
+          },
+          "why": {
+            "es": "El marcador debe destacar.",
+            "en": "The marker must stand out."
+          },
+          "hint": {
+            "es": "Añade font-weight: 700.",
+            "en": "Add font-weight: 700."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".list li::marker",
+            "property": "font-weight",
+            "value": {
+              "number": 700,
+              "tolerance": 1
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El texto es #1b1a16",
+            "en": "The text is #1b1a16"
+          },
+          "why": {
+            "es": "La viñeta no debe teñir el contenido.",
+            "en": "The bullet must not tint the content."
+          },
+          "hint": {
+            "es": "No cambies .list li.",
+            "en": "Do not change .list li."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".list li",
+            "property": "color",
+            "equals": "#1b1a16"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "No se usan imágenes externas",
+            "en": "No external images are used"
+          },
+          "why": {
+            "es": "La solución debe ser local.",
+            "en": "The solution must be local."
+          },
+          "hint": {
+            "es": "No añadas url() ni enlaces remotos.",
+            "en": "Do not add url() or remote links."
+          },
+          "check": {
+            "type": "resources"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "::marker no necesita content para una lista estándar.",
+          "en": "::marker does not need content for a standard list."
+        },
+        {
+          "es": "El color del li no cambia el de la viñeta.",
+          "en": "The li color does not change the marker's."
+        }
+      ],
+      "solution": {
+        "css": ".list li {\n  color: #1b1a16;\n}\n\n.list li::marker {\n  color: #b45309;\n  font-weight: 700;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "marker",
+        "listas"
+      ],
+      "concepts": [
+        "pseudo-elemento-marker"
+      ],
+      "moduleId": "m05",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Viñetas con carácter» con estados y relaciones bien definidos.",
+          "en": "You solved “Character bullets” with well-defined states and relationships."
+        },
+        "fail": {
+          "es": "Revisa el selector, el estado y el resultado. Los pseudo-elementos y las pseudo-clases también cuentan.",
+          "en": "Review the selector, state, and result. Pseudo-elements and pseudo-classes count too."
+        }
+      }
+    },
+    {
+      "id": "ex-m05-l03-01",
+      "lessonId": "m05-l03",
+      "family": "selectors",
+      "title": {
+        "es": "Excluye los apagados",
+        "en": "Exclude muted items"
+      },
+      "prompt": {
+        "es": "Los elementos normales deben destacar, pero los que tienen .muted deben conservar un color secundario.",
+        "en": "Regular items must stand out, but those with .muted must keep a secondary color."
+      },
+      "instructions": {
+        "es": [
+          "Los .item:not(.muted) deben ser #0f766e y pesar 600.",
+          "Los .muted deben ser #6b6b6b.",
+          "No añadas una clase extra a los elementos normales."
+        ],
+        "en": [
+          ".item:not(.muted) must be #0f766e and weigh 600.",
+          ".muted must be #6b6b6b.",
+          "Do not add an extra class to regular items."
+        ]
+      },
+      "html": "<ul class=\"items\">\n  <li class=\"item\">Activo</li>\n  <li class=\"item muted\">Apagado</li>\n  <li class=\"item\">También activo</li>\n</ul>",
+      "css": ".item {\n  color: #1b1a16;\n}\n\n.muted {\n  color: #6b6b6b;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El item activo es #0f766e",
+            "en": "The active item is #0f766e"
+          },
+          "why": {
+            "es": ":not() excluye a los apagados.",
+            "en": ":not() excludes muted items."
+          },
+          "hint": {
+            "es": "Usa .item:not(.muted).",
+            "en": "Use .item:not(.muted)."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".item:not(.muted)",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El item activo pesa 600",
+            "en": "The active item weighs 600"
+          },
+          "why": {
+            "es": "El énfasis completa el estado.",
+            "en": "Emphasis completes the state."
+          },
+          "hint": {
+            "es": "Añade font-weight: 600.",
+            "en": "Add font-weight: 600."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".item:not(.muted)",
+            "property": "font-weight",
+            "equals": {
+              "number": 600,
+              "tolerance": 1
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El item apagado conserva #6b6b6b",
+            "en": "The muted item keeps #6b6b6b"
+          },
+          "why": {
+            "es": "La exclusión debe funcionar.",
+            "en": "The exclusion must work."
+          },
+          "hint": {
+            "es": "Comprueba .muted.",
+            "en": "Check .muted."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".muted",
+            "property": "color",
+            "equals": "#6b6b6b"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Existe .item:not(.muted)",
+            "en": ".item:not(.muted) exists"
+          },
+          "why": {
+            "es": "La regla debe expresar la exclusión.",
+            "en": "The rule must express the exclusion."
+          },
+          "hint": {
+            "es": "Escribe .item:not(.muted) { ... }.",
+            "en": "Write .item:not(.muted) { ... }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".item:not(.muted)",
+            "property": "color",
+            "value": "#0f766e"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "No hace falta una clase .active.",
+          "en": "You do not need an .active class."
+        },
+        {
+          "es": ":not(.muted) excluye a los que tienen esa clase.",
+          "en": ":not(.muted) excludes those with that class."
+        }
+      ],
+      "solution": {
+        "css": ".item {\n  color: #1b1a16;\n}\n\n.item:not(.muted) {\n  color: #0f766e;\n  font-weight: 600;\n}\n\n.muted {\n  color: #6b6b6b;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "not",
+        "exclusion"
+      ],
+      "concepts": [
+        "pseudo-clase-not"
+      ],
+      "moduleId": "m05",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Excluye los apagados» con estados y relaciones bien definidos.",
+          "en": "You solved “Exclude muted items” with well-defined states and relationships."
+        },
+        "fail": {
+          "es": "Revisa el selector, el estado y el resultado. Los pseudo-elementos y las pseudo-clases también cuentan.",
+          "en": "Review the selector, state, and result. Pseudo-elements and pseudo-classes count too."
+        }
+      }
+    },
+    {
+      "id": "ex-m05-l03-02",
+      "lessonId": "m05-l03",
+      "family": "selectors",
+      "title": {
+        "es": "Títulos con :is()",
+        "en": "Headings with :is()"
+      },
+      "prompt": {
+        "es": "Dos niveles de título comparten color dentro de .content. Escríbelo con :is() en lugar de repetir reglas.",
+        "en": "Two heading levels share a color inside .content. Write it with :is() instead of repeating rules."
+      },
+      "instructions": {
+        "es": [
+          "Usa .content :is(h1, h2).",
+          "El color debe ser #0f766e.",
+          "El h3 no debe cambiar."
+        ],
+        "en": [
+          "Use .content :is(h1, h2).",
+          "The color must be #0f766e.",
+          "The h3 must not change."
+        ]
+      },
+      "html": "<main class=\"content\">\n  <h1>Título principal</h1>\n  <h2>Subtítulo</h2>\n  <h3 class=\"minor\">Detalle</h3>\n</main>",
+      "css": ".content h1 {\n  color: #0f766e;\n}\n\n.minor {\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El h1 es #0f766e",
+            "en": "The h1 is #0f766e"
+          },
+          "why": {
+            "es": "El grupo debe cubrirlo.",
+            "en": "The group must cover it."
+          },
+          "hint": {
+            "es": "Usa :is(h1, h2).",
+            "en": "Use :is(h1, h2)."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".content h1",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El h2 es #0f766e",
+            "en": "The h2 is #0f766e"
+          },
+          "why": {
+            "es": ":is() agrupa alternativas.",
+            "en": ":is() groups alternatives."
+          },
+          "hint": {
+            "es": "Comprueba el h2.",
+            "en": "Check the h2."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".content h2",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Existe .content :is(h1, h2)",
+            "en": ".content :is(h1, h2) exists"
+          },
+          "why": {
+            "es": "La fuente debe usar :is().",
+            "en": "The source must use :is()."
+          },
+          "hint": {
+            "es": "Escribe .content :is(h1, h2) { ... }.",
+            "en": "Write .content :is(h1, h2) { ... }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".content :is(h1, h2)",
+            "property": "color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El h3 conserva su color",
+            "en": "The h3 keeps its color"
+          },
+          "why": {
+            "es": "El grupo no debe alcanzarlo.",
+            "en": "The group must not reach it."
+          },
+          "hint": {
+            "es": "No incluyas h3 en :is().",
+            "en": "Do not include h3 in :is()."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".minor",
+            "property": "color",
+            "equals": "#1b1a16"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Una lista dentro de :is() usa comas.",
+          "en": "A list inside :is() uses commas."
+        },
+        {
+          "es": "No repitas la regla para h2.",
+          "en": "Do not repeat the rule for h2."
+        }
+      ],
+      "solution": {
+        "css": ".content :is(h1, h2) {\n  color: #0f766e;\n}\n\n.minor {\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "is",
+        "titulos"
+      ],
+      "concepts": [
+        "pseudo-clase-is"
+      ],
+      "moduleId": "m05",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Títulos con :is()» con estados y relaciones bien definidos.",
+          "en": "You solved “Headings with :is()” with well-defined states and relationships."
+        },
+        "fail": {
+          "es": "Revisa el selector, el estado y el resultado. Los pseudo-elementos y las pseudo-clases también cuentan.",
+          "en": "Review the selector, state, and result. Pseudo-elements and pseudo-classes count too."
+        }
+      }
+    },
+    {
+      "id": "ex-m05-l03-03",
+      "lessonId": "m05-l03",
+      "family": "selectors",
+      "title": {
+        "es": "Tarjeta con imagen",
+        "en": "Card with an image"
+      },
+      "prompt": {
+        "es": "Solo las tarjetas que contienen una imagen deben recibir el fondo destacado. Usa :has().",
+        "en": "Only cards that contain an image must receive the highlighted background. Use :has()."
+      },
+      "instructions": {
+        "es": [
+          "Usa .card:has(img).",
+          "El fondo debe ser #f0fdfa y el borde #0f766e.",
+          "La tarjeta sin imagen debe quedar transparente."
+        ],
+        "en": [
+          "Use .card:has(img).",
+          "Background must be #f0fdfa and border #0f766e.",
+          "The card without an image must stay transparent."
+        ]
+      },
+      "html": "<article class=\"card with-image\">\n  <img alt=\"Miniatura\" width=\"40\" height=\"40\">\n  <h2>Con imagen</h2>\n</article>\n<article class=\"card plain\">\n  <h2>Sin imagen</h2>\n</article>",
+      "css": ".card {\n  padding: 1rem;\n  border: 1px solid #d9d4c7;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La tarjeta con imagen tiene fondo #f0fdfa",
+            "en": "The card with an image has a #f0fdfa background"
+          },
+          "why": {
+            "es": ":has() condiciona el padre.",
+            "en": ":has() conditions the parent."
+          },
+          "hint": {
+            "es": "Usa .card:has(img).",
+            "en": "Use .card:has(img)."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".with-image",
+            "property": "background-color",
+            "equals": "#f0fdfa"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Su borde es #0f766e",
+            "en": "Its border is #0f766e"
+          },
+          "why": {
+            "es": "El estado se refuerza.",
+            "en": "The state is reinforced."
+          },
+          "hint": {
+            "es": "Añade border-color: #0f766e.",
+            "en": "Add border-color: #0f766e."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".with-image",
+            "property": "border-top-color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La tarjeta sin imagen no tiene fondo",
+            "en": "The card without an image has no background"
+          },
+          "why": {
+            "es": "La condición debe excluirla.",
+            "en": "The condition must exclude it."
+          },
+          "hint": {
+            "es": "Comprueba .plain.",
+            "en": "Check .plain."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".plain",
+            "property": "background-color",
+            "equals": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Existe .card:has(img)",
+            "en": ".card:has(img) exists"
+          },
+          "why": {
+            "es": "La regla debe expresar la relación.",
+            "en": "The rule must express the relationship."
+          },
+          "hint": {
+            "es": "Escribe .card:has(img) { ... }.",
+            "en": "Write .card:has(img) { ... }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card:has(img)",
+            "property": "background-color",
+            "value": "#f0fdfa"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "La imagen debe estar dentro de la tarjeta.",
+          "en": "The image must be inside the card."
+        },
+        {
+          "es": "No añadas una clase especial a la tarjeta con imagen.",
+          "en": "Do not add a special class to the card with an image."
+        }
+      ],
+      "solution": {
+        "css": ".card {\n  padding: 1rem;\n  border: 1px solid #d9d4c7;\n}\n\n.card:has(img) {\n  background-color: #f0fdfa;\n  border-color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "has",
+        "tarjetas"
+      ],
+      "concepts": [
+        "pseudo-clase-has"
+      ],
+      "moduleId": "m05",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Tarjeta con imagen» con estados y relaciones bien definidos.",
+          "en": "You solved “Card with an image” with well-defined states and relationships."
+        },
+        "fail": {
+          "es": "Revisa el selector, el estado y el resultado. Los pseudo-elementos y las pseudo-clases también cuentan.",
+          "en": "Review the selector, state, and result. Pseudo-elements and pseudo-classes count too."
+        }
+      }
+    }
+  ]
+}

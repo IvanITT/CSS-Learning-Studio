@@ -1,0 +1,1125 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m26",
+  "exercises": [
+    {
+      "id": "ex-m26-l01-01",
+      "lessonId": "m26-l01",
+      "family": "layout",
+      "title": {
+        "es": "Armazón de página con pie al final",
+        "en": "Page shell with footer at the end"
+      },
+      "prompt": {
+        "es": "La página tiene hitos semánticos, pero el CSS no los usa para componer. Crea un armazón de tres filas, fija la cabecera y mantén el pie al final.",
+        "en": "The page has semantic landmarks, but the CSS does not use them for composition. Create a three-row shell, stick the header, and keep the footer at the end."
+      },
+      "instructions": {
+        "es": [
+          "La página debe contener un main.",
+          "El armazón debe usar display: grid.",
+          "Las filas deben incluir una zona flexible de 1fr.",
+          "La altura mínima debe ocupar el viewport pequeño.",
+          "La cabecera debe ser sticky."
+        ],
+        "en": [
+          "The page must contain a main.",
+          "The shell must use display: grid.",
+          "The rows must include a flexible 1fr zone.",
+          "The minimum height must fill the small viewport.",
+          "The header must be sticky."
+        ]
+      },
+      "html": "<a class=\"skip\" href=\"#main\">Saltar al contenido</a>\n<div class=\"page\">\n  <header class=\"site-header\">\n    <p class=\"brand\">Estudio CSS</p>\n  </header>\n  <main id=\"main\" class=\"site-main\">\n    <h1>Panel</h1>\n    <p>Contenido principal de la página.</p>\n  </main>\n  <footer class=\"site-footer\">\n    <p>Hecho a mano</p>\n  </footer>\n</div>",
+      "css": ".page {\n  background-color: #f8edcf;\n}\n\n.site-header {\n  background-color: #ffffff;\n  border-bottom: 1px solid #d9d4c7;\n}\n\n.site-main {\n  padding: 2rem;\n}\n\n.site-footer {\n  padding: 1rem 2rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Existe un main",
+            "en": "A main exists"
+          },
+          "why": {
+            "es": "El contenido principal necesita un hito propio.",
+            "en": "Primary content needs its own landmark."
+          },
+          "hint": {
+            "es": "Usa <main> en el HTML.",
+            "en": "Use <main> in the HTML."
+          },
+          "check": {
+            "type": "dom",
+            "selector": "main",
+            "exists": true
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El armazón es una cuadrícula",
+            "en": "The shell is a grid"
+          },
+          "why": {
+            "es": "Las tres filas necesitan una cuadrícula explícita.",
+            "en": "The three rows need an explicit grid."
+          },
+          "hint": {
+            "es": "Añade display: grid a .page.",
+            "en": "Add display: grid to .page."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".page",
+            "property": "display",
+            "value": "grid"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Hay una fila flexible",
+            "en": "There is a flexible row"
+          },
+          "why": {
+            "es": "La fila central debe absorber el espacio restante.",
+            "en": "The middle row must absorb the remaining space."
+          },
+          "hint": {
+            "es": "Usa grid-template-rows: auto 1fr auto.",
+            "en": "Use grid-template-rows: auto 1fr auto."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".page",
+            "property": "grid-template-rows",
+            "value": {
+              "kind": "contains",
+              "value": "1fr"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La altura mínima es el viewport pequeño",
+            "en": "The minimum height is the small viewport"
+          },
+          "why": {
+            "es": "La página debe llenar la pantalla sin saltos de barra móvil.",
+            "en": "The page must fill the screen without mobile bar jumps."
+          },
+          "hint": {
+            "es": "Usa min-height: 100svh en .page.",
+            "en": "Use min-height: 100svh on .page."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".page",
+            "property": "min-height",
+            "equals": {
+              "px": 768,
+              "tolerance": 2
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La cabecera se queda arriba",
+            "en": "The header stays on top"
+          },
+          "why": {
+            "es": "La navegación debe seguir disponible al hacer scroll.",
+            "en": "Navigation must remain available while scrolling."
+          },
+          "hint": {
+            "es": "Añade position: sticky a .site-header.",
+            "en": "Add position: sticky to .site-header."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".site-header",
+            "property": "position",
+            "value": "sticky"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "La cuadrícula necesita filas declaradas, no solo display: grid.",
+          "en": "The grid needs declared rows, not just display: grid."
+        },
+        {
+          "es": "svh mide el viewport pequeño; en la evaluación de 768px de alto debe resolver a 768px.",
+          "en": "svh measures the small viewport; in the 768px-high evaluation it should resolve to 768px."
+        }
+      ],
+      "solution": {
+        "css": ".page {\n  min-height: 100svh;\n  display: grid;\n  grid-template-rows: auto 1fr auto;\n  background-color: #f8edcf;\n}\n\n.site-header {\n  position: sticky;\n  top: 0;\n  background-color: #ffffff;\n  border-block-end: 1px solid #d9d4c7;\n}\n\n.site-main {\n  padding: 2rem;\n}\n\n.site-footer {\n  padding: 1rem 2rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "page-shell",
+        "grid-rows",
+        "sticky"
+      ],
+      "concepts": [
+        "armazon-de-pagina",
+        "viewport-pequeno"
+      ],
+      "moduleId": "m26",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Armazón de página con pie al final» con hitos, filas y cabecera sticky.",
+          "en": "You solved “Page shell with footer at the end” with landmarks, rows, and a sticky header."
+        },
+        "fail": {
+          "es": "Revisa display: grid, grid-template-rows, min-height y position. El pie debe quedar al final sin coordenadas absolutas.",
+          "en": "Review display: grid, grid-template-rows, min-height, and position. The footer must stay at the end without absolute coordinates."
+        }
+      }
+    },
+    {
+      "id": "ex-m26-l02-01",
+      "lessonId": "m26-l02",
+      "family": "responsive",
+      "title": {
+        "es": "Dos columnas que se apilan",
+        "en": "Two columns that stack"
+      },
+      "prompt": {
+        "es": "La página necesita una composición de dos columnas en pantallas anchas y una sola columna en pantallas estrechas, sin cambiar el orden del DOM.",
+        "en": "The page needs a two-column composition on wide screens and one column on narrow screens, without changing DOM order."
+      },
+      "instructions": {
+        "es": [
+          "El layout debe usar display: grid.",
+          "Las columnas deben declararse con una proporción 2fr y 1fr.",
+          "El espacio entre columnas debe ser 1.5rem.",
+          "En 600px los bloques deben apilarse; en 1200px deben compartir fila."
+        ],
+        "en": [
+          "The layout must use display: grid.",
+          "Columns must be declared with a 2fr and 1fr ratio.",
+          "The gap must be 1.5rem.",
+          "At 600px the blocks must stack; at 1200px they must share a row."
+        ]
+      },
+      "html": "<div class=\"layout\">\n  <main class=\"layout-main\">\n    <h1>Contenido principal</h1>\n    <p>Texto de la sección principal.</p>\n  </main>\n  <aside class=\"layout-aside\">\n    <h2>Relacionado</h2>\n    <p>Enlaces de apoyo.</p>\n  </aside>\n</div>",
+      "css": ".layout {\n  display: block;\n}\n\n.layout-main {\n  padding: 1rem;\n  background-color: #ffffff;\n  border: 1px solid #d9d4c7;\n}\n\n.layout-aside {\n  padding: 1rem;\n  background-color: #f0fdfa;\n  border: 1px solid #d9d4c7;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El layout es una cuadrícula",
+            "en": "The layout is a grid"
+          },
+          "why": {
+            "es": "La composición de dos dimensiones necesita grid.",
+            "en": "Two-dimensional composition needs grid."
+          },
+          "hint": {
+            "es": "Añade display: grid a .layout.",
+            "en": "Add display: grid to .layout."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".layout",
+            "property": "display",
+            "value": "grid"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La proporción es 2fr y 1fr",
+            "en": "The ratio is 2fr and 1fr"
+          },
+          "why": {
+            "es": "El contenido principal debe tener más peso que el lateral.",
+            "en": "Main content must carry more weight than the sidebar."
+          },
+          "hint": {
+            "es": "Usa grid-template-columns: 2fr 1fr.",
+            "en": "Use grid-template-columns: 2fr 1fr."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".layout",
+            "property": "grid-template-columns",
+            "value": {
+              "kind": "contains",
+              "value": "2fr"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El espacio es 24px",
+            "en": "The gap is 24px"
+          },
+          "why": {
+            "es": "Las columnas necesitan una separación legible.",
+            "en": "The columns need readable separation."
+          },
+          "hint": {
+            "es": "Usa gap: 1.5rem.",
+            "en": "Use gap: 1.5rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".layout",
+            "property": "gap",
+            "equals": {
+              "px": 24,
+              "tolerance": 1
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El layout responde al ancho",
+            "en": "The layout responds to width"
+          },
+          "why": {
+            "es": "En móvil no debe quedar una columna estrecha ilegible.",
+            "en": "On mobile there must not be a narrow, unreadable column."
+          },
+          "hint": {
+            "es": "Añade una media query que cambie a una columna.",
+            "en": "Add a media query that switches to one column."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 1200,
+                "height": 900,
+                "checks": [
+                  {
+                    "type": "layout",
+                    "selector": ".layout > *",
+                    "metric": "same-row",
+                    "tolerance": 2
+                  }
+                ]
+              },
+              {
+                "width": 600,
+                "height": 900,
+                "checks": [
+                  {
+                    "type": "layout",
+                    "selector": ".layout > *",
+                    "metric": "ordered-column",
+                    "tolerance": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El navegador calcula grid",
+            "en": "The browser computes grid"
+          },
+          "why": {
+            "es": "La regla debe aplicarse de verdad.",
+            "en": "The rule must actually apply."
+          },
+          "hint": {
+            "es": "Comprueba display en Computed.",
+            "en": "Check display in Computed."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".layout",
+            "property": "display",
+            "equals": "grid"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Una media query max-width: 48rem cambia a una columna.",
+          "en": "A max-width: 48rem media query switches to one column."
+        },
+        {
+          "es": "No uses order para reordenar: cambia solo las columnas.",
+          "en": "Do not use order to reorder: change only the columns."
+        }
+      ],
+      "solution": {
+        "css": ".layout {\n  display: grid;\n  grid-template-columns: 2fr 1fr;\n  gap: 1.5rem;\n  align-items: start;\n}\n\n.layout-main {\n  padding: 1rem;\n  background-color: #ffffff;\n  border: 1px solid #d9d4c7;\n}\n\n.layout-aside {\n  padding: 1rem;\n  background-color: #f0fdfa;\n  border: 1px solid #d9d4c7;\n}\n\n@media (max-width: 48rem) {\n  .layout {\n    grid-template-columns: 1fr;\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "grid",
+        "responsive",
+        "media-query"
+      ],
+      "concepts": [
+        "composicion-responsive",
+        "columnas-grid"
+      ],
+      "moduleId": "m26",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Dos columnas que se apilan» con una composición que responde al ancho.",
+          "en": "You solved “Two columns that stack” with a composition that responds to width."
+        },
+        "fail": {
+          "es": "Revisa display: grid, las columnas, el gap y la media query de una columna.",
+          "en": "Review display: grid, the columns, the gap, and the one-column media query."
+        }
+      }
+    },
+    {
+      "id": "ex-m26-l01-02",
+      "lessonId": "m26-l01",
+      "family": "a11y",
+      "title": {
+        "es": "Enlace de salto visible al enfocar",
+        "en": "Visible skip link on focus"
+      },
+      "prompt": {
+        "es": "El enlace de salto está fuera de pantalla y nunca muestra el foco. Haz que aparezca en la esquina superior al recibir foco de teclado y conserva su contraste.",
+        "en": "The skip link sits off-screen and never shows focus. Make it appear in the top corner when it receives keyboard focus and keep its contrast."
+      },
+      "instructions": {
+        "es": [
+          "El enlace debe volver a su posición con transform: none al enfocarse.",
+          "El anillo de foco debe medir 3px.",
+          "El foco debe ser visible al enfocar el enlace.",
+          "El fondo debe seguir siendo #0f766e.",
+          "El texto debe seguir siendo blanco."
+        ],
+        "en": [
+          "The link must return to position with transform: none when focused.",
+          "The focus ring must be 3px wide.",
+          "Focus must be visible when the link is focused.",
+          "The background must remain #0f766e.",
+          "The text must remain white."
+        ]
+      },
+      "html": "<a class=\"skip\" href=\"#main\">Saltar al contenido</a>\n<header class=\"site-header\">\n  <p class=\"brand\">Estudio CSS</p>\n</header>\n<main id=\"main\" class=\"site-main\">\n  <h1>Panel</h1>\n  <p>Contenido principal de la página.</p>\n</main>",
+      "css": ".skip {\n  position: absolute;\n  left: -9999px;\n  background-color: #0f766e;\n  color: #ffffff;\n  padding: 0.5rem 1rem;\n}\n\n.site-header {\n  background-color: #ffffff;\n  padding: 1rem;\n}\n\n.site-main {\n  padding: 1rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El enlace vuelve a su sitio",
+            "en": "The link returns to position"
+          },
+          "why": {
+            "es": "El enlace debe entrar en el viewport al enfocarse.",
+            "en": "The link must enter the viewport when focused."
+          },
+          "hint": {
+            "es": "En .skip:focus-visible, escribe transform: none.",
+            "en": "On .skip:focus-visible, write transform: none."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".skip:focus-visible",
+            "property": "transform",
+            "value": "none"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El anillo mide 3px",
+            "en": "The ring is 3px"
+          },
+          "why": {
+            "es": "El foco debe ser perceptible sobre cualquier fondo.",
+            "en": "Focus must be perceptible on any background."
+          },
+          "hint": {
+            "es": "Declara outline-width: 3px en .skip:focus-visible.",
+            "en": "Declare outline-width: 3px on .skip:focus-visible."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".skip:focus-visible",
+            "property": "outline-width",
+            "value": {
+              "px": 3,
+              "tolerance": 0.2
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El foco es visible",
+            "en": "Focus is visible"
+          },
+          "why": {
+            "es": "El teclado necesita una señal clara al entrar en la página.",
+            "en": "The keyboard needs a clear signal when entering the page."
+          },
+          "hint": {
+            "es": "No uses outline: none; declara un anillo sólido.",
+            "en": "Do not use outline: none; declare a solid ring."
+          },
+          "check": {
+            "type": "a11y-focus",
+            "selector": ".skip"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El fondo sigue en verde azulado",
+            "en": "The background remains teal"
+          },
+          "why": {
+            "es": "El enlace debe seguir siendo reconocible.",
+            "en": "The link must remain recognizable."
+          },
+          "hint": {
+            "es": "Mantén background-color: #0f766e.",
+            "en": "Keep background-color: #0f766e."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".skip",
+            "property": "background-color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El texto sigue blanco",
+            "en": "The text remains white"
+          },
+          "why": {
+            "es": "El contraste no debe perderse al mover el enlace.",
+            "en": "Contrast must not be lost when moving the link."
+          },
+          "hint": {
+            "es": "Mantén color: #ffffff.",
+            "en": "Keep color: #ffffff."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".skip",
+            "property": "color",
+            "equals": "#ffffff"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Mueve el enlace con transform en lugar de left negativo; así el foco no queda fuera del viewport.",
+          "en": "Move the link with transform instead of a negative left; that way focus does not stay outside the viewport."
+        },
+        {
+          "es": "El anillo debe declararse en :focus-visible para no depender del estilo del navegador.",
+          "en": "The ring must be declared on :focus-visible so it does not depend on the browser style."
+        }
+      ],
+      "solution": {
+        "css": ".skip {\n  position: absolute;\n  top: 0;\n  left: 0;\n  transform: translateY(-120%);\n  background-color: #0f766e;\n  color: #ffffff;\n  padding: 0.5rem 1rem;\n}\n\n.skip:focus-visible {\n  transform: none;\n  outline-width: 3px;\n  outline-style: solid;\n  outline-color: #1b1a16;\n  outline-offset: 2px;\n}\n\n.site-header {\n  background-color: #ffffff;\n  padding: 1rem;\n}\n\n.site-main {\n  padding: 1rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "skip-link",
+        "focus-visible",
+        "a11y"
+      ],
+      "concepts": [
+        "enlace-de-salto",
+        "foco-de-teclado"
+      ],
+      "moduleId": "m26",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Enlace de salto visible al enfocar» sin sacar el foco de la pantalla.",
+          "en": "You solved “Visible skip link on focus” without sending focus off-screen."
+        },
+        "fail": {
+          "es": "Revisa transform y outline-width en :focus-visible. El enlace debe entrar en pantalla y mostrar un anillo.",
+          "en": "Review transform and outline-width on :focus-visible. The link must enter the screen and show a ring."
+        }
+      }
+    },
+    {
+      "id": "ex-m26-l02-02",
+      "lessonId": "m26-l02",
+      "family": "grid",
+      "title": {
+        "es": "Zonas con nombre y reflujo",
+        "en": "Named zones and reflow"
+      },
+      "prompt": {
+        "es": "La página usa columnas numéricas y no describe sus zonas. Nombra las áreas con grid-template-areas y apila el contenido en pantallas estrechas sin tocar el HTML.",
+        "en": "The page uses numeric columns and does not describe its zones. Name the areas with grid-template-areas and stack the content on narrow screens without touching the HTML."
+      },
+      "instructions": {
+        "es": [
+          "El layout debe declarar el área \"main aside\".",
+          "El contenido principal debe usar grid-area: main.",
+          "El lateral debe usar grid-area: aside.",
+          "En 1200px deben compartir fila y en 600px apilarse.",
+          "El navegador debe calcular display: grid."
+        ],
+        "en": [
+          "The layout must declare the area \"main aside\".",
+          "The main content must use grid-area: main.",
+          "The sidebar must use grid-area: aside.",
+          "At 1200px they must share a row and at 600px stack.",
+          "The browser must compute display: grid."
+        ]
+      },
+      "html": "<div class=\"layout\">\n  <main class=\"layout-main\">\n    <h1>Contenido</h1>\n    <p>Texto de la sección principal.</p>\n  </main>\n  <aside class=\"layout-aside\">\n    <h2>Apoyo</h2>\n    <p>Enlaces relacionados.</p>\n  </aside>\n</div>",
+      "css": ".layout {\n  display: grid;\n  grid-template-columns: 2fr 1fr;\n  gap: 1.5rem;\n}\n\n.layout-main {\n  padding: 1rem;\n  background-color: #ffffff;\n}\n\n.layout-aside {\n  padding: 1rem;\n  background-color: #f0fdfa;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El área principal está nombrada",
+            "en": "The main area is named"
+          },
+          "why": {
+            "es": "Las áreas describen la composición de un vistazo.",
+            "en": "Areas describe the composition at a glance."
+          },
+          "hint": {
+            "es": "Añade grid-template-areas: \"main aside\" a .layout.",
+            "en": "Add grid-template-areas: \"main aside\" to .layout."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".layout",
+            "property": "grid-template-areas",
+            "value": {
+              "kind": "contains",
+              "value": "main aside"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El contenido usa grid-area",
+            "en": "The content uses grid-area"
+          },
+          "why": {
+            "es": "El nombre del área debe coincidir con el hijo.",
+            "en": "The area name must match the child."
+          },
+          "hint": {
+            "es": "Añade grid-area: main a .layout-main.",
+            "en": "Add grid-area: main to .layout-main."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".layout-main",
+            "property": "grid-area",
+            "value": "main"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El lateral usa grid-area",
+            "en": "The sidebar uses grid-area"
+          },
+          "why": {
+            "es": "Sin nombre, el hijo no ocupa el área declarada.",
+            "en": "Without a name, the child does not occupy the declared area."
+          },
+          "hint": {
+            "es": "Añade grid-area: aside a .layout-aside.",
+            "en": "Add grid-area: aside to .layout-aside."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".layout-aside",
+            "property": "grid-area",
+            "value": "aside"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El layout responde al ancho",
+            "en": "The layout responds to width"
+          },
+          "why": {
+            "es": "El orden del DOM debe mantenerse en ambos anchos.",
+            "en": "DOM order must be preserved at both widths."
+          },
+          "hint": {
+            "es": "Cambia las áreas a \"main\" y \"aside\" dentro de una media query.",
+            "en": "Change the areas to \"main\" and \"aside\" inside a media query."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 1200,
+                "height": 900,
+                "checks": [
+                  {
+                    "type": "layout",
+                    "selector": ".layout > *",
+                    "metric": "same-row",
+                    "tolerance": 2
+                  }
+                ]
+              },
+              {
+                "width": 600,
+                "height": 900,
+                "checks": [
+                  {
+                    "type": "layout",
+                    "selector": ".layout > *",
+                    "metric": "same-column",
+                    "tolerance": 2
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El navegador calcula grid",
+            "en": "The browser computes grid"
+          },
+          "why": {
+            "es": "Las áreas deben estar activas, no solo escritas.",
+            "en": "The areas must be active, not merely written."
+          },
+          "hint": {
+            "es": "Comprueba display en Computed.",
+            "en": "Check display in Computed."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".layout",
+            "property": "display",
+            "equals": "grid"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Las cadenas deben formar rectángulos y coincidir exactamente con grid-area.",
+          "en": "The strings must form rectangles and match grid-area exactly."
+        },
+        {
+          "es": "En una columna, declara dos filas: \"main\" y \"aside\".",
+          "en": "In one column, declare two rows: \"main\" and \"aside\"."
+        }
+      ],
+      "solution": {
+        "css": ".layout {\n  display: grid;\n  grid-template-columns: 2fr 1fr;\n  grid-template-areas: \"main aside\";\n  gap: 1.5rem;\n}\n\n.layout-main {\n  grid-area: main;\n  padding: 1rem;\n  background-color: #ffffff;\n}\n\n.layout-aside {\n  grid-area: aside;\n  padding: 1rem;\n  background-color: #f0fdfa;\n}\n\n@media (max-width: 48rem) {\n  .layout {\n    grid-template-columns: 1fr;\n    grid-template-areas:\n      \"main\"\n      \"aside\";\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "grid-areas",
+        "responsive",
+        "composicion"
+      ],
+      "concepts": [
+        "areas-con-nombre",
+        "reflujo-de-areas"
+      ],
+      "moduleId": "m26",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Zonas con nombre y reflujo» con áreas legibles y orden intacto.",
+          "en": "You solved “Named zones and reflow” with readable areas and intact order."
+        },
+        "fail": {
+          "es": "Revisa grid-template-areas y los grid-area de los hijos. Sin nombres coincidentes, el área no se ocupa.",
+          "en": "Review grid-template-areas and the children's grid-area. Without matching names, the area is not occupied."
+        }
+      }
+    },
+    {
+      "id": "ex-m26-l03-01",
+      "lessonId": "m26-l03",
+      "family": "spacing",
+      "title": {
+        "es": "Ritmo vertical y foco en la revisión",
+        "en": "Vertical rhythm and focus in review"
+      },
+      "prompt": {
+        "es": "La sección usa rellenos distintos arriba y abajo, y el enlace no muestra foco. Iguala el ritmo vertical y restaura un anillo visible para la entrega.",
+        "en": "The section uses different top and bottom padding, and the link shows no focus. Even out the vertical rhythm and restore a visible ring for delivery."
+      },
+      "instructions": {
+        "es": [
+          "La sección debe declarar padding-block: 2rem.",
+          "El relleno superior computado debe ser 32px.",
+          "El relleno inferior computado debe ser 32px.",
+          "El enlace debe mostrar foco visible."
+        ],
+        "en": [
+          "The section must declare padding-block: 2rem.",
+          "The computed top padding must be 32px.",
+          "The computed bottom padding must be 32px.",
+          "The link must show visible focus."
+        ]
+      },
+      "html": "<section class=\"section\">\n  <h2>Entrega</h2>\n  <p>Revisa el espaciado antes de publicar.</p>\n  <a class=\"link\" href=\"#\">Leer la guía</a>\n</section>",
+      "css": ".section {\n  padding-top: 30px;\n  padding-bottom: 18px;\n  background-color: #ffffff;\n}\n\n.link {\n  color: #0f766e;\n  outline: none;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El relleno es simétrico",
+            "en": "Padding is symmetric"
+          },
+          "why": {
+            "es": "Un solo valor mantiene el ritmo vertical.",
+            "en": "A single value keeps vertical rhythm."
+          },
+          "hint": {
+            "es": "Sustituye los dos rellenos por padding-block: 2rem.",
+            "en": "Replace both paddings with padding-block: 2rem."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".section",
+            "property": "padding-block",
+            "value": "2rem"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El relleno superior mide 32px",
+            "en": "Top padding is 32px"
+          },
+          "why": {
+            "es": "La escala debe resolverse en el navegador.",
+            "en": "The scale must resolve in the browser."
+          },
+          "hint": {
+            "es": "Comprueba padding-top en Computed.",
+            "en": "Check padding-top in Computed."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".section",
+            "property": "padding-top",
+            "equals": {
+              "px": 32,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El relleno inferior mide 32px",
+            "en": "Bottom padding is 32px"
+          },
+          "why": {
+            "es": "Arriba y abajo deben coincidir.",
+            "en": "Top and bottom must match."
+          },
+          "hint": {
+            "es": "Comprueba padding-bottom en Computed.",
+            "en": "Check padding-bottom in Computed."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".section",
+            "property": "padding-bottom",
+            "equals": {
+              "px": 32,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El enlace muestra foco",
+            "en": "The link shows focus"
+          },
+          "why": {
+            "es": "La entrega no puede dejar el teclado sin señal.",
+            "en": "Delivery cannot leave the keyboard without a signal."
+          },
+          "hint": {
+            "es": "Quita outline: none y declara :focus-visible.",
+            "en": "Remove outline: none and declare :focus-visible."
+          },
+          "check": {
+            "type": "a11y-focus",
+            "selector": ".link"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "padding-block aplica el mismo valor arriba y abajo.",
+          "en": "padding-block applies the same value top and bottom."
+        },
+        {
+          "es": "Un enlace sin anillo es invisible para quien navega con teclado.",
+          "en": "A link without a ring is invisible to keyboard users."
+        }
+      ],
+      "solution": {
+        "css": ".section {\n  padding-block: 2rem;\n  background-color: #ffffff;\n}\n\n.link {\n  color: #0f766e;\n}\n\n.link:focus-visible {\n  outline-width: 3px;\n  outline-style: solid;\n  outline-color: #0f766e;\n  outline-offset: 2px;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "revision",
+        "espaciado",
+        "focus-visible"
+      ],
+      "concepts": [
+        "ritmo-vertical",
+        "foco-visible"
+      ],
+      "moduleId": "m26",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Ritmo vertical y foco en la revisión» con espaciado simétrico y teclado visible.",
+          "en": "You solved “Vertical rhythm and focus in review” with symmetric spacing and visible keyboard focus."
+        },
+        "fail": {
+          "es": "Revisa padding-block y el anillo del enlace. Arriba y abajo deben medir lo mismo.",
+          "en": "Review padding-block and the link ring. Top and bottom must measure the same."
+        }
+      }
+    },
+    {
+      "id": "ex-m26-l03-02",
+      "lessonId": "m26-l03",
+      "family": "a11y",
+      "title": {
+        "es": "Contraste secundario y movimiento reducido",
+        "en": "Secondary contrast and reduced motion"
+      },
+      "prompt": {
+        "es": "El texto secundario no alcanza contraste y el botón anima sin respetar la preferencia del sistema. Corrige el color y añade la respuesta de movimiento.",
+        "en": "The secondary text does not reach contrast and the button animates without respecting the system preference. Fix the color and add the motion response."
+      },
+      "instructions": {
+        "es": [
+          "El texto secundario debe alcanzar un contraste de 4.5:1.",
+          "La regla .muted debe declarar color: #6b6b6b.",
+          "Debe existir una media query de prefers-reduced-motion: reduce.",
+          "El botón debe desactivar la transición en esa media query."
+        ],
+        "en": [
+          "The secondary text must reach 4.5:1 contrast.",
+          "The .muted rule must declare color: #6b6b6b.",
+          "A prefers-reduced-motion: reduce media query must exist.",
+          "The button must disable the transition in that media query."
+        ]
+      },
+      "html": "<p class=\"muted\">Texto secundario de la página.</p>\n<a class=\"cta\" href=\"#\">Empezar</a>",
+      "css": ".muted {\n  color: #a8a29e;\n}\n\n.cta {\n  display: inline-block;\n  background-color: #0f766e;\n  color: #ffffff;\n  padding: 0.5rem 1rem;\n  transition: transform 200ms ease;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El texto alcanza 4.5:1",
+            "en": "The text reaches 4.5:1"
+          },
+          "why": {
+            "es": "El texto secundario también debe ser legible.",
+            "en": "Secondary text must also be readable."
+          },
+          "hint": {
+            "es": "Oscurece el gris hasta que el contraste supere 4.5.",
+            "en": "Darken the gray until contrast exceeds 4.5."
+          },
+          "check": {
+            "type": "contrast",
+            "selector": ".muted",
+            "min": 4.5
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El color declarado es #6b6b6b",
+            "en": "The declared color is #6b6b6b"
+          },
+          "why": {
+            "es": "La corrección debe ser explícita y repetible.",
+            "en": "The fix must be explicit and repeatable."
+          },
+          "hint": {
+            "es": "Cambia color: #a8a29e por #6b6b6b.",
+            "en": "Change color: #a8a29e to #6b6b6b."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".muted",
+            "property": "color",
+            "value": "#6b6b6b"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Existe la media query de movimiento",
+            "en": "The motion media query exists"
+          },
+          "why": {
+            "es": "La preferencia del sistema debe formar parte de la entrega.",
+            "en": "The system preference must be part of delivery."
+          },
+          "hint": {
+            "es": "Añade @media (prefers-reduced-motion: reduce).",
+            "en": "Add @media (prefers-reduced-motion: reduce)."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "media",
+            "condition": "prefers-reduced-motion: reduce"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La transición se desactiva",
+            "en": "The transition is disabled"
+          },
+          "why": {
+            "es": "No basta con declarar la media query; debe cambiar algo.",
+            "en": "Declaring the media query is not enough; it must change something."
+          },
+          "hint": {
+            "es": "Dentro de la media query, escribe .cta { transition: none; }.",
+            "en": "Inside the media query, write .cta { transition: none; }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".cta",
+            "property": "transition",
+            "value": "none"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Un gris medio como #6b6b6b supera 4.5:1 sobre blanco.",
+          "en": "A mid gray such as #6b6b6b exceeds 4.5:1 on white."
+        },
+        {
+          "es": "La media query debe repetir el selector dentro del bloque.",
+          "en": "The media query must repeat the selector inside its block."
+        }
+      ],
+      "solution": {
+        "css": ".muted {\n  color: #6b6b6b;\n}\n\n.cta {\n  display: inline-block;\n  background-color: #0f766e;\n  color: #ffffff;\n  padding: 0.5rem 1rem;\n  transition: transform 200ms ease;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .cta {\n    transition: none;\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "contraste",
+        "reduced-motion",
+        "auditoria"
+      ],
+      "concepts": [
+        "contraste-secundario",
+        "movimiento-reducido"
+      ],
+      "moduleId": "m26",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Contraste secundario y movimiento reducido» cerrando dos fallos de auditoría.",
+          "en": "You solved “Secondary contrast and reduced motion” by closing two audit failures."
+        },
+        "fail": {
+          "es": "Revisa el color del texto y la media query. El contraste se mide con el valor final.",
+          "en": "Review the text color and the media query. Contrast is measured with the final value."
+        }
+      }
+    }
+  ]
+}

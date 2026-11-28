@@ -1,0 +1,1610 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m04",
+  "exercises": [
+    {
+      "id": "ex-m04-l01-01",
+      "lessonId": "m04-l01",
+      "family": "selectors",
+      "title": {
+        "es": "Selector de tipo",
+        "en": "Type selector"
+      },
+      "prompt": {
+        "es": "Aplica el estilo a todos los párrafos mediante un selector de tipo, no mediante una clase.",
+        "en": "Apply the style to every paragraph with a type selector, not a class."
+      },
+      "instructions": {
+        "es": [
+          "Los p deben ser #0f766e y medir 1.125rem.",
+          "El selector debe ser p.",
+          "El texto del div no debe cambiar."
+        ],
+        "en": [
+          "Paragraphs must be #0f766e and 1.125rem.",
+          "The selector must be p.",
+          "The div text must not change."
+        ]
+      },
+      "html": "<div class=\"intro\">Introducción</div>\n<p class=\"copy\">Primer párrafo.</p>\n<p>Segundo párrafo.</p>",
+      "css": ".copy {\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Existe una regla p con color",
+            "en": "A p rule with color exists"
+          },
+          "why": {
+            "es": "El tipo elige todos los párrafos.",
+            "en": "The type chooses every paragraph."
+          },
+          "hint": {
+            "es": "Escribe p { ... }.",
+            "en": "Write p { ... }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": "p",
+            "property": "color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El primer párrafo es #0f766e",
+            "en": "The first paragraph is #0f766e"
+          },
+          "why": {
+            "es": "El selector debe alcanzarlo.",
+            "en": "The selector must reach it."
+          },
+          "hint": {
+            "es": "Usa p como selector.",
+            "en": "Use p as the selector."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".copy",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El segundo párrafo también",
+            "en": "The second paragraph too"
+          },
+          "why": {
+            "es": "El tipo alcanza a todos.",
+            "en": "The type reaches all of them."
+          },
+          "hint": {
+            "es": "No uses solo .copy.",
+            "en": "Do not use only .copy."
+          },
+          "check": {
+            "type": "computed",
+            "selector": "p:last-of-type",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Los párrafos miden 18px",
+            "en": "Paragraphs are 18px"
+          },
+          "why": {
+            "es": "1.125rem mejora la lectura.",
+            "en": "1.125rem improves reading."
+          },
+          "hint": {
+            "es": "Añade font-size: 1.125rem a p.",
+            "en": "Add font-size: 1.125rem to p."
+          },
+          "check": {
+            "type": "computed",
+            "selector": "p",
+            "property": "font-size",
+            "equals": {
+              "px": 18,
+              "tolerance": 0.6
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Elimina la dependencia de .copy.",
+          "en": "Remove the dependency on .copy."
+        },
+        {
+          "es": "Un selector de tipo no lleva punto.",
+          "en": "A type selector has no dot."
+        }
+      ],
+      "solution": {
+        "css": "p {\n  color: #0f766e;\n  font-size: 1.125rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "tipo",
+        "parrafos"
+      ],
+      "concepts": [
+        "selector-tipo"
+      ],
+      "moduleId": "m04",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Selector de tipo» con selectores precisos.",
+          "en": "You solved “Type selector” with precise selectors."
+        },
+        "fail": {
+          "es": "El selector o el resultado aún no coinciden. Revisa la estructura y vuelve a probar.",
+          "en": "The selector or result still does not match. Review the structure and try again."
+        }
+      }
+    },
+    {
+      "id": "ex-m04-l01-02",
+      "lessonId": "m04-l01",
+      "family": "selectors",
+      "title": {
+        "es": "Clase reutilizable",
+        "en": "Reusable class"
+      },
+      "prompt": {
+        "es": "Dos elementos comparten una clase. Estiliza la clase una vez y comprueba que ambos cambian.",
+        "en": "Two elements share a class. Style the class once and verify both change."
+      },
+      "instructions": {
+        "es": [
+          "La clase .highlight debe tener fondo #f8edcf.",
+          "Su padding superior debe ser 0.25rem.",
+          "Su color debe ser #946200."
+        ],
+        "en": [
+          "The .highlight class must have a #f8edcf background.",
+          "Its top padding must be 0.25rem.",
+          "Its color must be #946200."
+        ]
+      },
+      "html": "<p class=\"highlight\">Primera nota.</p>\n<p class=\"highlight\">Segunda nota.</p>",
+      "css": ".highlight {\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El fondo es #f8edcf",
+            "en": "The background is #f8edcf"
+          },
+          "why": {
+            "es": "La clase comparte el estilo.",
+            "en": "The class shares the style."
+          },
+          "hint": {
+            "es": "Añade background-color a .highlight.",
+            "en": "Add background-color to .highlight."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".highlight",
+            "property": "background-color",
+            "equals": "#f8edcf"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El padding superior es 4px",
+            "en": "Top padding is 4px"
+          },
+          "why": {
+            "es": "La nota necesita aire.",
+            "en": "The note needs breathing room."
+          },
+          "hint": {
+            "es": "Añade padding-top: 0.25rem.",
+            "en": "Add padding-top: 0.25rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".highlight",
+            "property": "padding-top",
+            "equals": {
+              "px": 4,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El texto es #946200",
+            "en": "Text is #946200"
+          },
+          "why": {
+            "es": "El contraste debe funcionar.",
+            "en": "Contrast must work."
+          },
+          "hint": {
+            "es": "Cambia color a #946200.",
+            "en": "Change color to #946200."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".highlight",
+            "property": "color",
+            "equals": "#946200"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Existe .highlight con padding y fondo",
+            "en": ".highlight has padding and background"
+          },
+          "why": {
+            "es": "El estilo debe ser explícito.",
+            "en": "The style must be explicit."
+          },
+          "hint": {
+            "es": "Mantén una sola regla .highlight.",
+            "en": "Keep one .highlight rule."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".highlight",
+            "property": "background-color",
+            "value": "#f8edcf"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "No necesitas una regla para cada párrafo.",
+          "en": "You do not need a rule for each paragraph."
+        },
+        {
+          "es": "Añade las propiedades a .highlight.",
+          "en": "Add the properties to .highlight."
+        }
+      ],
+      "solution": {
+        "css": ".highlight {\n  background-color: #f8edcf;\n  padding-top: 0.25rem;\n  color: #946200;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "clases",
+        "reutilizacion"
+      ],
+      "concepts": [
+        "selector-clase"
+      ],
+      "moduleId": "m04",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Clase reutilizable» con selectores precisos.",
+          "en": "You solved “Reusable class” with precise selectors."
+        },
+        "fail": {
+          "es": "El selector o el resultado aún no coinciden. Revisa la estructura y vuelve a probar.",
+          "en": "The selector or result still does not match. Review the structure and try again."
+        }
+      }
+    },
+    {
+      "id": "ex-m04-l01-03",
+      "lessonId": "m04-l01",
+      "family": "selectors",
+      "title": {
+        "es": "ID para un título único",
+        "en": "ID for a unique title"
+      },
+      "prompt": {
+        "es": "El título principal es único. Estilízalo con su ID sin afectar a los demás títulos.",
+        "en": "The main title is unique. Style it with its ID without affecting other headings."
+      },
+      "instructions": {
+        "es": [
+          "El #site-title debe ser #0f766e y medir 2rem.",
+          "El h2 no debe cambiar de color.",
+          "El selector debe usar el ID."
+        ],
+        "en": [
+          "#site-title must be #0f766e and 2rem.",
+          "The h2 must not change color.",
+          "The selector must use the ID."
+        ]
+      },
+      "html": "<h1 id=\"site-title\">CSS Learning Studio</h1>\n<h2 class=\"subtitle\">Aprende haciendo</h2>",
+      "css": "h1 {\n  color: #1b1a16;\n}\n\n.subtitle {\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El título usa #0f766e",
+            "en": "The title uses #0f766e"
+          },
+          "why": {
+            "es": "El ID identifica el título principal.",
+            "en": "The ID identifies the main title."
+          },
+          "hint": {
+            "es": "Añade #site-title { color: #0f766e; }.",
+            "en": "Add #site-title { color: #0f766e; }."
+          },
+          "check": {
+            "type": "computed",
+            "selector": "#site-title",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El título mide 32px",
+            "en": "The title is 32px"
+          },
+          "why": {
+            "es": "2rem da jerarquía.",
+            "en": "2rem gives hierarchy."
+          },
+          "hint": {
+            "es": "Usa font-size: 2rem.",
+            "en": "Use font-size: 2rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": "#site-title",
+            "property": "font-size",
+            "equals": {
+              "px": 32,
+              "tolerance": 0.6
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El h2 conserva su color",
+            "en": "The h2 keeps its color"
+          },
+          "why": {
+            "es": "El ID no debe alcanzar otros títulos.",
+            "en": "The ID must not reach other headings."
+          },
+          "hint": {
+            "es": "No uses h1 como selector principal.",
+            "en": "Do not use h1 as the main selector."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".subtitle",
+            "property": "color",
+            "equals": "#1b1a16"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Existe #site-title con font-size",
+            "en": "#site-title has font-size"
+          },
+          "why": {
+            "es": "El estilo debe estar en la fuente.",
+            "en": "The style must be in the source."
+          },
+          "hint": {
+            "es": "Declara font-size en #site-title.",
+            "en": "Declare font-size in #site-title."
+          },
+          "check": {
+            "type": "rule",
+            "selector": "#site-title",
+            "property": "font-size",
+            "value": {
+              "px": 32,
+              "tolerance": 0.6
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Un ID se escribe con #.",
+          "en": "An ID is written with #."
+        },
+        {
+          "es": "No cambies la regla h1 si no es necesario.",
+          "en": "Do not change the h1 rule unless necessary."
+        }
+      ],
+      "solution": {
+        "css": "#site-title {\n  color: #0f766e;\n  font-size: 2rem;\n}\n\n.subtitle {\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "id",
+        "titulos"
+      ],
+      "concepts": [
+        "selector-id"
+      ],
+      "moduleId": "m04",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «ID para un título único» con selectores precisos.",
+          "en": "You solved “ID for a unique title” with precise selectors."
+        },
+        "fail": {
+          "es": "El selector o el resultado aún no coinciden. Revisa la estructura y vuelve a probar.",
+          "en": "The selector or result still does not match. Review the structure and try again."
+        }
+      }
+    },
+    {
+      "id": "ex-m04-l01-04",
+      "lessonId": "m04-l01",
+      "family": "selectors",
+      "title": {
+        "es": "Agrupa título y metadatos",
+        "en": "Group heading and metadata"
+      },
+      "prompt": {
+        "es": "El título y los metadatos de la tarjeta comparten color. Escríbelo una sola vez con un selector agrupado.",
+        "en": "The card heading and metadata share a color. Write it once with a grouped selector."
+      },
+      "instructions": {
+        "es": [
+          "Agrupa .card h2 y .card .meta.",
+          "El color compartido debe ser #0f766e.",
+          "El lead exterior debe conservar #413e36."
+        ],
+        "en": [
+          "Group .card h2 and .card .meta.",
+          "The shared color must be #0f766e.",
+          "The outside lead must keep #413e36."
+        ]
+      },
+      "html": "<section class=\"card\">\n  <h2>Resumen</h2>\n  <p class=\"meta\">Actualizado hoy</p>\n</section>\n<p class=\"lead\">Texto fuera de la tarjeta.</p>",
+      "css": ".card h2 {\n  color: #0f766e;\n}\n\n.lead {\n  color: #413e36;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": ".meta aparece como selector de clase",
+            "en": ".meta appears as a class selector"
+          },
+          "why": {
+            "es": "La agrupación usa .card h2 y .card .meta.",
+            "en": "The grouping uses .card h2 and .card .meta."
+          },
+          "hint": {
+            "es": "Añade .card .meta a la regla agrupada.",
+            "en": "Add .card .meta to the grouped rule."
+          },
+          "check": {
+            "type": "selector-usage",
+            "selector": ".card .meta"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El h2 de la tarjeta es #0f766e",
+            "en": "The card h2 is #0f766e"
+          },
+          "why": {
+            "es": "El resultado se conserva.",
+            "en": "The result remains."
+          },
+          "hint": {
+            "es": "Comprueba el color del h2.",
+            "en": "Check the h2 color."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card h2",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Los metadatos son #0f766e",
+            "en": "The metadata is #0f766e"
+          },
+          "why": {
+            "es": "Ambos elementos comparten la regla.",
+            "en": "Both elements share the rule."
+          },
+          "hint": {
+            "es": "Comprueba el color de .meta.",
+            "en": "Check the .meta color."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".meta",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El lead exterior conserva su color",
+            "en": "The outside lead keeps its color"
+          },
+          "why": {
+            "es": "La agrupación no debe afectar al texto exterior.",
+            "en": "Grouping must not affect the outside text."
+          },
+          "hint": {
+            "es": "Deja .lead con #413e36.",
+            "en": "Leave .lead at #413e36."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".lead",
+            "property": "color",
+            "equals": "#413e36"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Una regla puede tener varios selectores.",
+          "en": "One rule can have several selectors."
+        },
+        {
+          "es": "Sustituye la regla .card h2 por .card h2, .card .meta.",
+          "en": "Replace the .card h2 rule with .card h2, .card .meta."
+        }
+      ],
+      "solution": {
+        "css": ".card h2, .card .meta {\n  color: #0f766e;\n}\n\n.lead {\n  color: #413e36;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "agrupacion",
+        "selectores"
+      ],
+      "concepts": [
+        "selector-agrupado"
+      ],
+      "moduleId": "m04",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Agrupa título y metadatos» con selectores precisos.",
+          "en": "You solved “Group heading and metadata” with precise selectors."
+        },
+        "fail": {
+          "es": "El selector o el resultado aún no coinciden. Revisa la estructura y vuelve a probar.",
+          "en": "The selector or result still does not match. Review the structure and try again."
+        }
+      }
+    },
+    {
+      "id": "ex-m04-l02-01",
+      "lessonId": "m04-l02",
+      "family": "selectors",
+      "title": {
+        "es": "Atributo de estado",
+        "en": "State attribute"
+      },
+      "prompt": {
+        "es": "El botón deshabilitado ya tiene el atributo disabled. Estilízalo sin añadir una clase extra.",
+        "en": "The disabled button already has the disabled attribute. Style it without adding an extra class."
+      },
+      "instructions": {
+        "es": [
+          "El botón [disabled] debe tener opacidad 0.6.",
+          "El cursor debe ser not-allowed.",
+          "El selector debe usar [disabled]."
+        ],
+        "en": [
+          "The [disabled] button must have 0.6 opacity.",
+          "The cursor must be not-allowed.",
+          "The selector must use [disabled]."
+        ]
+      },
+      "html": "<button class=\"btn\" disabled>Guardar</button>\n<button class=\"btn\">Cancelar</button>",
+      "css": ".disabled {\n  opacity: 1;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El botón deshabilitado tiene opacidad 0.6",
+            "en": "The disabled button has 0.6 opacity"
+          },
+          "why": {
+            "es": "El estado se refleja en el atributo.",
+            "en": "The state is reflected in the attribute."
+          },
+          "hint": {
+            "es": "Usa [disabled] { opacity: 0.6; }.",
+            "en": "Use [disabled] { opacity: 0.6; }."
+          },
+          "check": {
+            "type": "computed",
+            "selector": "[disabled]",
+            "property": "opacity",
+            "equals": {
+              "number": 0.6,
+              "tolerance": 0.01
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El cursor es not-allowed",
+            "en": "The cursor is not-allowed"
+          },
+          "why": {
+            "es": "La interfaz comunica el estado.",
+            "en": "The interface communicates the state."
+          },
+          "hint": {
+            "es": "Añade cursor: not-allowed.",
+            "en": "Add cursor: not-allowed."
+          },
+          "check": {
+            "type": "computed",
+            "selector": "[disabled]",
+            "property": "cursor",
+            "equals": "not-allowed"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Existe una regla [disabled]",
+            "en": "A [disabled] rule exists"
+          },
+          "why": {
+            "es": "El selector debe usar el atributo.",
+            "en": "The selector must use the attribute."
+          },
+          "hint": {
+            "es": "Escribe [disabled] como selector.",
+            "en": "Write [disabled] as the selector."
+          },
+          "check": {
+            "type": "rule",
+            "selector": "[disabled]",
+            "property": "opacity",
+            "value": {
+              "number": 0.6,
+              "tolerance": 0.01
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El botón activo conserva opacidad 1",
+            "en": "The active button keeps opacity 1"
+          },
+          "why": {
+            "es": "El estado no debe afectar al resto.",
+            "en": "The state must not affect the rest."
+          },
+          "hint": {
+            "es": "No apliques opacidad a .btn.",
+            "en": "Do not apply opacity to .btn."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".btn:not([disabled])",
+            "property": "opacity",
+            "equals": {
+              "number": 1,
+              "tolerance": 0.01
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El atributo disabled ya está en el HTML.",
+          "en": "The disabled attribute is already in the HTML."
+        },
+        {
+          "es": "No necesitas una clase .disabled.",
+          "en": "You do not need a .disabled class."
+        }
+      ],
+      "solution": {
+        "css": "[disabled] {\n  opacity: 0.6;\n  cursor: not-allowed;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "atributos",
+        "estado"
+      ],
+      "concepts": [
+        "selector-atributo"
+      ],
+      "moduleId": "m04",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Atributo de estado» con selectores precisos.",
+          "en": "You solved “State attribute” with precise selectors."
+        },
+        "fail": {
+          "es": "El selector o el resultado aún no coinciden. Revisa la estructura y vuelve a probar.",
+          "en": "The selector or result still does not match. Review the structure and try again."
+        }
+      }
+    },
+    {
+      "id": "ex-m04-l02-02",
+      "lessonId": "m04-l02",
+      "family": "selectors",
+      "title": {
+        "es": "Atributo con valor",
+        "en": "Attribute with a value"
+      },
+      "prompt": {
+        "es": "Solo el campo de correo debe recibir un borde destacado. Selecciona por el valor del atributo type.",
+        "en": "Only the email field must receive a highlighted border. Select by the type attribute value."
+      },
+      "instructions": {
+        "es": [
+          "El input[type=\"email\"] debe tener borde de 2px.",
+          "El color del borde debe ser #0f766e.",
+          "El campo de texto no debe cambiar."
+        ],
+        "en": [
+          "The input[type=\"email\"] must have a 2px border.",
+          "The border color must be #0f766e.",
+          "The text field must not change."
+        ]
+      },
+      "html": "<label>Nombre <input type=\"text\" class=\"field\"></label>\n<label>Correo <input type=\"email\" class=\"field\"></label>",
+      "css": ".field {\n  border: 1px solid #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El borde del email es de 2px",
+            "en": "The email border is 2px"
+          },
+          "why": {
+            "es": "El valor del atributo identifica el campo.",
+            "en": "The attribute value identifies the field."
+          },
+          "hint": {
+            "es": "Usa input[type=\"email\"].",
+            "en": "Use input[type=\"email\"]."
+          },
+          "check": {
+            "type": "computed",
+            "selector": "input[type=\"email\"]",
+            "property": "border-top-width",
+            "equals": {
+              "px": 2,
+              "tolerance": 0.2
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El borde es #0f766e",
+            "en": "The border is #0f766e"
+          },
+          "why": {
+            "es": "El color destaca el campo.",
+            "en": "The color highlights the field."
+          },
+          "hint": {
+            "es": "Añade border-color: #0f766e.",
+            "en": "Add border-color: #0f766e."
+          },
+          "check": {
+            "type": "computed",
+            "selector": "input[type=\"email\"]",
+            "property": "border-top-color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Existe la regla de atributo",
+            "en": "The attribute rule exists"
+          },
+          "why": {
+            "es": "El selector debe incluir el valor.",
+            "en": "The selector must include the value."
+          },
+          "hint": {
+            "es": "Escribe input[type=\"email\"] { ... }.",
+            "en": "Write input[type=\"email\"] { ... }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": "input[type=\"email\"]",
+            "property": "border-color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El campo de texto conserva su borde",
+            "en": "The text field keeps its border"
+          },
+          "why": {
+            "es": "El selector no debe alcanzarlo.",
+            "en": "The selector must not reach it."
+          },
+          "hint": {
+            "es": "No cambies .field.",
+            "en": "Do not change .field."
+          },
+          "check": {
+            "type": "computed",
+            "selector": "input[type=\"text\"]",
+            "property": "border-top-color",
+            "equals": "#1b1a16"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El valor debe ir entre comillas.",
+          "en": "The value must be quoted."
+        },
+        {
+          "es": "Añade una regla específica para email.",
+          "en": "Add a specific rule for email."
+        }
+      ],
+      "solution": {
+        "css": ".field {\n  border: 1px solid #1b1a16;\n}\n\ninput[type=\"email\"] {\n  border-width: 2px;\n  border-color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "atributos",
+        "formularios"
+      ],
+      "concepts": [
+        "selector-atributo-valor"
+      ],
+      "moduleId": "m04",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Atributo con valor» con selectores precisos.",
+          "en": "You solved “Attribute with a value” with precise selectors."
+        },
+        "fail": {
+          "es": "El selector o el resultado aún no coinciden. Revisa la estructura y vuelve a probar.",
+          "en": "The selector or result still does not match. Review the structure and try again."
+        }
+      }
+    },
+    {
+      "id": "ex-m04-l02-03",
+      "lessonId": "m04-l02",
+      "family": "selectors",
+      "title": {
+        "es": "Enlaces dentro de la navegación",
+        "en": "Links inside navigation"
+      },
+      "prompt": {
+        "es": "Estiliza solo los enlaces que están dentro de .nav, sin afectar a otros enlaces de la página.",
+        "en": "Style only links inside .nav, without affecting other links on the page."
+      },
+      "instructions": {
+        "es": [
+          "Los enlaces de .nav deben ser #0f766e.",
+          "No deben tener subrayado.",
+          "El enlace exterior debe conservar su color."
+        ],
+        "en": [
+          "Links inside .nav must be #0f766e.",
+          "They must have no underline.",
+          "The outside link must keep its color."
+        ]
+      },
+      "html": "<nav class=\"nav\">\n  <a href=\"#\">Inicio</a>\n  <a href=\"#\">Cursos</a>\n</nav>\n<p><a class=\"outside\" href=\"#\">Enlace exterior</a></p>",
+      "css": "a {\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Los enlaces de .nav son #0f766e",
+            "en": "Links in .nav are #0f766e"
+          },
+          "why": {
+            "es": "El combinador de descendiente alcanza los enlaces.",
+            "en": "The descendant combinator reaches the links."
+          },
+          "hint": {
+            "es": "Usa .nav a como selector.",
+            "en": "Use .nav a as the selector."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".nav a",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El subrayado está desactivado",
+            "en": "Underline is disabled"
+          },
+          "why": {
+            "es": "Un menú suele prescindir del subrayado.",
+            "en": "A menu usually drops the underline."
+          },
+          "hint": {
+            "es": "Añade text-decoration: none.",
+            "en": "Add text-decoration: none."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".nav a",
+            "property": "text-decoration-line",
+            "equals": "none"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Existe .nav a con text-decoration",
+            "en": ".nav a has text-decoration"
+          },
+          "why": {
+            "es": "El selector debe expresar la relación.",
+            "en": "The selector must express the relationship."
+          },
+          "hint": {
+            "es": "Escribe .nav a { ... }.",
+            "en": "Write .nav a { ... }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".nav a",
+            "property": "text-decoration",
+            "value": "none"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El enlace exterior conserva su color",
+            "en": "The outside link keeps its color"
+          },
+          "why": {
+            "es": "El estilo no debe filtrarse fuera.",
+            "en": "The style must not leak outside."
+          },
+          "hint": {
+            "es": "No cambies a { color }.",
+            "en": "Do not change a { color }."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".outside",
+            "property": "color",
+            "equals": "#1b1a16"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El espacio indica descendiente.",
+          "en": "The space indicates descendant."
+        },
+        {
+          "es": "No uses a como único selector.",
+          "en": "Do not use a as the only selector."
+        }
+      ],
+      "solution": {
+        "css": "a {\n  color: #1b1a16;\n}\n\n.nav a {\n  color: #0f766e;\n  text-decoration: none;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "descendiente",
+        "navegacion"
+      ],
+      "concepts": [
+        "combinador-descendiente"
+      ],
+      "moduleId": "m04",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Enlaces dentro de la navegación» con selectores precisos.",
+          "en": "You solved “Links inside navigation” with precise selectors."
+        },
+        "fail": {
+          "es": "El selector o el resultado aún no coinciden. Revisa la estructura y vuelve a probar.",
+          "en": "The selector or result still does not match. Review the structure and try again."
+        }
+      }
+    },
+    {
+      "id": "ex-m04-l02-04",
+      "lessonId": "m04-l02",
+      "family": "selectors",
+      "title": {
+        "es": "Solo hijos directos",
+        "en": "Only direct children"
+      },
+      "prompt": {
+        "es": "Solo los elementos de primer nivel del menú deben tener fondo. Los anidados no.",
+        "en": "Only first-level menu items must have a background. Nested ones must not."
+      },
+      "instructions": {
+        "es": [
+          "Usa .menu > li.",
+          "El fondo debe ser #f0fdfa.",
+          "El li anidado no debe recibir el fondo."
+        ],
+        "en": [
+          "Use .menu > li.",
+          "The background must be #f0fdfa.",
+          "The nested li must not receive the background."
+        ]
+      },
+      "html": "<ul class=\"menu\">\n  <li>Inicio</li>\n  <li>Recursos\n    <ul>\n      <li class=\"nested\">Guías</li>\n    </ul>\n  </li>\n</ul>",
+      "css": ".menu li {\n  background: transparent;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El hijo directo tiene fondo #f0fdfa",
+            "en": "The direct child has a #f0fdfa background"
+          },
+          "why": {
+            "es": "El combinador de hijo directo evita los anidados.",
+            "en": "The direct child combinator avoids nested items."
+          },
+          "hint": {
+            "es": "Usa .menu > li.",
+            "en": "Use .menu > li."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".menu > li",
+            "property": "background-color",
+            "equals": "#f0fdfa"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Existe la regla .menu > li",
+            "en": "The .menu > li rule exists"
+          },
+          "why": {
+            "es": "La relación debe ser explícita.",
+            "en": "The relationship must be explicit."
+          },
+          "hint": {
+            "es": "Escribe el selector con >.",
+            "en": "Write the selector with >."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".menu > li",
+            "property": "background-color",
+            "value": "#f0fdfa"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El li anidado no tiene fondo",
+            "en": "The nested li has no background"
+          },
+          "why": {
+            "es": "El estilo no debe bajar de nivel.",
+            "en": "The style must not go down a level."
+          },
+          "hint": {
+            "es": "No uses .menu li.",
+            "en": "Do not use .menu li."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".nested",
+            "property": "background-color",
+            "equals": "rgba(0, 0, 0, 0)"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El texto sigue legible",
+            "en": "The text remains readable"
+          },
+          "why": {
+            "es": "El fondo claro necesita texto oscuro.",
+            "en": "The light background needs dark text."
+          },
+          "hint": {
+            "es": "Añade color: #1b1a16.",
+            "en": "Add color: #1b1a16."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".menu > li",
+            "property": "color",
+            "equals": "#1b1a16"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El espacio llegaría también al li anidado.",
+          "en": "The space would also reach the nested li."
+        },
+        {
+          "es": "Usa > para limitar la profundidad.",
+          "en": "Use > to limit depth."
+        }
+      ],
+      "solution": {
+        "css": ".menu > li {\n  background-color: #f0fdfa;\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "hijo-directo",
+        "menus"
+      ],
+      "concepts": [
+        "combinador-hijo"
+      ],
+      "moduleId": "m04",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Solo hijos directos» con selectores precisos.",
+          "en": "You solved “Only direct children” with precise selectors."
+        },
+        "fail": {
+          "es": "El selector o el resultado aún no coinciden. Revisa la estructura y vuelve a probar.",
+          "en": "The selector or result still does not match. Review the structure and try again."
+        }
+      }
+    },
+    {
+      "id": "ex-m04-l03-01",
+      "lessonId": "m04-l03",
+      "family": "selectors",
+      "title": {
+        "es": "El párrafo siguiente",
+        "en": "The next paragraph"
+      },
+      "prompt": {
+        "es": "El párrafo que sigue inmediatamente al h2 debe acercarse. No afectes a otros párrafos.",
+        "en": "The paragraph immediately after the h2 must move closer. Do not affect other paragraphs."
+      },
+      "instructions": {
+        "es": [
+          "Usa h2 + p.",
+          "El margen superior debe ser 0.5rem.",
+          "El párrafo lejano no debe cambiar."
+        ],
+        "en": [
+          "Use h2 + p.",
+          "Top margin must be 0.5rem.",
+          "The distant paragraph must not change."
+        ]
+      },
+      "html": "<h2>Sección</h2>\n<p class=\"near\">Párrafo inmediato.</p>\n<p class=\"far\">Párrafo posterior.</p>",
+      "css": "p {\n  margin-top: 2rem;\n}\n\nh2 {\n  margin-top: 0;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El párrafo inmediato tiene margen 8px",
+            "en": "The immediate paragraph has 8px margin"
+          },
+          "why": {
+            "es": "0.5rem equivale a 8px.",
+            "en": "0.5rem equals 8px."
+          },
+          "hint": {
+            "es": "Usa h2 + p.",
+            "en": "Use h2 + p."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".near",
+            "property": "margin-top",
+            "equals": {
+              "px": 8,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Existe h2 + p",
+            "en": "h2 + p exists"
+          },
+          "why": {
+            "es": "El selector debe expresar la adyacencia.",
+            "en": "The selector must express adjacency."
+          },
+          "hint": {
+            "es": "Escribe h2 + p { ... }.",
+            "en": "Write h2 + p { ... }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": "h2 + p",
+            "property": "margin-top",
+            "value": {
+              "px": 8,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El párrafo lejano conserva 2rem",
+            "en": "The distant paragraph keeps 2rem"
+          },
+          "why": {
+            "es": "El combinador no debe alcanzarlo.",
+            "en": "The combinator must not reach it."
+          },
+          "hint": {
+            "es": "No cambies p { margin-top }.",
+            "en": "Do not change p { margin-top }."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".far",
+            "property": "margin-top",
+            "equals": {
+              "px": 32,
+              "tolerance": 0.6
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El h2 no recibe margen de párrafo",
+            "en": "The h2 does not receive paragraph margin"
+          },
+          "why": {
+            "es": "El selector debe apuntar al párrafo.",
+            "en": "The selector must target the paragraph."
+          },
+          "hint": {
+            "es": "Comprueba que h2 + p no estilice h2.",
+            "en": "Verify h2 + p does not style h2."
+          },
+          "check": {
+            "type": "computed",
+            "selector": "h2",
+            "property": "margin-top",
+            "equals": {
+              "px": 0,
+              "tolerance": 0.5
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "+ solo alcanza al hermano inmediato.",
+          "en": "+ only reaches the immediate sibling."
+        },
+        {
+          "es": "No uses ~ si solo quieres el primero.",
+          "en": "Do not use ~ if you only want the first."
+        }
+      ],
+      "solution": {
+        "css": "p {\n  margin-top: 2rem;\n}\n\nh2 {\n  margin-top: 0;\n}\n\nh2 + p {\n  margin-top: 0.5rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "hermano-adyacente",
+        "margenes"
+      ],
+      "concepts": [
+        "combinador-adyacente"
+      ],
+      "moduleId": "m04",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «El párrafo siguiente» con selectores precisos.",
+          "en": "You solved “The next paragraph” with precise selectors."
+        },
+        "fail": {
+          "es": "El selector o el resultado aún no coinciden. Revisa la estructura y vuelve a probar.",
+          "en": "The selector or result still does not match. Review the structure and try again."
+        }
+      }
+    },
+    {
+      "id": "ex-m04-l03-02",
+      "lessonId": "m04-l03",
+      "family": "selectors",
+      "title": {
+        "es": "Hermanos posteriores",
+        "en": "Later siblings"
+      },
+      "prompt": {
+        "es": "Todos los párrafos que vienen después del h2 deben compartir un color más suave. Usa el combinador general de hermanos.",
+        "en": "Every paragraph after the h2 must share a softer color. Use the general sibling combinator."
+      },
+      "instructions": {
+        "es": [
+          "Usa h2 ~ p.",
+          "El color debe ser #413e36.",
+          "El primer párrafo, antes del h2, debe conservar #1b1a16."
+        ],
+        "en": [
+          "Use h2 ~ p.",
+          "The color must be #413e36.",
+          "The first paragraph, before the h2, must keep #1b1a16."
+        ]
+      },
+      "html": "<p class=\"before\">Antes de la sección.</p>\n<h2>Sección</h2>\n<p class=\"after-one\">Después uno.</p>\n<p class=\"after-two\">Después dos.</p>",
+      "css": "p {\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El primer párrafo posterior es #413e36",
+            "en": "The first later paragraph is #413e36"
+          },
+          "why": {
+            "es": "~ alcanza a todos los hermanos posteriores.",
+            "en": "~ reaches every later sibling."
+          },
+          "hint": {
+            "es": "Usa h2 ~ p.",
+            "en": "Use h2 ~ p."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".after-one",
+            "property": "color",
+            "equals": "#413e36"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El segundo párrafo posterior también",
+            "en": "The second later paragraph too"
+          },
+          "why": {
+            "es": "El combinador general no se limita al primero.",
+            "en": "The general combinator is not limited to the first."
+          },
+          "hint": {
+            "es": "Comprueba que ambos reciben el color.",
+            "en": "Verify both receive the color."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".after-two",
+            "property": "color",
+            "equals": "#413e36"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Existe h2 ~ p",
+            "en": "h2 ~ p exists"
+          },
+          "why": {
+            "es": "La regla debe usar el combinador.",
+            "en": "The rule must use the combinator."
+          },
+          "hint": {
+            "es": "Escribe h2 ~ p { ... }.",
+            "en": "Write h2 ~ p { ... }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": "h2 ~ p",
+            "property": "color",
+            "value": "#413e36"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El párrafo anterior conserva su color",
+            "en": "The earlier paragraph keeps its color"
+          },
+          "why": {
+            "es": "~ no mira hacia atrás.",
+            "en": "~ does not look backwards."
+          },
+          "hint": {
+            "es": "No cambies la regla p base.",
+            "en": "Do not change the base p rule."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".before",
+            "property": "color",
+            "equals": "#1b1a16"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "~ elige todos los hermanos posteriores.",
+          "en": "~ chooses every later sibling."
+        },
+        {
+          "es": "El párrafo anterior no es un hermano posterior.",
+          "en": "The earlier paragraph is not a later sibling."
+        }
+      ],
+      "solution": {
+        "css": "p {\n  color: #1b1a16;\n}\n\nh2 ~ p {\n  color: #413e36;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "hermano-general",
+        "color"
+      ],
+      "concepts": [
+        "combinador-general"
+      ],
+      "moduleId": "m04",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Hermanos posteriores» con selectores precisos.",
+          "en": "You solved “Later siblings” with precise selectors."
+        },
+        "fail": {
+          "es": "El selector o el resultado aún no coinciden. Revisa la estructura y vuelve a probar.",
+          "en": "The selector or result still does not match. Review the structure and try again."
+        }
+      }
+    }
+  ]
+}

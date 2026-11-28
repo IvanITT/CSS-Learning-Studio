@@ -1,0 +1,1831 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m19",
+  "exercises": [
+    {
+      "id": "ex-m19-l01-01",
+      "lessonId": "m19-l01",
+      "family": "transforms",
+      "title": {
+        "es": "Icono girado y tarjeta elevada",
+        "en": "Rotated icon and lifted card"
+      },
+      "prompt": {
+        "es": "El icono debe girar 45 grados y la tarjeta debe elevarse 8 px con un origen superior izquierdo. Las transformaciones no deben cambiar el flujo ni usar !important.",
+        "en": "The icon must rotate 45 degrees and the card must lift 8 px with a top-left origin. Transforms must not change the flow or use !important."
+      },
+      "instructions": {
+        "es": [
+          "El icono debe usar rotate(45deg) y ser inline-block.",
+          "La tarjeta debe usar translateY(-8px) con transform-origin: top left.",
+          "No uses !important."
+        ],
+        "en": [
+          "The icon must use rotate(45deg) and be inline-block.",
+          "The card must use translateY(-8px) with transform-origin: top left.",
+          "Do not use !important."
+        ]
+      },
+      "html": "<div class=\"icon\">+</div>\n<div class=\"lift\">Tarjeta</div>",
+      "css": ".icon {\n  display: inline-block;\n  width: 24px;\n  height: 24px;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n\n.lift {\n  padding: 8px;\n  background-color: #f0fdfa;\n  color: #10231f;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El icono rota 45 grados",
+            "en": "The icon rotates 45 degrees"
+          },
+          "why": {
+            "es": "La rotación debe estar declarada.",
+            "en": "The rotation must be declared."
+          },
+          "hint": {
+            "es": "Añade transform: rotate(45deg) a .icon.",
+            "en": "Add transform: rotate(45deg) to .icon."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".icon",
+            "property": "transform",
+            "value": {
+              "kind": "contains",
+              "value": "rotate(45deg)"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La tarjeta se eleva 8 px",
+            "en": "The card lifts 8 px"
+          },
+          "why": {
+            "es": "translateY negativo mueve hacia arriba.",
+            "en": "A negative translateY moves upward."
+          },
+          "hint": {
+            "es": "Añade transform: translateY(-8px) a .lift.",
+            "en": "Add transform: translateY(-8px) to .lift."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".lift",
+            "property": "transform",
+            "value": {
+              "kind": "contains",
+              "value": "translateY(-8px)"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El origen de la tarjeta es arriba a la izquierda",
+            "en": "The card origin is top left"
+          },
+          "why": {
+            "es": "El punto fijo debe ser explícito.",
+            "en": "The fixed point must be explicit."
+          },
+          "hint": {
+            "es": "Añade transform-origin: top left.",
+            "en": "Add transform-origin: top left."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".lift",
+            "property": "transform-origin",
+            "value": "top left"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La transformación del icono se aplica",
+            "en": "The icon transform is applied"
+          },
+          "why": {
+            "es": "El valor computado no debe ser none.",
+            "en": "The computed value must not be none."
+          },
+          "hint": {
+            "es": "Comprueba que .icon no sea un inline no reemplazado.",
+            "en": "Check that .icon is not a non-replaced inline."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".icon",
+            "property": "transform",
+            "equals": {
+              "kind": "not",
+              "value": "none"
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "No hay declaraciones con !important",
+            "en": "There are no !important declarations"
+          },
+          "why": {
+            "es": "La solución debe ganar por especificidad, no por fuerza.",
+            "en": "The solution must win by specificity, not force."
+          },
+          "hint": {
+            "es": "Elimina cualquier !important.",
+            "en": "Remove any !important."
+          },
+          "check": {
+            "type": "prohibited",
+            "important": true
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "transform no se aplica a cajas inline no reemplazadas.",
+          "en": "transform does not apply to non-replaced inline boxes."
+        },
+        {
+          "es": "transform-origin: top left fija el punto de rotación y escala.",
+          "en": "transform-origin: top left fixes the rotation and scaling point."
+        }
+      ],
+      "solution": {
+        "css": ".icon {\n  display: inline-block;\n  width: 24px;\n  height: 24px;\n  background-color: #0f766e;\n  color: #ffffff;\n  transform: rotate(45deg);\n  transform-origin: center;\n}\n\n.lift {\n  padding: 8px;\n  background-color: #f0fdfa;\n  color: #10231f;\n  transform: translateY(-8px);\n  transform-origin: top left;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "transform",
+        "rotate",
+        "translate"
+      ],
+      "concepts": [
+        "transformaciones",
+        "transform-origin"
+      ],
+      "moduleId": "m19",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Icono girado y tarjeta elevada» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Rotated icon and lifted card” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m19-l03-01",
+      "lessonId": "m19-l03",
+      "family": "animation",
+      "title": {
+        "es": "Entrada de la tarjeta",
+        "en": "Card entrance"
+      },
+      "prompt": {
+        "es": "La tarjeta debe entrar con una animación fade-up de 400 ms, conservando el último fotograma y partiendo de un estado visible si no hay animación.",
+        "en": "The card must enter with a 400 ms fade-up animation, keeping the last frame and starting from a visible state if there is no animation."
+      },
+      "instructions": {
+        "es": [
+          "Define @keyframes fade-up de opacity 0 y translateY(12px) a opacity 1 y translateY(0).",
+          "Aplica animation-name fade-up y animation-duration 400ms.",
+          "Usa animation-fill-mode: both y mantén opacity: 1 en la regla base."
+        ],
+        "en": [
+          "Define @keyframes fade-up from opacity 0 and translateY(12px) to opacity 1 and translateY(0).",
+          "Apply animation-name fade-up and animation-duration 400ms.",
+          "Use animation-fill-mode: both and keep opacity: 1 on the base rule."
+        ]
+      },
+      "html": "<article class=\"card\">Contenido de la tarjeta</article>",
+      "css": ".card {\n  padding: 16px;\n  background-color: #f8f5ec;\n  opacity: 1;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La tarjeta usa la animación fade-up",
+            "en": "The card uses the fade-up animation"
+          },
+          "why": {
+            "es": "El nombre debe coincidir con los keyframes.",
+            "en": "The name must match the keyframes."
+          },
+          "hint": {
+            "es": "Añade animation-name: fade-up.",
+            "en": "Add animation-name: fade-up."
+          },
+          "check": {
+            "type": "animation",
+            "selector": ".card",
+            "property": "animation-name",
+            "equals": "fade-up",
+            "keyframes": "fade-up"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La animación dura 400 ms",
+            "en": "The animation lasts 400 ms"
+          },
+          "why": {
+            "es": "La duración se computa en segundos.",
+            "en": "Duration is computed in seconds."
+          },
+          "hint": {
+            "es": "Añade animation-duration: 400ms.",
+            "en": "Add animation-duration: 400ms."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "animation-duration",
+            "equals": "0.4s"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El estado final se conserva",
+            "en": "The final state is kept"
+          },
+          "why": {
+            "es": "fill-mode evita el salto al terminar.",
+            "en": "fill-mode prevents a jump at the end."
+          },
+          "hint": {
+            "es": "Añade animation-fill-mode: both.",
+            "en": "Add animation-fill-mode: both."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "animation-fill-mode",
+            "equals": "both"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Existen los keyframes fade-up",
+            "en": "The fade-up keyframes exist"
+          },
+          "why": {
+            "es": "La secuencia debe estar definida.",
+            "en": "The sequence must be defined."
+          },
+          "hint": {
+            "es": "Escribe @keyframes fade-up { … }.",
+            "en": "Write @keyframes fade-up { … }."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "keyframes",
+            "condition": "fade-up"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La tarjeta es visible sin animación",
+            "en": "The card is visible without animation"
+          },
+          "why": {
+            "es": "El estado normal no puede depender del fotograma final.",
+            "en": "The normal state cannot depend on the final frame."
+          },
+          "hint": {
+            "es": "Mantén opacity: 1 en .card.",
+            "en": "Keep opacity: 1 on .card."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "opacity",
+            "equals": 1
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El primer tiempo del atajo animation es la duración; el segundo, el retraso.",
+          "en": "The first time in the animation shorthand is duration; the second is delay."
+        },
+        {
+          "es": "both aplica el primer fotograma durante el retraso y conserva el último.",
+          "en": "both applies the first frame during the delay and keeps the last one."
+        }
+      ],
+      "solution": {
+        "css": "@keyframes fade-up {\n  from {\n    transform: translateY(12px);\n  }\n  to {\n    transform: translateY(0);\n  }\n}\n\n.card {\n  padding: 16px;\n  background-color: #f8f5ec;\n  opacity: 1;\n  animation-name: fade-up;\n  animation-duration: 400ms;\n  animation-timing-function: ease-out;\n  animation-fill-mode: both;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "animation",
+        "keyframes",
+        "fill-mode"
+      ],
+      "concepts": [
+        "keyframes",
+        "animation-fill-mode"
+      ],
+      "moduleId": "m19",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Entrada de la tarjeta» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Card entrance” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m19-l01-02",
+      "lessonId": "m19-l01",
+      "family": "transforms",
+      "title": {
+        "es": "Insignia escalada desde la esquina",
+        "en": "Badge scaled from the corner"
+      },
+      "prompt": {
+        "es": "La insignia debe crecer un 10% con origen en la esquina inferior derecha. La etiqueta vecina no debe transformarse y la insignia debe ser un elemento inline-block.",
+        "en": "The badge must grow by 10% with its origin at the bottom-right corner. The neighboring label must not be transformed and the badge must be an inline-block element."
+      },
+      "instructions": {
+        "es": [
+          "Usa transform: scale(1.1) en .chip.",
+          "Fija transform-origin: bottom right.",
+          "La insignia debe ser inline-block y .label no debe transformarse."
+        ],
+        "en": [
+          "Use transform: scale(1.1) on .chip.",
+          "Set transform-origin: bottom right.",
+          "The badge must be inline-block and .label must not be transformed."
+        ]
+      },
+      "html": "<span class=\"chip\">Nuevo</span>\n<span class=\"label\">Etiqueta</span>",
+      "css": ".chip {\n  display: inline;\n  padding: 4px 8px;\n  background-color: #0f766e;\n  color: #ffffff;\n  transform: scale(1.1);\n  transform-origin: center;\n}\n\n.label {\n  display: inline-block;\n  padding: 4px 8px;\n  background-color: #f8f5ec;\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La insignia usa scale(1.1)",
+            "en": "The badge uses scale(1.1)"
+          },
+          "why": {
+            "es": "La escala debe estar declarada.",
+            "en": "The scale must be declared."
+          },
+          "hint": {
+            "es": "Añade transform: scale(1.1).",
+            "en": "Add transform: scale(1.1)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".chip",
+            "property": "transform",
+            "value": {
+              "kind": "contains",
+              "value": "scale(1.1)"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El origen es abajo a la derecha",
+            "en": "The origin is bottom right"
+          },
+          "why": {
+            "es": "El punto fijo debe ser explícito.",
+            "en": "The fixed point must be explicit."
+          },
+          "hint": {
+            "es": "Añade transform-origin: bottom right.",
+            "en": "Add transform-origin: bottom right."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".chip",
+            "property": "transform-origin",
+            "value": "bottom right"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La transformación se aplica",
+            "en": "The transform is applied"
+          },
+          "why": {
+            "es": "Una caja inline no reemplazada ignora transform.",
+            "en": "A non-replaced inline box ignores transform."
+          },
+          "hint": {
+            "es": "Cambia display a inline-block.",
+            "en": "Change display to inline-block."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".chip",
+            "property": "transform",
+            "equals": {
+              "kind": "regex",
+              "value": "matrix\\(1\\.1"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La etiqueta no se transforma",
+            "en": "The label is not transformed"
+          },
+          "why": {
+            "es": "Solo la insignia debe cambiar.",
+            "en": "Only the badge must change."
+          },
+          "hint": {
+            "es": "No añadas transform a .label.",
+            "en": "Do not add transform to .label."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".label",
+            "property": "transform",
+            "equals": "none"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La insignia es inline-block",
+            "en": "The badge is inline-block"
+          },
+          "why": {
+            "es": "transform necesita una caja que lo admita.",
+            "en": "transform needs a box that accepts it."
+          },
+          "hint": {
+            "es": "Usa display: inline-block en .chip.",
+            "en": "Use display: inline-block on .chip."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".chip",
+            "property": "display",
+            "equals": "inline-block"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "scale(1.1) no cambia el espacio reservado en el flujo.",
+          "en": "scale(1.1) does not change the space reserved in flow."
+        },
+        {
+          "es": "transform-origin acepta palabras como bottom right.",
+          "en": "transform-origin accepts keywords such as bottom right."
+        }
+      ],
+      "solution": {
+        "css": ".chip {\n  display: inline-block;\n  padding: 4px 8px;\n  background-color: #0f766e;\n  color: #ffffff;\n  transform: scale(1.1);\n  transform-origin: bottom right;\n}\n\n.label {\n  display: inline-block;\n  padding: 4px 8px;\n  background-color: #f8f5ec;\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "transform",
+        "scale",
+        "transform-origin"
+      ],
+      "concepts": [
+        "escala",
+        "transform-origin"
+      ],
+      "moduleId": "m19",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Insignia escalada desde la esquina» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Badge scaled from the corner” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m19-l01-03",
+      "lessonId": "m19-l01",
+      "family": "transforms",
+      "title": {
+        "es": "Descuento inclinado en el flujo",
+        "en": "Tilted discount in flow"
+      },
+      "prompt": {
+        "es": "La etiqueta de descuento debe girar -6 grados sin salir del flujo. El texto vecino debe permanecer sin transformar y no debe usarse !important.",
+        "en": "The discount badge must rotate -6 degrees without leaving the flow. The neighboring text must remain untransformed and no !important may be used."
+      },
+      "instructions": {
+        "es": [
+          "Aplica transform: rotate(-6deg) a .badge.",
+          "Usa display: inline-block y transform-origin: center.",
+          "Mantén .copy sin transformación."
+        ],
+        "en": [
+          "Apply transform: rotate(-6deg) to .badge.",
+          "Use display: inline-block and transform-origin: center.",
+          "Keep .copy untransformed."
+        ]
+      },
+      "html": "<span class=\"badge\">-20%</span>\n<span class=\"copy\">Precio final</span>",
+      "css": ".badge {\n  display: inline;\n  padding: 4px 8px;\n  background-color: #b45309;\n  color: #ffffff;\n  transform: rotate(-6deg);\n  transform-origin: center;\n}\n\n.copy {\n  display: inline-block;\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La etiqueta gira -6 grados",
+            "en": "The badge rotates -6 degrees"
+          },
+          "why": {
+            "es": "El ángulo debe estar declarado.",
+            "en": "The angle must be declared."
+          },
+          "hint": {
+            "es": "Usa transform: rotate(-6deg).",
+            "en": "Use transform: rotate(-6deg)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".badge",
+            "property": "transform",
+            "value": {
+              "kind": "contains",
+              "value": "rotate(-6deg)"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La etiqueta es inline-block",
+            "en": "The badge is inline-block"
+          },
+          "why": {
+            "es": "transform no se aplica a inline no reemplazado.",
+            "en": "transform does not apply to non-replaced inline."
+          },
+          "hint": {
+            "es": "Usa display: inline-block.",
+            "en": "Use display: inline-block."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".badge",
+            "property": "display",
+            "equals": "inline-block"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La rotación se aplica",
+            "en": "The rotation is applied"
+          },
+          "why": {
+            "es": "El valor computado no debe ser none.",
+            "en": "The computed value must not be none."
+          },
+          "hint": {
+            "es": "Comprueba que .badge no sea inline.",
+            "en": "Check that .badge is not inline."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".badge",
+            "property": "transform",
+            "equals": {
+              "kind": "not",
+              "value": "none"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El origen es el centro",
+            "en": "The origin is the center"
+          },
+          "why": {
+            "es": "El giro debe ser simétrico.",
+            "en": "The rotation must be symmetric."
+          },
+          "hint": {
+            "es": "Añade transform-origin: center.",
+            "en": "Add transform-origin: center."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".badge",
+            "property": "transform-origin",
+            "value": "center"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "No hay !important",
+            "en": "There is no !important"
+          },
+          "why": {
+            "es": "La solución debe ser limpia.",
+            "en": "The solution must be clean."
+          },
+          "hint": {
+            "es": "Elimina cualquier !important.",
+            "en": "Remove any !important."
+          },
+          "check": {
+            "type": "prohibited",
+            "important": true
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Un ángulo negativo gira en sentido contrario a las agujas.",
+          "en": "A negative angle rotates counterclockwise."
+        },
+        {
+          "es": "La rotación no altera el tamaño reservado de la caja.",
+          "en": "Rotation does not change the box's reserved size."
+        }
+      ],
+      "solution": {
+        "css": ".badge {\n  display: inline-block;\n  padding: 4px 8px;\n  background-color: #b45309;\n  color: #ffffff;\n  transform: rotate(-6deg);\n  transform-origin: center;\n}\n\n.copy {\n  display: inline-block;\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "transform",
+        "rotate",
+        "flujo"
+      ],
+      "concepts": [
+        "rotacion",
+        "transform-origin"
+      ],
+      "moduleId": "m19",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Descuento inclinado en el flujo» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Tilted discount in flow” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m19-l02-01",
+      "lessonId": "m19-l02",
+      "family": "transitions",
+      "title": {
+        "es": "Transición de fondo con curva",
+        "en": "Background transition with easing"
+      },
+      "prompt": {
+        "es": "La tarjeta debe animar solo su color de fondo al cambiar de estado, con una duración de 200 ms y una curva ease-out. El color base debe permanecer igual.",
+        "en": "The card must animate only its background color on state change, with a 200 ms duration and an ease-out curve. The base color must stay the same."
+      },
+      "instructions": {
+        "es": [
+          "Añade transition: background-color 200ms ease-out.",
+          "La transición no debe incluir todas las propiedades.",
+          "El fondo base debe seguir siendo #f8f5ec."
+        ],
+        "en": [
+          "Add transition: background-color 200ms ease-out.",
+          "The transition must not include all properties.",
+          "The base background must remain #f8f5ec."
+        ]
+      },
+      "html": "<article class=\"card\">\n  <h2 class=\"card-title\">Plan</h2>\n</article>",
+      "css": ".card {\n  padding: 16px;\n  background-color: #f8f5ec;\n  color: #10231f;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La transición nombra el fondo",
+            "en": "The transition names the background"
+          },
+          "why": {
+            "es": "Solo debe animarse la propiedad prevista.",
+            "en": "Only the intended property must animate."
+          },
+          "hint": {
+            "es": "Usa transition: background-color ….",
+            "en": "Use transition: background-color …."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "transition",
+            "value": {
+              "kind": "contains",
+              "value": "background-color"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La propiedad computada es background-color",
+            "en": "The computed property is background-color"
+          },
+          "why": {
+            "es": "El navegador debe interpretar el atajo.",
+            "en": "The browser must parse the shorthand."
+          },
+          "hint": {
+            "es": "Comprueba transition-property.",
+            "en": "Check transition-property."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "transition-property",
+            "equals": "background-color"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La duración es 0.2 s",
+            "en": "The duration is 0.2 s"
+          },
+          "why": {
+            "es": "200 ms se computan en segundos.",
+            "en": "200 ms is computed in seconds."
+          },
+          "hint": {
+            "es": "Usa 200ms.",
+            "en": "Use 200ms."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "transition-duration",
+            "equals": "0.2s"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La curva es ease-out",
+            "en": "The curve is ease-out"
+          },
+          "why": {
+            "es": "La salida debe suavizarse.",
+            "en": "The exit must be smoothed."
+          },
+          "hint": {
+            "es": "Añade ease-out.",
+            "en": "Add ease-out."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "transition-timing-function",
+            "equals": "ease-out"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El fondo base no cambia",
+            "en": "The base background does not change"
+          },
+          "why": {
+            "es": "La transición no debe alterar el color.",
+            "en": "The transition must not alter the color."
+          },
+          "hint": {
+            "es": "Mantén #f8f5ec.",
+            "en": "Keep #f8f5ec."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "background-color",
+            "equals": "#f8f5ec"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "transition-property limita qué cambia y evita animar todo.",
+          "en": "transition-property limits what changes and avoids animating everything."
+        },
+        {
+          "es": "Los atajos de transición aceptan duración y curva en cualquier orden tras la propiedad.",
+          "en": "Transition shorthands accept duration and curve in any order after the property."
+        }
+      ],
+      "solution": {
+        "css": ".card {\n  padding: 16px;\n  background-color: #f8f5ec;\n  color: #10231f;\n  transition: background-color 200ms ease-out;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "transition",
+        "background-color",
+        "ease-out"
+      ],
+      "concepts": [
+        "transition-property",
+        "transition-duration"
+      ],
+      "moduleId": "m19",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Transición de fondo con curva» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Background transition with easing” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m19-l02-02",
+      "lessonId": "m19-l02",
+      "family": "transitions",
+      "title": {
+        "es": "Aviso que aparece con retardo",
+        "en": "Toast that appears after a delay"
+      },
+      "prompt": {
+        "es": "El aviso debe animar su opacidad durante 150 ms con ease-in y un retardo de 50 ms. El estado normal debe ser completamente visible.",
+        "en": "The toast must animate its opacity for 150 ms with ease-in and a 50 ms delay. The normal state must be fully visible."
+      },
+      "instructions": {
+        "es": [
+          "Usa transition: opacity 150ms ease-in 50ms.",
+          "Mantén opacity: 1 en la regla base.",
+          "Comprueba duración y retardo computados."
+        ],
+        "en": [
+          "Use transition: opacity 150ms ease-in 50ms.",
+          "Keep opacity: 1 on the base rule.",
+          "Check the computed duration and delay."
+        ]
+      },
+      "html": "<div class=\"toast\" role=\"status\">Guardado</div>",
+      "css": ".toast {\n  display: inline-block;\n  padding: 10px 14px;\n  background-color: #10231f;\n  color: #f0fdfa;\n  opacity: 1;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La duración es 0.15 s",
+            "en": "The duration is 0.15 s"
+          },
+          "why": {
+            "es": "150 ms se computan en segundos.",
+            "en": "150 ms is computed in seconds."
+          },
+          "hint": {
+            "es": "Usa 150ms.",
+            "en": "Use 150ms."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".toast",
+            "property": "transition-duration",
+            "equals": "0.15s"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El retardo es 0.05 s",
+            "en": "The delay is 0.05 s"
+          },
+          "why": {
+            "es": "El segundo tiempo es el retardo.",
+            "en": "The second time is the delay."
+          },
+          "hint": {
+            "es": "Añade 50ms al final del atajo.",
+            "en": "Add 50ms at the end of the shorthand."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".toast",
+            "property": "transition-delay",
+            "equals": "0.05s"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La curva es ease-in",
+            "en": "The curve is ease-in"
+          },
+          "why": {
+            "es": "La entrada debe ser progresiva.",
+            "en": "The entrance must be progressive."
+          },
+          "hint": {
+            "es": "Usa ease-in.",
+            "en": "Use ease-in."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".toast",
+            "property": "transition-timing-function",
+            "equals": "ease-in"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La fuente declara 50 ms",
+            "en": "The source declares 50 ms"
+          },
+          "why": {
+            "es": "El retardo debe estar escrito.",
+            "en": "The delay must be written."
+          },
+          "hint": {
+            "es": "Incluye 50ms en transition.",
+            "en": "Include 50ms in transition."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".toast",
+            "property": "transition",
+            "value": {
+              "kind": "contains",
+              "value": "50ms"
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El aviso es visible",
+            "en": "The toast is visible"
+          },
+          "why": {
+            "es": "La opacidad normal no debe ser cero.",
+            "en": "Normal opacity must not be zero."
+          },
+          "hint": {
+            "es": "Mantén opacity: 1.",
+            "en": "Keep opacity: 1."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".toast",
+            "property": "opacity",
+            "equals": 1
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "En transition, el primer tiempo es la duración y el segundo el retardo.",
+          "en": "In transition, the first time is duration and the second is delay."
+        },
+        {
+          "es": "opacity: 1 en la base evita que el aviso desaparezca sin transición.",
+          "en": "opacity: 1 on the base prevents the toast from disappearing without transition."
+        }
+      ],
+      "solution": {
+        "css": ".toast {\n  display: inline-block;\n  padding: 10px 14px;\n  background-color: #10231f;\n  color: #f0fdfa;\n  opacity: 1;\n  transition: opacity 150ms ease-in 50ms;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "transition",
+        "opacity",
+        "retardo"
+      ],
+      "concepts": [
+        "transition-delay",
+        "transition-duration"
+      ],
+      "moduleId": "m19",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Aviso que aparece con retardo» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Toast that appears after a delay” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m19-l02-03",
+      "lessonId": "m19-l02",
+      "family": "transitions",
+      "title": {
+        "es": "Entrada suave con starting-style",
+        "en": "Smooth entrance with starting-style"
+      },
+      "prompt": {
+        "es": "El panel debe entrar con una transición de opacidad de 250 ms. El estado inicial debe declararse en @starting-style y el estado normal debe ser visible.",
+        "en": "The panel must enter with a 250 ms opacity transition. The initial state must be declared in @starting-style and the normal state must be visible."
+      },
+      "instructions": {
+        "es": [
+          "Añade transition: opacity 250ms ease-out a .panel.",
+          "Declara @starting-style con opacity: 0.",
+          "Mantén opacity: 1 en la regla normal."
+        ],
+        "en": [
+          "Add transition: opacity 250ms ease-out to .panel.",
+          "Declare @starting-style with opacity: 0.",
+          "Keep opacity: 1 on the normal rule."
+        ]
+      },
+      "html": "<section class=\"panel\">\n  <h2>Bienvenido</h2>\n</section>",
+      "css": ".panel {\n  padding: 16px;\n  background-color: #f8f5ec;\n  color: #10231f;\n  opacity: 1;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Existe @starting-style",
+            "en": "The @starting-style rule exists"
+          },
+          "why": {
+            "es": "El estado inicial debe declararse aparte.",
+            "en": "The initial state must be declared separately."
+          },
+          "hint": {
+            "es": "Añade @starting-style { .panel { opacity: 0; } }.",
+            "en": "Add @starting-style { .panel { opacity: 0; } }."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "starting-style"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La transición nombra opacity",
+            "en": "The transition names opacity"
+          },
+          "why": {
+            "es": "Solo debe animarse la entrada.",
+            "en": "Only the entrance must animate."
+          },
+          "hint": {
+            "es": "Usa transition: opacity 250ms ease-out.",
+            "en": "Use transition: opacity 250ms ease-out."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel",
+            "property": "transition",
+            "value": {
+              "kind": "contains",
+              "value": "opacity"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La duración es 0.25 s",
+            "en": "The duration is 0.25 s"
+          },
+          "why": {
+            "es": "250 ms se computan en segundos.",
+            "en": "250 ms is computed in seconds."
+          },
+          "hint": {
+            "es": "Usa 250ms.",
+            "en": "Use 250ms."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "transition-duration",
+            "equals": "0.25s"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La superficie del panel se conserva",
+            "en": "The panel surface is preserved"
+          },
+          "why": {
+            "es": "La entrada no debe alterar los estilos base.",
+            "en": "The entrance must not alter the base styles."
+          },
+          "hint": {
+            "es": "Mantén background-color: #f8f5ec.",
+            "en": "Keep background-color: #f8f5ec."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "background-color",
+            "equals": "#f8f5ec"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "No hay !important",
+            "en": "There is no !important"
+          },
+          "why": {
+            "es": "La entrada debe resolverse con cascada.",
+            "en": "The entrance must resolve through the cascade."
+          },
+          "hint": {
+            "es": "Elimina cualquier !important.",
+            "en": "Remove any !important."
+          },
+          "check": {
+            "type": "prohibited",
+            "important": true
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "@starting-style define el estado anterior a la primera actualización de estilo.",
+          "en": "@starting-style defines the state before the first style update."
+        },
+        {
+          "es": "La regla normal debe ser el estado final, no el inicial.",
+          "en": "The normal rule must be the final state, not the initial one."
+        }
+      ],
+      "solution": {
+        "css": ".panel {\n  padding: 16px;\n  background-color: #f8f5ec;\n  color: #10231f;\n  opacity: 1;\n  transition: opacity 250ms ease-out;\n}\n\n@starting-style {\n  .panel {\n    opacity: 0;\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "transition",
+        "starting-style",
+        "entrada"
+      ],
+      "concepts": [
+        "starting-style",
+        "transition"
+      ],
+      "moduleId": "m19",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Entrada suave con starting-style» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Smooth entrance with starting-style” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m19-l03-02",
+      "lessonId": "m19-l03",
+      "family": "animation",
+      "title": {
+        "es": "Latido infinito con keyframes",
+        "en": "Infinite pulse with keyframes"
+      },
+      "prompt": {
+        "es": "El punto debe latir con una animación pulse de 1.2 s, curva ease-in-out e iteraciones infinitas. La animación no debe depender de cambios de opacidad.",
+        "en": "The dot must pulse with a 1.2 s pulse animation, ease-in-out curve, and infinite iterations. The animation must not depend on opacity changes."
+      },
+      "instructions": {
+        "es": [
+          "Define @keyframes pulse con scale(1) y scale(1.06).",
+          "Aplica animation: pulse 1.2s ease-in-out infinite.",
+          "Mantén el fondo verde y el punto visible."
+        ],
+        "en": [
+          "Define @keyframes pulse with scale(1) and scale(1.06).",
+          "Apply animation: pulse 1.2s ease-in-out infinite.",
+          "Keep the green background and the dot visible."
+        ]
+      },
+      "html": "<span class=\"dot\" role=\"status\">En vivo</span>",
+      "css": ".dot {\n  display: inline-block;\n  width: 10px;\n  height: 10px;\n  border-radius: 50%;\n  background-color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El punto usa pulse",
+            "en": "The dot uses pulse"
+          },
+          "why": {
+            "es": "El nombre debe coincidir con los keyframes.",
+            "en": "The name must match the keyframes."
+          },
+          "hint": {
+            "es": "Añade animation-name: pulse.",
+            "en": "Add animation-name: pulse."
+          },
+          "check": {
+            "type": "animation",
+            "selector": ".dot",
+            "property": "animation-name",
+            "equals": "pulse",
+            "keyframes": "pulse"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La duración es 1.2 s",
+            "en": "The duration is 1.2 s"
+          },
+          "why": {
+            "es": "El ritmo debe ser legible.",
+            "en": "The rhythm must be readable."
+          },
+          "hint": {
+            "es": "Usa 1.2s.",
+            "en": "Use 1.2s."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".dot",
+            "property": "animation-duration",
+            "equals": "1.2s"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La curva es ease-in-out",
+            "en": "The curve is ease-in-out"
+          },
+          "why": {
+            "es": "El latido debe suavizarse en ambos extremos.",
+            "en": "The pulse must ease at both ends."
+          },
+          "hint": {
+            "es": "Añade ease-in-out.",
+            "en": "Add ease-in-out."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".dot",
+            "property": "animation-timing-function",
+            "equals": "ease-in-out"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La animación se repite siempre",
+            "en": "The animation repeats forever"
+          },
+          "why": {
+            "es": "El latido debe ser continuo.",
+            "en": "The pulse must be continuous."
+          },
+          "hint": {
+            "es": "Añade infinite.",
+            "en": "Add infinite."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".dot",
+            "property": "animation-iteration-count",
+            "equals": "infinite"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El fondo sigue verde",
+            "en": "The background stays green"
+          },
+          "why": {
+            "es": "La animación no debe alterar el color base.",
+            "en": "The animation must not alter the base color."
+          },
+          "hint": {
+            "es": "Mantén #0f766e.",
+            "en": "Keep #0f766e."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".dot",
+            "property": "background-color",
+            "equals": "#0f766e"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Los keyframes pueden usar transform para no afectar al layout.",
+          "en": "Keyframes can use transform so they do not affect layout."
+        },
+        {
+          "es": "infinite se declara como animation-iteration-count.",
+          "en": "infinite is declared as animation-iteration-count."
+        }
+      ],
+      "solution": {
+        "css": "@keyframes pulse {\n  0%, 100% {\n    transform: scale(1);\n  }\n  50% {\n    transform: scale(1.06);\n  }\n}\n\n.dot {\n  display: inline-block;\n  width: 10px;\n  height: 10px;\n  border-radius: 50%;\n  background-color: #0f766e;\n  animation: pulse 1.2s ease-in-out infinite;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "animation",
+        "keyframes",
+        "iteracion"
+      ],
+      "concepts": [
+        "keyframes",
+        "animation-iteration-count"
+      ],
+      "moduleId": "m19",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Latido infinito con keyframes» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Infinite pulse with keyframes” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m19-l03-03",
+      "lessonId": "m19-l03",
+      "family": "animation",
+      "title": {
+        "es": "Cajón que se desliza y se queda",
+        "en": "Drawer that slides in and stays"
+      },
+      "prompt": {
+        "es": "El cajón debe entrar desde la izquierda en 300 ms y conservar el último fotograma. La curva debe ser ease-out y el estado final debe quedar en su sitio.",
+        "en": "The drawer must slide in from the left in 300 ms and keep the last frame. The curve must be ease-out and the final state must stay in place."
+      },
+      "instructions": {
+        "es": [
+          "Define @keyframes slide-in de translateX(-100%) a translateX(0).",
+          "Aplica animation: slide-in 300ms ease-out forwards.",
+          "Comprueba que el fill-mode sea forwards."
+        ],
+        "en": [
+          "Define @keyframes slide-in from translateX(-100%) to translateX(0).",
+          "Apply animation: slide-in 300ms ease-out forwards.",
+          "Check that fill-mode is forwards."
+        ]
+      },
+      "html": "<aside class=\"drawer\">\n  <h2 class=\"drawer-title\">Filtros</h2>\n</aside>",
+      "css": ".drawer {\n  padding: 16px;\n  background-color: #f8f5ec;\n  color: #10231f;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El cajón usa slide-in",
+            "en": "The drawer uses slide-in"
+          },
+          "why": {
+            "es": "El nombre debe coincidir con los keyframes.",
+            "en": "The name must match the keyframes."
+          },
+          "hint": {
+            "es": "Añade animation-name: slide-in.",
+            "en": "Add animation-name: slide-in."
+          },
+          "check": {
+            "type": "animation",
+            "selector": ".drawer",
+            "property": "animation-name",
+            "equals": "slide-in",
+            "keyframes": "slide-in"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La duración es 0.3 s",
+            "en": "The duration is 0.3 s"
+          },
+          "why": {
+            "es": "300 ms se computan en segundos.",
+            "en": "300 ms is computed in seconds."
+          },
+          "hint": {
+            "es": "Usa 300ms.",
+            "en": "Use 300ms."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".drawer",
+            "property": "animation-duration",
+            "equals": "0.3s"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El último fotograma se conserva",
+            "en": "The last frame is kept"
+          },
+          "why": {
+            "es": "Sin forwards el cajón volvería a su inicio.",
+            "en": "Without forwards the drawer would snap back."
+          },
+          "hint": {
+            "es": "Añade animation-fill-mode: forwards.",
+            "en": "Add animation-fill-mode: forwards."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".drawer",
+            "property": "animation-fill-mode",
+            "equals": "forwards"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La curva es ease-out",
+            "en": "The curve is ease-out"
+          },
+          "why": {
+            "es": "La llegada debe desacelerar.",
+            "en": "The arrival must decelerate."
+          },
+          "hint": {
+            "es": "Añade ease-out.",
+            "en": "Add ease-out."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".drawer",
+            "property": "animation-timing-function",
+            "equals": "ease-out"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "No hay retardo",
+            "en": "There is no delay"
+          },
+          "why": {
+            "es": "El cajón debe entrar de inmediato.",
+            "en": "The drawer must enter immediately."
+          },
+          "hint": {
+            "es": "No añadas animation-delay.",
+            "en": "Do not add animation-delay."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".drawer",
+            "property": "animation-delay",
+            "equals": "0s"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "forwards mantiene los valores del último keyframe al terminar.",
+          "en": "forwards keeps the last keyframe values after finishing."
+        },
+        {
+          "es": "translateX(-100%) desplaza el ancho completo del propio elemento.",
+          "en": "translateX(-100%) shifts the element by its own full width."
+        }
+      ],
+      "solution": {
+        "css": "@keyframes slide-in {\n  from {\n    transform: translateX(-100%);\n  }\n  to {\n    transform: translateX(0);\n  }\n}\n\n.drawer {\n  padding: 16px;\n  background-color: #f8f5ec;\n  color: #10231f;\n  animation: slide-in 300ms ease-out forwards;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "animation",
+        "keyframes",
+        "fill-mode"
+      ],
+      "concepts": [
+        "animation-fill-mode",
+        "translate"
+      ],
+      "moduleId": "m19",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Cajón que se desliza y se queda» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Drawer that slides in and stays” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m19-l03-04",
+      "lessonId": "m19-l03",
+      "family": "animation",
+      "title": {
+        "es": "Respiración alterna",
+        "en": "Alternating breathing"
+      },
+      "prompt": {
+        "es": "El orbe debe crecer y volver con una animación de 3 s que alterna la dirección en cada iteración. La animación debe repetirse sin fin y suavizar la curva.",
+        "en": "The orb must grow and return with a 3 s animation that alternates direction each iteration. The animation must repeat endlessly and smooth the curve."
+      },
+      "instructions": {
+        "es": [
+          "Define @keyframes breathe de scale(1) a scale(1.04).",
+          "Aplica animation: breathe 3s ease-in-out infinite alternate.",
+          "Comprueba la dirección y el número de iteraciones."
+        ],
+        "en": [
+          "Define @keyframes breathe from scale(1) to scale(1.04).",
+          "Apply animation: breathe 3s ease-in-out infinite alternate.",
+          "Check the direction and iteration count."
+        ]
+      },
+      "html": "<div class=\"orb\" aria-hidden=\"true\"></div>",
+      "css": ".orb {\n  width: 64px;\n  height: 64px;\n  border-radius: 50%;\n  background-color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El orbe usa breathe",
+            "en": "The orb uses breathe"
+          },
+          "why": {
+            "es": "El nombre debe coincidir con los keyframes.",
+            "en": "The name must match the keyframes."
+          },
+          "hint": {
+            "es": "Añade animation-name: breathe.",
+            "en": "Add animation-name: breathe."
+          },
+          "check": {
+            "type": "animation",
+            "selector": ".orb",
+            "property": "animation-name",
+            "equals": "breathe",
+            "keyframes": "breathe"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La duración es 3 s",
+            "en": "The duration is 3 s"
+          },
+          "why": {
+            "es": "El ciclo debe ser lento.",
+            "en": "The cycle must be slow."
+          },
+          "hint": {
+            "es": "Usa 3s.",
+            "en": "Use 3s."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".orb",
+            "property": "animation-duration",
+            "equals": "3s"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La dirección alterna",
+            "en": "The direction alternates"
+          },
+          "why": {
+            "es": "Cada ciclo debe ir y volver.",
+            "en": "Each cycle must go and return."
+          },
+          "hint": {
+            "es": "Añade alternate.",
+            "en": "Add alternate."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".orb",
+            "property": "animation-direction",
+            "equals": "alternate"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La animación es infinita",
+            "en": "The animation is infinite"
+          },
+          "why": {
+            "es": "El orbe debe seguir respirando.",
+            "en": "The orb must keep breathing."
+          },
+          "hint": {
+            "es": "Añade infinite.",
+            "en": "Add infinite."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".orb",
+            "property": "animation-iteration-count",
+            "equals": "infinite"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La curva es ease-in-out",
+            "en": "The curve is ease-in-out"
+          },
+          "why": {
+            "es": "El cambio debe ser suave en ambos extremos.",
+            "en": "The change must be smooth at both ends."
+          },
+          "hint": {
+            "es": "Añade ease-in-out.",
+            "en": "Add ease-in-out."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".orb",
+            "property": "animation-timing-function",
+            "equals": "ease-in-out"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "alternate invierte la dirección en las iteraciones pares.",
+          "en": "alternate reverses direction on even iterations."
+        },
+        {
+          "es": "La forma circular no debe cambiar; solo su escala.",
+          "en": "The circular shape must not change; only its scale."
+        }
+      ],
+      "solution": {
+        "css": "@keyframes breathe {\n  from {\n    transform: scale(1);\n  }\n  to {\n    transform: scale(1.04);\n  }\n}\n\n.orb {\n  width: 64px;\n  height: 64px;\n  border-radius: 50%;\n  background-color: #0f766e;\n  animation: breathe 3s ease-in-out infinite alternate;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "animation",
+        "alternate",
+        "keyframes"
+      ],
+      "concepts": [
+        "animation-direction",
+        "keyframes"
+      ],
+      "moduleId": "m19",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Respiración alterna» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Alternating breathing” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    }
+  ]
+}

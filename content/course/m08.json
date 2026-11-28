@@ -1,0 +1,821 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m08",
+    "order": 8,
+    "slug": "color-fondos-degradados",
+    "title": {
+      "es": "Color, fondos y degradados",
+      "en": "Color, backgrounds, and gradients"
+    },
+    "summary": {
+      "es": "El color se puede escribir de varias formas y el fondo tiene varias capas. Aprende a elegir colores accesibles, a controlar qué restablece una abreviatura y a usar degradados y transparencia con criterio.",
+      "en": "Color can be written in several ways and backgrounds have several layers. Learn to choose accessible colors, control what a shorthand resets, and use gradients and transparency with judgment."
+    },
+    "level": "intermediate",
+    "prerequisites": [
+      "m07"
+    ],
+    "estimatedMinutes": 65,
+    "plannedLessons": 3,
+    "tags": [
+      "color",
+      "fondos",
+      "degradados",
+      "opacidad"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m08-l01",
+      "moduleId": "m08",
+      "order": 1,
+      "title": {
+        "es": "Modelos de color y contraste",
+        "en": "Color models and contrast"
+      },
+      "dek": {
+        "es": "Hex, rgb(), hsl() y sus variantes con alfa describen el mismo espacio de color de formas distintas. El formato importa menos que el contraste y la coherencia.",
+        "en": "Hex, rgb(), hsl(), and their alpha variants describe the same color space in different ways. The format matters less than contrast and consistency."
+      },
+      "objectives": [
+        {
+          "es": "Escribir el mismo color en hex, rgb() y hsl().",
+          "en": "Write the same color in hex, rgb(), and hsl()."
+        },
+        {
+          "es": "Usar alfa para transparencia sin desvanecer el texto.",
+          "en": "Use alpha for transparency without fading the text."
+        },
+        {
+          "es": "Comprobar el contraste de un texto sobre su fondo.",
+          "en": "Check the contrast of text against its background."
+        }
+      ],
+      "estimatedMinutes": 22,
+      "prerequisites": [
+        "m07-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Un color en CSS se puede escribir como hexadecimal (`#0f766e`), como función `rgb(15 118 110)`, como `hsl(174 77% 26%)` o con alfa añadida. Los tres primeros describen el mismo color en sRGB; cambia la forma de leerlo, no el resultado. El hexadecimal de seis dígitos es compacto; `rgb()` deja claros los canales; `hsl()` facilita ajustar tono, saturación y luminosidad.\n\nEl alfa separa la opacidad del color del resto de la caja. `rgba(15, 118, 110, 0.5)` pinta el fondo al 50% y deja el texto nítido, mientras que `opacity: 0.5` desvanece el elemento completo, incluidos sus hijos. Para fondos translúcidos, el alfa suele ser la herramienta correcta. Para desvanecer un elemento entero, `opacity`.",
+            "en": "A CSS color can be written as hexadecimal (`#0f766e`), as the `rgb(15 118 110)` function, as `hsl(174 77% 26%)`, or with alpha added. The first three describe the same sRGB color; the way you read it changes, not the result. Six-digit hex is compact; `rgb()` makes the channels explicit; `hsl()` makes hue, saturation, and lightness easier to adjust.\n\nAlpha separates the color's opacity from the rest of the box. `rgba(15, 118, 110, 0.5)` paints the background at 50% and keeps text crisp, while `opacity: 0.5` fades the whole element, children included. For translucent backgrounds, alpha is usually the right tool. To fade an entire element, use `opacity`."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "El mismo color, tres escrituras",
+            "en": "The same color, three spellings"
+          },
+          "code": ".solid {\n  background-color: #0f766e;\n}\n\n.same-rgb {\n  background-color: rgb(15 118 110);\n}\n\n.same-hsl {\n  background-color: hsl(174 77% 26%);\n}\n\n.translucent {\n  background-color: rgba(15, 118, 110, 0.5);\n}\n\n.faded-box {\n  opacity: 0.5; /* afecta también al contenido */\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Formatos y transparencia",
+            "en": "Formats and transparency"
+          },
+          "headers": [
+            {
+              "es": "Formato",
+              "en": "Format"
+            },
+            {
+              "es": "Ventaja",
+              "en": "Advantage"
+            },
+            {
+              "es": "Cuidado",
+              "en": "Watch out"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Hex",
+                "en": "Hex"
+              },
+              {
+                "es": "Compacto y habitual en sistemas de diseño",
+                "en": "Compact and common in design systems"
+              },
+              {
+                "es": "Menos legible para ajustar canales",
+                "en": "Less readable when adjusting channels"
+              }
+            ],
+            [
+              {
+                "es": "rgb()",
+                "en": "rgb()"
+              },
+              {
+                "es": "Canales explícitos y alfa con /",
+                "en": "Explicit channels and alpha with /"
+              },
+              {
+                "es": "Más largo",
+                "en": "Longer"
+              }
+            ],
+            [
+              {
+                "es": "hsl()",
+                "en": "hsl()"
+              },
+              {
+                "es": "Tono, saturación y luz fáciles de variar",
+                "en": "Hue, saturation, and lightness are easy to vary"
+              },
+              {
+                "es": "La percepción no es uniforme",
+                "en": "Perception is not uniform"
+              }
+            ],
+            [
+              {
+                "es": "opacity",
+                "en": "opacity"
+              },
+              {
+                "es": "Desvanece todo el elemento",
+                "en": "Fades the whole element"
+              },
+              {
+                "es": "También afecta al texto y a los hijos",
+                "en": "Also affects text and children"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "steps",
+          "title": {
+            "es": "Comprobar un contraste",
+            "en": "Check a contrast"
+          },
+          "items": [
+            {
+              "title": {
+                "es": "Identifica el primer plano y el fondo real",
+                "en": "Identify the foreground and the actual background"
+              },
+              "body": {
+                "es": "No basta con el color declarado: si el fondo es translúcido, se mezcla con lo que hay detrás.",
+                "en": "The declared color is not enough: if the background is translucent, it blends with what is behind."
+              }
+            },
+            {
+              "title": {
+                "es": "Calcula la relación",
+                "en": "Calculate the ratio"
+              },
+              "body": {
+                "es": "La relación va de 1:1 a 21:1. Para texto normal, 4.5:1 es el objetivo habitual; para texto grande, 3:1.",
+                "en": "The ratio runs from 1:1 to 21:1. For normal text, 4.5:1 is the usual target; for large text, 3:1."
+              }
+            },
+            {
+              "title": {
+                "es": "Ajusta la luminosidad",
+                "en": "Adjust lightness"
+              },
+              "body": {
+                "es": "A menudo basta con oscurecer el texto o aclarar el fondo. Cambiar solo el tono no siempre mejora el contraste.",
+                "en": "Often it is enough to darken the text or lighten the background. Changing only hue does not always improve contrast."
+              }
+            },
+            {
+              "title": {
+                "es": "Vuelve a comprobar en contexto",
+                "en": "Recheck in context"
+              },
+              "body": {
+                "es": "Verifica el estado hover, el fondo oscuro y el modo de alto contraste si existe.",
+                "en": "Verify hover, dark backgrounds, and high-contrast mode if available."
+              }
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "Transparente no significa legible",
+            "en": "Transparent does not mean readable"
+          },
+          "body": {
+            "es": "Un texto con alfa sobre una imagen o un degradado puede tener contraste distinto en cada punto. Si el mensaje es importante, coloca un fondo sólido detrás o usa una capa con suficiente opacidad.",
+            "en": "Text with alpha over an image or gradient can have different contrast at every point. If the message matters, place a solid background behind it or use a layer with enough opacity."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar opacity para aclarar un fondo",
+                "en": "Using opacity to lighten a background"
+              },
+              "body": {
+                "es": "`opacity` afecta también al texto y a los hijos. Para un fondo translúcido, usa un color con alfa.",
+                "en": "`opacity` also affects text and children. For a translucent background, use a color with alpha."
+              }
+            },
+            {
+              "title": {
+                "es": "Confundir el formato con el color",
+                "en": "Confusing format with color"
+              },
+              "body": {
+                "es": "`#0f766e`, `rgb(15 118 110)` y `hsl(174 77% 26%)` pueden ser el mismo color. Lo importante es el valor final y el contraste.",
+                "en": "`#0f766e`, `rgb(15 118 110)`, and `hsl(174 77% 26%)` can be the same color. The final value and contrast are what matter."
+              }
+            },
+            {
+              "title": {
+                "es": "Elegir colores solo por estética",
+                "en": "Choosing colors only by aesthetics"
+              },
+              "body": {
+                "es": "Un gris claro sobre blanco puede verse elegante y ser ilegible. Comprueba el contraste antes de fijar la paleta.",
+                "en": "Light gray on white can look elegant and be unreadable. Check contrast before locking the palette."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué diferencia principal hay entre rgba() y opacity?",
+            "en": "What is the main difference between rgba() and opacity?"
+          },
+          "options": [
+            {
+              "es": "Ninguna; son sinónimos.",
+              "en": "None; they are synonyms."
+            },
+            {
+              "es": "rgba() afecta solo al color; opacity afecta al elemento completo.",
+              "en": "rgba() affects only the color; opacity affects the whole element."
+            },
+            {
+              "es": "opacity solo funciona en fondos.",
+              "en": "opacity only works on backgrounds."
+            },
+            {
+              "es": "rgba() no admite transparencia.",
+              "en": "rgba() does not support transparency."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "El alfa de un color se aplica a ese color. `opacity` se aplica al elemento y a todo su contenido, incluidos los hijos.",
+            "en": "A color's alpha applies to that color. `opacity` applies to the element and all its content, children included."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Hex, rgb() y hsl() pueden describir el mismo color.",
+              "en": "Hex, rgb(), and hsl() can describe the same color."
+            },
+            {
+              "es": "El alfa permite fondos translúcidos sin desvanecer el texto.",
+              "en": "Alpha enables translucent backgrounds without fading text."
+            },
+            {
+              "es": "El contraste se comprueba con la relación entre texto y fondo real.",
+              "en": "Contrast is checked with the ratio between text and the actual background."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m08-l01-01",
+        "ex-m08-l01-02",
+        "ex-m08-l01-03"
+      ],
+      "relatedLessonIds": [
+        "m08-l02",
+        "m08-l03"
+      ],
+      "tags": [
+        "color",
+        "contraste",
+        "alfa"
+      ]
+    },
+    {
+      "id": "m08-l02",
+      "moduleId": "m08",
+      "order": 2,
+      "title": {
+        "es": "Fondos por capas",
+        "en": "Backgrounds in layers"
+      },
+      "dek": {
+        "es": "El fondo no es solo un color: puede tener imágenes, degradados, posición, tamaño y repetición. La abreviatura background lo controla todo y también puede borrar lo que escribiste antes.",
+        "en": "A background is more than a color: it can have images, gradients, position, size, and repetition. The background shorthand controls all of it and can also erase what you wrote before."
+      },
+      "objectives": [
+        {
+          "es": "Separar background-color de background-image.",
+          "en": "Separate background-color from background-image."
+        },
+        {
+          "es": "Controlar tamaño, posición y repetición del fondo.",
+          "en": "Control background size, position, and repetition."
+        },
+        {
+          "es": "Explicar qué restablece la abreviatura background.",
+          "en": "Explain what the background shorthand resets."
+        }
+      ],
+      "estimatedMinutes": 22,
+      "prerequisites": [
+        "m08-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "`background-color` pinta el fondo sólido. `background-image` coloca una o varias imágenes o degradados encima. `background-repeat`, `background-position` y `background-size` controlan cómo se repite, dónde se coloca y cuánto mide cada capa. El color siempre queda detrás de las imágenes, así que sirve de respaldo si una capa no carga o no cubre toda la caja.\n\nLa abreviatura `background` puede declarar todo a la vez, pero también restablece a sus valores iniciales las partes que no menciones. Escribir `background: #f0fdfa` después de `background-image` elimina la imagen. Por eso conviene elegir una estrategia: o usas la abreviatura de forma completa y consciente, o usas propiedades largas para cambiar solo lo necesario.",
+            "en": "`background-color` paints the solid background. `background-image` places one or more images or gradients on top. `background-repeat`, `background-position`, and `background-size` control how each layer repeats, where it sits, and how large it is. The color always sits behind the images, so it acts as a fallback if a layer fails to load or does not cover the box.\n\nThe `background` shorthand can set everything at once, but it also resets any part you omit to its initial value. Writing `background: #f0fdfa` after `background-image` removes the image. That is why you should choose a strategy: either use the shorthand completely and deliberately, or use longhands to change only what is needed."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Un fondo con varias capas",
+            "en": "A background with several layers"
+          },
+          "code": ".hero {\n  background-color: #0f766e;\n  background-image:\n    linear-gradient(120deg, rgba(15, 118, 110, 0.9), rgba(240, 253, 250, 0.35)),\n    radial-gradient(circle at 80% 20%, #f8edcf, transparent 60%);\n  background-repeat: no-repeat;\n  background-position: center;\n  background-size: cover;\n}\n\n.stripes {\n  background-color: #f0fdfa;\n  background-image: linear-gradient(90deg, #0f766e 0 10px, #f0fdfa 10px 20px);\n  background-size: 20px 20px;\n  background-repeat: repeat;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Propiedades del fondo",
+            "en": "Background properties"
+          },
+          "headers": [
+            {
+              "es": "Propiedad",
+              "en": "Property"
+            },
+            {
+              "es": "Controla",
+              "en": "Controls"
+            }
+          ],
+          "rows": [
+            [
+              "background-color",
+              {
+                "es": "Color sólido detrás de las capas",
+                "en": "Solid color behind the layers"
+              }
+            ],
+            [
+              "background-image",
+              {
+                "es": "Una o varias imágenes o degradados",
+                "en": "One or more images or gradients"
+              }
+            ],
+            [
+              "background-size",
+              {
+                "es": "Tamaño de cada capa",
+                "en": "Size of each layer"
+              }
+            ],
+            [
+              "background-position",
+              {
+                "es": "Posición inicial de cada capa",
+                "en": "Starting position of each layer"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "comparison",
+          "title": {
+            "es": "Cambiar un detalle sin borrar el resto",
+            "en": "Change one detail without erasing the rest"
+          },
+          "bad": {
+            "label": {
+              "es": "Abreviatura que borra la imagen",
+              "en": "A shorthand that erases the image"
+            },
+            "code": ".hero {\n  background-image: linear-gradient(#0f766e, #f0fdfa);\n  background: #0f766e;\n}",
+            "note": {
+              "es": "La segunda línea restablece background-image a none. El degradado desaparece.",
+              "en": "The second line resets background-image to none. The gradient disappears."
+            }
+          },
+          "good": {
+            "label": {
+              "es": "Propiedad larga para el color",
+              "en": "Longhand for the color"
+            },
+            "code": ".hero {\n  background-image: linear-gradient(#0f766e, #f0fdfa);\n  background-color: #0f766e;\n}",
+            "note": {
+              "es": "El color se añade sin tocar la imagen. Cada declaración conserva su intención.",
+              "en": "The color is added without touching the image. Each declaration keeps its intent."
+            }
+          }
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "El color es el respaldo",
+            "en": "The color is the fallback"
+          },
+          "body": {
+            "es": "Un degradado puede fallar o no cubrir una caja muy alta. Declara siempre un `background-color` cercano al tono dominante. Si la imagen no aparece, el contenido sigue teniendo un fondo legible.",
+            "en": "A gradient can fail or fail to cover a very tall box. Always declare a `background-color` close to the dominant tone. If the image does not appear, the content still has a readable background."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar background después de background-image",
+                "en": "Using background after background-image"
+              },
+              "body": {
+                "es": "La abreviatura restablece la imagen. Si quieres conservarla, cambia el color con background-color.",
+                "en": "The shorthand resets the image. If you want to keep it, change the color with background-color."
+              }
+            },
+            {
+              "title": {
+                "es": "Olvidar background-size en patrones",
+                "en": "Forgetting background-size in patterns"
+              },
+              "body": {
+                "es": "Un degradado repetido sin tamaño se estira según la caja y el patrón deja de verse como esperabas.",
+                "en": "A repeated gradient without a size stretches with the box and the pattern stops looking as expected."
+              }
+            },
+            {
+              "title": {
+                "es": "Poner texto directamente sobre una imagen",
+                "en": "Putting text directly over an image"
+              },
+              "body": {
+                "es": "Sin una capa de color o un degradado intermedio, el contraste cambia con la imagen. Añade una capa de protección.",
+                "en": "Without a color layer or an intermediate gradient, contrast changes with the image. Add a protective layer."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué hace background: #0f766e después de declarar background-image?",
+            "en": "What does background: #0f766e do after background-image is declared?"
+          },
+          "options": [
+            {
+              "es": "Solo cambia el color y conserva la imagen.",
+              "en": "It only changes the color and keeps the image."
+            },
+            {
+              "es": "Restablece background-image a none, entre otras propiedades.",
+              "en": "It resets background-image to none, among other properties."
+            },
+            {
+              "es": "Duplica la imagen.",
+              "en": "It duplicates the image."
+            },
+            {
+              "es": "Provoca un error de sintaxis.",
+              "en": "It causes a syntax error."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "`background` es una abreviatura: las partes que no se indican vuelven a su valor inicial. `background-image` queda en `none`.",
+            "en": "`background` is a shorthand: omitted parts return to their initial value. `background-image` becomes `none`."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "El fondo puede combinar color, imágenes, tamaño, posición y repetición.",
+              "en": "A background can combine color, images, size, position, and repetition."
+            },
+            {
+              "es": "La abreviatura background restablece las partes que no menciona.",
+              "en": "The background shorthand resets the parts it does not mention."
+            },
+            {
+              "es": "Un background-color de respaldo mantiene la legibilidad si la imagen falla.",
+              "en": "A fallback background-color keeps content readable if the image fails."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m08-l02-01",
+        "ex-m08-l02-02",
+        "ex-m08-l02-03"
+      ],
+      "relatedLessonIds": [
+        "m08-l01",
+        "m08-l03"
+      ],
+      "tags": [
+        "background",
+        "capas",
+        "gradientes"
+      ]
+    },
+    {
+      "id": "m08-l03",
+      "moduleId": "m08",
+      "order": 3,
+      "title": {
+        "es": "Degradados y transparencia",
+        "en": "Gradients and transparency"
+      },
+      "dek": {
+        "es": "Un degradado es una imagen generada con función. La dirección, las paradas y el tipo cambian el resultado; la opacidad cambia qué se ve detrás.",
+        "en": "A gradient is a generated image function. Direction, stops, and type change the result; opacity changes what shows through."
+      },
+      "objectives": [
+        {
+          "es": "Escribir degradados lineales y radiales con paradas claras.",
+          "en": "Write linear and radial gradients with clear stops."
+        },
+        {
+          "es": "Distinguir opacidad de elemento y alfa de color.",
+          "en": "Distinguish element opacity from color alpha."
+        },
+        {
+          "es": "Combinar capas de degradado sin perder legibilidad.",
+          "en": "Combine gradient layers without losing readability."
+        }
+      ],
+      "estimatedMinutes": 21,
+      "prerequisites": [
+        "m08-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "`linear-gradient()` crea una transición a lo largo de una línea. Su primer argumento puede ser un ángulo (`45deg`) o una dirección (`to right`); después vienen las paradas de color. Si escribes `#0f766e 0 10px`, el color se mantiene sólido entre 0 y 10px y produce un borde nítido en lugar de una transición suave. `radial-gradient()` parte de un centro y se expande; `circle at center` o `ellipse at 80% 20%` controlan la forma y el origen.\n\nUn degradado es una imagen, no un color. Por eso se declara en `background-image` y puede convivir con un `background-color` de respaldo. La transparencia dentro del degradado se escribe con colores alfa o con la palabra `transparent`. Si usas `opacity` en la caja, el efecto alcanza también al texto y a los hijos; si solo quieres un fondo translúcido, usa alfa en el color o en las paradas.",
+            "en": "`linear-gradient()` creates a transition along a line. Its first argument can be an angle (`45deg`) or a direction (`to right`); color stops follow. Writing `#0f766e 0 10px` keeps the color solid from 0 to 10px and produces a hard edge instead of a smooth transition. `radial-gradient()` starts from a center and expands; `circle at center` or `ellipse at 80% 20%` control shape and origin.\n\nA gradient is an image, not a color. That is why it is declared in `background-image` and can coexist with a fallback `background-color`. Transparency inside the gradient is written with alpha colors or the keyword `transparent`. If you use `opacity` on the box, the effect also reaches text and children; if you only want a translucent background, use alpha in the color or in the stops."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Dirección, forma y paradas",
+            "en": "Direction, shape, and stops"
+          },
+          "code": ".banner {\n  background-color: #0f766e;\n  background-image: linear-gradient(45deg, #0f766e, #f0fdfa);\n  color: #ffffff;\n}\n\n.spotlight {\n  background-color: #0f766e;\n  background-image: radial-gradient(circle at center, #f8edcf, #0f766e);\n}\n\n.hard-stop {\n  background-image: linear-gradient(90deg, #0f766e 0 10px, #f0fdfa 10px 20px);\n  background-size: 20px 20px;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Lectura de un degradado",
+            "en": "Reading a gradient"
+          },
+          "headers": [
+            {
+              "es": "Parte",
+              "en": "Part"
+            },
+            {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            {
+              "es": "Efecto",
+              "en": "Effect"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Dirección",
+                "en": "Direction"
+              },
+              "45deg",
+              {
+                "es": "La transición avanza en diagonal",
+                "en": "The transition moves diagonally"
+              }
+            ],
+            [
+              {
+                "es": "Forma radial",
+                "en": "Radial shape"
+              },
+              "circle at center",
+              {
+                "es": "Círculo desde el centro",
+                "en": "A circle from the center"
+              }
+            ],
+            [
+              {
+                "es": "Parada doble",
+                "en": "Double stop"
+              },
+              "#0f766e 0 10px",
+              {
+                "es": "Color sólido hasta 10px",
+                "en": "Solid color up to 10px"
+              }
+            ],
+            [
+              {
+                "es": "Alfa",
+                "en": "Alpha"
+              },
+              "rgba(15, 118, 110, 0.6)",
+              {
+                "es": "Deja ver el fondo posterior",
+                "en": "Lets the layer behind show through"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "steps",
+          "title": {
+            "es": "Construir un degradado legible",
+            "en": "Build a readable gradient"
+          },
+          "items": [
+            {
+              "title": {
+                "es": "Elige el color base",
+                "en": "Choose the base color"
+              },
+              "body": {
+                "es": "Declara un background-color sólido que funcione aunque el degradado no se aplique.",
+                "en": "Declare a solid background-color that works even if the gradient does not apply."
+              }
+            },
+            {
+              "title": {
+                "es": "Define la dirección o el centro",
+                "en": "Define direction or center"
+              },
+              "body": {
+                "es": "Para texto, un ángulo suave suele leerse mejor que una diagonal fuerte. Para un foco, usa radial.",
+                "en": "For text, a gentle angle usually reads better than a strong diagonal. For a spotlight, use radial."
+              }
+            },
+            {
+              "title": {
+                "es": "Añade una capa de contraste",
+                "en": "Add a contrast layer"
+              },
+              "body": {
+                "es": "Si hay texto encima, coloca un degradado oscuro semitransparente entre la imagen y el texto.",
+                "en": "If text sits on top, place a dark semi-transparent gradient between the image and the text."
+              }
+            },
+            {
+              "title": {
+                "es": "Comprueba los extremos",
+                "en": "Check the extremes"
+              },
+              "body": {
+                "es": "El texto debe ser legible en el punto más claro y en el más oscuro, no solo en el centro.",
+                "en": "Text must be readable at both the lightest and darkest point, not only in the middle."
+              }
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "opacity desvanece el contenido",
+            "en": "opacity fades the content"
+          },
+          "body": {
+            "es": "`opacity: 0.6` sobre una tarjeta hace que el título y el texto también se mezclen con lo que hay detrás. Si el objetivo es un fondo translúcido, usa `rgba()` o un color con alfa y deja el contenido a plena opacidad.",
+            "en": "`opacity: 0.6` on a card also blends its title and text with what is behind. If the goal is a translucent background, use `rgba()` or a color with alpha and keep the content fully opaque."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar transparent como si fuera un color sólido",
+                "en": "Treating transparent as a solid color"
+              },
+              "body": {
+                "es": "`transparent` es negro con alfa cero en muchos contextos. En un degradado puede producir un borde grisáceo si se mezcla con otro color. Usa el mismo tono con alfa cuando importe.",
+                "en": "`transparent` is black with zero alpha in many contexts. In a gradient it can produce a grayish edge when blended with another color. Use the same hue with alpha when it matters."
+              }
+            },
+            {
+              "title": {
+                "es": "Poner un degradado sin color de respaldo",
+                "en": "Using a gradient without a fallback color"
+              },
+              "body": {
+                "es": "Si el degradado no cubre o no se aplica, la caja queda transparente. Añade background-color.",
+                "en": "If the gradient does not cover or apply, the box becomes transparent. Add background-color."
+              }
+            },
+            {
+              "title": {
+                "es": "Oscurecer todo con opacity",
+                "en": "Darkening everything with opacity"
+              },
+              "body": {
+                "es": "La opacidad no distingue fondo de texto. Para oscurecer solo el fondo, usa una capa de color con alfa.",
+                "en": "Opacity does not distinguish background from text. To darken only the background, use a color layer with alpha."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué produce linear-gradient(90deg, #0f766e 0 10px, #f0fdfa 10px 20px)?",
+            "en": "What does linear-gradient(90deg, #0f766e 0 10px, #f0fdfa 10px 20px) produce?"
+          },
+          "options": [
+            {
+              "es": "Una transición suave entre los dos colores.",
+              "en": "A smooth transition between the two colors."
+            },
+            {
+              "es": "Dos franjas sólidas con un borde nítido en 10px.",
+              "en": "Two solid bands with a hard edge at 10px."
+            },
+            {
+              "es": "Un círculo desde el centro.",
+              "en": "A circle from the center."
+            },
+            {
+              "es": "Un error, porque las paradas se repiten.",
+              "en": "An error, because the stops repeat."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "Una parada con dos posiciones mantiene el color sólido entre ellas. El cambio en 10px es abrupto, no una transición.",
+            "en": "A stop with two positions keeps the color solid between them. The change at 10px is abrupt, not a transition."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "linear-gradient() y radial-gradient() son imágenes, no colores.",
+              "en": "linear-gradient() and radial-gradient() are images, not colors."
+            },
+            {
+              "es": "Las paradas dobles crean franjas sólidas; las simples crean transiciones.",
+              "en": "Double stops create solid bands; single stops create transitions."
+            },
+            {
+              "es": "Usa alfa para fondos translúcidos y opacity solo para desvanecer el elemento completo.",
+              "en": "Use alpha for translucent backgrounds and opacity only to fade the whole element."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m08-l03-01",
+        "ex-m08-l03-02",
+        "ex-m08-l03-03"
+      ],
+      "relatedLessonIds": [
+        "m08-l01",
+        "m08-l02"
+      ],
+      "tags": [
+        "gradientes",
+        "opacidad",
+        "transparencia"
+      ]
+    }
+  ]
+}

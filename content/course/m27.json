@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m27",
+    "order": 27,
+    "slug": "layout-avanzado-componentes",
+    "title": {
+      "es": "Layout avanzado y componentes",
+      "en": "Advanced layout and components"
+    },
+    "summary": {
+      "es": "Patrones de cuadrícula que se adaptan solos, variantes de componente sin explosión de clases y composición defensiva para contenido real.",
+      "en": "Grid patterns that adapt on their own, component variants without class explosion, and defensive composition for real content."
+    },
+    "level": "advanced",
+    "prerequisites": [
+      "m14",
+      "m16",
+      "m19"
+    ],
+    "estimatedMinutes": 85,
+    "plannedLessons": 3,
+    "tags": [
+      "grid",
+      "componentes",
+      "patrones",
+      "composicion"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m27-l01",
+      "moduleId": "m27",
+      "order": 1,
+      "title": {
+        "es": "Cuadrículas que se adaptan",
+        "en": "Grids that adapt"
+      },
+      "dek": {
+        "es": "repeat(auto-fit, minmax(...)) crea columnas sin media queries. La clave está en elegir un mínimo que nunca supere al contenedor.",
+        "en": "repeat(auto-fit, minmax(...)) creates columns without media queries. The key is choosing a minimum that never exceeds the container."
+      },
+      "objectives": [
+        {
+          "es": "Distinguir auto-fit de auto-fill.",
+          "en": "Distinguish auto-fit from auto-fill."
+        },
+        {
+          "es": "Escribir un minmax seguro con min().",
+          "en": "Write a safe minmax with min()."
+        },
+        {
+          "es": "Evitar reordenaciones que rompan la lectura.",
+          "en": "Avoid reorderings that break reading."
+        }
+      ],
+      "estimatedMinutes": 30,
+      "prerequisites": [
+        "m26-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "repeat(auto-fit, minmax(14rem, 1fr)) pide al navegador que cree tantas columnas como quepan, cada una de al menos 14rem y como máximo una fracción del espacio libre. auto-fit colapsa las pistas vacías, así que los elementos se estiran para ocupar la fila. auto-fill las conserva, dejando huecos al final.\n\nSi el mínimo de minmax es mayor que el contenedor, la pista desborda aunque uses auto-fit. min(100%, 14rem) limita el mínimo al ancho disponible y evita ese caso. Es una de las pocas situaciones en las que anidar min() dentro de minmax() es exactamente lo que quieres.",
+            "en": "repeat(auto-fit, minmax(14rem, 1fr)) asks the browser to create as many columns as fit, each at least 14rem and at most one fraction of free space. auto-fit collapses empty tracks, so items stretch to fill the row. auto-fill keeps them, leaving gaps at the end.\n\nIf the minmax minimum is larger than the container, the track overflows even with auto-fit. min(100%, 14rem) caps the minimum at the available width and avoids that case. It is one of the few situations where nesting min() inside minmax() is exactly what you want."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Galería sin media queries",
+            "en": "Gallery without media queries"
+          },
+          "code": ".gallery {\n  display: grid;\n  grid-template-columns: repeat(\n    auto-fit,\n    minmax(min(100%, 14rem), 1fr)\n  );\n  gap: 1rem;\n}\n\n.gallery > .tile {\n  min-width: 0;\n  padding: 1rem;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "auto-fit y auto-fill",
+            "en": "auto-fit and auto-fill"
+          },
+          "headers": [
+            {
+              "es": "Valor",
+              "en": "Value"
+            },
+            {
+              "es": "Pistas vacías",
+              "en": "Empty tracks"
+            },
+            {
+              "es": "Resultado",
+              "en": "Result"
+            }
+          ],
+          "rows": [
+            [
+              "auto-fit",
+              {
+                "es": "Se colapsan.",
+                "en": "They collapse."
+              },
+              {
+                "es": "Los elementos ocupan todo el ancho.",
+                "en": "Items fill the full width."
+              }
+            ],
+            [
+              "auto-fill",
+              {
+                "es": "Se conservan.",
+                "en": "They are kept."
+              },
+              {
+                "es": "Puede quedar espacio al final.",
+                "en": "Space may remain at the end."
+              }
+            ],
+            [
+              {
+                "es": "minmax con mínimo grande",
+                "en": "minmax with a large minimum"
+              },
+              {
+                "es": "No aplica.",
+                "en": "Not applicable."
+              },
+              {
+                "es": "Desborda si el contenedor es menor.",
+                "en": "Overflows if the container is smaller."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Fijar tres columnas siempre",
+                "en": "Always fixing three columns"
+              },
+              "body": {
+                "es": "En un móvil de 320px, tres columnas dejan menos de 100px por tarjeta. Usa un mínimo y deja que el navegador cuente.",
+                "en": "On a 320px phone, three columns leave less than 100px per card. Use a minimum and let the browser count."
+              }
+            },
+            {
+              "title": {
+                "es": "Usar minmax(20rem, 1fr) en un sidebar",
+                "en": "Using minmax(20rem, 1fr) in a sidebar"
+              },
+              "body": {
+                "es": "Si el sidebar mide 18rem, la pista no cabe. min(100%, 20rem) evita el desbordamiento.",
+                "en": "If the sidebar is 18rem wide, the track does not fit. min(100%, 20rem) prevents overflow."
+              }
+            },
+            {
+              "title": {
+                "es": "Reordenar con dense",
+                "en": "Reordering with dense"
+              },
+              "body": {
+                "es": "grid-auto-flow: dense puede alterar el orden visual respecto al DOM. Úsalo solo cuando el orden no comunique secuencia.",
+                "en": "grid-auto-flow: dense can change visual order relative to the DOM. Use it only when order does not convey sequence."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué hace auto-fit con las pistas vacías?",
+            "en": "What does auto-fit do with empty tracks?"
+          },
+          "options": [
+            {
+              "es": "Las conserva",
+              "en": "Keeps them"
+            },
+            {
+              "es": "Las colapsa",
+              "en": "Collapses them"
+            },
+            {
+              "es": "Las convierte en filas",
+              "en": "Turns them into rows"
+            },
+            {
+              "es": "Las elimina del DOM",
+              "en": "Removes them from the DOM"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "auto-fit colapsa las pistas vacías para que los elementos ocupen el espacio. auto-fill las mantiene reservadas.",
+            "en": "auto-fit collapses empty tracks so items fill the space. auto-fill keeps them reserved."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "auto-fit colapsa huecos; auto-fill los conserva.",
+              "en": "auto-fit collapses gaps; auto-fill keeps them."
+            },
+            {
+              "es": "min(100%, X) evita que el mínimo desborde.",
+              "en": "min(100%, X) prevents the minimum from overflowing."
+            },
+            {
+              "es": "dense puede romper el orden de lectura.",
+              "en": "dense can break reading order."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m27-l01-01",
+        "ex-m27-l01-02"
+      ],
+      "relatedLessonIds": [
+        "m27-l02",
+        "m27-l03"
+      ],
+      "tags": [
+        "auto-fit",
+        "minmax",
+        "galeria"
+      ]
+    },
+    {
+      "id": "m27-l02",
+      "moduleId": "m27",
+      "order": 2,
+      "title": {
+        "es": "Variantes y estados de componente",
+        "en": "Component variants and states"
+      },
+      "dek": {
+        "es": "Un componente con demasiadas clases se vuelve ilegible. Los atributos de estado y los custom properties locales concentran las variantes.",
+        "en": "A component with too many classes becomes unreadable. State attributes and local custom properties concentrate variants."
+      },
+      "objectives": [
+        {
+          "es": "Construir variantes con custom properties locales.",
+          "en": "Build variants with local custom properties."
+        },
+        {
+          "es": "Estilizar estados reales de ARIA y HTML.",
+          "en": "Style real ARIA and HTML states."
+        },
+        {
+          "es": "Evitar estados que dependan solo del color.",
+          "en": "Avoid states that depend only on color."
+        }
+      ],
+      "estimatedMinutes": 25,
+      "prerequisites": [
+        "m27-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Una variante no necesita una clase nueva por cada propiedad. Puedes definir --btn-bg y --btn-fg en .btn y cambiarlas en un selector más específico como [data-variant=\"ghost\"]. El componente sigue teniendo una sola regla base y las variantes solo ajustan sus decisiones locales.\n\nLos estados deben corresponder a algo real. [aria-pressed=\"true\"] comunica un botón de alternancia; :disabled refleja el atributo disabled; [aria-expanded=\"true\"] describe un desplegable. Si usas ARIA para estilizar, no olvides actualizarla también cuando cambie el estado, o la interfaz mentirá.",
+            "en": "A variant does not need a new class for every property. You can define --btn-bg and --btn-fg on .btn and change them in a more specific selector such as [data-variant=\"ghost\"]. The component keeps one base rule and variants only adjust its local decisions.\n\nStates must correspond to something real. [aria-pressed=\"true\"] communicates a toggle button; :disabled reflects the disabled attribute; [aria-expanded=\"true\"] describes a disclosure. If you use ARIA for styling, do not forget to update it when the state changes, or the interface will lie."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Una base, varias variantes",
+            "en": "One base, several variants"
+          },
+          "code": ".btn {\n  --btn-bg: #0f766e;\n  --btn-fg: #ffffff;\n  background-color: var(--btn-bg);\n  color: var(--btn-fg);\n  border: 1px solid transparent;\n}\n\n.btn[data-variant=\"ghost\"] {\n  --btn-bg: transparent;\n  --btn-fg: #0f766e;\n  border-color: #0f766e;\n}\n\n.btn[aria-pressed=\"true\"] {\n  box-shadow: inset 0 0 0 2px #ffffff;\n}\n\n.btn:disabled {\n  opacity: 0.6;\n  cursor: not-allowed;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Estados y selectores",
+            "en": "States and selectors"
+          },
+          "headers": [
+            {
+              "es": "Estado",
+              "en": "State"
+            },
+            {
+              "es": "Selector",
+              "en": "Selector"
+            },
+            {
+              "es": "Requisito",
+              "en": "Requirement"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Deshabilitado",
+                "en": "Disabled"
+              },
+              ":disabled",
+              {
+                "es": "Usa el atributo disabled real.",
+                "en": "Use the real disabled attribute."
+              }
+            ],
+            [
+              {
+                "es": "Alternado",
+                "en": "Toggled"
+              },
+              "[aria-pressed=\"true\"]",
+              {
+                "es": "Actualiza ARIA al cambiar.",
+                "en": "Update ARIA on change."
+              }
+            ],
+            [
+              {
+                "es": "Desplegado",
+                "en": "Expanded"
+              },
+              "[aria-expanded=\"true\"]",
+              {
+                "es": "El control debe existir.",
+                "en": "The control must exist."
+              }
+            ],
+            [
+              {
+                "es": "Foco",
+                "en": "Focus"
+              },
+              ":focus-visible",
+              {
+                "es": "Anillo visible.",
+                "en": "Visible ring."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Estilizar solo [disabled]",
+                "en": "Styling only [disabled]"
+              },
+              "body": {
+                "es": "[disabled] y :disabled suelen coincidir, pero :disabled expresa la intención y cubre más casos. Además, el atributo debe existir de verdad.",
+                "en": "[disabled] and :disabled usually match, but :disabled expresses intent and covers more cases. Also, the attribute must really exist."
+              }
+            },
+            {
+              "title": {
+                "es": "Usar aria-pressed como decoración",
+                "en": "Using aria-pressed as decoration"
+              },
+              "body": {
+                "es": "Si el valor no se actualiza, el estilo y el anuncio del lector de pantalla quedan desfasados. Es un estado, no una clase.",
+                "en": "If the value is not updated, the style and screen reader announcement drift apart. It is a state, not a class."
+              }
+            },
+            {
+              "title": {
+                "es": "Variantes con !important",
+                "en": "Variants with !important"
+              },
+              "body": {
+                "es": "Los custom properties locales ya resuelven la mayoría de las variantes sin peleas de especificidad.",
+                "en": "Local custom properties already solve most variants without specificity fights."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué selector representa un botón de alternancia activado?",
+            "en": "Which selector represents an activated toggle button?"
+          },
+          "options": [
+            {
+              "es": ".btn.active",
+              "en": ".btn.active"
+            },
+            {
+              "es": "[aria-pressed=\"true\"]",
+              "en": "[aria-pressed=\"true\"]"
+            },
+            {
+              "es": ":hover",
+              "en": ":hover"
+            },
+            {
+              "es": ":first-child",
+              "en": ":first-child"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "aria-pressed expone el estado del botón de alternancia a la vez que permite estilizarlo. Una clase .active no comunica nada por sí sola.",
+            "en": "aria-pressed exposes the toggle state while allowing styling. An .active class communicates nothing by itself."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Las variantes pueden ser custom properties locales.",
+              "en": "Variants can be local custom properties."
+            },
+            {
+              "es": "Los estados deben apoyarse en atributos reales.",
+              "en": "States must rely on real attributes."
+            },
+            {
+              "es": "Nunca comuniques un estado solo con color.",
+              "en": "Never communicate state with color alone."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m27-l02-01",
+        "ex-m27-l02-02"
+      ],
+      "relatedLessonIds": [
+        "m27-l01",
+        "m27-l03"
+      ],
+      "tags": [
+        "variantes",
+        "aria-pressed",
+        "componentes"
+      ]
+    },
+    {
+      "id": "m27-l03",
+      "moduleId": "m27",
+      "order": 3,
+      "title": {
+        "es": "Composición defensiva",
+        "en": "Defensive composition"
+      },
+      "dek": {
+        "es": "Un buen layout no asume contenido perfecto. Deja que los grupos envuelvan, que los hijos encojan y que el foco tenga sitio.",
+        "en": "A good layout does not assume perfect content. Let groups wrap, children shrink, and focus have room."
+      },
+      "objectives": [
+        {
+          "es": "Aplicar patrones de cluster, stack y sidebar.",
+          "en": "Apply cluster, stack, and sidebar patterns."
+        },
+        {
+          "es": "Evitar desbordamientos y saltos con contenido real.",
+          "en": "Prevent overflow and jumps with real content."
+        },
+        {
+          "es": "Ordenar z-index con tokens en lugar de números sueltos.",
+          "en": "Order z-index with tokens instead of loose numbers."
+        }
+      ],
+      "estimatedMinutes": 30,
+      "prerequisites": [
+        "m27-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Los patrones de composición resuelven problemas recurrentes con pocas reglas. Un cluster es una fila de elementos que envuelve y mantiene un espacio uniforme. Un stack separa hijos verticalmente sin márgenes externos. Un sidebar permite que el contenido principal encoja y que el lateral mantenga un ancho razonable.\n\nLa defensa está en los detalles: flex-wrap: wrap para grupos, min-width: 0 para hijos flexibles, overflow-wrap para palabras largas y scroll-margin para destinos de ancla. Los z-index también merecen una escala: --z-header, --z-dropdown, --z-modal. Si aparece un 9999, el sistema de capas ya se perdió.",
+            "en": "Composition patterns solve recurring problems with few rules. A cluster is a row of items that wraps while keeping uniform spacing. A stack separates children vertically without outer margins. A sidebar lets main content shrink while the aside keeps a reasonable width.\n\nDefense lives in the details: flex-wrap: wrap for groups, min-width: 0 for flexible children, overflow-wrap for long words, and scroll-margin for anchor targets. z-index also deserves a scale: --z-header, --z-dropdown, --z-modal. If a 9999 appears, the layer system is already lost."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Cluster, stack y sidebar",
+            "en": "Cluster, stack, and sidebar"
+          },
+          "code": ".cluster {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.5rem;\n  align-items: center;\n}\n\n.stack > * + * {\n  margin-block-start: var(--space-3, 0.75rem);\n}\n\n.with-sidebar {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n\n.with-sidebar > :first-child {\n  flex: 1 1 18rem;\n  min-width: 0;\n}\n\n:root {\n  --z-header: 10;\n  --z-dropdown: 20;\n  --z-modal: 100;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Patrones y límites",
+            "en": "Patterns and limits"
+          },
+          "headers": [
+            {
+              "es": "Patrón",
+              "en": "Pattern"
+            },
+            {
+              "es": "Resuelve",
+              "en": "Solves"
+            },
+            {
+              "es": "Cuidado",
+              "en": "Caution"
+            }
+          ],
+          "rows": [
+            [
+              "cluster",
+              {
+                "es": "Filas de etiquetas o acciones.",
+                "en": "Rows of tags or actions."
+              },
+              {
+                "es": "Sin wrap, desborda.",
+                "en": "Without wrap, it overflows."
+              }
+            ],
+            [
+              "stack",
+              {
+                "es": "Ritmo vertical entre hijos.",
+                "en": "Vertical rhythm between children."
+              },
+              {
+                "es": "No sustituye al espaciado del contenedor.",
+                "en": "It does not replace container spacing."
+              }
+            ],
+            [
+              "sidebar",
+              {
+                "es": "Contenido principal y apoyo.",
+                "en": "Main content and support."
+              },
+              {
+                "es": "El hijo flexible necesita min-width: 0.",
+                "en": "The flexible child needs min-width: 0."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "z-index 9999",
+                "en": "z-index 9999"
+              },
+              "body": {
+                "es": "Un número enorme gana hoy y bloquea el siguiente componente. Usa una escala documentada y contextos de apilamiento.",
+                "en": "A huge number wins today and blocks the next component. Use a documented scale and stacking contexts."
+              }
+            },
+            {
+              "title": {
+                "es": "Posicionar todo en absoluto",
+                "en": "Positioning everything absolutely"
+              },
+              "body": {
+                "es": "El layout absoluto no responde al contenido. Úsalo para capas decorativas, no para la estructura.",
+                "en": "Absolute layout does not respond to content. Use it for decorative layers, not structure."
+              }
+            },
+            {
+              "title": {
+                "es": "Alturas fijas en grupos flexibles",
+                "en": "Fixed heights in flexible groups"
+              },
+              "body": {
+                "es": "Si una etiqueta cambia de línea, la altura fija recorta. Prefiere min-height y deja crecer.",
+                "en": "If a tag wraps, a fixed height clips. Prefer min-height and let it grow."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué patrón conviene para una fila de etiquetas que debe pasar a varias líneas?",
+            "en": "Which pattern suits a row of tags that must flow onto several lines?"
+          },
+          "options": [
+            {
+              "es": "position: absolute",
+              "en": "position: absolute"
+            },
+            {
+              "es": "flex-wrap: wrap",
+              "en": "flex-wrap: wrap"
+            },
+            {
+              "es": "height fija",
+              "en": "A fixed height"
+            },
+            {
+              "es": "z-index alto",
+              "en": "A high z-index"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "Un cluster con flex-wrap: wrap y gap mantiene las etiquetas legibles y permite que fluyan a otra línea.",
+            "en": "A cluster with flex-wrap: wrap and gap keeps tags readable and lets them flow to another line."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Cluster envuelve; stack separa; sidebar reparte.",
+              "en": "Cluster wraps; stack separates; sidebar distributes."
+            },
+            {
+              "es": "min-width: 0 y overflow-wrap evitan desbordes.",
+              "en": "min-width: 0 and overflow-wrap prevent overflow."
+            },
+            {
+              "es": "Los z-index necesitan una escala, no una carrera.",
+              "en": "z-index needs a scale, not a race."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m27-l03-01",
+        "ex-m27-l03-02"
+      ],
+      "relatedLessonIds": [
+        "m27-l01",
+        "m27-l02"
+      ],
+      "tags": [
+        "cluster",
+        "stack",
+        "z-index"
+      ]
+    }
+  ]
+}

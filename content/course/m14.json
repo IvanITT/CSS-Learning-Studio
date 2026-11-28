@@ -1,0 +1,744 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m14",
+    "order": 14,
+    "slug": "css-grid",
+    "title": {
+      "es": "CSS Grid",
+      "en": "CSS Grid"
+    },
+    "summary": {
+      "es": "Una rejilla bidimensional con tracks, líneas y áreas. Grid resuelve la estructura de página; Flexbox sigue siendo mejor para distribuir contenido en una fila.",
+      "en": "A two-dimensional grid with tracks, lines, and areas. Grid solves page structure; Flexbox remains better for distributing content in a row."
+    },
+    "level": "intermediate",
+    "prerequisites": [
+      "m13"
+    ],
+    "estimatedMinutes": 60,
+    "plannedLessons": 3,
+    "tags": [
+      "grid",
+      "layout",
+      "responsive"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m14-l01",
+      "moduleId": "m14",
+      "order": 1,
+      "title": {
+        "es": "Tracks, líneas y fracciones",
+        "en": "Tracks, lines, and fractions"
+      },
+      "dek": {
+        "es": "Grid describe una cuadrícula con líneas y tracks. La unidad fr reparte el espacio libre después de huecos y tamaños fijos, no antes.",
+        "en": "Grid describes a grid with lines and tracks. The fr unit distributes free space after gaps and fixed sizes, not before."
+      },
+      "objectives": [
+        {
+          "es": "Definir columnas y filas explícitas con repeat.",
+          "en": "Define explicit columns and rows with repeat."
+        },
+        {
+          "es": "Explicar cómo se reparte 1fr.",
+          "en": "Explain how 1fr is distributed."
+        },
+        {
+          "es": "Controlar filas implícitas y el espacio con gap.",
+          "en": "Control implicit rows and spacing with gap."
+        }
+      ],
+      "estimatedMinutes": 20,
+      "prerequisites": [
+        "m13-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "display: grid crea una cuadrícula. grid-template-columns y grid-template-rows definen los tracks explícitos; las líneas numeradas separan unos de otros. repeat(3, 1fr) es equivalente a escribir 1fr 1fr 1fr. Las filas que no están declaradas se crean de forma implícita y su tamaño lo controla grid-auto-rows.\n\nLa unidad fr representa una fracción del espacio libre. El navegador resta primero los huecos y los tracks de tamaño fijo, y reparte lo que queda entre las fracciones. Un track 1fr no es «un tercio» si hay un track de 200px: es una parte del espacio restante. Además, 1fr tiene un mínimo automático de contenido; para permitir que una columna se encoja por debajo de una palabra larga, usa minmax(0, 1fr).",
+            "en": "display: grid creates a grid. grid-template-columns and grid-template-rows define explicit tracks; numbered lines separate them. repeat(3, 1fr) is equivalent to writing 1fr 1fr 1fr. Rows that are not declared are created implicitly and their size is controlled by grid-auto-rows.\n\nThe fr unit represents a fraction of free space. The browser subtracts gaps and fixed-size tracks first, then distributes what remains among the fractions. A 1fr track is not “one third” if there is a 200px track: it is a share of the remaining space. Also, 1fr has an automatic content minimum; to let a column shrink below a long word, use minmax(0, 1fr)."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Una rejilla de tres columnas",
+            "en": "A three-column grid"
+          },
+          "code": ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n  grid-auto-rows: 120px;\n  gap: 16px;\n}\n\n.grid .hero {\n  grid-column: 1 / 3;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Funciones de tamaño de track",
+            "en": "Track sizing functions"
+          },
+          "headers": [
+            {
+              "es": "Valor",
+              "en": "Value"
+            },
+            {
+              "es": "Significado",
+              "en": "Meaning"
+            },
+            {
+              "es": "Cuándo usarlo",
+              "en": "When to use it"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "200px",
+                "en": "200px"
+              },
+              {
+                "es": "Tamaño fijo.",
+                "en": "Fixed size."
+              },
+              {
+                "es": "Barras laterales y controles.",
+                "en": "Sidebars and controls."
+              }
+            ],
+            [
+              {
+                "es": "1fr",
+                "en": "1fr"
+              },
+              {
+                "es": "Una fracción del espacio libre.",
+                "en": "One fraction of free space."
+              },
+              {
+                "es": "Columnas que se reparten el ancho.",
+                "en": "Columns that share the width."
+              }
+            ],
+            [
+              {
+                "es": "auto",
+                "en": "auto"
+              },
+              {
+                "es": "Se ajusta al contenido o al espacio disponible.",
+                "en": "Fits content or available space."
+              },
+              {
+                "es": "Filas que crecen con el contenido.",
+                "en": "Rows that grow with content."
+              }
+            ],
+            [
+              {
+                "es": "min-content",
+                "en": "min-content"
+              },
+              {
+                "es": "El tamaño mínimo sin romper contenido.",
+                "en": "The smallest size without breaking content."
+              },
+              {
+                "es": "Evitar que algo se parta.",
+                "en": "Prevent something from wrapping."
+              }
+            ],
+            [
+              {
+                "es": "minmax(0, 1fr)",
+                "en": "minmax(0, 1fr)"
+              },
+              {
+                "es": "Fracción con mínimo cero.",
+                "en": "Fraction with a zero minimum."
+              },
+              {
+                "es": "Evitar desbordamientos por contenido mínimo.",
+                "en": "Avoid overflow from minimum content."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "gap no es margin",
+            "en": "gap is not margin"
+          },
+          "body": {
+            "es": "gap solo existe entre tracks y no añade espacio en los bordes. Por eso una rejilla con gap queda alineada con su contenedor sin restar el primer margen.",
+            "en": "gap only exists between tracks and adds no space at the edges. That is why a grid with gap stays aligned with its container without subtracting the first margin."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar 1fr y esperar columnas iguales con contenido largo",
+                "en": "Using 1fr and expecting equal columns with long content"
+              },
+              "body": {
+                "es": "El mínimo automático de 1fr puede hacer que una columna crezca. minmax(0, 1fr) iguala el reparto y permite encoger.",
+                "en": "The automatic minimum of 1fr can make one column grow. minmax(0, 1fr) evens out distribution and allows shrinking."
+              }
+            },
+            {
+              "title": {
+                "es": "Olvidar las filas implícitas",
+                "en": "Forgetting implicit rows"
+              },
+              "body": {
+                "es": "Si añades más hijos de los previstos, aparecen filas nuevas con tamaño auto. Declara grid-auto-rows si necesitas una altura estable.",
+                "en": "If you add more children than planned, new rows appear with auto size. Declare grid-auto-rows if you need a stable height."
+              }
+            },
+            {
+              "title": {
+                "es": "Confundir líneas con tracks",
+                "en": "Confusing lines with tracks"
+              },
+              "body": {
+                "es": "Una rejilla de 3 columnas tiene 4 líneas verticales. grid-column: 1 / 3 abarca dos tracks, no tres.",
+                "en": "A 3-column grid has 4 vertical lines. grid-column: 1 / 3 covers two tracks, not three."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "En una rejilla con columnas 200px 1fr 1fr y gap de 16px, ¿qué recibe cada 1fr?",
+            "en": "In a grid with columns 200px 1fr 1fr and a 16px gap, what does each 1fr receive?"
+          },
+          "options": [
+            {
+              "es": "Exactamente un tercio del ancho.",
+              "en": "Exactly one third of the width."
+            },
+            {
+              "es": "La mitad del espacio que queda tras restar 200px y los huecos.",
+              "en": "Half of the space left after subtracting 200px and the gaps."
+            },
+            {
+              "es": "200px, como la primera columna.",
+              "en": "200px, like the first column."
+            },
+            {
+              "es": "El ancho de su contenido.",
+              "en": "Its content width."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "fr reparte el espacio libre. Primero se descuentan los tracks fijos y los huecos; el resto se divide entre las fracciones.",
+            "en": "fr distributes free space. Fixed tracks and gaps are subtracted first; the rest is divided among the fractions."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "grid-template-columns y grid-template-rows definen los tracks explícitos.",
+              "en": "grid-template-columns and grid-template-rows define explicit tracks."
+            },
+            {
+              "es": "fr reparte el espacio libre después de huecos y tamaños fijos.",
+              "en": "fr distributes free space after gaps and fixed sizes."
+            },
+            {
+              "es": "minmax(0, 1fr) evita que el contenido mínimo rompa el reparto.",
+              "en": "minmax(0, 1fr) keeps minimum content from breaking distribution."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m14-l01-01",
+        "ex-m14-l01-02",
+        "ex-m14-l01-03"
+      ],
+      "relatedLessonIds": [
+        "m13-l03",
+        "m14-l02"
+      ],
+      "tags": [
+        "grid",
+        "tracks",
+        "fr",
+        "gap"
+      ]
+    },
+    {
+      "id": "m14-l02",
+      "moduleId": "m14",
+      "order": 2,
+      "title": {
+        "es": "Colocación y áreas",
+        "en": "Placement and areas"
+      },
+      "dek": {
+        "es": "Puedes colocar un ítem por número de línea, por span o por nombre de área. Las áreas hacen legible la estructura; las líneas dan control exacto.",
+        "en": "You can place an item by line number, by span, or by area name. Areas make structure readable; lines give exact control."
+      },
+      "objectives": [
+        {
+          "es": "Colocar ítems con grid-column y grid-row.",
+          "en": "Place items with grid-column and grid-row."
+        },
+        {
+          "es": "Construir una plantilla con grid-template-areas.",
+          "en": "Build a template with grid-template-areas."
+        },
+        {
+          "es": "Predecir la colocación automática y el uso de dense.",
+          "en": "Predict auto-placement and the use of dense."
+        }
+      ],
+      "estimatedMinutes": 20,
+      "prerequisites": [
+        "m14-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Las líneas de una rejilla se numeran desde 1. grid-column: 1 / 3 significa «desde la línea 1 hasta la línea 3», es decir, dos tracks. También puedes usar span: grid-column: span 2 ocupa dos columnas desde donde caiga el ítem. Los índices negativos cuentan desde el final: -1 es la última línea.\n\ngrid-template-areas dibuja la estructura con cadenas. Cada fila es una cadena y cada nombre debe formar un rectángulo; un punto representa una celda vacía. Después, grid-area: header coloca el ítem en todas las celdas con ese nombre. La colocación automática llena los huecos en orden, y grid-auto-flow: dense puede retroceder para rellenar espacios, a costa de alterar el orden visual.",
+            "en": "Grid lines are numbered from 1. grid-column: 1 / 3 means “from line 1 to line 3”, that is, two tracks. You can also use span: grid-column: span 2 occupies two columns from wherever the item lands. Negative indices count from the end: -1 is the last line.\n\ngrid-template-areas draws the structure with strings. Each row is a string and each name must form a rectangle; a dot represents an empty cell. Then grid-area: header places the item in every cell with that name. Auto-placement fills gaps in order, and grid-auto-flow: dense may backtrack to fill holes, at the cost of changing visual order."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Página con áreas nombradas",
+            "en": "Page with named areas"
+          },
+          "code": ".page {\n  display: grid;\n  grid-template-columns: 200px 1fr;\n  grid-template-areas:\n    \"header header\"\n    \"sidebar main\"\n    \"footer footer\";\n  gap: 16px;\n}\n\n.page .header {\n  grid-area: header;\n}\n\n.page .feature {\n  grid-column: 1 / -1;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Sintaxis de colocación",
+            "en": "Placement syntax"
+          },
+          "headers": [
+            {
+              "es": "Declaración",
+              "en": "Declaration"
+            },
+            {
+              "es": "Resultado",
+              "en": "Result"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "grid-column: 2",
+                "en": "grid-column: 2"
+              },
+              {
+                "es": "Empieza en la línea 2 y ocupa un track.",
+                "en": "Starts at line 2 and covers one track."
+              }
+            ],
+            [
+              {
+                "es": "grid-column: 2 / 4",
+                "en": "grid-column: 2 / 4"
+              },
+              {
+                "es": "Desde la línea 2 hasta la 4: dos tracks.",
+                "en": "From line 2 to line 4: two tracks."
+              }
+            ],
+            [
+              {
+                "es": "grid-column: span 2",
+                "en": "grid-column: span 2"
+              },
+              {
+                "es": "Dos tracks desde la posición automática.",
+                "en": "Two tracks from the automatic position."
+              }
+            ],
+            [
+              {
+                "es": "grid-row: 1 / -1",
+                "en": "grid-row: 1 / -1"
+              },
+              {
+                "es": "Toda la altura de la rejilla.",
+                "en": "The full height of the grid."
+              }
+            ],
+            [
+              {
+                "es": "grid-area: header",
+                "en": "grid-area: header"
+              },
+              {
+                "es": "Todas las celdas con ese nombre en las áreas.",
+                "en": "Every cell with that name in the areas."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "Las áreas deben ser rectangulares",
+            "en": "Areas must be rectangular"
+          },
+          "body": {
+            "es": "Si un nombre aparece en celdas no contiguas, la plantilla es inválida y el navegador la descarta. Revisa que cada nombre forme un bloque y que todas las filas tengan el mismo número de columnas.",
+            "en": "If a name appears in non-contiguous cells, the template is invalid and the browser discards it. Check that each name forms a block and that every row has the same number of columns."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Contar tracks en lugar de líneas",
+                "en": "Counting tracks instead of lines"
+              },
+              "body": {
+                "es": "grid-column: 1 / 3 ocupa dos columnas, no tres. Si quieres tres, termina en la línea 4.",
+                "en": "grid-column: 1 / 3 covers two columns, not three. If you want three, end at line 4."
+              }
+            },
+            {
+              "title": {
+                "es": "Usar dense sin revisar el orden",
+                "en": "Using dense without checking order"
+              },
+              "body": {
+                "es": "dense rellena huecos moviendo ítems de sitio. Puede separar el orden visual del DOM y confundir la lectura.",
+                "en": "dense fills holes by moving items. It can separate visual order from the DOM and confuse reading."
+              }
+            },
+            {
+              "title": {
+                "es": "Olvidar que las áreas necesitan columnas coherentes",
+                "en": "Forgetting that areas need consistent columns"
+              },
+              "body": {
+                "es": "Una fila con una palabra de más rompe la plantilla. Cuenta las celdas de cada cadena antes de confiar en el resultado.",
+                "en": "A row with one extra word breaks the template. Count the cells in each string before trusting the result."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "En una rejilla de cuatro columnas, ¿cuántos tracks abarca grid-column: 2 / 4?",
+            "en": "In a four-column grid, how many tracks does grid-column: 2 / 4 cover?"
+          },
+          "options": [
+            {
+              "es": "Uno",
+              "en": "One"
+            },
+            {
+              "es": "Dos",
+              "en": "Two"
+            },
+            {
+              "es": "Tres",
+              "en": "Three"
+            },
+            {
+              "es": "Cuatro",
+              "en": "Four"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "La colocación va de línea a línea. De la línea 2 a la 4 hay dos tracks: el que está entre 2 y 3, y el que está entre 3 y 4.",
+            "en": "Placement goes from line to line. From line 2 to line 4 there are two tracks: the one between 2 and 3, and the one between 3 and 4."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Las líneas se numeran y los índices negativos cuentan desde el final.",
+              "en": "Lines are numbered and negative indices count from the end."
+            },
+            {
+              "es": "grid-template-areas exige nombres rectangulares y filas coherentes.",
+              "en": "grid-template-areas requires rectangular names and consistent rows."
+            },
+            {
+              "es": "dense rellena huecos a cambio de alterar el orden visual.",
+              "en": "dense fills holes at the cost of changing visual order."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m14-l02-01",
+        "ex-m14-l02-02",
+        "ex-m14-l02-03",
+        "ex-m14-l02-04"
+      ],
+      "relatedLessonIds": [
+        "m14-l01",
+        "m14-l03"
+      ],
+      "tags": [
+        "grid-area",
+        "grid-column",
+        "auto-placement"
+      ]
+    },
+    {
+      "id": "m14-l03",
+      "moduleId": "m14",
+      "order": 3,
+      "title": {
+        "es": "Rejillas adaptables",
+        "en": "Adaptive grids"
+      },
+      "dek": {
+        "es": "minmax, auto-fit y auto-fill permiten que una rejilla cambie de número de columnas sin media queries. subgrid comparte los tracks del padre y evita duplicar medidas.",
+        "en": "minmax, auto-fit, and auto-fill let a grid change its column count without media queries. subgrid shares the parent's tracks and avoids duplicating measurements."
+      },
+      "objectives": [
+        {
+          "es": "Construir una galería con auto-fit y minmax.",
+          "en": "Build a gallery with auto-fit and minmax."
+        },
+        {
+          "es": "Distinguir auto-fit de auto-fill.",
+          "en": "Distinguish auto-fit from auto-fill."
+        },
+        {
+          "es": "Alinear tracks e ítems con place-items y place-content.",
+          "en": "Align tracks and items with place-items and place-content."
+        }
+      ],
+      "estimatedMinutes": 20,
+      "prerequisites": [
+        "m14-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "repeat(auto-fit, minmax(180px, 1fr)) es un patrón muy común: crea tantas columnas como caben con un mínimo de 180px y reparte el resto. auto-fill crea también los tracks vacíos que caben; auto-fit los colapsa cuando no hay ítems, permitiendo que los existentes crezcan. Esa diferencia se nota en galerías con pocos elementos.\n\nsubgrid permite que un hijo use los tracks del padre en lugar de definir los suyos. Resulta útil para alinear tarjetas entre sí sin repetir alturas. justify-items y align-items alinean cada ítem dentro de su celda; justify-content y align-content alinean la rejilla completa dentro del contenedor. grid-auto-flow: dense puede rellenar huecos, con las mismas precauciones de orden que en la lección anterior.",
+            "en": "repeat(auto-fit, minmax(180px, 1fr)) is a very common pattern: it creates as many columns as fit with a 180px minimum and distributes the rest. auto-fill also creates the empty tracks that fit; auto-fit collapses them when there are no items, letting existing items grow. That difference shows in galleries with few elements.\n\nsubgrid lets a child use the parent's tracks instead of defining its own. It is useful for aligning cards with each other without repeating heights. justify-items and align-items align each item inside its cell; justify-content and align-content align the whole grid inside the container. grid-auto-flow: dense can fill holes, with the same ordering precautions as in the previous lesson."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Galería sin media queries",
+            "en": "Gallery without media queries"
+          },
+          "code": ".gallery {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));\n  gap: 16px;\n}\n\n.gallery .tile {\n  min-height: 120px;\n}\n\n.card {\n  display: grid;\n  grid-template-rows: subgrid;\n  grid-row: span 2;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "auto-fit frente a auto-fill",
+            "en": "auto-fit versus auto-fill"
+          },
+          "headers": [
+            {
+              "es": "Aspecto",
+              "en": "Aspect"
+            },
+            {
+              "es": "auto-fill",
+              "en": "auto-fill"
+            },
+            {
+              "es": "auto-fit",
+              "en": "auto-fit"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Tracks vacíos",
+                "en": "Empty tracks"
+              },
+              {
+                "es": "Se conservan.",
+                "en": "They remain."
+              },
+              {
+                "es": "Se colapsan.",
+                "en": "They collapse."
+              }
+            ],
+            [
+              {
+                "es": "Con pocos ítems",
+                "en": "With few items"
+              },
+              {
+                "es": "Los ítems no crecen.",
+                "en": "Items do not grow."
+              },
+              {
+                "es": "Los ítems ocupan el espacio.",
+                "en": "Items take the space."
+              }
+            ],
+            [
+              {
+                "es": "Con muchos ítems",
+                "en": "With many items"
+              },
+              {
+                "es": "Se comportan igual.",
+                "en": "They behave the same."
+              },
+              {
+                "es": "Se comportan igual.",
+                "en": "They behave the same."
+              }
+            ],
+            [
+              {
+                "es": "Uso",
+                "en": "Use"
+              },
+              {
+                "es": "Mantener una retícula estable.",
+                "en": "Keep a stable grid."
+              },
+              {
+                "es": "Galerías y tarjetas.",
+                "en": "Galleries and cards."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "subgrid no crea una rejilla nueva",
+            "en": "subgrid does not create a new grid"
+          },
+          "body": {
+            "es": "Un elemento con grid-template-rows: subgrid participa en los tracks del padre y necesita que el padre sea grid. No sirve para escapar de la rejilla: sirve para compartirla.",
+            "en": "An element with grid-template-rows: subgrid participates in the parent's tracks and needs the parent to be a grid. It does not escape the grid: it shares it."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Esperar un número fijo de columnas con auto-fit",
+                "en": "Expecting a fixed column count with auto-fit"
+              },
+              "body": {
+                "es": "auto-fit depende del ancho disponible. Si necesitas exactamente tres columnas, declara tres tracks y decide qué pasa al reducir.",
+                "en": "auto-fit depends on available width. If you need exactly three columns, declare three tracks and decide what happens when narrowing."
+              }
+            },
+            {
+              "title": {
+                "es": "Poner minmax(180px, 1fr) en un contenedor muy estrecho",
+                "en": "Using minmax(180px, 1fr) in a very narrow container"
+              },
+              "body": {
+                "es": "Si el contenedor mide menos de 180px, el track desborda. Añade un mínimo menor o permite overflow controlado.",
+                "en": "If the container is narrower than 180px, the track overflows. Add a smaller minimum or allow controlled overflow."
+              }
+            },
+            {
+              "title": {
+                "es": "Confundir alinear ítems con alinear la rejilla",
+                "en": "Confusing item alignment with grid alignment"
+              },
+              "body": {
+                "es": "justify-items centra cada ítem en su celda; justify-content centra el conjunto de tracks. No son intercambiables.",
+                "en": "justify-items centers each item in its cell; justify-content centers the set of tracks. They are not interchangeable."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué hace auto-fit que no hace auto-fill?",
+            "en": "What does auto-fit do that auto-fill does not?"
+          },
+          "options": [
+            {
+              "es": "Crea más columnas de las que caben.",
+              "en": "Creates more columns than fit."
+            },
+            {
+              "es": "Colapsa los tracks vacíos y deja crecer a los ítems.",
+              "en": "Collapses empty tracks and lets items grow."
+            },
+            {
+              "es": "Elimina el gap automáticamente.",
+              "en": "Removes the gap automatically."
+            },
+            {
+              "es": "Convierte la rejilla en flex.",
+              "en": "Turns the grid into flex."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "auto-fit colapsa los tracks sin ítems; auto-fill los mantiene. Con pocos elementos, auto-fit reparte mejor el ancho.",
+            "en": "auto-fit collapses tracks without items; auto-fill keeps them. With few elements, auto-fit distributes the width better."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "repeat(auto-fit, minmax(180px, 1fr)) crea una galería adaptable.",
+              "en": "repeat(auto-fit, minmax(180px, 1fr)) creates an adaptive gallery."
+            },
+            {
+              "es": "auto-fit colapsa tracks vacíos; auto-fill los conserva.",
+              "en": "auto-fit collapses empty tracks; auto-fill keeps them."
+            },
+            {
+              "es": "subgrid comparte los tracks del padre entre componentes.",
+              "en": "subgrid shares the parent's tracks across components."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m14-l03-01",
+        "ex-m14-l03-02",
+        "ex-m14-l03-03"
+      ],
+      "relatedLessonIds": [
+        "m14-l01",
+        "m14-l02"
+      ],
+      "tags": [
+        "auto-fit",
+        "minmax",
+        "subgrid",
+        "responsive"
+      ]
+    }
+  ]
+}

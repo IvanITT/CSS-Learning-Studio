@@ -1,0 +1,698 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m03",
+    "order": 3,
+    "slug": "sintaxis-reglas-valores",
+    "title": {
+      "es": "Sintaxis, reglas y valores",
+      "en": "Syntax, rules, and values"
+    },
+    "summary": {
+      "es": "Cómo se escribe una regla, qué significan sus partes y cómo responder cuando el navegador ignora una declaración. Incluye valores, unidades y recuperación de errores.",
+      "en": "How a rule is written, what its parts mean, and how to respond when the browser ignores a declaration. Includes values, units, and error recovery."
+    },
+    "level": "beginner",
+    "prerequisites": [
+      "m02"
+    ],
+    "estimatedMinutes": 50,
+    "plannedLessons": 3,
+    "tags": [
+      "sintaxis",
+      "unidades",
+      "errores"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m03-l01",
+      "moduleId": "m03",
+      "order": 1,
+      "title": {
+        "es": "Anatomía de una regla",
+        "en": "Anatomy of a rule"
+      },
+      "dek": {
+        "es": "Una regla CSS es una instrucción precisa: un selector elige, una declaración propone una propiedad y un valor. Aprender a leerla evita la mayoría de los errores iniciales.",
+        "en": "A CSS rule is a precise instruction: a selector chooses, a declaration proposes a property and a value. Learning to read it prevents most beginner errors."
+      },
+      "objectives": [
+        {
+          "es": "Identificar selector, propiedad, valor y declaración.",
+          "en": "Identify selector, property, value, and declaration."
+        },
+        {
+          "es": "Escribir reglas con llaves, dos puntos y punto y coma correctos.",
+          "en": "Write rules with correct braces, colons, and semicolons."
+        },
+        {
+          "es": "Leer un bloque CSS sin confundir sus partes.",
+          "en": "Read a CSS block without confusing its parts."
+        }
+      ],
+      "estimatedMinutes": 16,
+      "prerequisites": [
+        "m02-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Una regla empieza con un selector, sigue con una llave de apertura, contiene una o más declaraciones y termina con una llave de cierre. Cada declaración une una propiedad con un valor mediante dos puntos y termina en punto y coma.\n\nEl navegador no adivina intenciones: si falta una llave o un valor no es válido, puede ignorar esa declaración o todo el bloque. La sintaxis es el contrato.",
+            "en": "A rule starts with a selector, continues with an opening brace, contains one or more declarations, and ends with a closing brace. Each declaration joins a property to a value with a colon and ends with a semicolon.\n\nThe browser does not guess intentions: if a brace is missing or a value is invalid, it may ignore that declaration or the whole block. Syntax is the contract."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Partes de una regla",
+            "en": "Parts of a rule"
+          },
+          "code": "h1 {                    /* selector */\n  color: #0f766e;       /* propiedad: valor; */\n  font-size: 2rem;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Vocabulario mínimo",
+            "en": "Minimum vocabulary"
+          },
+          "headers": [
+            {
+              "es": "Parte",
+              "en": "Part"
+            },
+            {
+              "es": "Función",
+              "en": "Role"
+            },
+            {
+              "es": "Ejemplo",
+              "en": "Example"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Selector",
+                "en": "Selector"
+              },
+              {
+                "es": "Elige qué elementos reciben el estilo",
+                "en": "Chooses which elements receive the style"
+              },
+              "h1"
+            ],
+            [
+              {
+                "es": "Propiedad",
+                "en": "Property"
+              },
+              {
+                "es": "Qué aspecto se cambia",
+                "en": "Which aspect changes"
+              },
+              "color"
+            ],
+            [
+              {
+                "es": "Valor",
+                "en": "Value"
+              },
+              {
+                "es": "Cuánto o cómo cambia",
+                "en": "How much or how it changes"
+              },
+              "#0f766e"
+            ],
+            [
+              {
+                "es": "Declaración",
+                "en": "Declaration"
+              },
+              {
+                "es": "Propiedad + valor + punto y coma",
+                "en": "Property + value + semicolon"
+              },
+              "color: #0f766e;"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": {
+            "es": "El punto y coma final es opcional, pero úsalo",
+            "en": "The last semicolon is optional, but use it"
+          },
+          "body": {
+            "es": "La última declaración de un bloque puede omitir el punto y coma. No lo hagas: añadir otra propiedad después es una fuente constante de errores, especialmente al comentar líneas.",
+            "en": "The last declaration in a block may omit the semicolon. Do not: adding another property later is a constant source of errors, especially when commenting lines out."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar = en lugar de :",
+                "en": "Using = instead of :"
+              },
+              "body": {
+                "es": "Las declaraciones usan dos puntos: color: red;. El signo igual no es CSS.",
+                "en": "Declarations use a colon: color: red;. The equals sign is not CSS."
+              }
+            },
+            {
+              "title": {
+                "es": "Olvidar la llave de cierre",
+                "en": "Forgetting the closing brace"
+              },
+              "body": {
+                "es": "Un bloque sin cerrar puede tragarse las reglas siguientes.",
+                "en": "An unclosed block can swallow the following rules."
+              }
+            },
+            {
+              "title": {
+                "es": "Dejar un valor vacío",
+                "en": "Leaving an empty value"
+              },
+              "body": {
+                "es": "color: ; no es una declaración válida y el navegador la descarta.",
+                "en": "color: ; is not a valid declaration and the browser discards it."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué parte de `h1 { color: red; }` es la propiedad?",
+            "en": "Which part of `h1 { color: red; }` is the property?"
+          },
+          "options": [
+            {
+              "es": "h1",
+              "en": "h1"
+            },
+            {
+              "es": "color",
+              "en": "color"
+            },
+            {
+              "es": "red",
+              "en": "red"
+            },
+            {
+              "es": "Las llaves",
+              "en": "The braces"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "h1 es el selector, color la propiedad y red el valor. Las llaves delimitan el bloque.",
+            "en": "h1 is the selector, color the property, and red the value. Braces delimit the block."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Una regla contiene un selector y un bloque de declaraciones.",
+              "en": "A rule contains a selector and a declaration block."
+            },
+            {
+              "es": "Cada declaración usa propiedad: valor;.",
+              "en": "Each declaration uses property: value;."
+            },
+            {
+              "es": "La sintaxis incorrecta hace que el navegador ignore código.",
+              "en": "Incorrect syntax makes the browser ignore code."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m03-l01-01",
+        "ex-m03-l01-02",
+        "ex-m03-l01-03"
+      ],
+      "relatedLessonIds": [
+        "m03-l02"
+      ],
+      "tags": [
+        "sintaxis",
+        "reglas",
+        "declaraciones"
+      ]
+    },
+    {
+      "id": "m03-l02",
+      "moduleId": "m03",
+      "order": 2,
+      "title": {
+        "es": "Valores, unidades y funciones",
+        "en": "Values, units, and functions"
+      },
+      "dek": {
+        "es": "Un valor sin unidad puede ser válido para una propiedad y absurdo para otra. Elegir la unidad correcta hace que el diseño responda sin cálculos manuales.",
+        "en": "A unitless value can be valid for one property and absurd for another. Choosing the right unit makes a design respond without manual calculations."
+      },
+      "objectives": [
+        {
+          "es": "Distinguir unidades absolutas y relativas.",
+          "en": "Distinguish absolute and relative units."
+        },
+        {
+          "es": "Usar rem para tamaños escalables y % para relaciones.",
+          "en": "Use rem for scalable sizes and % for relationships."
+        },
+        {
+          "es": "Aplicar calc() y clamp() con criterio.",
+          "en": "Apply calc() and clamp() deliberately."
+        }
+      ],
+      "estimatedMinutes": 18,
+      "prerequisites": [
+        "m03-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Las unidades absolutas como px tienen un tamaño fijo. Las relativas como rem, em, % o vw dependen de otra cosa: la raíz, el elemento padre, el contenedor o la ventana. No hay una unidad universalmente mejor; hay una unidad adecuada para cada intención.\n\nrem se calcula desde el tamaño de fuente del documento, normalmente 16px. Si el usuario cambia el tamaño base, rem responde. em depende del elemento actual y puede encadenarse de forma difícil de predecir.",
+            "en": "Absolute units like px have a fixed size. Relative units like rem, em, %, or vw depend on something else: the root, the parent, the container, or the viewport. There is no universally better unit; there is a suitable unit for each intention.\n\nrem is calculated from the document's font size, usually 16px. If the user changes the base size, rem responds. em depends on the current element and can chain in ways that are hard to predict."
+          }
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Cuándo usar cada unidad",
+            "en": "When to use each unit"
+          },
+          "headers": [
+            {
+              "es": "Unidad",
+              "en": "Unit"
+            },
+            {
+              "es": "Relativa a",
+              "en": "Relative to"
+            },
+            {
+              "es": "Uso típico",
+              "en": "Typical use"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "px",
+                "en": "px"
+              },
+              {
+                "es": "Nada; es absoluta",
+                "en": "Nothing; it is absolute"
+              },
+              {
+                "es": "Bordes finos o medidas que no deben escalar",
+                "en": "Hairlines or measurements that should not scale"
+              }
+            ],
+            [
+              {
+                "es": "rem",
+                "en": "rem"
+              },
+              {
+                "es": "Fuente raíz",
+                "en": "Root font"
+              },
+              {
+                "es": "Espaciado, tipografía y componentes",
+                "en": "Spacing, typography, and components"
+              }
+            ],
+            [
+              {
+                "es": "em",
+                "en": "em"
+              },
+              {
+                "es": "Fuente del elemento",
+                "en": "Element font"
+              },
+              {
+                "es": "Padding proporcional al texto local",
+                "en": "Padding proportional to local text"
+              }
+            ],
+            [
+              {
+                "es": "%",
+                "en": "%"
+              },
+              {
+                "es": "Contenedor o propiedad relacionada",
+                "en": "Container or related property"
+              },
+              {
+                "es": "Anchos y alturas fluidas",
+                "en": "Fluid widths and heights"
+              }
+            ],
+            [
+              {
+                "es": "ch",
+                "en": "ch"
+              },
+              {
+                "es": "Ancho del carácter 0",
+                "en": "Width of the 0 character"
+              },
+              {
+                "es": "Longitud de línea legible",
+                "en": "Readable line length"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Un componente que responde a la base",
+            "en": "A component that responds to the base"
+          },
+          "code": ".card {\n  padding: 1.5rem;\n  max-width: 60ch;\n}\n\n.card h2 {\n  font-size: clamp(1.25rem, 3vw, 1.75rem);\n  line-height: 1.25;\n}\n\n.panel {\n  padding: calc(1rem + 4px);\n}"
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "calc() y clamp() no son decoración",
+            "en": "calc() and clamp() are not decoration"
+          },
+          "body": {
+            "es": "calc() combina unidades distintas; clamp() limita un valor entre un mínimo y un máximo. Úsalos cuando la relación sea real, no para ocultar números mágicos que podrías expresar con una regla más simple.",
+            "en": "calc() combines different units; clamp() limits a value between a minimum and a maximum. Use them when the relationship is real, not to hide magic numbers you could express with a simpler rule."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Poner px a todo",
+                "en": "Using px for everything"
+              },
+              "body": {
+                "es": "La página deja de responder al tamaño de fuente del usuario.",
+                "en": "The page stops responding to the user's font size."
+              }
+            },
+            {
+              "title": {
+                "es": "Anidar em sin control",
+                "en": "Nesting em without control"
+              },
+              "body": {
+                "es": "Cada nivel multiplica el tamaño y produce resultados inesperados.",
+                "en": "Each level multiplies the size and produces unexpected results."
+              }
+            },
+            {
+              "title": {
+                "es": "Usar vw para texto sin límites",
+                "en": "Using vw for text without limits"
+              },
+              "body": {
+                "es": "El texto puede volverse gigante en pantallas grandes o ilegible en móvil; clamp() pone límites.",
+                "en": "Text can become huge on large screens or unreadable on mobile; clamp() sets limits."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "Si la fuente raíz es 16px, ¿cuánto mide 1.5rem?",
+            "en": "If the root font is 16px, how large is 1.5rem?"
+          },
+          "options": [
+            {
+              "es": "15px",
+              "en": "15px"
+            },
+            {
+              "es": "16px",
+              "en": "16px"
+            },
+            {
+              "es": "24px",
+              "en": "24px"
+            },
+            {
+              "es": "1.5px",
+              "en": "1.5px"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "es": "1.5 × 16px = 24px. rem siempre se calcula desde la raíz, no desde el elemento actual.",
+            "en": "1.5 × 16px = 24px. rem is always calculated from the root, not the current element."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Elige unidades según la relación que quieras expresar.",
+              "en": "Choose units based on the relationship you want to express."
+            },
+            {
+              "es": "rem responde al tamaño de fuente del documento.",
+              "en": "rem responds to the document font size."
+            },
+            {
+              "es": "calc() combina; clamp() limita.",
+              "en": "calc() combines; clamp() limits."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m03-l02-01",
+        "ex-m03-l02-02",
+        "ex-m03-l02-03"
+      ],
+      "relatedLessonIds": [
+        "m03-l01",
+        "m03-l03"
+      ],
+      "tags": [
+        "unidades",
+        "rem",
+        "calc",
+        "clamp"
+      ]
+    },
+    {
+      "id": "m03-l03",
+      "moduleId": "m03",
+      "order": 3,
+      "title": {
+        "es": "Errores de sintaxis y recuperación",
+        "en": "Syntax errors and recovery"
+      },
+      "dek": {
+        "es": "CSS perdona más que JavaScript, pero no adivina. Saber qué ignora el navegador y cómo aislar una regla rota convierte la frustración en un diagnóstico.",
+        "en": "CSS forgives more than JavaScript, but it does not guess. Knowing what the browser ignores and how to isolate a broken rule turns frustration into a diagnosis."
+      },
+      "objectives": [
+        {
+          "es": "Reconocer llaves, dos puntos y valores inválidos.",
+          "en": "Recognize braces, colons, and invalid values."
+        },
+        {
+          "es": "Aislar una regla rota sin reescribir toda la hoja.",
+          "en": "Isolate a broken rule without rewriting the whole sheet."
+        },
+        {
+          "es": "Usar el diagnóstico del editor y las DevTools.",
+          "en": "Use the editor's diagnostics and DevTools."
+        }
+      ],
+      "estimatedMinutes": 16,
+      "prerequisites": [
+        "m03-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Cuando el navegador encuentra una declaración inválida, normalmente la descarta y sigue con la siguiente. Un bloque mal cerrado es más grave: puede cambiar el alcance de las reglas posteriores. Por eso conviene corregir primero la estructura y después los valores.\n\nEl silencio es la pista. Si una propiedad no aparece en el inspector, pregunta: ¿el selector coincide?, ¿la propiedad existe?, ¿el valor es válido?, ¿hay una llave sin cerrar?",
+            "en": "When the browser finds an invalid declaration, it usually discards it and continues with the next one. A badly closed block is more serious: it can change the scope of later rules. That is why you should fix structure first and values second.\n\nSilence is the clue. If a property does not appear in the inspector, ask: does the selector match, does the property exist, is the value valid, is a brace left unclosed?"
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Dos errores distintos",
+            "en": "Two different errors"
+          },
+          "code": "/* Valor inválido: se descarta esta declaración */\n.card {\n  color: #0f766e;\n  font-size: 1rem;\n  padding: 1rem 1rem 1rem 1rem 1rem;\n}\n\n/* Bloque sin cerrar: afecta a lo que viene después */\n.banner {\n  background: #f8edcf;\n\nh2 {\n  color: #946200;\n}"
+        },
+        {
+          "type": "steps",
+          "title": {
+            "es": "Aislar el problema",
+            "en": "Isolate the problem"
+          },
+          "items": [
+            {
+              "title": {
+                "es": "Comprueba la estructura",
+                "en": "Check the structure"
+              },
+              "body": {
+                "es": "Busca llaves abiertas y cerradas. Un bloque sin cerrar es la causa más común de reglas que dejan de aplicarse.",
+                "en": "Look for opening and closing braces. An unclosed block is the most common cause of rules that stop applying."
+              }
+            },
+            {
+              "title": {
+                "es": "Comenta una regla",
+                "en": "Comment out one rule"
+              },
+              "body": {
+                "es": "Desactiva la regla sospechosa y observa si el resto vuelve. Así confirmas el alcance del error.",
+                "en": "Disable the suspect rule and see whether the rest returns. That confirms the error's scope."
+              }
+            },
+            {
+              "title": {
+                "es": "Revisa el inspector",
+                "en": "Check the inspector"
+              },
+              "body": {
+                "es": "Las propiedades tachadas o ausentes indican qué declaración fue ignorada y por qué.",
+                "en": "Crossed-out or missing properties show which declaration was ignored and why."
+              }
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "Un error puede parecer otro",
+            "en": "One error can look like another"
+          },
+          "body": {
+            "es": "Si una regla posterior deja de funcionar, no empieces cambiando su selector. Primero verifica que la regla anterior esté bien cerrada. Los errores estructurales se propagan.",
+            "en": "If a later rule stops working, do not start by changing its selector. First verify that the previous rule is closed. Structural errors propagate."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Añadir !important para arreglar sintaxis",
+                "en": "Adding !important to fix syntax"
+              },
+              "body": {
+                "es": "!important no repara una llave ni un valor inválido; solo añade ruido.",
+                "en": "!important does not repair a brace or an invalid value; it only adds noise."
+              }
+            },
+            {
+              "title": {
+                "es": "Reescribir toda la hoja",
+                "en": "Rewriting the whole sheet"
+              },
+              "body": {
+                "es": "Aísla la regla rota; reescribir oculta la causa y puede introducir otras.",
+                "en": "Isolate the broken rule; rewriting hides the cause and may introduce others."
+              }
+            },
+            {
+              "title": {
+                "es": "Ignorar los avisos del editor",
+                "en": "Ignoring editor warnings"
+              },
+              "body": {
+                "es": "Los diagnósticos suelen señalar la línea exacta antes de que el problema crezca.",
+                "en": "Diagnostics usually point to the exact line before the problem grows."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "Una declaración con un valor inválido está dentro de una regla válida. ¿Qué hace normalmente el navegador?",
+            "en": "A declaration with an invalid value is inside a valid rule. What does the browser usually do?"
+          },
+          "options": [
+            {
+              "es": "Ignora toda la hoja de estilos.",
+              "en": "It ignores the whole stylesheet."
+            },
+            {
+              "es": "Ignora solo esa declaración y conserva las demás.",
+              "en": "It ignores only that declaration and keeps the others."
+            },
+            {
+              "es": "Convierte el valor en 0.",
+              "en": "It converts the value to 0."
+            },
+            {
+              "es": "Detiene la página hasta corregirlo.",
+              "en": "It stops the page until it is fixed."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "La recuperación de errores de CSS descarta la declaración inválida y continúa con el resto del bloque.",
+            "en": "CSS error recovery discards the invalid declaration and continues with the rest of the block."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Corrige primero la estructura y después los valores.",
+              "en": "Fix structure first, then values."
+            },
+            {
+              "es": "Aísla la regla rota en lugar de reescribir todo.",
+              "en": "Isolate the broken rule instead of rewriting everything."
+            },
+            {
+              "es": "El inspector muestra qué se aplicó y qué se ignoró.",
+              "en": "The inspector shows what applied and what was ignored."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m03-l03-01",
+        "ex-m03-l03-02"
+      ],
+      "relatedLessonIds": [
+        "m03-l01",
+        "m03-l02"
+      ],
+      "tags": [
+        "errores",
+        "depuracion",
+        "sintaxis"
+      ]
+    }
+  ]
+}

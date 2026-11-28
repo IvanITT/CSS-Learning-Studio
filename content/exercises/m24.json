@@ -1,0 +1,1089 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m24",
+  "exercises": [
+    {
+      "id": "ex-m24-l01-01",
+      "lessonId": "m24-l01",
+      "family": "color",
+      "title": {
+        "es": "Color de marca con mejora oklch",
+        "en": "Brand color with an oklch enhancement"
+      },
+      "prompt": {
+        "es": "El badge usa un color fijo. Convierte el color en un token, añade una mejora oklch dentro de @supports y conserva el valor clásico como fallback.",
+        "en": "The badge uses a fixed color. Turn the color into a token, add an oklch enhancement inside @supports, and keep the classic value as a fallback."
+      },
+      "instructions": {
+        "es": [
+          "Define --brand como #0f766e.",
+          "Añade una consulta @supports para color: oklch.",
+          "El fondo del badge debe usar var(--brand).",
+          "El texto del badge debe seguir siendo blanco."
+        ],
+        "en": [
+          "Define --brand as #0f766e.",
+          "Add an @supports query for color: oklch.",
+          "The badge background must use var(--brand).",
+          "The badge text must remain white."
+        ]
+      },
+      "html": "<p class=\"badge\">Nuevo</p>",
+      "css": ".badge {\n  background-color: #0f766e;\n  color: #ffffff;\n  padding: 0.25rem 0.625rem;\n  border-radius: 0.375rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El token --brand conserva el color base",
+            "en": "The --brand token keeps the base color"
+          },
+          "why": {
+            "es": "El fallback debe existir antes de la mejora.",
+            "en": "The fallback must exist before the enhancement."
+          },
+          "hint": {
+            "es": "Declara --brand: #0f766e en :root.",
+            "en": "Declare --brand: #0f766e on :root."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--brand",
+            "value": "#0f766e",
+            "usedBy": ".badge"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Existe la consulta de soporte para oklch",
+            "en": "The oklch support query exists"
+          },
+          "why": {
+            "es": "La mejora debe activarse solo si el navegador entiende oklch.",
+            "en": "The enhancement must activate only if the browser understands oklch."
+          },
+          "hint": {
+            "es": "Escribe @supports (color: oklch(0.52 0.09 190)) { ... }.",
+            "en": "Write @supports (color: oklch(0.52 0.09 190)) { ... }."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "supports",
+            "condition": "color: oklch"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El fondo usa el token",
+            "en": "The background uses the token"
+          },
+          "why": {
+            "es": "El componente no debe repetir el color literal.",
+            "en": "The component must not repeat the literal color."
+          },
+          "hint": {
+            "es": "Usa background-color: var(--brand).",
+            "en": "Use background-color: var(--brand)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".badge",
+            "property": "background-color",
+            "value": {
+              "kind": "contains",
+              "value": "var(--brand)"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El texto es blanco",
+            "en": "The text is white"
+          },
+          "why": {
+            "es": "El contraste del texto no debe cambiar con la mejora.",
+            "en": "Text contrast must not change with the enhancement."
+          },
+          "hint": {
+            "es": "Mantén color: #ffffff en .badge.",
+            "en": "Keep color: #ffffff on .badge."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".badge",
+            "property": "color",
+            "value": "#ffffff"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El texto computado sigue siendo blanco",
+            "en": "The computed text remains white"
+          },
+          "why": {
+            "es": "La mejora de color no debe teñir el texto.",
+            "en": "The color enhancement must not tint the text."
+          },
+          "hint": {
+            "es": "No apliques el token al color del texto.",
+            "en": "Do not apply the token to the text color."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".badge",
+            "property": "color",
+            "equals": "#ffffff"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El fallback y la mejora pueden convivir en dos declaraciones de --brand.",
+          "en": "The fallback and the enhancement can live in two --brand declarations."
+        },
+        {
+          "es": "La consulta @supports no debe reemplazar el token base, sino sobrescribirlo.",
+          "en": "The @supports query must not replace the base token, but override it."
+        }
+      ],
+      "solution": {
+        "css": ":root {\n  --brand: #0f766e;\n}\n\n@supports (color: oklch(0.52 0.09 190)) {\n  :root {\n    --brand: oklch(0.52 0.09 190);\n  }\n}\n\n.badge {\n  background-color: var(--brand);\n  color: #ffffff;\n  padding: 0.25rem 0.625rem;\n  border-radius: 0.375rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "oklch",
+        "supports",
+        "tokens"
+      ],
+      "concepts": [
+        "mejora-progresiva",
+        "color-moderno"
+      ],
+      "moduleId": "m24",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Color de marca con mejora oklch» con fallback, token y consulta de soporte.",
+          "en": "You solved “Brand color with an oklch enhancement” with a fallback, a token, and a support query."
+        },
+        "fail": {
+          "es": "Revisa el token --brand, el orden de las declaraciones y la consulta @supports. La mejora nunca debe borrar el fallback.",
+          "en": "Review the --brand token, declaration order, and the @supports query. The enhancement must never erase the fallback."
+        }
+      }
+    },
+    {
+      "id": "ex-m24-l02-01",
+      "lessonId": "m24-l02",
+      "family": "layout",
+      "title": {
+        "es": "Tarjeta que responde a su contenedor",
+        "en": "Card that responds to its container"
+      },
+      "prompt": {
+        "es": "La tarjeta debe pasar de bloque a dos columnas cuando su contenedor sea ancho, usando una consulta de contenedor y no el viewport.",
+        "en": "The card must go from block to two columns when its container is wide, using a container query rather than the viewport."
+      },
+      "instructions": {
+        "es": [
+          "El contenedor debe declarar container-type: inline-size.",
+          "Debe existir una consulta @container con min-width.",
+          "Dentro de la consulta, la tarjeta debe usar display: grid.",
+          "La miniatura y el cuerpo deben quedar en la misma fila."
+        ],
+        "en": [
+          "The wrapper must declare container-type: inline-size.",
+          "A @container query with min-width must exist.",
+          "Inside the query, the card must use display: grid.",
+          "The thumbnail and body must sit on the same row."
+        ]
+      },
+      "html": "<div class=\"card-wrap\">\n  <article class=\"card\">\n    <div class=\"thumb\" aria-hidden=\"true\"></div>\n    <div class=\"body\">\n      <h2>Resumen</h2>\n      <p>Indicadores de la semana.</p>\n    </div>\n  </article>\n</div>",
+      "css": ".card-wrap {\n  max-inline-size: 48rem;\n}\n\n.card {\n  display: block;\n  padding: 1rem;\n  border: 1px solid #d9d4c7;\n  background-color: #ffffff;\n}\n\n.thumb {\n  height: 72px;\n  background-color: #f0fdfa;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El contenedor es consultable",
+            "en": "The wrapper is queryable"
+          },
+          "why": {
+            "es": "Sin container-type, la consulta no tiene medidas.",
+            "en": "Without container-type, the query has no measurements."
+          },
+          "hint": {
+            "es": "Añade container-type: inline-size a .card-wrap.",
+            "en": "Add container-type: inline-size to .card-wrap."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card-wrap",
+            "property": "container-type",
+            "value": "inline-size"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Existe una consulta de contenedor",
+            "en": "A container query exists"
+          },
+          "why": {
+            "es": "La disposición debe depender del contenedor.",
+            "en": "The layout must depend on the container."
+          },
+          "hint": {
+            "es": "Escribe @container (min-width: 28rem) { ... }.",
+            "en": "Write @container (min-width: 28rem) { ... }."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "container",
+            "condition": "min-width"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La tarjeta cambia a grid",
+            "en": "The card switches to grid"
+          },
+          "why": {
+            "es": "Las dos columnas necesitan una disposición de cuadrícula.",
+            "en": "The two columns need a grid layout."
+          },
+          "hint": {
+            "es": "Dentro de la consulta, usa display: grid en .card.",
+            "en": "Inside the query, use display: grid on .card."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "display",
+            "value": "grid"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Miniatura y cuerpo comparten fila",
+            "en": "Thumbnail and body share a row"
+          },
+          "why": {
+            "es": "La consulta debe producir la disposición esperada.",
+            "en": "The query must produce the expected layout."
+          },
+          "hint": {
+            "es": "Define dos columnas en grid-template-columns.",
+            "en": "Define two columns in grid-template-columns."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".card > *",
+            "metric": "same-row",
+            "tolerance": 2
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El navegador calcula display: grid",
+            "en": "The browser computes display: grid"
+          },
+          "why": {
+            "es": "La regla debe aplicarse en el ancho de evaluación.",
+            "en": "The rule must apply at the evaluation width."
+          },
+          "hint": {
+            "es": "Comprueba que la consulta se cumpla en 1024px.",
+            "en": "Check that the query matches at 1024px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "display",
+            "equals": "grid"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "La tarjeta no puede ser su propio contenedor; usa el wrapper.",
+          "en": "The card cannot be its own container; use the wrapper."
+        },
+        {
+          "es": "container-name es opcional, pero ayuda a leer la consulta.",
+          "en": "container-name is optional, but it makes the query easier to read."
+        }
+      ],
+      "solution": {
+        "css": ".card-wrap {\n  max-inline-size: 48rem;\n  container-type: inline-size;\n  container-name: card;\n}\n\n.card {\n  display: block;\n  padding: 1rem;\n  border: 1px solid #d9d4c7;\n  background-color: #ffffff;\n}\n\n.thumb {\n  height: 72px;\n  background-color: #f0fdfa;\n}\n\n@container card (min-width: 28rem) {\n  .card {\n    display: grid;\n    grid-template-columns: 120px 1fr;\n    gap: 1rem;\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "container-queries",
+        "grid",
+        "componentes"
+      ],
+      "concepts": [
+        "consulta-de-contenedor",
+        "disposicion-adaptativa"
+      ],
+      "moduleId": "m24",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Tarjeta que responde a su contenedor» con una consulta real y una disposición en dos columnas.",
+          "en": "You solved “Card that responds to its container” with a real query and a two-column layout."
+        },
+        "fail": {
+          "es": "Revisa container-type en el wrapper, la consulta @container y display: grid en la tarjeta.",
+          "en": "Review container-type on the wrapper, the @container query, and display: grid on the card."
+        }
+      }
+    },
+    {
+      "id": "ex-m24-l01-02",
+      "lessonId": "m24-l01",
+      "family": "selectors",
+      "title": {
+        "es": "Tarjeta condicionada con :has()",
+        "en": "Card conditioned with :has()"
+      },
+      "prompt": {
+        "es": "La tarjeta con imagen necesita menos relleno arriba, pero el HTML no debe cambiar. Usa :has() para condicionar la tarjeta según su contenido.",
+        "en": "The card with an image needs less top padding, but the HTML must not change. Use :has() to condition the card on its content."
+      },
+      "instructions": {
+        "es": [
+          "El recorte debe seleccionarse con .card:has(> .card-media).",
+          "Esa regla debe poner padding-block-start en 0.",
+          "La tarjeta con imagen debe computar 0 de relleno superior.",
+          "La tarjeta sin imagen debe conservar 16px."
+        ],
+        "en": [
+          "The case must be selected with .card:has(> .card-media).",
+          "That rule must set padding-block-start to 0.",
+          "The card with an image must compute 0 top padding.",
+          "The card without an image must keep 16px."
+        ]
+      },
+      "html": "<div class=\"gallery\">\n  <article class=\"card with-media\">\n    <div class=\"card-media\" aria-hidden=\"true\"></div>\n    <p>Con imagen</p>\n  </article>\n  <article class=\"card without-media\">\n    <p>Sin imagen</p>\n  </article>\n</div>",
+      "css": ".gallery {\n  display: grid;\n  gap: 1rem;\n  background-color: #fffdf8;\n  padding: 1rem;\n}\n\n.card {\n  background-color: #ffffff;\n  border: 1px solid #d9d4c7;\n  padding: 1rem;\n}\n\n.card-media {\n  height: 64px;\n  background-color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La tarjeta se condiciona por su contenido",
+            "en": "The card is conditioned on its content"
+          },
+          "why": {
+            "es": ":has() permite reaccionar a un hijo sin añadir clases de estado.",
+            "en": ":has() allows reacting to a child without adding state classes."
+          },
+          "hint": {
+            "es": "Escribe una regla .card:has(> .card-media).",
+            "en": "Write a .card:has(> .card-media) rule."
+          },
+          "check": {
+            "type": "selector-usage",
+            "selector": ".card:has(> .card-media)"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El relleno superior se anula",
+            "en": "Top padding is removed"
+          },
+          "why": {
+            "es": "La imagen ya aporta el aire que el relleno duplicaría.",
+            "en": "The image already provides the space that padding would duplicate."
+          },
+          "hint": {
+            "es": "Dentro de la regla, declara padding-block-start: 0.",
+            "en": "Inside the rule, declare padding-block-start: 0."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card:has(> .card-media)",
+            "property": "padding-block-start",
+            "value": {
+              "px": 0
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La tarjeta con imagen no tiene relleno superior",
+            "en": "The card with an image has no top padding"
+          },
+          "why": {
+            "es": "La condición debe aplicarse solo a la tarjeta que contiene la imagen.",
+            "en": "The condition must apply only to the card containing the image."
+          },
+          "hint": {
+            "es": "Comprueba padding-top en .with-media.",
+            "en": "Check padding-top on .with-media."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".with-media",
+            "property": "padding-top",
+            "equals": {
+              "px": 0,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La tarjeta sin imagen conserva 16px",
+            "en": "The card without an image keeps 16px"
+          },
+          "why": {
+            "es": "La mejora no debe afectar a las tarjetas que no cumplen la condición.",
+            "en": "The enhancement must not affect cards that do not match."
+          },
+          "hint": {
+            "es": "Comprueba padding-top en .without-media.",
+            "en": "Check padding-top on .without-media."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".without-media",
+            "property": "padding-top",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La superficie de la tarjeta no cambia",
+            "en": "The card surface does not change"
+          },
+          "why": {
+            "es": "El estado extra no debe repintar la tarjeta.",
+            "en": "The extra state must not repaint the card."
+          },
+          "hint": {
+            "es": "No cambies background-color en .card.",
+            "en": "Do not change background-color on .card."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".with-media",
+            "property": "background-color",
+            "equals": "#ffffff"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": ":has() se escribe en el ancestro que quieres condicionar.",
+          "en": ":has() is written on the ancestor you want to condition."
+        },
+        {
+          "es": "El combinador > exige que la imagen sea hija directa.",
+          "en": "The > combinator requires the image to be a direct child."
+        }
+      ],
+      "solution": {
+        "css": ".gallery {\n  display: grid;\n  gap: 1rem;\n  background-color: #fffdf8;\n  padding: 1rem;\n}\n\n.card {\n  background-color: #ffffff;\n  border: 1px solid #d9d4c7;\n  padding: 1rem;\n}\n\n.card:has(> .card-media) {\n  padding-block-start: 0;\n}\n\n.card-media {\n  height: 64px;\n  background-color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "has",
+        "selectores",
+        "padding-block-start"
+      ],
+      "concepts": [
+        "selector-relacional",
+        "mejora-progresiva"
+      ],
+      "moduleId": "m24",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Tarjeta condicionada con :has()» sin tocar el HTML.",
+          "en": "You solved “Card conditioned with :has()” without touching the HTML."
+        },
+        "fail": {
+          "es": "Revisa la regla :has(), el padding-block-start y las dos tarjetas. Solo la que tiene imagen debe cambiar.",
+          "en": "Review the :has() rule, padding-block-start, and both cards. Only the one with an image should change."
+        }
+      }
+    },
+    {
+      "id": "ex-m24-l02-02",
+      "lessonId": "m24-l02",
+      "family": "layout",
+      "title": {
+        "es": "Título fluido con clamp y cqi",
+        "en": "Fluid title with clamp and cqi"
+      },
+      "prompt": {
+        "es": "El título usa un tamaño fijo y no responde al espacio real de su panel. Convierte el panel en contenedor y escala el texto con clamp() y cqi.",
+        "en": "The title uses a fixed size and does not respond to its panel's real space. Turn the panel into a container and scale the text with clamp() and cqi."
+      },
+      "instructions": {
+        "es": [
+          "El panel debe declarar container-type: inline-size.",
+          "El título debe usar clamp(1.5rem, 4cqi, 2.5rem).",
+          "El tamaño computado debe quedar cerca de 25.6px.",
+          "El panel conserva su fondo #fffdf8."
+        ],
+        "en": [
+          "The panel must declare container-type: inline-size.",
+          "The title must use clamp(1.5rem, 4cqi, 2.5rem).",
+          "The computed size must be close to 25.6px.",
+          "The panel keeps its #fffdf8 background."
+        ]
+      },
+      "html": "<div class=\"panel\">\n  <h2 class=\"title\">Informe</h2>\n  <p>Resumen del periodo.</p>\n</div>",
+      "css": ".panel {\n  max-inline-size: 40rem;\n  padding: 1rem;\n  background-color: #fffdf8;\n}\n\n.title {\n  font-size: 18px;\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El panel es un contenedor consultable",
+            "en": "The panel is a queryable container"
+          },
+          "why": {
+            "es": "cqi necesita un contenedor con tamaño en línea.",
+            "en": "cqi needs a container with an inline size."
+          },
+          "hint": {
+            "es": "Añade container-type: inline-size a .panel.",
+            "en": "Add container-type: inline-size to .panel."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel",
+            "property": "container-type",
+            "value": "inline-size"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El título usa clamp()",
+            "en": "The title uses clamp()"
+          },
+          "why": {
+            "es": "clamp() pone un mínimo y un máximo al crecimiento fluido.",
+            "en": "clamp() puts a minimum and a maximum on fluid growth."
+          },
+          "hint": {
+            "es": "Usa font-size: clamp(1.5rem, 4cqi, 2.5rem).",
+            "en": "Use font-size: clamp(1.5rem, 4cqi, 2.5rem)."
+          },
+          "check": {
+            "type": "function-usage",
+            "name": "clamp"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La fuente se declara con clamp",
+            "en": "The font size is declared with clamp"
+          },
+          "why": {
+            "es": "La función debe estar en la propiedad font-size del título.",
+            "en": "The function must be in the title font-size."
+          },
+          "hint": {
+            "es": "Declara font-size con clamp en .title.",
+            "en": "Declare font-size with clamp on .title."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".title",
+            "property": "font-size",
+            "value": {
+              "kind": "contains",
+              "value": "clamp("
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El tamaño computado escala con el contenedor",
+            "en": "The computed size scales with the container"
+          },
+          "why": {
+            "es": "El resultado debe reflejar el 4% del eje en línea del panel.",
+            "en": "The result must reflect 4% of the panel's inline axis."
+          },
+          "hint": {
+            "es": "Comprueba font-size en .title; ronda 25.6px.",
+            "en": "Check font-size on .title; it is around 25.6px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".title",
+            "property": "font-size",
+            "equals": {
+              "px": 25.6,
+              "tolerance": 2
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El panel conserva su fondo",
+            "en": "The panel keeps its background"
+          },
+          "why": {
+            "es": "La consulta no debe alterar la superficie.",
+            "en": "The query must not alter the surface."
+          },
+          "hint": {
+            "es": "No cambies background-color en .panel.",
+            "en": "Do not change background-color on .panel."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "background-color",
+            "equals": "#fffdf8"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "cqi sigue el eje en línea del contenedor, no el viewport.",
+          "en": "cqi follows the container's inline axis, not the viewport."
+        },
+        {
+          "es": "El mínimo de clamp evita que el título se vuelva ilegible.",
+          "en": "The clamp minimum keeps the title from becoming unreadable."
+        }
+      ],
+      "solution": {
+        "css": ".panel {\n  container-type: inline-size;\n  max-inline-size: 40rem;\n  padding: 1rem;\n  background-color: #fffdf8;\n}\n\n.title {\n  font-size: clamp(1.5rem, 4cqi, 2.5rem);\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "container-queries",
+        "cqi",
+        "clamp"
+      ],
+      "concepts": [
+        "tipografia-fluida",
+        "unidad-de-contenedor"
+      ],
+      "moduleId": "m24",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Título fluido con clamp y cqi» con un tamaño ligado al panel.",
+          "en": "You solved “Fluid title with clamp and cqi” with a size tied to the panel."
+        },
+        "fail": {
+          "es": "Revisa container-type, clamp() y el tamaño computado. El título debe responder al contenedor, no al viewport.",
+          "en": "Review container-type, clamp(), and the computed size. The title must respond to the container, not the viewport."
+        }
+      }
+    },
+    {
+      "id": "ex-m24-l03-01",
+      "lessonId": "m24-l03",
+      "family": "responsive",
+      "title": {
+        "es": "Fallback antes de la mejora",
+        "en": "Fallback before the enhancement"
+      },
+      "prompt": {
+        "es": "La cuadrícula moderna está antes que el fallback, así que el fallback la sobrescribe. Reordena las reglas para que flex sea la base y grid la mejora.",
+        "en": "The modern grid comes before the fallback, so the fallback overrides it. Reorder the rules so flex is the base and grid is the enhancement."
+      },
+      "instructions": {
+        "es": [
+          "La base .grid debe usar display: flex con wrap.",
+          "La mejora debe estar dentro de @supports (display: grid).",
+          "El navegador debe computar display: grid.",
+          "Los elementos conservan su fondo #f8edcf."
+        ],
+        "en": [
+          "The .grid base must use display: flex with wrap.",
+          "The enhancement must sit inside @supports (display: grid).",
+          "The browser must compute display: grid.",
+          "The items keep their #f8edcf background."
+        ]
+      },
+      "html": "<div class=\"grid\">\n  <div class=\"item\">Uno</div>\n  <div class=\"item\">Dos</div>\n  <div class=\"item\">Tres</div>\n</div>",
+      "css": "@supports (display: grid) {\n  .grid {\n    display: grid;\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    gap: 1rem;\n  }\n}\n\n.grid {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n\n.item {\n  background-color: #f8edcf;\n  padding: 0.5rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La mejora está dentro de @supports",
+            "en": "The enhancement is inside @supports"
+          },
+          "why": {
+            "es": "La consulta pregunta por la función, no por el navegador.",
+            "en": "The query asks about the feature, not the browser."
+          },
+          "hint": {
+            "es": "Escribe @supports (display: grid) { ... }.",
+            "en": "Write @supports (display: grid) { ... }."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "supports",
+            "condition": "display: grid"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La mejora usa grid",
+            "en": "The enhancement uses grid"
+          },
+          "why": {
+            "es": "grid permite columnas explícitas y repetibles.",
+            "en": "grid allows explicit, repeatable columns."
+          },
+          "hint": {
+            "es": "Dentro de @supports, usa display: grid en .grid.",
+            "en": "Inside @supports, use display: grid on .grid."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".grid",
+            "property": "display",
+            "value": "grid"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La base sigue siendo flex",
+            "en": "The base is still flex"
+          },
+          "why": {
+            "es": "El fallback debe existir antes de la mejora.",
+            "en": "The fallback must exist before the enhancement."
+          },
+          "hint": {
+            "es": "Declara display: flex y flex-wrap: wrap fuera de @supports.",
+            "en": "Declare display: flex and flex-wrap: wrap outside @supports."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".grid",
+            "property": "display",
+            "value": "flex"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El navegador aplica la mejora",
+            "en": "The browser applies the enhancement"
+          },
+          "why": {
+            "es": "El orden debe dejar ganar a grid cuando esté soportado.",
+            "en": "The order must let grid win when supported."
+          },
+          "hint": {
+            "es": "Coloca el bloque @supports después de la base flex.",
+            "en": "Place the @supports block after the flex base."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "display",
+            "equals": "grid"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "Los elementos conservan su superficie",
+            "en": "The items keep their surface"
+          },
+          "why": {
+            "es": "Reordenar no debe cambiar los colores del contenido.",
+            "en": "Reordering must not change the content colors."
+          },
+          "hint": {
+            "es": "No cambies background-color en .item.",
+            "en": "Do not change background-color on .item."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".item",
+            "property": "background-color",
+            "equals": "#f8edcf"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Si ambas declaraciones son válidas, gana la última.",
+          "en": "If both declarations are valid, the last one wins."
+        },
+        {
+          "es": "La mejora debe quedar después de la base, no antes.",
+          "en": "The enhancement must come after the base, not before."
+        }
+      ],
+      "solution": {
+        "css": ".grid {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n\n@supports (display: grid) {\n  .grid {\n    display: grid;\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n}\n\n.item {\n  background-color: #f8edcf;\n  padding: 0.5rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "supports",
+        "fallback",
+        "grid"
+      ],
+      "concepts": [
+        "mejora-progresiva",
+        "orden-de-declaraciones"
+      ],
+      "moduleId": "m24",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Fallback antes de la mejora» con flex de base y grid como mejora.",
+          "en": "You solved “Fallback before the enhancement” with flex as the base and grid as the enhancement."
+        },
+        "fail": {
+          "es": "Revisa el orden: flex primero y @supports después. La mejora debe ganar en un navegador moderno.",
+          "en": "Review the order: flex first and @supports after. The enhancement must win in a modern browser."
+        }
+      }
+    },
+    {
+      "id": "ex-m24-l03-02",
+      "lessonId": "m24-l03",
+      "family": "color",
+      "title": {
+        "es": "Color con valor de reserva en var()",
+        "en": "Color with a var() fallback"
+      },
+      "prompt": {
+        "es": "El chip depende de un token que no existe y se queda sin fondo. Añade un valor de reserva dentro de var() sin definir el token.",
+        "en": "The chip depends on a token that does not exist and ends up without a background. Add a fallback inside var() without defining the token."
+      },
+      "instructions": {
+        "es": [
+          "El fondo debe usar var(--brand, #0f766e).",
+          "El color computado del fondo debe ser #0f766e.",
+          "El texto debe seguir siendo blanco.",
+          "El contraste del chip debe superar 4.5:1."
+        ],
+        "en": [
+          "The background must use var(--brand, #0f766e).",
+          "The computed background must be #0f766e.",
+          "The text must remain white.",
+          "The chip contrast must exceed 4.5:1."
+        ]
+      },
+      "html": "<p class=\"chip\">Beta</p>",
+      "css": ".chip {\n  background-color: var(--brand);\n  color: #ffffff;\n  padding: 0.25rem 0.625rem;\n  border-radius: 0.375rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El fondo declara un valor de reserva",
+            "en": "The background declares a fallback"
+          },
+          "why": {
+            "es": "Si el token falta, la declaración debe seguir siendo válida.",
+            "en": "If the token is missing, the declaration must remain valid."
+          },
+          "hint": {
+            "es": "Usa background-color: var(--brand, #0f766e).",
+            "en": "Use background-color: var(--brand, #0f766e)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".chip",
+            "property": "background-color",
+            "value": {
+              "kind": "contains",
+              "value": "var(--brand, #0f766e)"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El fondo computado es el de reserva",
+            "en": "The computed background is the fallback"
+          },
+          "why": {
+            "es": "El valor de reserva debe resolver cuando el token no existe.",
+            "en": "The fallback must resolve when the token does not exist."
+          },
+          "hint": {
+            "es": "Comprueba background-color en .chip.",
+            "en": "Check background-color on .chip."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".chip",
+            "property": "background-color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El texto sigue siendo blanco",
+            "en": "The text remains white"
+          },
+          "why": {
+            "es": "La reserva no debe cambiar el color del texto.",
+            "en": "The fallback must not change the text color."
+          },
+          "hint": {
+            "es": "Mantén color: #ffffff.",
+            "en": "Keep color: #ffffff."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".chip",
+            "property": "color",
+            "equals": "#ffffff"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El chip sigue siendo legible",
+            "en": "The chip remains readable"
+          },
+          "why": {
+            "es": "El color de reserva debe mantener el contraste del texto.",
+            "en": "The fallback color must preserve text contrast."
+          },
+          "hint": {
+            "es": "Comprueba el contraste de #ffffff sobre #0f766e.",
+            "en": "Check the contrast of #ffffff on #0f766e."
+          },
+          "check": {
+            "type": "contrast",
+            "selector": ".chip",
+            "min": 4.5
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "La coma dentro de var() separa el token del valor de reserva.",
+          "en": "The comma inside var() separates the token from the fallback."
+        },
+        {
+          "es": "No definas --brand: el ejercicio trata sobre la reserva.",
+          "en": "Do not define --brand: the exercise is about the fallback."
+        }
+      ],
+      "solution": {
+        "css": ".chip {\n  background-color: var(--brand, #0f766e);\n  color: #ffffff;\n  padding: 0.25rem 0.625rem;\n  border-radius: 0.375rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "var",
+        "fallback",
+        "contraste"
+      ],
+      "concepts": [
+        "valor-de-reserva",
+        "compatibilidad-de-tokens"
+      ],
+      "moduleId": "m24",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Color con valor de reserva en var()» con un fondo válido aunque falte el token.",
+          "en": "You solved “Color with a var() fallback” with a valid background even when the token is missing."
+        },
+        "fail": {
+          "es": "Revisa la coma dentro de var() y el color de reserva. Sin token, el fondo debe seguir siendo #0f766e.",
+          "en": "Review the comma inside var() and the fallback color. Without the token, the background must remain #0f766e."
+        }
+      }
+    }
+  ]
+}

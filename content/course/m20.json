@@ -1,0 +1,667 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m20",
+    "order": 20,
+    "slug": "filtros-sombras-mascaras",
+    "title": {
+      "es": "Filtros, sombras y máscaras",
+      "en": "Filters, shadows, and masks"
+    },
+    "summary": {
+      "es": "Efectos visuales con criterio: filtros que no castigan el rendimiento, sombras que comunican profundidad y máscaras que recortan sin romper la accesibilidad.",
+      "en": "Visual effects with judgment: filters that do not punish performance, shadows that communicate depth, and masks that clip without breaking accessibility."
+    },
+    "level": "advanced",
+    "prerequisites": [
+      "m08",
+      "m19"
+    ],
+    "estimatedMinutes": 75,
+    "plannedLessons": 3,
+    "tags": [
+      "filtros",
+      "sombras",
+      "mascaras",
+      "clip-path"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m20-l01",
+      "moduleId": "m20",
+      "order": 1,
+      "title": {
+        "es": "Filtros con criterio",
+        "en": "Filters with judgment"
+      },
+      "dek": {
+        "es": "filter aplica funciones de imagen al elemento entero. Sirve para estados, correcciones sutiles y siluetas, pero cuesta rendimiento y crea un contexto de apilamiento.",
+        "en": "filter applies image functions to the whole element. It is useful for states, subtle corrections, and silhouettes, but it costs performance and creates a stacking context."
+      },
+      "objectives": [
+        {
+          "es": "Elegir la función de filtro adecuada para cada efecto.",
+          "en": "Choose the right filter function for each effect."
+        },
+        {
+          "es": "Reconocer el coste y los efectos secundarios de filter.",
+          "en": "Recognize the cost and side effects of filter."
+        }
+      ],
+      "estimatedMinutes": 25,
+      "prerequisites": [
+        "m19-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "La propiedad filter acepta una lista de funciones separadas por espacios. Se aplican en orden, de izquierda a derecha, y el resultado de una alimenta a la siguiente. filter: grayscale(1) contrast(1.05) no es lo mismo que filter: contrast(1.05) grayscale(1), aunque en ejemplos sencillos la diferencia sea pequeña.\n\nLas funciones más útiles son grayscale(), sepia(), saturate(), brightness(), contrast(), hue-rotate(), blur(), invert(), opacity() y drop-shadow(). Puedes animarlas, pero no todas cuestan lo mismo: blur() sobre superficies grandes obliga al navegador a recalcular muchos píxeles en cada fotograma.",
+            "en": "The filter property accepts a space-separated list of functions. They apply in order, left to right, and the result of one feeds the next. filter: grayscale(1) contrast(1.05) is not the same as filter: contrast(1.05) grayscale(1), even if the difference is small in simple examples.\n\nThe most useful functions are grayscale(), sepia(), saturate(), brightness(), contrast(), hue-rotate(), blur(), invert(), opacity(), and drop-shadow(). You can animate them, but they do not all cost the same: blur() over large surfaces forces the browser to recompute many pixels on every frame."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Filtros para un estado y para una silueta",
+            "en": "Filters for a state and for a silhouette"
+          },
+          "code": ".thumb-art {\n  filter: grayscale(1) contrast(1.05);\n  transition: filter 200ms ease;\n}\n\n.thumb-art:hover {\n  filter: grayscale(0) saturate(1.1);\n}\n\n.avatar {\n  filter: drop-shadow(0 4px 6px rgb(27 26 22 / 0.25));\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Funciones y coste",
+            "en": "Functions and cost"
+          },
+          "headers": [
+            {
+              "es": "Función",
+              "en": "Function"
+            },
+            {
+              "es": "Efecto",
+              "en": "Effect"
+            },
+            {
+              "es": "Cuidado",
+              "en": "Caution"
+            }
+          ],
+          "rows": [
+            [
+              "grayscale()",
+              {
+                "es": "Elimina o reduce el color.",
+                "en": "Removes or reduces color."
+              },
+              {
+                "es": "No transmitas información solo con el color.",
+                "en": "Do not convey information through color alone."
+              }
+            ],
+            [
+              "blur()",
+              {
+                "es": "Desenfoca el elemento.",
+                "en": "Blurs the element."
+              },
+              {
+                "es": "Muy costoso en áreas grandes o animado.",
+                "en": "Very expensive on large or animated areas."
+              }
+            ],
+            [
+              "drop-shadow()",
+              {
+                "es": "Sombra que sigue el canal alfa.",
+                "en": "Shadow that follows the alpha channel."
+              },
+              {
+                "es": "Mejor que box-shadow para PNG o SVG recortados.",
+                "en": "Better than box-shadow for clipped PNGs or SVGs."
+              }
+            ],
+            [
+              "brightness()",
+              {
+                "es": "Aclara u oscurece.",
+                "en": "Lightens or darkens."
+              },
+              {
+                "es": "Puede destruir el contraste del texto.",
+                "en": "Can destroy text contrast."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "Un filtro no es solo pintura",
+            "en": "A filter is not just paint"
+          },
+          "body": {
+            "es": "Cualquier filter distinto de none crea un contexto de apilamiento y un bloque contenedor para descendientes con position: fixed o absolute. Si un menú fijo deja de comportarse, revisa si un ancestro tiene filter, transform o will-change.",
+            "en": "Any filter other than none creates a stacking context and a containing block for descendants with position: fixed or absolute. If a fixed menu stops behaving, check whether an ancestor has filter, transform, or will-change."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Animar blur() sin medida",
+                "en": "Animating blur() without restraint"
+              },
+              "body": {
+                "es": "Un desenfoque animado sobre una imagen grande puede bajar los fotogramas en equipos modestos. Prefiere opacidad o transform, o reduce el área filtrada.",
+                "en": "An animated blur over a large image can drop frames on modest devices. Prefer opacity or transform, or reduce the filtered area."
+              }
+            },
+            {
+              "title": {
+                "es": "Filtrar el contenedor entero",
+                "en": "Filtering the whole container"
+              },
+              "body": {
+                "es": "Si aplicas grayscale a .card, el texto y los botones también pierden color. Aísla el efecto en la capa visual que lo necesita.",
+                "en": "If you apply grayscale to .card, the text and buttons lose color too. Isolate the effect on the visual layer that needs it."
+              }
+            },
+            {
+              "title": {
+                "es": "Confundir filter con backdrop-filter",
+                "en": "Confusing filter with backdrop-filter"
+              },
+              "body": {
+                "es": "filter transforma el propio elemento; backdrop-filter transforma lo que hay detrás. Este último necesita un fondo parcialmente transparente para notarse.",
+                "en": "filter transforms the element itself; backdrop-filter transforms what is behind it. The latter needs a partially transparent background to be visible."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué función produce una sombra que respeta la forma recortada de un PNG?",
+            "en": "Which function produces a shadow that respects the clipped shape of a PNG?"
+          },
+          "options": [
+            {
+              "es": "box-shadow",
+              "en": "box-shadow"
+            },
+            {
+              "es": "drop-shadow()",
+              "en": "drop-shadow()"
+            },
+            {
+              "es": "text-shadow",
+              "en": "text-shadow"
+            },
+            {
+              "es": "outline",
+              "en": "outline"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "drop-shadow() usa el canal alfa del elemento, así que la sombra sigue su silueta. box-shadow siempre dibuja la caja rectangular.",
+            "en": "drop-shadow() uses the element's alpha channel, so the shadow follows its silhouette. box-shadow always draws the rectangular box."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "filter aplica funciones en orden y afecta al elemento completo.",
+              "en": "filter applies functions in order and affects the whole element."
+            },
+            {
+              "es": "drop-shadow() respeta el alfa; box-shadow dibuja la caja.",
+              "en": "drop-shadow() respects alpha; box-shadow draws the box."
+            },
+            {
+              "es": "blur() es costoso: úsalo en áreas pequeñas y con moderación.",
+              "en": "blur() is expensive: use it on small areas and sparingly."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m20-l01-01",
+        "ex-m20-l01-02",
+        "ex-m20-l01-03"
+      ],
+      "relatedLessonIds": [
+        "m20-l02",
+        "m20-l03"
+      ],
+      "tags": [
+        "filter",
+        "grayscale",
+        "rendimiento"
+      ]
+    },
+    {
+      "id": "m20-l02",
+      "moduleId": "m20",
+      "order": 2,
+      "title": {
+        "es": "Sombras que comunican",
+        "en": "Shadows that communicate"
+      },
+      "dek": {
+        "es": "Una sombra es una herramienta de jerarquía, no un adorno. Capas, desenfoque y color deben responder a la elevación real del componente.",
+        "en": "A shadow is a hierarchy tool, not an ornament. Layers, blur, and color must respond to the component's real elevation."
+      },
+      "objectives": [
+        {
+          "es": "Construir sombras en capas con box-shadow.",
+          "en": "Build layered shadows with box-shadow."
+        },
+        {
+          "es": "Elegir entre box-shadow y drop-shadow según la forma.",
+          "en": "Choose between box-shadow and drop-shadow based on shape."
+        },
+        {
+          "es": "Evitar sombras que oculten el foco o el contraste.",
+          "en": "Avoid shadows that hide focus or contrast."
+        }
+      ],
+      "estimatedMinutes": 25,
+      "prerequisites": [
+        "m20-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "box-shadow recibe desplazamiento horizontal, desplazamiento vertical, desenfoque, expansión y color, en ese orden. El valor spread crece o encoge la sombra antes de desenfocarla. Puedes separar varias sombras con comas: una corta y nítida para el contacto, otra larga y suave para la elevación.\n\nbox-shadow sigue la caja del elemento. Si la forma visible está recortada con clip-path o tiene transparencia, la sombra de caja puede delatar el rectángulo. En esos casos, filter: drop-shadow() suele ser más fiel, aunque se aplica como filtro y no como propiedad independiente.",
+            "en": "box-shadow takes horizontal offset, vertical offset, blur, spread, and color, in that order. The spread value grows or shrinks the shadow before blurring it. You can separate several shadows with commas: a short, crisp one for contact and a long, soft one for elevation.\n\nbox-shadow follows the element's box. If the visible shape is clipped with clip-path or has transparency, the box shadow can reveal the rectangle. In those cases, filter: drop-shadow() is usually more faithful, although it applies as a filter rather than an independent property."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Dos capas de sombra y un anillo de foco",
+            "en": "Two shadow layers and a focus ring"
+          },
+          "code": ".card {\n  background-color: #ffffff;\n  box-shadow:\n    0 1px 2px rgb(27 26 22 / 0.08),\n    0 12px 32px rgb(27 26 22 / 0.12);\n}\n\n.card:focus-within {\n  box-shadow:\n    0 0 0 3px #f8edcf,\n    0 12px 32px rgb(27 26 22 / 0.12);\n}\n\n.avatar {\n  filter: drop-shadow(0 4px 6px rgb(27 26 22 / 0.25));\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Anatomía de box-shadow",
+            "en": "box-shadow anatomy"
+          },
+          "headers": [
+            {
+              "es": "Valor",
+              "en": "Value"
+            },
+            {
+              "es": "Qué controla",
+              "en": "What it controls"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Desplazamiento x e y",
+                "en": "X and Y offset"
+              },
+              {
+                "es": "Dirección de la luz simulada.",
+                "en": "Direction of the simulated light."
+              }
+            ],
+            [
+              {
+                "es": "Desenfoque",
+                "en": "Blur"
+              },
+              {
+                "es": "Dureza del borde: más alto, más difusa.",
+                "en": "Edge softness: higher means more diffuse."
+              }
+            ],
+            [
+              {
+                "es": "Expansión",
+                "en": "Spread"
+              },
+              {
+                "es": "Tamaño de la sombra antes de desenfocar.",
+                "en": "Shadow size before blurring."
+              }
+            ],
+            [
+              {
+                "es": "inset",
+                "en": "inset"
+              },
+              {
+                "es": "Dibuja la sombra dentro de la caja.",
+                "en": "Draws the shadow inside the box."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar negro puro con desenfoques enormes",
+                "en": "Using pure black with huge blurs"
+              },
+              "body": {
+                "es": "rgb(0 0 0 / 0.5) con 80px de desenfoque ensucia la interfaz. Un color cercano al texto y una opacidad baja suele integrarse mejor.",
+                "en": "rgb(0 0 0 / 0.5) with an 80px blur dirties the interface. A color close to the text and low opacity usually integrates better."
+              }
+            },
+            {
+              "title": {
+                "es": "Sombrear todos los elementos",
+                "en": "Shadowing every element"
+              },
+              "body": {
+                "es": "Si todo flota, nada destaca. Reserva la elevación para lo que realmente está por encima o es interactivo.",
+                "en": "If everything floats, nothing stands out. Reserve elevation for what is genuinely above or interactive."
+              }
+            },
+            {
+              "title": {
+                "es": "Sustituir bordes con spread",
+                "en": "Replacing borders with spread"
+              },
+              "body": {
+                "es": "Una sombra de 0 0 0 1px puede parecer un borde, pero no participa en el modelo de caja ni se adapta al modo de escritura. Usa border cuando necesites un borde.",
+                "en": "A 0 0 0 1px shadow can look like a border, but it does not participate in the box model or adapt to writing mode. Use border when you need a border."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué hace el cuarto valor de box-shadow?",
+            "en": "What does the fourth value of box-shadow do?"
+          },
+          "options": [
+            {
+              "es": "El color",
+              "en": "The color"
+            },
+            {
+              "es": "El desenfoque",
+              "en": "The blur"
+            },
+            {
+              "es": "La expansión",
+              "en": "The spread"
+            },
+            {
+              "es": "La opacidad",
+              "en": "The opacity"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "es": "El orden es x, y, desenfoque, expansión y color. La expansión agranda o reduce la sombra antes de aplicar el desenfoque.",
+            "en": "The order is X, Y, blur, spread, and color. Spread grows or shrinks the shadow before blurring."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Combina una sombra de contacto y otra de elevación.",
+              "en": "Combine a contact shadow and an elevation shadow."
+            },
+            {
+              "es": "drop-shadow() sigue la silueta; box-shadow sigue la caja.",
+              "en": "drop-shadow() follows the silhouette; box-shadow follows the box."
+            },
+            {
+              "es": "La sombra no debe sustituir al foco ni al borde.",
+              "en": "A shadow must not replace focus or a border."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m20-l02-01",
+        "ex-m20-l02-02"
+      ],
+      "relatedLessonIds": [
+        "m20-l01",
+        "m20-l03"
+      ],
+      "tags": [
+        "box-shadow",
+        "drop-shadow",
+        "elevacion"
+      ]
+    },
+    {
+      "id": "m20-l03",
+      "moduleId": "m20",
+      "order": 3,
+      "title": {
+        "es": "Máscaras y recortes",
+        "en": "Masks and clipping"
+      },
+      "dek": {
+        "es": "clip-path recorta una forma vectorial; mask-image usa luminancia o alfa para mostrar y ocultar zonas. Ninguna de las dos cambia el espacio que ocupa el elemento.",
+        "en": "clip-path clips a vector shape; mask-image uses luminance or alpha to show and hide areas. Neither changes the space the element occupies."
+      },
+      "objectives": [
+        {
+          "es": "Recortar formas con clip-path.",
+          "en": "Clip shapes with clip-path."
+        },
+        {
+          "es": "Crear degradados de visibilidad con mask-image.",
+          "en": "Create visibility gradients with mask-image."
+        },
+        {
+          "es": "Comprobar que el recorte no oculta foco ni contenido esencial.",
+          "en": "Check that clipping does not hide focus or essential content."
+        }
+      ],
+      "estimatedMinutes": 25,
+      "prerequisites": [
+        "m20-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "clip-path define una región de recorte con formas como circle(), ellipse(), inset() o polygon(). Todo lo que queda fuera se pinta y no recibe punteros, pero la caja sigue ocupando su sitio en el layout. Un avatar circular con clip-path sigue siendo un cuadrado para el flujo del documento.\n\nmask-image trabaja con una imagen de máscara: las zonas opacas se ven y las transparentes se ocultan. Un linear-gradient de negro a transparente produce un desvanecido. A diferencia de clip-path, la máscara puede ser suave y gradual, y por eso se usa para fundidos, reflejos y bordes difuminados.",
+            "en": "clip-path defines a clipping region with shapes such as circle(), ellipse(), inset(), or polygon(). Anything outside is painted and receives no pointer events, but the box still occupies its place in layout. A circular avatar with clip-path is still a square for document flow.\n\nmask-image works with a mask image: opaque areas show and transparent areas hide. A linear-gradient from black to transparent produces a fade. Unlike clip-path, the mask can be soft and gradual, which is why it is used for fades, reflections, and blurred edges."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Círculo, degradado y polígono",
+            "en": "Circle, gradient, and polygon"
+          },
+          "code": ".avatar {\n  clip-path: circle(50%);\n}\n\n.hero-fade {\n  mask-image: linear-gradient(to bottom, #000 55%, transparent);\n  mask-repeat: no-repeat;\n  mask-size: 100% 100%;\n}\n\n.card-cut {\n  clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Recorte frente a máscara",
+            "en": "Clipping versus masking"
+          },
+          "headers": [
+            {
+              "es": "Herramienta",
+              "en": "Tool"
+            },
+            {
+              "es": "Forma",
+              "en": "Shape"
+            },
+            {
+              "es": "Borde",
+              "en": "Edge"
+            }
+          ],
+          "rows": [
+            [
+              "clip-path",
+              {
+                "es": "Vectorial y definida.",
+                "en": "Vector and defined."
+              },
+              {
+                "es": "Duro, sin transición.",
+                "en": "Hard, no transition."
+              }
+            ],
+            [
+              "mask-image",
+              {
+                "es": "Basada en alfa o luminancia.",
+                "en": "Based on alpha or luminance."
+              },
+              {
+                "es": "Puede ser suave y gradual.",
+                "en": "Can be soft and gradual."
+              }
+            ],
+            [
+              "mask-repeat",
+              {
+                "es": "Controla si la máscara se repite.",
+                "en": "Controls whether the mask repeats."
+              },
+              {
+                "es": "Por defecto se repite; suele necesitar no-repeat.",
+                "en": "It repeats by default; it usually needs no-repeat."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "No recortes lo que recibe foco",
+            "en": "Do not clip what receives focus"
+          },
+          "body": {
+            "es": "Si un enlace o botón queda dentro de una zona recortada, su anillo de foco puede desaparecer. Comprueba el recorrido con teclado y deja margen suficiente alrededor del control.",
+            "en": "If a link or button sits inside a clipped area, its focus ring may disappear. Test the keyboard path and leave enough margin around the control."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Olvidar el extremo transparente",
+                "en": "Forgetting the transparent stop"
+              },
+              "body": {
+                "es": "mask-image: linear-gradient(to bottom, #000, #000) no desvanece nada. Necesitas un color transparente o con alfa cero al final.",
+                "en": "mask-image: linear-gradient(to bottom, #000, #000) fades nothing. You need a transparent or zero-alpha color at the end."
+              }
+            },
+            {
+              "title": {
+                "es": "Esperar que el recorte libere espacio",
+                "en": "Expecting clipping to free space"
+              },
+              "body": {
+                "es": "La caja sigue ahí. Si necesitas que el layout ignore una parte, cambia el tamaño o la estructura, no solo la máscara.",
+                "en": "The box is still there. If layout must ignore part of it, change the size or structure, not just the mask."
+              }
+            },
+            {
+              "title": {
+                "es": "Máscaras que se repiten sin querer",
+                "en": "Masks that repeat unintentionally"
+              },
+              "body": {
+                "es": "mask-repeat vale repeat por defecto. Para un degradado único, declara no-repeat y ajusta mask-size.",
+                "en": "mask-repeat defaults to repeat. For a single gradient, declare no-repeat and set mask-size."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué propiedad recorta una forma vectorial y también afecta a los punteros?",
+            "en": "Which property clips a vector shape and also affects pointer events?"
+          },
+          "options": [
+            {
+              "es": "mask-image",
+              "en": "mask-image"
+            },
+            {
+              "es": "clip-path",
+              "en": "clip-path"
+            },
+            {
+              "es": "overflow",
+              "en": "overflow"
+            },
+            {
+              "es": "box-shadow",
+              "en": "box-shadow"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "clip-path define la región visible y recortada; las zonas fuera de ella no reciben punteros. mask-image oculta visualmente pero no recorta el modelo de caja de la misma forma.",
+            "en": "clip-path defines the visible, clipped region; areas outside it receive no pointer events. mask-image hides visually but does not clip the box model in the same way."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "clip-path recorta formas duras y afecta a la interacción.",
+              "en": "clip-path clips hard shapes and affects interaction."
+            },
+            {
+              "es": "mask-image permite fundidos suaves con degradados.",
+              "en": "mask-image allows soft fades with gradients."
+            },
+            {
+              "es": "Ni el recorte ni la máscara cambian el espacio del layout.",
+              "en": "Neither clipping nor masking changes layout space."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m20-l03-01",
+        "ex-m20-l03-02",
+        "ex-m20-l03-03"
+      ],
+      "relatedLessonIds": [
+        "m20-l01",
+        "m20-l02"
+      ],
+      "tags": [
+        "clip-path",
+        "mask-image",
+        "degradados"
+      ]
+    }
+  ]
+}

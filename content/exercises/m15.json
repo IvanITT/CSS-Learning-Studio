@@ -1,0 +1,1856 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m15",
+  "exercises": [
+    {
+      "id": "ex-m15-l01-01",
+      "lessonId": "m15-l01",
+      "family": "responsive",
+      "title": {
+        "es": "De una a dos columnas",
+        "en": "From one to two columns"
+      },
+      "prompt": {
+        "es": "En pantallas estrechas las tarjetas deben apilarse; a partir de 45em deben pasar a una fila flexible. El cambio debe venir de una media query mobile-first.",
+        "en": "On narrow screens the cards must stack; from 45em they must become a flexible row. The change must come from a mobile-first media query."
+      },
+      "instructions": {
+        "es": [
+          "La base debe apilar las tarjetas en una columna.",
+          "Añade una media query con min-width: 45em que active flex.",
+          "A 900 px las tarjetas deben compartir fila; a 480 px deben seguir apiladas."
+        ],
+        "en": [
+          "The base must stack the cards in one column.",
+          "Add a media query with min-width: 45em that enables flex.",
+          "At 900 px the cards must share a row; at 480 px they must remain stacked."
+        ]
+      },
+      "html": "<div class=\"stack\">\n  <article class=\"card\">Uno</article>\n  <article class=\"card\">Dos</article>\n  <article class=\"card\">Tres</article>\n</div>",
+      "css": ".stack {\n  display: block;\n}\n\n.card {\n  padding: 12px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Existe la media query móvil primero",
+            "en": "The mobile-first media query exists"
+          },
+          "why": {
+            "es": "La condición debe ampliar el diseño estrecho.",
+            "en": "The condition must expand the narrow design."
+          },
+          "hint": {
+            "es": "Añade @media (min-width: 45em).",
+            "en": "Add @media (min-width: 45em)."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "media",
+            "condition": "min-width: 45em"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "A 480 px las tarjetas se apilan",
+            "en": "At 480 px the cards stack"
+          },
+          "why": {
+            "es": "La base debe seguir siendo de una columna.",
+            "en": "The base must remain one column."
+          },
+          "hint": {
+            "es": "No pongas flex fuera de la media query.",
+            "en": "Do not put flex outside the media query."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 480,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "computed",
+                    "selector": ".stack",
+                    "property": "display",
+                    "equals": "block"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "A 900 px el contenedor es flex",
+            "en": "At 900 px the container is flex"
+          },
+          "why": {
+            "es": "La media query debe activar el diseño ancho.",
+            "en": "The media query must enable the wide design."
+          },
+          "hint": {
+            "es": "Dentro de la media query, usa display: flex.",
+            "en": "Inside the media query, use display: flex."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 900,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "computed",
+                    "selector": ".stack",
+                    "property": "display",
+                    "equals": "flex"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "A 900 px las tarjetas comparten fila",
+            "en": "At 900 px the cards share a row"
+          },
+          "why": {
+            "es": "El layout ancho debe colocar las tarjetas en horizontal.",
+            "en": "The wide layout must place cards horizontally."
+          },
+          "hint": {
+            "es": "Comprueba que flex esté activo a 900px.",
+            "en": "Check that flex is active at 900px."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 900,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "layout",
+                    "selector": ".card",
+                    "metric": "same-row",
+                    "tolerance": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "A 480 px las tarjetas van de arriba abajo",
+            "en": "At 480 px the cards go top to bottom"
+          },
+          "why": {
+            "es": "El orden del DOM debe conservarse en la pila.",
+            "en": "DOM order must remain in the stack."
+          },
+          "hint": {
+            "es": "Comprueba que la base sea block.",
+            "en": "Check that the base is block."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 480,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "layout",
+                    "selector": ".card",
+                    "metric": "ordered-column",
+                    "tolerance": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Mobile-first significa base estrecha y min-width para ampliar.",
+          "en": "Mobile-first means a narrow base and min-width to expand."
+        },
+        {
+          "es": "La media query no puede cambiar la especificidad; ordena las reglas de lo simple a lo complejo.",
+          "en": "A media query cannot change specificity; order rules from simple to complex."
+        }
+      ],
+      "solution": {
+        "css": ".stack {\n  display: block;\n}\n\n@media (min-width: 45em) {\n  .stack {\n    display: flex;\n    gap: 16px;\n  }\n}\n\n.card {\n  flex: 1;\n  padding: 12px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "media-queries",
+        "mobile-first",
+        "responsive"
+      ],
+      "concepts": [
+        "min-width",
+        "diseno-mobile-first"
+      ],
+      "moduleId": "m15",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «De una a dos columnas» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “From one to two columns” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m15-l02-01",
+      "lessonId": "m15-l02",
+      "family": "responsive",
+      "title": {
+        "es": "Título fluido con límites",
+        "en": "Fluid title with limits"
+      },
+      "prompt": {
+        "es": "El título debe crecer con el ancho de la ventana sin bajar de 1.5rem ni superar 2.5rem. El párrafo debe conservar su tamaño base.",
+        "en": "The title must grow with the window width without going below 1.5rem or above 2.5rem. The paragraph must keep its base size."
+      },
+      "instructions": {
+        "es": [
+          "Usa clamp con 1.5rem de mínimo, 4vw de valor fluido y 2.5rem de máximo.",
+          "El título debe ser 24 px a 480 px y 40 px a 1200 px.",
+          "El párrafo debe seguir en 16 px."
+        ],
+        "en": [
+          "Use clamp with a 1.5rem minimum, 4vw fluid value, and 2.5rem maximum.",
+          "The title must be 24 px at 480 px and 40 px at 1200 px.",
+          "The paragraph must remain at 16 px."
+        ]
+      },
+      "html": "<h1 class=\"title\">Aprender CSS</h1>\n<p class=\"copy\">Un título que respira sin perder legibilidad.</p>",
+      "css": ".title {\n  font-size: 2rem;\n}\n\n.copy {\n  font-size: 1rem;\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El título usa clamp",
+            "en": "The title uses clamp"
+          },
+          "why": {
+            "es": "La función limita el valor fluido por ambos lados.",
+            "en": "The function limits the fluid value on both sides."
+          },
+          "hint": {
+            "es": "Escribe font-size: clamp(1.5rem, 4vw, 2.5rem).",
+            "en": "Write font-size: clamp(1.5rem, 4vw, 2.5rem)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".title",
+            "property": "font-size",
+            "value": {
+              "kind": "function",
+              "name": "clamp"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El tamaño usa la unidad vw",
+            "en": "The size uses the vw unit"
+          },
+          "why": {
+            "es": "La parte fluida se mide contra el viewport.",
+            "en": "The fluid part is measured against the viewport."
+          },
+          "hint": {
+            "es": "Incluye 4vw dentro de clamp.",
+            "en": "Include 4vw inside clamp."
+          },
+          "check": {
+            "type": "unit-usage",
+            "unit": "vw",
+            "selector": ".title"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "A 480 px el título mide 24 px",
+            "en": "At 480 px the title is 24 px"
+          },
+          "why": {
+            "es": "El mínimo protege la legibilidad en móvil.",
+            "en": "The minimum protects readability on mobile."
+          },
+          "hint": {
+            "es": "Comprueba el valor mínimo de clamp.",
+            "en": "Check clamp's minimum value."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 480,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "computed",
+                    "selector": ".title",
+                    "property": "font-size",
+                    "equals": {
+                      "px": 24,
+                      "tolerance": 0.6
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "A 1200 px el título mide 40 px",
+            "en": "At 1200 px the title is 40 px"
+          },
+          "why": {
+            "es": "El máximo evita que el título domine la página.",
+            "en": "The maximum keeps the title from dominating the page."
+          },
+          "hint": {
+            "es": "Comprueba el valor máximo de clamp.",
+            "en": "Check clamp's maximum value."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 1200,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "computed",
+                    "selector": ".title",
+                    "property": "font-size",
+                    "equals": {
+                      "px": 40,
+                      "tolerance": 0.6
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El párrafo conserva 16 px",
+            "en": "The paragraph keeps 16 px"
+          },
+          "why": {
+            "es": "El cambio debe afectar solo al título.",
+            "en": "The change must affect only the title."
+          },
+          "hint": {
+            "es": "No cambies .copy.",
+            "en": "Do not change .copy."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".copy",
+            "property": "font-size",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.6
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "clamp(MIN, PREFERIDO, MAX) mantiene el valor entre los extremos.",
+          "en": "clamp(MIN, PREFERRED, MAX) keeps the value between the extremes."
+        },
+        {
+          "es": "4vw a 480px son 19.2px, así que el mínimo de 24px manda.",
+          "en": "4vw at 480px is 19.2px, so the 24px minimum wins."
+        }
+      ],
+      "solution": {
+        "css": ".title {\n  font-size: clamp(1.5rem, 4vw, 2.5rem);\n  line-height: 1.15;\n}\n\n.copy {\n  font-size: 1rem;\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "clamp",
+        "vw",
+        "tipografia-fluida"
+      ],
+      "concepts": [
+        "clamp",
+        "unidades-viewport"
+      ],
+      "moduleId": "m15",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Título fluido con límites» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Fluid title with limits” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m15-l01-02",
+      "lessonId": "m15-l01",
+      "family": "responsive",
+      "title": {
+        "es": "Barra lateral que se apila",
+        "en": "Sidebar that stacks"
+      },
+      "prompt": {
+        "es": "En pantallas estrechas el menú y el contenido deben ir uno debajo del otro. A partir de 60em deben compartir fila, con el menú a la izquierda. El cambio debe venir de una media query mobile-first.",
+        "en": "On narrow screens the menu and the content must go one below the other. From 60em they must share a row, with the menu on the left. The change must come from a mobile-first media query."
+      },
+      "instructions": {
+        "es": [
+          "La base debe usar display: block en .shell.",
+          "Añade @media (min-width: 60em) con display: flex para .shell.",
+          "A 500 px los dos bloques deben apilarse; a 1000 px deben compartir fila."
+        ],
+        "en": [
+          "The base must use display: block on .shell.",
+          "Add @media (min-width: 60em) with display: flex for .shell.",
+          "At 500 px the two blocks must stack; at 1000 px they must share a row."
+        ]
+      },
+      "html": "<div class=\"shell\">\n  <aside class=\"side\">Menú</aside>\n  <main class=\"main\">Contenido</main>\n</div>",
+      "css": ".shell {\n  display: block;\n}\n\n.side {\n  padding: 12px;\n  background-color: #f0fdfa;\n  color: #10231f;\n}\n\n.main {\n  padding: 12px;\n  background-color: #f8f5ec;\n  color: #10231f;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Existe la media query mobile-first",
+            "en": "The mobile-first media query exists"
+          },
+          "why": {
+            "es": "La condición debe ampliar el diseño estrecho.",
+            "en": "The condition must expand the narrow design."
+          },
+          "hint": {
+            "es": "Añade @media (min-width: 60em).",
+            "en": "Add @media (min-width: 60em)."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "media",
+            "condition": "min-width: 60em"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "A 500 px la estructura sigue apilada",
+            "en": "At 500 px the layout still stacks"
+          },
+          "why": {
+            "es": "La base no debe activar flex.",
+            "en": "The base must not enable flex."
+          },
+          "hint": {
+            "es": "No pongas flex fuera de la media query.",
+            "en": "Do not put flex outside the media query."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 500,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "computed",
+                    "selector": ".shell",
+                    "property": "display",
+                    "equals": "block"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "A 1000 px la estructura es flex",
+            "en": "At 1000 px the layout is flex"
+          },
+          "why": {
+            "es": "La consulta debe activar la fila.",
+            "en": "The query must enable the row."
+          },
+          "hint": {
+            "es": "Dentro de la media query, usa display: flex.",
+            "en": "Inside the media query, use display: flex."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 1000,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "computed",
+                    "selector": ".shell",
+                    "property": "display",
+                    "equals": "flex"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "A 1000 px los bloques comparten fila",
+            "en": "At 1000 px the blocks share a row"
+          },
+          "why": {
+            "es": "El menú y el contenido deben alinearse arriba.",
+            "en": "The menu and the content must align at the top."
+          },
+          "hint": {
+            "es": "Comprueba que .shell sea flex a 1000px.",
+            "en": "Check that .shell is flex at 1000px."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 1000,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "layout",
+                    "selector": ".shell > *",
+                    "metric": "same-row",
+                    "tolerance": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "A 500 px el orden es vertical",
+            "en": "At 500 px the order is vertical"
+          },
+          "why": {
+            "es": "El menú debe quedar antes que el contenido.",
+            "en": "The menu must come before the content."
+          },
+          "hint": {
+            "es": "Comprueba que la base sea block.",
+            "en": "Check that the base is block."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 500,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "layout",
+                    "selector": ".shell > *",
+                    "metric": "ordered-column",
+                    "tolerance": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Mobile-first significa base estrecha y min-width para ampliar.",
+          "en": "Mobile-first means a narrow base and min-width to expand."
+        },
+        {
+          "es": "60em equivale a 960px si el navegador usa 16px iniciales.",
+          "en": "60em equals 960px when the browser uses a 16px initial size."
+        }
+      ],
+      "solution": {
+        "css": ".shell {\n  display: block;\n}\n\n@media (min-width: 60em) {\n  .shell {\n    display: flex;\n    gap: 24px;\n  }\n\n  .side {\n    flex: 0 0 220px;\n  }\n}\n\n.side {\n  padding: 12px;\n  background-color: #f0fdfa;\n  color: #10231f;\n}\n\n.main {\n  padding: 12px;\n  background-color: #f8f5ec;\n  color: #10231f;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "media-queries",
+        "mobile-first",
+        "layout"
+      ],
+      "concepts": [
+        "min-width",
+        "diseno-mobile-first"
+      ],
+      "moduleId": "m15",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Barra lateral que se apila» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Sidebar that stacks” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m15-l01-03",
+      "lessonId": "m15-l01",
+      "family": "responsive",
+      "title": {
+        "es": "Rango de tablet con sintaxis moderna",
+        "en": "Tablet range with modern syntax"
+      },
+      "prompt": {
+        "es": "La etiqueta debe destacar solo cuando la ventana mida entre 40em y 64em. Usa la sintaxis de rangos de media queries y deja el estilo base intacto fuera del intervalo.",
+        "en": "The tag must stand out only when the window is between 40em and 64em. Use media query range syntax and leave the base style untouched outside the interval."
+      },
+      "instructions": {
+        "es": [
+          "La etiqueta debe empezar en 16 px y color #1b1a16.",
+          "Añade @media (width >= 40em) and (width < 64em).",
+          "Dentro del rango, el color debe ser #0f766e y el tamaño 18 px."
+        ],
+        "en": [
+          "The tag must start at 16 px and color #1b1a16.",
+          "Add @media (width >= 40em) and (width < 64em).",
+          "Inside the range, the color must be #0f766e and the size 18 px."
+        ]
+      },
+      "html": "<p class=\"tag\">Nuevo</p>",
+      "css": ".tag {\n  display: inline-block;\n  padding: 4px 10px;\n  color: #1b1a16;\n  font-size: 1rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El rango empieza en 40em",
+            "en": "The range starts at 40em"
+          },
+          "why": {
+            "es": "La condición inferior debe usar la sintaxis de rangos.",
+            "en": "The lower bound must use range syntax."
+          },
+          "hint": {
+            "es": "Escribe width >= 40em dentro de @media.",
+            "en": "Write width >= 40em inside @media."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "media",
+            "condition": "width >= 40em"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El rango termina antes de 64em",
+            "en": "The range ends before 64em"
+          },
+          "why": {
+            "es": "El límite superior debe ser exclusivo.",
+            "en": "The upper bound must be exclusive."
+          },
+          "hint": {
+            "es": "Añade (width < 64em) a la misma consulta.",
+            "en": "Add (width < 64em) to the same query."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "media",
+            "condition": "width < 64em"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "A 700 px la etiqueta usa el acento",
+            "en": "At 700 px the tag uses the accent"
+          },
+          "why": {
+            "es": "700 px cae dentro del intervalo.",
+            "en": "700 px falls inside the interval."
+          },
+          "hint": {
+            "es": "Comprueba el color dentro de la consulta.",
+            "en": "Check the color inside the query."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 700,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "computed",
+                    "selector": ".tag",
+                    "property": "color",
+                    "equals": "#0f766e"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "A 1100 px vuelve al color base",
+            "en": "At 1100 px it returns to the base color"
+          },
+          "why": {
+            "es": "Fuera del rango no debe aplicarse el acento.",
+            "en": "Outside the range the accent must not apply."
+          },
+          "hint": {
+            "es": "No dejes el color del acento en la regla base.",
+            "en": "Do not leave the accent color on the base rule."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 1100,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "computed",
+                    "selector": ".tag",
+                    "property": "color",
+                    "equals": "#1b1a16"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "A 700 px el tamaño es 18 px",
+            "en": "At 700 px the size is 18 px"
+          },
+          "why": {
+            "es": "El rango también ajusta la tipografía.",
+            "en": "The range also adjusts the type size."
+          },
+          "hint": {
+            "es": "Usa font-size: 1.125rem dentro del rango.",
+            "en": "Use font-size: 1.125rem inside the range."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 700,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "computed",
+                    "selector": ".tag",
+                    "property": "font-size",
+                    "equals": {
+                      "px": 18,
+                      "tolerance": 0.6
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Las media queries de rango no necesitan min-width ni max-width.",
+          "en": "Range media queries do not need min-width or max-width."
+        },
+        {
+          "es": "40em son 640px y 64em son 1024px con la fuente inicial de 16px.",
+          "en": "40em is 640px and 64em is 1024px with the 16px initial font size."
+        }
+      ],
+      "solution": {
+        "css": ".tag {\n  display: inline-block;\n  padding: 4px 10px;\n  color: #1b1a16;\n  font-size: 1rem;\n}\n\n@media (width >= 40em) and (width < 64em) {\n  .tag {\n    color: #0f766e;\n    font-size: 1.125rem;\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "media-queries",
+        "rangos",
+        "responsive"
+      ],
+      "concepts": [
+        "sintaxis-de-rangos",
+        "breakpoints"
+      ],
+      "moduleId": "m15",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Rango de tablet con sintaxis moderna» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Tablet range with modern syntax” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m15-l02-02",
+      "lessonId": "m15-l02",
+      "family": "responsive",
+      "title": {
+        "es": "Espaciado fluido con clamp",
+        "en": "Fluid spacing with clamp"
+      },
+      "prompt": {
+        "es": "El relleno de la tarjeta debe crecer con el ancho de la ventana sin bajar de 12 px ni superar 24 px. El texto debe conservar su tamaño base.",
+        "en": "The card padding must grow with the window width without going below 12 px or above 24 px. The text must keep its base size."
+      },
+      "instructions": {
+        "es": [
+          "Usa padding: clamp(12px, 2vw, 24px) en .card.",
+          "A 480 px el relleno superior debe ser 12 px.",
+          "A 1200 px debe ser 24 px; .copy debe seguir en 16 px."
+        ],
+        "en": [
+          "Use padding: clamp(12px, 2vw, 24px) on .card.",
+          "At 480 px the top padding must be 12 px.",
+          "At 1200 px it must be 24 px; .copy must stay at 16 px."
+        ]
+      },
+      "html": "<article class=\"card\">\n  <h2 class=\"card-title\">Plan</h2>\n  <p class=\"copy\">Un texto que no cambia de tamaño.</p>\n</article>",
+      "css": ".card {\n  padding: 16px;\n  background-color: #f8f5ec;\n  color: #10231f;\n}\n\n.copy {\n  font-size: 1rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El relleno usa clamp",
+            "en": "The padding uses clamp"
+          },
+          "why": {
+            "es": "La función limita el valor fluido.",
+            "en": "The function limits the fluid value."
+          },
+          "hint": {
+            "es": "Escribe padding: clamp(12px, 2vw, 24px).",
+            "en": "Write padding: clamp(12px, 2vw, 24px)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "padding",
+            "value": {
+              "kind": "function",
+              "name": "clamp"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El valor fluido usa vw",
+            "en": "The fluid value uses vw"
+          },
+          "why": {
+            "es": "El espaciado se mide contra el viewport.",
+            "en": "The spacing is measured against the viewport."
+          },
+          "hint": {
+            "es": "Incluye 2vw dentro de clamp.",
+            "en": "Include 2vw inside clamp."
+          },
+          "check": {
+            "type": "unit-usage",
+            "unit": "vw",
+            "selector": ".card"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "A 480 px el relleno es 12 px",
+            "en": "At 480 px the padding is 12 px"
+          },
+          "why": {
+            "es": "El mínimo protege la vista estrecha.",
+            "en": "The minimum protects the narrow view."
+          },
+          "hint": {
+            "es": "Comprueba el mínimo de clamp.",
+            "en": "Check clamp's minimum."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 480,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "computed",
+                    "selector": ".card",
+                    "property": "padding-top",
+                    "equals": {
+                      "px": 12,
+                      "tolerance": 0.6
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "A 1200 px el relleno es 24 px",
+            "en": "At 1200 px the padding is 24 px"
+          },
+          "why": {
+            "es": "El máximo evita un espaciado excesivo.",
+            "en": "The maximum prevents excessive spacing."
+          },
+          "hint": {
+            "es": "Comprueba el máximo de clamp.",
+            "en": "Check clamp's maximum."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 1200,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "computed",
+                    "selector": ".card",
+                    "property": "padding-top",
+                    "equals": {
+                      "px": 24,
+                      "tolerance": 0.6
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El texto conserva 16 px",
+            "en": "The text keeps 16 px"
+          },
+          "why": {
+            "es": "Solo el espaciado debe ser fluido.",
+            "en": "Only the spacing must be fluid."
+          },
+          "hint": {
+            "es": "No cambies .copy.",
+            "en": "Do not change .copy."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".copy",
+            "property": "font-size",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.6
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "clamp(MIN, PREFERIDO, MAX) mantiene el valor dentro del intervalo.",
+          "en": "clamp(MIN, PREFERRED, MAX) keeps the value inside the range."
+        },
+        {
+          "es": "2vw a 480px son 9.6px, así que el mínimo de 12px manda.",
+          "en": "2vw at 480px is 9.6px, so the 12px minimum wins."
+        }
+      ],
+      "solution": {
+        "css": ".card {\n  padding: clamp(12px, 2vw, 24px);\n  background-color: #f8f5ec;\n  color: #10231f;\n}\n\n.copy {\n  font-size: 1rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "clamp",
+        "espaciado",
+        "vw"
+      ],
+      "concepts": [
+        "clamp",
+        "unidades-viewport"
+      ],
+      "moduleId": "m15",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Espaciado fluido con clamp» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Fluid spacing with clamp” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m15-l02-03",
+      "lessonId": "m15-l02",
+      "family": "responsive",
+      "title": {
+        "es": "Rejilla fluida con auto-fit",
+        "en": "Fluid grid with auto-fit"
+      },
+      "prompt": {
+        "es": "La rejilla debe decidir sola cuántas columnas caben. En una ventana de 360 px las tarjetas deben ocupar varias filas; a 1000 px deben compartir una sola fila.",
+        "en": "The grid must decide by itself how many columns fit. In a 360 px window the cards must occupy several rows; at 1000 px they must share a single row."
+      },
+      "instructions": {
+        "es": [
+          "Usa repeat(auto-fit, minmax(220px, 1fr)) en .grid.",
+          "Mantén un gap de 16 px entre tarjetas.",
+          "Comprueba el resultado a 360 px y a 1000 px."
+        ],
+        "en": [
+          "Use repeat(auto-fit, minmax(220px, 1fr)) on .grid.",
+          "Keep a 16 px gap between cards.",
+          "Check the result at 360 px and at 1000 px."
+        ]
+      },
+      "html": "<section class=\"grid\">\n  <article class=\"card\">Uno</article>\n  <article class=\"card\">Dos</article>\n  <article class=\"card\">Tres</article>\n</section>",
+      "css": ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}\n\n.card {\n  padding: 12px;\n  background-color: #f8f5ec;\n  color: #10231f;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La rejilla usa auto-fit",
+            "en": "The grid uses auto-fit"
+          },
+          "why": {
+            "es": "auto-fit colapsa las pistas que no se usan.",
+            "en": "auto-fit collapses unused tracks."
+          },
+          "hint": {
+            "es": "Incluye auto-fit en grid-template-columns.",
+            "en": "Include auto-fit in grid-template-columns."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".grid",
+            "property": "grid-template-columns",
+            "value": {
+              "kind": "contains",
+              "value": "auto-fit"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Las pistas usan minmax",
+            "en": "The tracks use minmax"
+          },
+          "why": {
+            "es": "minmax fija un mínimo y deja crecer la columna.",
+            "en": "minmax sets a minimum and lets the column grow."
+          },
+          "hint": {
+            "es": "Añade minmax(220px, 1fr).",
+            "en": "Add minmax(220px, 1fr)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".grid",
+            "property": "grid-template-columns",
+            "value": {
+              "kind": "contains",
+              "value": "minmax"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "A 1000 px las tarjetas comparten fila",
+            "en": "At 1000 px the cards share a row"
+          },
+          "why": {
+            "es": "Hay espacio para tres columnas.",
+            "en": "There is room for three columns."
+          },
+          "hint": {
+            "es": "Comprueba la fila a 1000px.",
+            "en": "Check the row at 1000px."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 1000,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "layout",
+                    "selector": ".card",
+                    "metric": "same-row",
+                    "tolerance": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "A 360 px las tarjetas se envuelven",
+            "en": "At 360 px the cards wrap"
+          },
+          "why": {
+            "es": "Solo cabe una columna y aparecen varias filas.",
+            "en": "Only one column fits and several rows appear."
+          },
+          "hint": {
+            "es": "Comprueba que haya más de una fila a 360px.",
+            "en": "Check that there is more than one row at 360px."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 360,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "layout",
+                    "selector": ".card",
+                    "metric": "wrap",
+                    "tolerance": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El gap es 16 px",
+            "en": "The gap is 16 px"
+          },
+          "why": {
+            "es": "El espaciado debe ser explícito.",
+            "en": "The spacing must be explicit."
+          },
+          "hint": {
+            "es": "Declara gap: 16px en .grid.",
+            "en": "Declare gap: 16px on .grid."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".grid",
+            "property": "gap",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.6
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "auto-fit crea tantas pistas como caben y reparte el espacio libre.",
+          "en": "auto-fit creates as many tracks as fit and shares the free space."
+        },
+        {
+          "es": "Con 220px de mínimo, 360px de ventana solo admite una columna.",
+          "en": "With a 220px minimum, a 360px window only allows one column."
+        }
+      ],
+      "solution": {
+        "css": ".grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 16px;\n}\n\n.card {\n  padding: 12px;\n  background-color: #f8f5ec;\n  color: #10231f;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "grid",
+        "auto-fit",
+        "minmax"
+      ],
+      "concepts": [
+        "rejilla-fluida",
+        "minmax"
+      ],
+      "moduleId": "m15",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Rejilla fluida con auto-fit» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Fluid grid with auto-fit” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m15-l03-01",
+      "lessonId": "m15-l03",
+      "family": "responsive",
+      "title": {
+        "es": "Imagen que no desborda",
+        "en": "Image that does not overflow"
+      },
+      "prompt": {
+        "es": "La figura debe ocupar el ancho disponible sin deformarse ni superar su contenedor. La proporción debe reservarse antes de pintar y el recorte debe cubrir la caja.",
+        "en": "The figure must fill the available width without deforming or exceeding its container. The ratio must be reserved before painting and the crop must cover the box."
+      },
+      "instructions": {
+        "es": [
+          "La figura debe medir el 100% del contenedor con un máximo del 100%.",
+          "La altura debe ser automática y la proporción 4 / 3.",
+          "Usa object-fit: cover y comprueba el ancho a 480 px."
+        ],
+        "en": [
+          "The figure must measure 100% of the container with a 100% maximum.",
+          "The height must be automatic and the ratio 4 / 3.",
+          "Use object-fit: cover and check the width at 480 px."
+        ]
+      },
+      "html": "<figure class=\"frame\">\n  <svg class=\"photo\" viewBox=\"0 0 400 300\" role=\"img\" aria-label=\"Paisaje abstracto\">\n    <rect width=\"400\" height=\"300\" fill=\"#0f766e\"></rect>\n    <circle cx=\"200\" cy=\"150\" r=\"80\" fill=\"#99f6e4\"></circle>\n  </svg>\n  <figcaption class=\"caption\">Figura adaptable</figcaption>\n</figure>",
+      "css": ".frame {\n  margin: 0;\n}\n\n.photo {\n  width: 420px;\n  height: 240px;\n}\n\n.caption {\n  font-size: 0.875rem;\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La imagen tiene un ancho máximo",
+            "en": "The image has a maximum width"
+          },
+          "why": {
+            "es": "No debe superar su contenedor.",
+            "en": "It must not exceed its container."
+          },
+          "hint": {
+            "es": "Añade max-width: 100%.",
+            "en": "Add max-width: 100%."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".photo",
+            "property": "max-width",
+            "value": "100%"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La altura es automática",
+            "en": "The height is automatic"
+          },
+          "why": {
+            "es": "La proporción debe mantenerse.",
+            "en": "The ratio must be preserved."
+          },
+          "hint": {
+            "es": "Añade height: auto.",
+            "en": "Add height: auto."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".photo",
+            "property": "height",
+            "value": "auto"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La proporción es 4 / 3",
+            "en": "The ratio is 4 / 3"
+          },
+          "why": {
+            "es": "Reservar la proporción evita saltos.",
+            "en": "Reserving the ratio prevents jumps."
+          },
+          "hint": {
+            "es": "Añade aspect-ratio: 4 / 3.",
+            "en": "Add aspect-ratio: 4 / 3."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".photo",
+            "property": "aspect-ratio",
+            "value": "4 / 3"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El recorte cubre la caja",
+            "en": "The crop covers the box"
+          },
+          "why": {
+            "es": "object-fit evita deformaciones.",
+            "en": "object-fit prevents distortion."
+          },
+          "hint": {
+            "es": "Añade object-fit: cover.",
+            "en": "Add object-fit: cover."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".photo",
+            "property": "object-fit",
+            "equals": "cover"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "A 480 px la imagen ocupa el ancho",
+            "en": "At 480 px the image fills the width"
+          },
+          "why": {
+            "es": "El ancho debe seguir al contenedor.",
+            "en": "The width must follow the container."
+          },
+          "hint": {
+            "es": "Usa width: 100% además del máximo.",
+            "en": "Use width: 100% in addition to the maximum."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 480,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "computed",
+                    "selector": ".photo",
+                    "property": "width",
+                    "equals": {
+                      "px": 464,
+                      "tolerance": 1.5
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "width: 100% y max-width: 100% se complementan: uno llena, el otro limita.",
+          "en": "width: 100% and max-width: 100% complement each other: one fills, the other limits."
+        },
+        {
+          "es": "La figura tiene margen por defecto; pon margin: 0 para medir el ancho real.",
+          "en": "The figure has a default margin; set margin: 0 to measure the real width."
+        }
+      ],
+      "solution": {
+        "css": ".frame {\n  margin: 0;\n}\n\n.photo {\n  display: block;\n  width: 100%;\n  max-width: 100%;\n  height: auto;\n  aspect-ratio: 4 / 3;\n  object-fit: cover;\n}\n\n.caption {\n  font-size: 0.875rem;\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "imagenes",
+        "object-fit",
+        "aspect-ratio"
+      ],
+      "concepts": [
+        "imagen-responsive",
+        "aspect-ratio"
+      ],
+      "moduleId": "m15",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Imagen que no desborda» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Image that does not overflow” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m15-l03-02",
+      "lessonId": "m15-l03",
+      "family": "responsive",
+      "title": {
+        "es": "Latido que se detiene si se pide",
+        "en": "Pulse that stops when asked"
+      },
+      "prompt": {
+        "es": "El indicador debe latir con una animación corta, pero debe apagarla cuando el sistema pide reducir el movimiento. El estado normal debe seguir siendo visible.",
+        "en": "The indicator must pulse with a short animation, but must turn it off when the system asks for reduced motion. The normal state must remain visible."
+      },
+      "instructions": {
+        "es": [
+          "Define @keyframes pulse y aplícala a .pulse durante 1s.",
+          "Añade @media (prefers-reduced-motion: reduce).",
+          "Dentro de la consulta, usa animation: none."
+        ],
+        "en": [
+          "Define @keyframes pulse and apply it to .pulse for 1s.",
+          "Add @media (prefers-reduced-motion: reduce).",
+          "Inside the query, use animation: none."
+        ]
+      },
+      "html": "<div class=\"pulse\" role=\"status\">En directo</div>",
+      "css": "@keyframes pulse {\n  from {\n    transform: scale(1);\n  }\n  to {\n    transform: scale(1.05);\n  }\n}\n\n.pulse {\n  display: inline-block;\n  padding: 8px 14px;\n  background-color: #0f766e;\n  color: #ffffff;\n  animation: pulse 1s ease-in-out infinite;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Existe la consulta de movimiento reducido",
+            "en": "The reduced motion query exists"
+          },
+          "why": {
+            "es": "La preferencia debe consultarse.",
+            "en": "The preference must be queried."
+          },
+          "hint": {
+            "es": "Añade @media (prefers-reduced-motion: reduce).",
+            "en": "Add @media (prefers-reduced-motion: reduce)."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "media",
+            "condition": "prefers-reduced-motion: reduce"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Sin la preferencia el indicador late",
+            "en": "Without the preference the indicator pulses"
+          },
+          "why": {
+            "es": "La animación debe seguir activa por defecto.",
+            "en": "The animation must remain active by default."
+          },
+          "hint": {
+            "es": "Comprueba animation-name en .pulse.",
+            "en": "Check animation-name on .pulse."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".pulse",
+            "property": "animation-name",
+            "equals": "pulse"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La consulta apaga la animación",
+            "en": "The query turns the animation off"
+          },
+          "why": {
+            "es": "El bloque debe declarar animation: none.",
+            "en": "The block must declare animation: none."
+          },
+          "hint": {
+            "es": "Dentro de la consulta, escribe .pulse { animation: none; }.",
+            "en": "Inside the query, write .pulse { animation: none; }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".pulse",
+            "property": "animation",
+            "value": "none"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La animación dura 1 s",
+            "en": "The animation lasts 1 s"
+          },
+          "why": {
+            "es": "La duración debe ser corta.",
+            "en": "The duration must be short."
+          },
+          "hint": {
+            "es": "Usa animation: pulse 1s ….",
+            "en": "Use animation: pulse 1s …. "
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".pulse",
+            "property": "animation-duration",
+            "equals": "1s"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "No hay !important",
+            "en": "There is no !important"
+          },
+          "why": {
+            "es": "La preferencia debe ganar por orden y especificidad.",
+            "en": "The preference must win by order and specificity."
+          },
+          "hint": {
+            "es": "Elimina cualquier !important.",
+            "en": "Remove any !important."
+          },
+          "check": {
+            "type": "prohibited",
+            "important": true
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "La media query de preferencias no depende del ancho de la ventana.",
+          "en": "The preference media query does not depend on window width."
+        },
+        {
+          "es": "animation: none detiene la animación sin ocultar el contenido.",
+          "en": "animation: none stops the animation without hiding the content."
+        }
+      ],
+      "solution": {
+        "css": "@keyframes pulse {\n  from {\n    transform: scale(1);\n  }\n  to {\n    transform: scale(1.05);\n  }\n}\n\n.pulse {\n  display: inline-block;\n  padding: 8px 14px;\n  background-color: #0f766e;\n  color: #ffffff;\n  animation: pulse 1s ease-in-out infinite;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .pulse {\n    animation: none;\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "prefers-reduced-motion",
+        "accesibilidad",
+        "animation"
+      ],
+      "concepts": [
+        "preferencias-de-movimiento",
+        "animation-none"
+      ],
+      "moduleId": "m15",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Latido que se detiene si se pide» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Pulse that stops when asked” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m15-l03-03",
+      "lessonId": "m15-l03",
+      "family": "responsive",
+      "title": {
+        "es": "Objetivo táctil más grande",
+        "en": "Bigger touch target"
+      },
+      "prompt": {
+        "es": "El botón debe ser cómodo con ratón y crecer cuando el puntero es grueso. El tamaño base y el de la consulta deben ser explícitos.",
+        "en": "The button must be comfortable with a mouse and grow when the pointer is coarse. The base size and the queried size must both be explicit."
+      },
+      "instructions": {
+        "es": [
+          "La base debe medir 40 px de alto y usar display: inline-flex.",
+          "Añade @media (pointer: coarse).",
+          "Dentro de la consulta, sube min-height a 48px y padding-inline a 18px."
+        ],
+        "en": [
+          "The base must be 40 px tall and use display: inline-flex.",
+          "Add @media (pointer: coarse).",
+          "Inside the query, raise min-height to 48px and padding-inline to 18px."
+        ]
+      },
+      "html": "<button class=\"tap\" type=\"button\">Tocar</button>",
+      "css": ".tap {\n  display: inline-block;\n  min-height: 36px;\n  padding: 6px 10px;\n  background-color: #0f766e;\n  color: #ffffff;\n  border: 0;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Existe la consulta de puntero grueso",
+            "en": "The coarse pointer query exists"
+          },
+          "why": {
+            "es": "La preferencia de entrada debe consultarse.",
+            "en": "The input preference must be queried."
+          },
+          "hint": {
+            "es": "Añade @media (pointer: coarse).",
+            "en": "Add @media (pointer: coarse)."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "media",
+            "condition": "pointer: coarse"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La consulta pide 48 px de alto",
+            "en": "The query asks for a 48 px height"
+          },
+          "why": {
+            "es": "El objetivo táctil debe crecer.",
+            "en": "The touch target must grow."
+          },
+          "hint": {
+            "es": "Dentro de la consulta, usa min-height: 48px.",
+            "en": "Inside the query, use min-height: 48px."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".tap",
+            "property": "min-height",
+            "value": "48px"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La base mide 40 px de alto",
+            "en": "The base is 40 px tall"
+          },
+          "why": {
+            "es": "El caso con ratón también debe ser explícito.",
+            "en": "The mouse case must also be explicit."
+          },
+          "hint": {
+            "es": "Cambia min-height a 40px en la regla base.",
+            "en": "Change min-height to 40px on the base rule."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".tap",
+            "property": "min-height",
+            "equals": {
+              "px": 40,
+              "tolerance": 0.75
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La consulta amplía el relleno lateral",
+            "en": "The query widens the side padding"
+          },
+          "why": {
+            "es": "El botón necesita más área horizontal.",
+            "en": "The button needs more horizontal area."
+          },
+          "hint": {
+            "es": "Dentro de la consulta, usa padding-inline: 18px.",
+            "en": "Inside the query, use padding-inline: 18px."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".tap",
+            "property": "padding-inline",
+            "value": "18px"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El botón es inline-flex",
+            "en": "The button is inline-flex"
+          },
+          "why": {
+            "es": "El contenido debe centrarse sin romper la línea.",
+            "en": "The content must center without breaking the line."
+          },
+          "hint": {
+            "es": "Usa display: inline-flex en .tap.",
+            "en": "Use display: inline-flex on .tap."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".tap",
+            "property": "display",
+            "equals": "inline-flex"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "pointer: coarse describe un puntero impreciso, como un dedo.",
+          "en": "pointer: coarse describes an imprecise pointer, such as a finger."
+        },
+        {
+          "es": "min-height no sustituye al relleno: ambos suman área de contacto.",
+          "en": "min-height does not replace padding: both add contact area."
+        }
+      ],
+      "solution": {
+        "css": ".tap {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 40px;\n  padding: 6px 10px;\n  background-color: #0f766e;\n  color: #ffffff;\n  border: 0;\n}\n\n@media (pointer: coarse) {\n  .tap {\n    min-height: 48px;\n    min-width: 48px;\n    padding-inline: 18px;\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "pointer",
+        "accesibilidad",
+        "media-queries"
+      ],
+      "concepts": [
+        "puntero-grueso",
+        "objetivo-tactil"
+      ],
+      "moduleId": "m15",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Objetivo táctil más grande» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Bigger touch target” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    }
+  ]
+}

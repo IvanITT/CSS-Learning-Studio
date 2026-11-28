@@ -1,0 +1,791 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m18",
+    "order": 18,
+    "slug": "color-moderno",
+    "title": {
+      "es": "Color moderno y espacios de color",
+      "en": "Modern color and color spaces"
+    },
+    "summary": {
+      "es": "oklch, gamas amplias, mezclas y contraste medido. Un sistema de color que se adapta a temas y pantallas sin perder legibilidad.",
+      "en": "oklch, wide gamuts, mixing, and measured contrast. A color system that adapts to themes and displays without losing readability."
+    },
+    "level": "intermediate",
+    "prerequisites": [
+      "m08",
+      "m17"
+    ],
+    "estimatedMinutes": 54,
+    "plannedLessons": 3,
+    "tags": [
+      "color",
+      "oklch",
+      "contraste",
+      "color-mix"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m18-l01",
+      "moduleId": "m18",
+      "order": 1,
+      "title": {
+        "es": "Espacios de color y notaciones",
+        "en": "Color spaces and notations"
+      },
+      "dek": {
+        "es": "hex y rgb siguen siendo válidos, pero no son la única forma de describir color. oklch, display-p3 y el color relativo permiten pensar en luminosidad, croma y gama.",
+        "en": "hex and rgb are still valid, but they are not the only way to describe color. oklch, display-p3, and relative color let you think in lightness, chroma, and gamut."
+      },
+      "objectives": [
+        {
+          "es": "Leer una notación oklch y sus tres canales.",
+          "en": "Read an oklch notation and its three channels."
+        },
+        {
+          "es": "Escribir un color relativo a partir de un token.",
+          "en": "Write a relative color from a token."
+        },
+        {
+          "es": "Ofrecer un respaldo para gamas amplias.",
+          "en": "Provide a fallback for wide gamuts."
+        }
+      ],
+      "estimatedMinutes": 18,
+      "prerequisites": [
+        "m17-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Un color se puede escribir de muchas formas. #0f766e y rgb(15 118 110) describen sRGB con canales que no se corresponden con cómo percibimos. hsl añade intuición de tono, saturación y luminosidad, pero su luminosidad no es perceptualmente uniforme: dos colores con el mismo valor L pueden parecer muy distintos en brillo.\n\noklch(L C H) usa luminosidad percibida, croma y tono. L va de 0 a 1, C es la intensidad del color y H es un ángulo. color(display-p3 …) accede a una gama más amplia en pantallas compatibles. La sintaxis de color relativo, oklch(from var(--brand) l c h), toma un color base y permite ajustar canales con calc. Si el navegador no soporta una notación, ignora la declaración: por eso conviene dejar un valor de respaldo antes.",
+            "en": "A color can be written many ways. #0f766e and rgb(15 118 110) describe sRGB with channels that do not match how we perceive. hsl adds intuition for hue, saturation, and lightness, but its lightness is not perceptually uniform: two colors with the same L value can look very different in brightness.\n\noklch(L C H) uses perceived lightness, chroma, and hue. L goes from 0 to 1, C is the color's intensity, and H is an angle. color(display-p3 …) reaches a wider gamut on capable displays. Relative color syntax, oklch(from var(--brand) l c h), takes a base color and lets you adjust channels with calc. If a browser does not support a notation, it ignores the declaration: that is why a fallback value should come first."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Del token al color relativo",
+            "en": "From token to relative color"
+          },
+          "code": ":root {\n  --brand: #0f766e;\n}\n\n.badge {\n  background-color: #0f766e;\n  background-color: oklch(0.45 0.09 195);\n}\n\n.badge-soft {\n  background-color: oklch(from var(--brand) 0.95 0.03 h);\n}\n\n.wide-gamut {\n  color: #0f766e;\n  color: color(display-p3 0.05 0.45 0.4);\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Notaciones y qué describen",
+            "en": "Notations and what they describe"
+          },
+          "headers": [
+            {
+              "es": "Notación",
+              "en": "Notation"
+            },
+            {
+              "es": "Espacio",
+              "en": "Space"
+            },
+            {
+              "es": "Canales",
+              "en": "Channels"
+            },
+            {
+              "es": "Ventaja",
+              "en": "Advantage"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "#0f766e",
+                "en": "#0f766e"
+              },
+              {
+                "es": "sRGB",
+                "en": "sRGB"
+              },
+              {
+                "es": "Rojo, verde, azul",
+                "en": "Red, green, blue"
+              },
+              {
+                "es": "Compacto y universal.",
+                "en": "Compact and universal."
+              }
+            ],
+            [
+              {
+                "es": "rgb(15 118 110)",
+                "en": "rgb(15 118 110)"
+              },
+              {
+                "es": "sRGB",
+                "en": "sRGB"
+              },
+              {
+                "es": "Rojo, verde, azul",
+                "en": "Red, green, blue"
+              },
+              {
+                "es": "Fácil de calcular y con alpha.",
+                "en": "Easy to compute and supports alpha."
+              }
+            ],
+            [
+              {
+                "es": "hsl(175 76% 25%)",
+                "en": "hsl(175 76% 25%)"
+              },
+              {
+                "es": "sRGB (hue-based)",
+                "en": "sRGB (hue-based)"
+              },
+              {
+                "es": "Tono, saturación, luminosidad",
+                "en": "Hue, saturation, lightness"
+              },
+              {
+                "es": "Intuitivo para variar el tono.",
+                "en": "Intuitive for varying hue."
+              }
+            ],
+            [
+              {
+                "es": "oklch(0.45 0.09 195)",
+                "en": "oklch(0.45 0.09 195)"
+              },
+              {
+                "es": "OKLab",
+                "en": "OKLab"
+              },
+              {
+                "es": "L 0–1, croma, tono",
+                "en": "L 0–1, chroma, hue"
+              },
+              {
+                "es": "Luminosidad perceptualmente uniforme.",
+                "en": "Perceptually uniform lightness."
+              }
+            ],
+            [
+              {
+                "es": "color(display-p3 …)",
+                "en": "color(display-p3 …)"
+              },
+              {
+                "es": "Display P3",
+                "en": "Display P3"
+              },
+              {
+                "es": "Rojo, verde, azul",
+                "en": "Red, green, blue"
+              },
+              {
+                "es": "Colores más saturados en pantallas compatibles.",
+                "en": "More saturated colors on capable displays."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "La gama amplia necesita respaldo",
+            "en": "Wide gamut needs a fallback"
+          },
+          "body": {
+            "es": "Un color P3 puede quedar fuera de sRGB y verse distinto o recortarse en pantallas que no lo cubren. Declara primero una versión sRGB válida y después la versión amplia. El navegador usará la última que entienda.",
+            "en": "A P3 color may fall outside sRGB and look different or be clipped on displays that do not cover it. Declare a valid sRGB version first, then the wide version. The browser uses the last one it understands."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar porcentajes de hsl en oklch",
+                "en": "Using hsl percentages in oklch"
+              },
+              "body": {
+                "es": "En oklch, L es 0–1 (o 0%–100%) y el croma no es un porcentaje de saturación. Mezclar escalas produce colores inesperados.",
+                "en": "In oklch, L is 0–1 (or 0%–100%) and chroma is not a saturation percentage. Mixing scales produces unexpected colors."
+              }
+            },
+            {
+              "title": {
+                "es": "Confiar en que hex cubre todas las pantallas",
+                "en": "Trusting hex to cover every display"
+              },
+              "body": {
+                "es": "hex describe sRGB. Para aprovechar gamas amplias necesitas una notación adicional y un respaldo.",
+                "en": "hex describes sRGB. To use wider gamuts you need an additional notation and a fallback."
+              }
+            },
+            {
+              "title": {
+                "es": "Ajustar canales sin comprobar el contraste",
+                "en": "Adjusting channels without checking contrast"
+              },
+              "body": {
+                "es": "Un cambio pequeño de L puede mejorar el tono y arruinar la legibilidad. Verifica el contraste después de tocar los canales.",
+                "en": "A small L change can improve hue and ruin readability. Verify contrast after changing channels."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "En oklch(0.45 0.09 195), ¿qué representa el primer valor?",
+            "en": "In oklch(0.45 0.09 195), what does the first value represent?"
+          },
+          "options": [
+            {
+              "es": "El tono en grados.",
+              "en": "The hue in degrees."
+            },
+            {
+              "es": "La luminosidad percibida, de 0 a 1.",
+              "en": "Perceived lightness, from 0 to 1."
+            },
+            {
+              "es": "La saturación en porcentaje.",
+              "en": "Saturation as a percentage."
+            },
+            {
+              "es": "El canal rojo.",
+              "en": "The red channel."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "oklch ordena luminosidad, croma y tono. El primer valor es L, la luminosidad percibida; el tercero es el ángulo de tono.",
+            "en": "oklch orders lightness, chroma, and hue. The first value is L, perceived lightness; the third is the hue angle."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "oklch describe luminosidad, croma y tono de forma más predecible.",
+              "en": "oklch describes lightness, chroma, and hue more predictably."
+            },
+            {
+              "es": "El color relativo deriva variantes de un token existente.",
+              "en": "Relative color derives variants from an existing token."
+            },
+            {
+              "es": "Las notaciones de gama amplia necesitan un respaldo sRGB.",
+              "en": "Wide-gamut notations need an sRGB fallback."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m18-l01-01",
+        "ex-m18-l01-02",
+        "ex-m18-l01-03"
+      ],
+      "relatedLessonIds": [
+        "m17-l02",
+        "m18-l02"
+      ],
+      "tags": [
+        "oklch",
+        "color",
+        "p3"
+      ]
+    },
+    {
+      "id": "m18-l02",
+      "moduleId": "m18",
+      "order": 2,
+      "title": {
+        "es": "Transparencia y mezcla",
+        "en": "Transparency and mixing"
+      },
+      "dek": {
+        "es": "Un color con alpha y una caja con opacity no son lo mismo. color-mix permite calcular mezclas en un espacio elegido y currentColor conecta bordes y texto.",
+        "en": "A color with alpha and a box with opacity are not the same. color-mix calculates mixtures in a chosen space, and currentColor connects borders and text."
+      },
+      "objectives": [
+        {
+          "es": "Distinguir alpha de opacity.",
+          "en": "Distinguish alpha from opacity."
+        },
+        {
+          "es": "Escribir color-mix con espacio y proporciones.",
+          "en": "Write color-mix with a space and proportions."
+        },
+        {
+          "es": "Usar currentColor para coherencia local.",
+          "en": "Use currentColor for local coherence."
+        }
+      ],
+      "estimatedMinutes": 18,
+      "prerequisites": [
+        "m18-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Un color con alpha, como rgb(15 118 110 / 0.2), es translúcido y deja ver el fondo detrás del texto o del borde. opacity: 0.2 aplica transparencia a toda la caja, incluidos hijos, bordes y sombras. Para un fondo tenue sin afectar al contenido, usa alpha en background-color, no opacity en el contenedor.\n\ncolor-mix(in oklab, #0f766e 70%, #ffffff) mezcla dos colores en un espacio concreto. El espacio importa: mezclar en sRGB y en oklab produce resultados distintos. currentColor toma el valor de color del propio elemento, así un borde o un icono con currentColor sigue al texto sin duplicar el token.",
+            "en": "A color with alpha, such as rgb(15 118 110 / 0.2), is translucent and lets the background show through the text or border. opacity: 0.2 applies transparency to the whole box, including children, borders, and shadows. For a subtle background without affecting content, use alpha in background-color, not opacity on the container.\n\ncolor-mix(in oklab, #0f766e 70%, #ffffff) mixes two colors in a specific space. The space matters: mixing in sRGB and in oklab produces different results. currentColor takes the element's own color value, so a border or icon with currentColor follows the text without duplicating the token."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Alpha, mezcla y currentColor",
+            "en": "Alpha, mixing, and currentColor"
+          },
+          "code": ".note {\n  background-color: rgb(15 118 110 / 0.12);\n  color: #1b1a16;\n}\n\n.chip {\n  background-color: color-mix(in oklab, #0f766e 70%, #ffffff);\n  color: #ffffff;\n}\n\n.link {\n  color: #0f766e;\n  border-bottom: 2px solid currentColor;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Herramientas de transparencia",
+            "en": "Transparency tools"
+          },
+          "headers": [
+            {
+              "es": "Herramienta",
+              "en": "Tool"
+            },
+            {
+              "es": "Afecta a",
+              "en": "Affects"
+            },
+            {
+              "es": "Uso",
+              "en": "Use"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Color con alpha",
+                "en": "Color with alpha"
+              },
+              {
+                "es": "Solo esa propiedad",
+                "en": "Only that property"
+              },
+              {
+                "es": "Fondos y bordes translúcidos.",
+                "en": "Translucent backgrounds and borders."
+              }
+            ],
+            [
+              {
+                "es": "opacity",
+                "en": "opacity"
+              },
+              {
+                "es": "La caja y sus hijos",
+                "en": "The box and its children"
+              },
+              {
+                "es": "Desvanecer un grupo completo.",
+                "en": "Fade a whole group."
+              }
+            ],
+            [
+              {
+                "es": "color-mix()",
+                "en": "color-mix()"
+              },
+              {
+                "es": "El color resultante",
+                "en": "The resulting color"
+              },
+              {
+                "es": "Variantes y estados calculados.",
+                "en": "Computed variants and states."
+              }
+            ],
+            [
+              {
+                "es": "currentColor",
+                "en": "currentColor"
+              },
+              {
+                "es": "Propiedades que lo referencian",
+                "en": "Properties that reference it"
+              },
+              {
+                "es": "Bordes e iconos que siguen al texto.",
+                "en": "Borders and icons that follow text."
+              }
+            ],
+            [
+              {
+                "es": "mix-blend-mode",
+                "en": "mix-blend-mode"
+              },
+              {
+                "es": "La composición con el fondo",
+                "en": "Composition with the background"
+              },
+              {
+                "es": "Efectos visuales, con cuidado del contraste.",
+                "en": "Visual effects, with care for contrast."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "Transparente no significa ilegible",
+            "en": "Transparent does not mean unreadable"
+          },
+          "body": {
+            "es": "El contraste real de un texto sobre un fondo translúcido depende del fondo que haya detrás. Si el fondo cambia, el contraste cambia. Verifica el peor caso, no solo el fondo bonito de la maqueta.",
+            "en": "The real contrast of text on a translucent background depends on what is behind it. If the background changes, contrast changes. Check the worst case, not just the nice background from the mockup."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar opacity para un fondo tenue",
+                "en": "Using opacity for a subtle background"
+              },
+              "body": {
+                "es": "opacity también desvanece el texto y los hijos. Usa un color con alpha en background-color.",
+                "en": "opacity also fades text and children. Use a color with alpha in background-color."
+              }
+            },
+            {
+              "title": {
+                "es": "Olvidar el espacio de color en color-mix",
+                "en": "Forgetting the color space in color-mix"
+              },
+              "body": {
+                "es": "color-mix necesita in <espacio> como primer argumento. Sin él, la función no es válida.",
+                "en": "color-mix needs in <space> as its first argument. Without it, the function is invalid."
+              }
+            },
+            {
+              "title": {
+                "es": "Sumar porcentajes que no dan 100",
+                "en": "Using percentages that do not add to 100"
+              },
+              "body": {
+                "es": "Si los porcentajes no suman 100%, se normalizan proporcionalmente. El resultado puede no ser el que imaginabas.",
+                "en": "If percentages do not add to 100%, they are normalized proportionally. The result may not be what you imagined."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué diferencia principal hay entre opacity: 0.5 y un color de fondo con alpha 0.5?",
+            "en": "What is the main difference between opacity: 0.5 and a background color with alpha 0.5?"
+          },
+          "options": [
+            {
+              "es": "Ninguna: son sinónimos.",
+              "en": "None: they are synonyms."
+            },
+            {
+              "es": "opacity afecta a toda la caja y sus hijos; el alpha del fondo solo a ese fondo.",
+              "en": "opacity affects the whole box and its children; background alpha affects only that background."
+            },
+            {
+              "es": "El alpha no funciona en fondos.",
+              "en": "Alpha does not work on backgrounds."
+            },
+            {
+              "es": "opacity solo afecta a bordes.",
+              "en": "opacity only affects borders."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "opacity se aplica al grupo completo. Un color con alpha permite que el texto y los hijos mantengan su opacidad.",
+            "en": "opacity applies to the whole group. A color with alpha lets text and children keep their opacity."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "El alpha de un color no afecta a los hijos; opacity sí.",
+              "en": "A color's alpha does not affect children; opacity does."
+            },
+            {
+              "es": "color-mix exige un espacio de interpolación.",
+              "en": "color-mix requires an interpolation space."
+            },
+            {
+              "es": "currentColor mantiene bordes e iconos sincronizados con el texto.",
+              "en": "currentColor keeps borders and icons in sync with text."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m18-l02-01",
+        "ex-m18-l02-02",
+        "ex-m18-l02-03"
+      ],
+      "relatedLessonIds": [
+        "m18-l01",
+        "m18-l03"
+      ],
+      "tags": [
+        "color-mix",
+        "alpha",
+        "currentColor"
+      ]
+    },
+    {
+      "id": "m18-l03",
+      "moduleId": "m18",
+      "order": 3,
+      "title": {
+        "es": "Contraste y sistemas de color",
+        "en": "Contrast and color systems"
+      },
+      "dek": {
+        "es": "Un color bonito puede ser ilegible. El contraste se mide, se prueba en ambos temas y no depende solo del tono. Los tokens semánticos facilitan mantenerlo.",
+        "en": "A beautiful color can be unreadable. Contrast is measured, tested in both themes, and does not depend on hue alone. Semantic tokens make it easier to maintain."
+      },
+      "objectives": [
+        {
+          "es": "Aplicar los umbrales de contraste de WCAG 2.",
+          "en": "Apply WCAG 2 contrast thresholds."
+        },
+        {
+          "es": "Diseñar parejas semánticas para claro y oscuro.",
+          "en": "Design semantic pairs for light and dark."
+        },
+        {
+          "es": "Respetar color-scheme y forced-colors.",
+          "en": "Respect color-scheme and forced-colors."
+        }
+      ],
+      "estimatedMinutes": 18,
+      "prerequisites": [
+        "m18-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "WCAG 2 pide una relación de contraste de al menos 4.5:1 para texto normal y 3:1 para texto grande, entendiendo grande como 18pt o 14pt en negrita. La relación compara la luminancia relativa de texto y fondo, así que dos colores con tonos distintos pueden tener el mismo contraste. Herramientas y DevTools calculan el valor; el ojo no basta.\n\nUn sistema de color mantiene parejas: --surface con --ink, --brand con --on-brand. Al cambiar de tema, se reasignan ambos lados de la pareja; cambiar solo el fondo produce textos invisibles. color-scheme: light dark informa al navegador de que la página admite ambos temas y ajusta controles nativos. En forced-colors, el sistema impone su paleta: no dependas de un color concreto para transmitir estado.",
+            "en": "WCAG 2 asks for a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text, with large meaning 18pt or 14pt bold. The ratio compares the relative luminance of text and background, so two colors with different hues can have the same contrast. Tools and DevTools calculate the value; the eye is not enough.\n\nA color system keeps pairs: --surface with --ink, --brand with --on-brand. When the theme changes, both sides of the pair are reassigned; changing only the background produces invisible text. color-scheme: light dark tells the browser the page supports both themes and adjusts native controls. In forced-colors, the system imposes its palette: do not rely on a specific color to convey state."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Parejas de contraste y esquema",
+            "en": "Contrast pairs and scheme"
+          },
+          "code": ":root {\n  color-scheme: light dark;\n  --surface: #ffffff;\n  --ink: #1b1a16;\n  --brand: #0f766e;\n  --on-brand: #ffffff;\n}\n\n[data-theme=\"dark\"] {\n  --surface: #10231f;\n  --ink: #f0fdfa;\n  --brand: #5eead4;\n  --on-brand: #06201c;\n}\n\nbody {\n  background-color: var(--surface);\n  color: var(--ink);\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Umbrales de contraste WCAG 2",
+            "en": "WCAG 2 contrast thresholds"
+          },
+          "headers": [
+            {
+              "es": "Contenido",
+              "en": "Content"
+            },
+            {
+              "es": "Mínimo AA",
+              "en": "AA minimum"
+            },
+            {
+              "es": "Comentario",
+              "en": "Note"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Texto normal",
+                "en": "Normal text"
+              },
+              {
+                "es": "4.5:1",
+                "en": "4.5:1"
+              },
+              {
+                "es": "El caso más frecuente.",
+                "en": "The most common case."
+              }
+            ],
+            [
+              {
+                "es": "Texto grande",
+                "en": "Large text"
+              },
+              {
+                "es": "3:1",
+                "en": "3:1"
+              },
+              {
+                "es": "18pt o 14pt en negrita.",
+                "en": "18pt or 14pt bold."
+              }
+            ],
+            [
+              {
+                "es": "Componentes e iconos",
+                "en": "Components and icons"
+              },
+              {
+                "es": "3:1",
+                "en": "3:1"
+              },
+              {
+                "es": "Bordes de controles y estados.",
+                "en": "Control borders and states."
+              }
+            ],
+            [
+              {
+                "es": "Texto decorativo",
+                "en": "Decorative text"
+              },
+              {
+                "es": "Sin requisito",
+                "en": "No requirement"
+              },
+              {
+                "es": "Si no comunica información.",
+                "en": "If it conveys no information."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "El color no puede ser la única señal",
+            "en": "Color cannot be the only signal"
+          },
+          "body": {
+            "es": "Un enlace que solo se distingue por el color, o un error que solo es rojo, falla para quien no distingue esos tonos. Añade subrayado, icono, texto o forma. El contraste ayuda, pero no sustituye la redundancia.",
+            "en": "A link distinguished only by color, or an error that is only red, fails for people who cannot distinguish those hues. Add an underline, icon, text, or shape. Contrast helps, but does not replace redundancy."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Probar el contraste solo en el tema claro",
+                "en": "Testing contrast only in the light theme"
+              },
+              "body": {
+                "es": "El tema oscuro tiene sus propias parejas. Un color que funciona sobre blanco puede fallar sobre un fondo oscuro.",
+                "en": "The dark theme has its own pairs. A color that works on white can fail on a dark background."
+              }
+            },
+            {
+              "title": {
+                "es": "Cambiar el fondo y no el texto",
+                "en": "Changing the background but not the text"
+              },
+              "body": {
+                "es": "Los tokens deben reasignarse en pareja. Si solo cambias --surface, el texto heredado puede desaparecer.",
+                "en": "Tokens must be reassigned as a pair. If you only change --surface, inherited text can disappear."
+              }
+            },
+            {
+              "title": {
+                "es": "Confiar en el tono para estados",
+                "en": "Relying on hue for states"
+              },
+              "body": {
+                "es": "Verde y rojo no bastan para éxito y error. Añade texto, iconos y patrones para que el estado sea inequívoco.",
+                "en": "Green and red are not enough for success and error. Add text, icons, and patterns so the state is unambiguous."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué relación de contraste mínima pide WCAG 2 AA para texto normal?",
+            "en": "What minimum contrast ratio does WCAG 2 AA require for normal text?"
+          },
+          "options": [
+            {
+              "es": "2:1",
+              "en": "2:1"
+            },
+            {
+              "es": "3:1",
+              "en": "3:1"
+            },
+            {
+              "es": "4.5:1",
+              "en": "4.5:1"
+            },
+            {
+              "es": "7:1",
+              "en": "7:1"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "es": "AA pide 4.5:1 para texto normal y 3:1 para texto grande. 7:1 corresponde al nivel AAA para texto normal.",
+            "en": "AA requires 4.5:1 for normal text and 3:1 for large text. 7:1 is the AAA level for normal text."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "El contraste se mide con la luminancia relativa, no con el tono.",
+              "en": "Contrast is measured with relative luminance, not hue."
+            },
+            {
+              "es": "Los temas se cambian por parejas semánticas, no por valores aislados.",
+              "en": "Themes change through semantic pairs, not isolated values."
+            },
+            {
+              "es": "El color nunca debe ser la única señal de estado.",
+              "en": "Color must never be the only state signal."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m18-l03-01",
+        "ex-m18-l03-02"
+      ],
+      "relatedLessonIds": [
+        "m18-l01",
+        "m18-l02",
+        "m19-l01"
+      ],
+      "tags": [
+        "contraste",
+        "accesibilidad",
+        "color-scheme"
+      ]
+    }
+  ]
+}

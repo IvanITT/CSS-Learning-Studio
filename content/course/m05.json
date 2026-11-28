@@ -1,0 +1,702 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m05",
+    "order": 5,
+    "slug": "pseudo-clases-pseudo-elementos",
+    "title": {
+      "es": "Pseudo-clases y pseudo-elementos",
+      "en": "Pseudo-classes and pseudo-elements"
+    },
+    "summary": {
+      "es": "Estados, posiciones y partes generadas. Aprende a responder al usuario y a la estructura sin añadir clases innecesarias.",
+      "en": "States, positions, and generated parts. Learn to respond to the user and the structure without adding unnecessary classes."
+    },
+    "level": "beginner",
+    "prerequisites": [
+      "m04"
+    ],
+    "estimatedMinutes": 60,
+    "plannedLessons": 3,
+    "tags": [
+      "pseudo-clases",
+      "pseudo-elementos",
+      "estados"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m05-l01",
+      "moduleId": "m05",
+      "order": 1,
+      "title": {
+        "es": "Estados y estructura",
+        "en": "States and structure"
+      },
+      "dek": {
+        "es": "Una pseudo-clase describe un estado o una posición que el HTML ya tiene. No hace falta añadir una clase para cada hover, foco o fila de una lista.",
+        "en": "A pseudo-class describes a state or position the HTML already has. You do not need a class for every hover, focus, or list row."
+      },
+      "objectives": [
+        {
+          "es": "Estilizar hover y foco visible.",
+          "en": "Style hover and visible focus."
+        },
+        {
+          "es": "Seleccionar primeros, últimos y elementos pares.",
+          "en": "Select first, last, and even elements."
+        },
+        {
+          "es": "Mantener el foco visible por accesibilidad.",
+          "en": "Keep focus visible for accessibility."
+        }
+      ],
+      "estimatedMinutes": 20,
+      "prerequisites": [
+        "m04-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Las pseudo-clases se escriben con dos puntos: :hover, :focus-visible, :first-child, :nth-child(2n). No crean elementos nuevos; seleccionan elementos existentes cuando cumplen una condición.\n\n:hover responde al puntero. :focus-visible responde al foco del teclado y evita mostrar un anillo al hacer clic con el ratón en muchos navegadores. :first-child elige el primer hijo de su padre; :nth-child(2n) elige los pares. La estructura del HTML es parte de la condición.",
+            "en": "Pseudo-classes are written with a colon: :hover, :focus-visible, :first-child, :nth-child(2n). They do not create new elements; they select existing elements when they meet a condition.\n\n:hover responds to the pointer. :focus-visible responds to keyboard focus and avoids showing a ring on mouse click in many browsers. :first-child chooses the first child of its parent; :nth-child(2n) chooses the even ones. The HTML structure is part of the condition."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Estados y posiciones",
+            "en": "States and positions"
+          },
+          "code": ".btn:hover {\n  background: #0f766e;\n  color: #ffffff;\n}\n\n.link:focus-visible {\n  outline: 2px solid #0f766e;\n  outline-offset: 2px;\n}\n\n.list li:first-child {\n  color: #0f766e;\n}\n\n.list li:nth-child(even) {\n  background: #f0fdfa;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Pseudo-clases frecuentes",
+            "en": "Common pseudo-classes"
+          },
+          "headers": [
+            {
+              "es": "Pseudo-clase",
+              "en": "Pseudo-class"
+            },
+            {
+              "es": "Condición",
+              "en": "Condition"
+            },
+            {
+              "es": "Uso",
+              "en": "Use"
+            }
+          ],
+          "rows": [
+            [
+              ":hover",
+              {
+                "es": "El puntero está encima",
+                "en": "The pointer is over it"
+              },
+              {
+                "es": "Realimentación visual",
+                "en": "Visual feedback"
+              }
+            ],
+            [
+              ":focus-visible",
+              {
+                "es": "Foco visible, normalmente por teclado",
+                "en": "Visible focus, usually keyboard"
+              },
+              {
+                "es": "Accesibilidad",
+                "en": "Accessibility"
+              }
+            ],
+            [
+              ":first-child",
+              {
+                "es": "Es el primer hijo",
+                "en": "It is the first child"
+              },
+              {
+                "es": "Primer elemento de una lista",
+                "en": "First item in a list"
+              }
+            ],
+            [
+              ":nth-child(2n)",
+              {
+                "es": "Es el hijo par",
+                "en": "It is an even child"
+              },
+              {
+                "es": "Filas alternas",
+                "en": "Alternating rows"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "No elimines el foco sin reemplazarlo",
+            "en": "Do not remove focus without replacing it"
+          },
+          "body": {
+            "es": "outline: none sin una alternativa deja a las personas que navegan con teclado sin saber dónde están. Si cambias el anillo, hazlo visible y con contraste suficiente. :focus-visible es un buen punto de partida.",
+            "en": "outline: none without an alternative leaves keyboard users unable to tell where they are. If you change the ring, make it visible and high-contrast. :focus-visible is a good starting point."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar :hover como única interacción",
+                "en": "Using :hover as the only interaction"
+              },
+              "body": {
+                "es": "Quien usa teclado o táctil no experimenta el cambio. Añade foco y estados claros.",
+                "en": "Keyboard and touch users do not experience the change. Add focus and clear states."
+              }
+            },
+            {
+              "title": {
+                "es": "Contar hijos de forma frágil",
+                "en": "Counting children fragilely"
+              },
+              "body": {
+                "es": "Si insertas un elemento, :nth-child cambia. Comprueba que el patrón siga teniendo sentido.",
+                "en": "If you insert an element, :nth-child changes. Check that the pattern still makes sense."
+              }
+            },
+            {
+              "title": {
+                "es": "Ocultar el foco globalmente",
+                "en": "Hiding focus globally"
+              },
+              "body": {
+                "es": "a:focus { outline: 0 } es una trampa de accesibilidad si no hay reemplazo.",
+                "en": "a:focus { outline: 0 } is an accessibility trap without a replacement."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué pseudo-clase conviene para un foco visible de teclado?",
+            "en": "Which pseudo-class is appropriate for visible keyboard focus?"
+          },
+          "options": [
+            {
+              "es": ":hover",
+              "en": ":hover"
+            },
+            {
+              "es": ":active",
+              "en": ":active"
+            },
+            {
+              "es": ":focus-visible",
+              "en": ":focus-visible"
+            },
+            {
+              "es": ":first-child",
+              "en": ":first-child"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "es": ":focus-visible está diseñada para mostrar el foco cuando es necesario, especialmente con teclado.",
+            "en": ":focus-visible is designed to show focus when needed, especially with a keyboard."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Las pseudo-clases seleccionan estados y posiciones existentes.",
+              "en": "Pseudo-classes select existing states and positions."
+            },
+            {
+              "es": ":focus-visible protege la navegación por teclado.",
+              "en": ":focus-visible protects keyboard navigation."
+            },
+            {
+              "es": "La estructura del HTML condiciona :first-child y :nth-child.",
+              "en": "HTML structure conditions :first-child and :nth-child."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m05-l01-01",
+        "ex-m05-l01-02",
+        "ex-m05-l01-03",
+        "ex-m05-l01-04"
+      ],
+      "relatedLessonIds": [
+        "m05-l02"
+      ],
+      "tags": [
+        "hover",
+        "focus",
+        "estructura"
+      ]
+    },
+    {
+      "id": "m05-l02",
+      "moduleId": "m05",
+      "order": 2,
+      "title": {
+        "es": "Pseudo-elementos",
+        "en": "Pseudo-elements"
+      },
+      "dek": {
+        "es": "::before y ::after generan contenido decorativo; ::marker estiliza viñetas; ::selection responde a la selección. Son partes del elemento, no elementos del HTML.",
+        "en": "::before and ::after generate decorative content; ::marker styles bullets; ::selection responds to selection. They are parts of an element, not HTML elements."
+      },
+      "objectives": [
+        {
+          "es": "Añadir decoración con ::before y ::after.",
+          "en": "Add decoration with ::before and ::after."
+        },
+        {
+          "es": "Estilizar ::marker sin imágenes externas.",
+          "en": "Style ::marker without external images."
+        },
+        {
+          "es": "Evitar que el contenido generado sea la única fuente de información.",
+          "en": "Avoid making generated content the only source of information."
+        }
+      ],
+      "estimatedMinutes": 20,
+      "prerequisites": [
+        "m05-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Los pseudo-elementos se escriben con dos dos puntos: ::before, ::after, ::marker, ::selection. A diferencia de las pseudo-clases, crean o seleccionan una parte del elemento. ::before y ::after necesitan la propiedad content para aparecer.\n\nEl contenido generado es decorativo por defecto para lectores de pantalla y no debería ser la única forma de comunicar algo importante. Si un icono tiene significado, añade texto alternativo o un texto visible.",
+            "en": "Pseudo-elements are written with two colons: ::before, ::after, ::marker, ::selection. Unlike pseudo-classes, they create or select a part of the element. ::before and ::after need the content property to appear.\n\nGenerated content is decorative by default for screen readers and should not be the only way to communicate something important. If an icon carries meaning, add alternative text or visible text."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Partes generadas",
+            "en": "Generated parts"
+          },
+          "code": ".quote::before {\n  content: \"“\";\n  color: #0f766e;\n  font-size: 2rem;\n}\n\n.badge::after {\n  content: \" ✓\";\n  color: #0f766e;\n}\n\n.list li::marker {\n  color: #b45309;\n}\n\n::selection {\n  background: #f8edcf;\n  color: #1b1a16;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Qué genera cada uno",
+            "en": "What each one generates"
+          },
+          "headers": [
+            {
+              "es": "Pseudo-elemento",
+              "en": "Pseudo-element"
+            },
+            {
+              "es": "Qué hace",
+              "en": "What it does"
+            },
+            {
+              "es": "Necesita",
+              "en": "Needs"
+            }
+          ],
+          "rows": [
+            [
+              "::before",
+              {
+                "es": "Inserta contenido antes del contenido",
+                "en": "Inserts content before the content"
+              },
+              {
+                "es": "content",
+                "en": "content"
+              }
+            ],
+            [
+              "::after",
+              {
+                "es": "Inserta contenido después",
+                "en": "Inserts content after"
+              },
+              {
+                "es": "content",
+                "en": "content"
+              }
+            ],
+            [
+              "::marker",
+              {
+                "es": "Estiliza la viñeta o número",
+                "en": "Styles the bullet or number"
+              },
+              {
+                "es": "Un elemento de lista",
+                "en": "A list element"
+              }
+            ],
+            [
+              "::selection",
+              {
+                "es": "Estiliza el texto seleccionado",
+                "en": "Styles selected text"
+              },
+              {
+                "es": "Una selección del usuario",
+                "en": "A user selection"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "El contenido generado no está en el HTML",
+            "en": "Generated content is not in the HTML"
+          },
+          "body": {
+            "es": "No puedes seleccionar ::before con JavaScript como si fuera un nodo, y no aparece en el DOM. Úsalo para adornos, no para texto que deba copiarse, traducirse o buscarse. Para información importante, escribe HTML real.",
+            "en": "You cannot select ::before with JavaScript as if it were a node, and it does not appear in the DOM. Use it for decoration, not for text that must be copied, translated, or searched. For important information, write real HTML."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Olvidar content",
+                "en": "Forgetting content"
+              },
+              "body": {
+                "es": "Sin content, ::before y ::after no muestran nada, aunque tengan color o tamaño.",
+                "en": "Without content, ::before and ::after show nothing, even with color or size."
+              }
+            },
+            {
+              "title": {
+                "es": "Poner información esencial en ::after",
+                "en": "Putting essential information in ::after"
+              },
+              "body": {
+                "es": "Los lectores de pantalla pueden omitirla y no se puede copiar con facilidad.",
+                "en": "Screen readers may skip it and it cannot be copied easily."
+              }
+            },
+            {
+              "title": {
+                "es": "Usar ::before para layout complejo",
+                "en": "Using ::before for complex layout"
+              },
+              "body": {
+                "es": "Es tentador, pero suele producir cajas difíciles de depurar. Prefiere HTML explícito cuando la estructura importa.",
+                "en": "It is tempting, but it often produces hard-to-debug boxes. Prefer explicit HTML when structure matters."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué propiedad es imprescindible para que ::before muestre algo?",
+            "en": "Which property is essential for ::before to show something?"
+          },
+          "options": [
+            {
+              "es": "display",
+              "en": "display"
+            },
+            {
+              "es": "content",
+              "en": "content"
+            },
+            {
+              "es": "color",
+              "en": "color"
+            },
+            {
+              "es": "position",
+              "en": "position"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "::before y ::after necesitan content, aunque sea una cadena vacía o un valor decorativo.",
+            "en": "::before and ::after need content, even an empty string or a decorative value."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "::before y ::after generan contenido decorativo con content.",
+              "en": "::before and ::after generate decorative content with content."
+            },
+            {
+              "es": "::marker estiliza viñetas sin imágenes externas.",
+              "en": "::marker styles bullets without external images."
+            },
+            {
+              "es": "No pongas información esencial solo en contenido generado.",
+              "en": "Do not put essential information only in generated content."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m05-l02-01",
+        "ex-m05-l02-02",
+        "ex-m05-l02-03"
+      ],
+      "relatedLessonIds": [
+        "m05-l01",
+        "m05-l03"
+      ],
+      "tags": [
+        "before",
+        "after",
+        "marker"
+      ]
+    },
+    {
+      "id": "m05-l03",
+      "moduleId": "m05",
+      "order": 3,
+      "title": {
+        "es": "Funcionales modernos",
+        "en": "Modern functional selectors"
+      },
+      "dek": {
+        "es": ":is(), :where(), :not() y :has() permiten agrupar condiciones y escribir selectores más expresivos. También cambian la especificidad, y eso importa.",
+        "en": ":is(), :where(), :not(), and :has() let you group conditions and write more expressive selectors. They also change specificity, and that matters."
+      },
+      "objectives": [
+        {
+          "es": "Agrupar alternativas con :is() y :where().",
+          "en": "Group alternatives with :is() and :where()."
+        },
+        {
+          "es": "Excluir elementos con :not().",
+          "en": "Exclude elements with :not()."
+        },
+        {
+          "es": "Seleccionar un padre según su contenido con :has().",
+          "en": "Select a parent based on its content with :has()."
+        }
+      ],
+      "estimatedMinutes": 20,
+      "prerequisites": [
+        "m05-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": ":is() acepta una lista de selectores y coincide si alguno se cumple. :where() hace lo mismo, pero aporta cero especificidad. :not() excluye los elementos que coinciden con su argumento. :has() selecciona un elemento si contiene algo que coincide.\n\nLa especificidad de :is() y :has() la determina el selector más específico de su lista. La de :where() es siempre cero. Esa diferencia es la razón para elegir una u otra, no una curiosidad teórica.",
+            "en": ":is() accepts a selector list and matches if any of them match. :where() does the same but contributes zero specificity. :not() excludes elements that match its argument. :has() selects an element if it contains something that matches.\n\nThe specificity of :is() and :has() is determined by the most specific selector in their list. :where() is always zero. That difference is the reason to choose one or the other, not a theoretical curiosity."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Cuatro herramientas",
+            "en": "Four tools"
+          },
+          "code": ".content :is(h1, h2) {\n  color: #0f766e;\n}\n\n:where(.prose) p {\n  margin-block: 0.75rem;\n}\n\n.item:not(.muted) {\n  color: #1b1a16;\n}\n\n.card:has(img) {\n  background: #f0fdfa;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Especificidad y compatibilidad",
+            "en": "Specificity and support"
+          },
+          "headers": [
+            {
+              "es": "Selector",
+              "en": "Selector"
+            },
+            {
+              "es": "Especificidad",
+              "en": "Specificity"
+            },
+            {
+              "es": "Consejo",
+              "en": "Advice"
+            }
+          ],
+          "rows": [
+            [
+              ":is(h1, h2)",
+              {
+                "es": "La del argumento más específico",
+                "en": "That of the most specific argument"
+              },
+              {
+                "es": "Útil para agrupar sin repetir",
+                "en": "Useful for grouping without repetition"
+              }
+            ],
+            [
+              ":where(h1, h2)",
+              {
+                "es": "Cero",
+                "en": "Zero"
+              },
+              {
+                "es": "Ideal para estilos base fáciles de sobrescribir",
+                "en": "Ideal for base styles that are easy to override"
+              }
+            ],
+            [
+              ":not(.muted)",
+              {
+                "es": "La del argumento",
+                "en": "That of the argument"
+              },
+              {
+                "es": "Excluye sin añadir clases extra",
+                "en": "Excludes without extra classes"
+              }
+            ],
+            [
+              ":has(img)",
+              {
+                "es": "La del argumento",
+                "en": "That of the argument"
+              },
+              {
+                "es": "Padre condicionado por su contenido",
+                "en": "Parent conditioned by its content"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": ":has() es potente y reciente",
+            "en": ":has() is powerful and recent"
+          },
+          "body": {
+            "es": ":has() ya está disponible en navegadores modernos, pero conviene tratar la mejora como progresiva: el diseño debe seguir siendo usable si no se aplica. No pongas información esencial que solo exista dentro de :has().",
+            "en": ":has() is available in modern browsers, but treat the enhancement as progressive: the design must remain usable if it does not apply. Do not put essential information that exists only inside :has()."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar :where() esperando ganar conflictos",
+                "en": "Using :where() expecting to win conflicts"
+              },
+              "body": {
+                "es": "Aporta cero especificidad; otra regla puede sobrescribirla con facilidad. Eso puede ser una ventaja o un problema.",
+                "en": "It contributes zero specificity; another rule can easily override it. That can be an advantage or a problem."
+              }
+            },
+            {
+              "title": {
+                "es": "Anidar :not() sin control",
+                "en": "Nesting :not() without control"
+              },
+              "body": {
+                "es": "Las exclusiones compuestas son difíciles de leer. A menudo una clase explícita comunica mejor.",
+                "en": "Compound exclusions are hard to read. An explicit class often communicates better."
+              }
+            },
+            {
+              "title": {
+                "es": "Depender de :has() para contenido crítico",
+                "en": "Relying on :has() for critical content"
+              },
+              "body": {
+                "es": "Si el navegador no lo aplica, el estado debe seguir siendo comprensible.",
+                "en": "If the browser does not apply it, the state must still be understandable."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué selector aporta cero especificidad?",
+            "en": "Which selector contributes zero specificity?"
+          },
+          "options": [
+            {
+              "es": ":is(.card)",
+              "en": ":is(.card)"
+            },
+            {
+              "es": ":where(.card)",
+              "en": ":where(.card)"
+            },
+            {
+              "es": ":not(.card)",
+              "en": ":not(.card)"
+            },
+            {
+              "es": ":has(.card)",
+              "en": ":has(.card)"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": ":where() siempre aporta cero, independientemente del argumento. Es útil para estilos base deliberadamente fáciles de sobrescribir.",
+            "en": ":where() always contributes zero, regardless of the argument. It is useful for base styles that are deliberately easy to override."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": ":is() agrupa alternativas y hereda la especificidad más alta.",
+              "en": ":is() groups alternatives and inherits the highest specificity."
+            },
+            {
+              "es": ":where() agrupa con especificidad cero.",
+              "en": ":where() groups with zero specificity."
+            },
+            {
+              "es": ":not() excluye; :has() condiciona un padre por su contenido.",
+              "en": ":not() excludes; :has() conditions a parent on its content."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m05-l03-01",
+        "ex-m05-l03-02",
+        "ex-m05-l03-03"
+      ],
+      "relatedLessonIds": [
+        "m05-l01",
+        "m05-l02"
+      ],
+      "tags": [
+        "is",
+        "where",
+        "not",
+        "has"
+      ]
+    }
+  ]
+}

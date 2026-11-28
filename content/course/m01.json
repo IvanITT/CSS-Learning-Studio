@@ -1,0 +1,857 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m01",
+    "order": 1,
+    "slug": "introduccion",
+    "title": {
+      "es": "Introducción a CSS y las hojas de estilo",
+      "en": "Introduction to CSS and stylesheets"
+    },
+    "summary": {
+      "es": "Qué hace CSS, cómo se conecta con HTML y por qué se habla de módulos y no de una única versión del lenguaje.",
+      "en": "What CSS does, how it connects to HTML, and why we talk about modules rather than a single version of the language."
+    },
+    "level": "beginner",
+    "prerequisites": [],
+    "estimatedMinutes": 45,
+    "plannedLessons": 3,
+    "tags": [
+      "fundamentos",
+      "cascada",
+      "estandares"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m01-l01",
+      "moduleId": "m01",
+      "order": 1,
+      "title": {
+        "es": "Qué es CSS y cómo se aplica",
+        "en": "What CSS is and how it applies"
+      },
+      "dek": {
+        "es": "HTML aporta estructura y significado; CSS decide cómo se ve esa estructura. Esta lección separa ambas responsabilidades y muestra el primer ciclo de trabajo: escribir, ejecutar y observar.",
+        "en": "HTML provides structure and meaning; CSS decides how that structure looks. This lesson separates both responsibilities and shows the first working loop: write, run, and observe."
+      },
+      "objectives": [
+        {
+          "es": "Explicar qué aporta CSS al renderizado de una página.",
+          "en": "Explain what CSS contributes to how a page is rendered."
+        },
+        {
+          "es": "Reconocer una regla CSS y sus tres partes: selector, propiedad y valor.",
+          "en": "Recognize a CSS rule and its three parts: selector, property, and value."
+        },
+        {
+          "es": "Distinguir estructura (HTML) de presentación (CSS).",
+          "en": "Distinguish structure (HTML) from presentation (CSS)."
+        }
+      ],
+      "estimatedMinutes": 14,
+      "prerequisites": [],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Una página web se construye en capas. **HTML** describe qué es cada cosa: un título, un párrafo, un enlace, una tarjeta. **CSS** describe cómo se presenta: tamaño, color, espacio, posición y comportamiento visual.\n\nSeparar ambas capas no es una formalidad. Permite cambiar el aspecto de cientos de páginas sin tocar su contenido, adaptar el diseño a distintos tamaños de pantalla y mantener el código comprensible.",
+            "en": "A web page is built in layers. **HTML** describes what each thing is: a heading, a paragraph, a link, a card. **CSS** describes how it is presented: size, color, space, position, and visual behavior.\n\nSeparating both layers is not a formality. It lets you change the look of hundreds of pages without touching their content, adapt the design to different screen sizes, and keep the code understandable."
+          }
+        },
+        {
+          "type": "text",
+          "body": {
+            "es": "CSS se escribe como una lista de reglas. Cada regla tiene un **selector** que elige elementos, y un bloque de **declaraciones**. Cada declaración combina una **propiedad** con un **valor**:\n\n- `h1` es el selector: elige los títulos de nivel 1.\n- `color` es la propiedad: qué aspecto se modifica.\n- `#0f766e` es el valor: el color concreto que se aplica.\n\nEl bloque se escribe entre llaves y cada declaración termina con punto y coma.",
+            "en": "CSS is written as a list of rules. Each rule has a **selector** that chooses elements and a block of **declarations**. Each declaration pairs a **property** with a **value**:\n\n- `h1` is the selector: it chooses level-1 headings.\n- `color` is the property: which aspect changes.\n- `#0f766e` is the value: the concrete color that applies.\n\nThe block is written between braces and each declaration ends with a semicolon."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Una regla que cambia el color y la tipografía de los títulos.",
+            "en": "One rule that changes the color and typography of headings."
+          },
+          "code": "h1 {\n  color: #0f766e;\n  font-family: Georgia, serif;\n}\n\np {\n  color: #413e36;\n  line-height: 1.7;\n}"
+        },
+        {
+          "type": "text",
+          "body": {
+            "es": "El navegador combina el HTML con el CSS, calcula los estilos y dibuja el resultado. Ese proceso es la base de todo lo demás: si una regla no coincide con ningún elemento, no ocurre nada. Si dos reglas compiten, la cascada decide cuál gana. Lo estudiarás en detalle más adelante.",
+            "en": "The browser combines HTML with CSS, computes the styles, and paints the result. That process underpins everything else: if a rule matches no element, nothing happens. If two rules compete, the cascade decides which one wins. You will study that in detail later."
+          }
+        },
+        {
+          "type": "demo",
+          "title": {
+            "es": "La misma estructura, tres presentaciones",
+            "en": "The same structure, three presentations"
+          },
+          "caption": {
+            "es": "El HTML no cambia entre variantes. Solo cambia el CSS que se aplica.",
+            "en": "The HTML does not change between variants. Only the applied CSS changes."
+          },
+          "html": "<article class=\"demo-card\">\n  <p class=\"eyebrow\">CSS Learning Studio</p>\n  <h3>Aprende haciendo</h3>\n  <p>Escribe una regla, ejecútala y observa el resultado.</p>\n  <span class=\"pill\">Lección 1</span>\n</article>",
+          "css": "",
+          "variants": [
+            {
+              "label": {
+                "es": "Sin CSS",
+                "en": "No CSS"
+              },
+              "css": ""
+            },
+            {
+              "label": {
+                "es": "Color y texto",
+                "en": "Color and text"
+              },
+              "css": ".demo-card {\n  max-width: 340px;\n  margin: 24px auto;\n  padding: 20px;\n  font-family: system-ui, sans-serif;\n  color: #413e36;\n}\n\n.eyebrow {\n  margin: 0 0 8px;\n  color: #0f766e;\n  font-size: 11px;\n  font-weight: 700;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n}\n\n.demo-card h3 {\n  margin: 0 0 8px;\n  color: #1b1a16;\n  font-family: Georgia, serif;\n  font-size: 28px;\n}\n\n.demo-card p {\n  line-height: 1.6;\n}\n\n.pill {\n  display: inline-block;\n  margin-top: 8px;\n  padding: 4px 10px;\n  border: 1px solid #9bd9cf;\n  border-radius: 999px;\n  background: #ecfaf7;\n  color: #0f766e;\n  font-size: 11px;\n  font-weight: 700;\n}"
+            },
+            {
+              "label": {
+                "es": "Tarjeta completa",
+                "en": "Full card"
+              },
+              "css": "body {\n  margin: 0;\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n  background: #f4f0e6;\n  font-family: system-ui, sans-serif;\n}\n\n.demo-card {\n  width: min(340px, calc(100% - 48px));\n  padding: 24px;\n  border: 1px solid #e1d8c6;\n  border-radius: 18px;\n  background: #fffdf8;\n  box-shadow: 0 18px 40px rgba(35, 29, 17, 0.12);\n  color: #413e36;\n}\n\n.eyebrow {\n  margin: 0 0 8px;\n  color: #0f766e;\n  font-size: 11px;\n  font-weight: 700;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n}\n\n.demo-card h3 {\n  margin: 0 0 8px;\n  color: #1b1a16;\n  font-family: Georgia, serif;\n  font-size: 30px;\n  line-height: 1.1;\n}\n\n.demo-card p {\n  margin: 0 0 16px;\n  line-height: 1.65;\n}\n\n.pill {\n  display: inline-block;\n  padding: 5px 11px;\n  border: 1px solid #9bd9cf;\n  border-radius: 999px;\n  background: #ecfaf7;\n  color: #0f766e;\n  font-size: 11px;\n  font-weight: 700;\n}"
+            }
+          ]
+        },
+        {
+          "type": "figure",
+          "src": "assets/figures/html-css.svg",
+          "alt": {
+            "es": "Diagrama: el HTML aporta estructura, el CSS aporta presentación y el navegador combina ambos para dibujar la página.",
+            "en": "Diagram: HTML provides structure, CSS provides presentation, and the browser combines both to paint the page."
+          },
+          "caption": {
+            "es": "El navegador no aplica CSS por arte de magia: resuelve reglas sobre el árbol del documento y calcula un estilo para cada elemento.",
+            "en": "The browser does not apply CSS by magic: it resolves rules over the document tree and computes a style for each element."
+          }
+        },
+        {
+          "type": "text",
+          "body": {
+            "es": "Una idea importante: **CSS no es una versión monolítica**. No existe un único estándar llamado “CSS 4” o “CSS 6” que englobe todo. CSS es un conjunto de módulos —Grid, Flexbox, Color, Cascada, Animaciones, Container Queries— y cada módulo avanza a su propio ritmo.\n\nPor eso este curso habla de propiedades y módulos concretos, y etiqueta su estado cuando importa: estable, ampliamente disponible, nuevo, con soporte limitado o experimental.",
+            "en": "An important idea: **CSS is not a monolithic version**. There is no single standard called “CSS 4” or “CSS 6” that covers everything. CSS is a collection of modules —Grid, Flexbox, Color, Cascade, Animations, Container Queries— and each module moves at its own pace.\n\nThat is why this course talks about concrete properties and modules, and labels their status when it matters: stable, widely available, new, limited support, or experimental."
+          }
+        },
+        {
+          "type": "callout",
+          "tone": "compat",
+          "title": {
+            "es": "Referencia de esta fase",
+            "en": "Reference for this phase"
+          },
+          "body": {
+            "es": "El contenido se alinea con CSS Snapshot 2026, las especificaciones del W3C y la referencia de MDN. La aplicación no consulta esas fuentes en tiempo de ejecución: todo el material es local y funciona sin conexión.",
+            "en": "The content aligns with CSS Snapshot 2026, W3C specifications, and the MDN reference. The application does not query those sources at runtime: all material is local and works offline."
+          }
+        },
+        {
+          "type": "comparison",
+          "title": {
+            "es": "Dos formas de aplicar estilo",
+            "en": "Two ways to apply style"
+          },
+          "bad": {
+            "label": {
+              "es": "Evitar como norma",
+              "en": "Avoid as a rule"
+            },
+            "code": "<h1 style=\"color: #0f766e; font-size: 32px\">\n  CSS Learning Studio\n</h1>",
+            "note": {
+              "es": "El estilo queda atrapado en el HTML. Cambiarlo exige repetirlo en cada página y mezcla dos responsabilidades.",
+              "en": "The style is trapped inside the HTML. Changing it means repeating it on every page and mixes two responsibilities."
+            }
+          },
+          "good": {
+            "label": {
+              "es": "Preferir",
+              "en": "Prefer"
+            },
+            "code": "/* styles.css */\nh1 {\n  color: #0f766e;\n  font-size: 2rem;\n}\n\n<!-- index.html -->\n<h1>CSS Learning Studio</h1>",
+            "note": {
+              "es": "La regla vive en un solo lugar y se reutiliza. El HTML conserva su significado.",
+              "en": "The rule lives in one place and is reused. The HTML keeps its meaning."
+            }
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Creer que CSS es una versión cerrada",
+                "en": "Thinking CSS is one closed version"
+              },
+              "body": {
+                "es": "Los módulos evolucionan por separado. Comprobar el soporte de una función concreta es más útil que preguntar “qué versión de CSS” la incluye.",
+                "en": "Modules evolve separately. Checking support for a concrete feature is more useful than asking which “CSS version” includes it."
+              }
+            },
+            {
+              "title": {
+                "es": "Poner todo el estilo en atributos style",
+                "en": "Putting all styling in style attributes"
+              },
+              "body": {
+                "es": "Los estilos en línea tienen prioridad en la cascada y son difíciles de mantener. Úsalos solo para valores dinámicos o pruebas puntuales.",
+                "en": "Inline styles win in the cascade and are hard to maintain. Use them only for dynamic values or one-off experiments."
+              }
+            },
+            {
+              "title": {
+                "es": "Esperar que una regla actúe sobre un elemento que no coincide",
+                "en": "Expecting a rule to affect an element it does not match"
+              },
+              "body": {
+                "es": "Si escribes `.card` y el HTML usa `class=\"tarjeta\"`, la regla no se aplica. El selector debe coincidir con la estructura real.",
+                "en": "If you write `.card` but the HTML uses `class=\"tarjeta\"`, the rule does not apply. The selector must match the actual structure."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Cuál de estas afirmaciones describe mejor la relación entre HTML y CSS?",
+            "en": "Which statement best describes the relationship between HTML and CSS?"
+          },
+          "options": [
+            {
+              "es": "HTML define los colores y CSS define la estructura.",
+              "en": "HTML defines colors and CSS defines structure."
+            },
+            {
+              "es": "HTML aporta estructura y significado; CSS define la presentación.",
+              "en": "HTML provides structure and meaning; CSS defines presentation."
+            },
+            {
+              "es": "Son dos nombres para el mismo lenguaje.",
+              "en": "They are two names for the same language."
+            },
+            {
+              "es": "CSS solo funciona si hay JavaScript en la página.",
+              "en": "CSS only works if the page includes JavaScript."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "HTML describe qué es cada elemento; CSS decide cómo se muestra. JavaScript puede añadir comportamiento, pero no es necesario para aplicar estilos.",
+            "en": "HTML describes what each element is; CSS decides how it is displayed. JavaScript can add behavior, but it is not required to apply styles."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "CSS controla la presentación de un documento HTML.",
+              "en": "CSS controls the presentation of an HTML document."
+            },
+            {
+              "es": "Una regla combina un selector con declaraciones de propiedad y valor.",
+              "en": "A rule pairs a selector with property/value declarations."
+            },
+            {
+              "es": "Separar estructura y presentación facilita el mantenimiento y la reutilización.",
+              "en": "Separating structure and presentation makes maintenance and reuse easier."
+            },
+            {
+              "es": "CSS es modular: cada especificación tiene su propio nivel y estado.",
+              "en": "CSS is modular: each specification has its own level and status."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m01-l01-01",
+        "ex-m01-l01-02",
+        "ex-m01-l01-03"
+      ],
+      "relatedLessonIds": [
+        "m01-l02"
+      ],
+      "tags": [
+        "fundamentos",
+        "sintaxis",
+        "separacion-de-responsabilidades"
+      ]
+    },
+    {
+      "id": "m01-l02",
+      "moduleId": "m01",
+      "order": 2,
+      "title": {
+        "es": "Cómo el navegador aplica CSS",
+        "en": "How the browser applies CSS"
+      },
+      "dek": {
+        "es": "Entre tu hoja de estilos y los píxeles hay un proceso: construir el DOM y el CSSOM, resolver la cascada, calcular estilos y hacer layout. Entenderlo explica por qué una regla no hace nada.",
+        "en": "Between your stylesheet and the pixels there is a process: build the DOM and CSSOM, resolve the cascade, compute styles, and lay out boxes. Understanding it explains why a rule can do nothing."
+      },
+      "objectives": [
+        {
+          "es": "Describir las etapas principales del renderizado de una página.",
+          "en": "Describe the main stages of rendering a page."
+        },
+        {
+          "es": "Explicar qué ocurre con reglas que no coinciden o declaraciones inválidas.",
+          "en": "Explain what happens to unmatched rules and invalid declarations."
+        },
+        {
+          "es": "Relacionar selector, cascada y estilo computado.",
+          "en": "Connect selectors, the cascade, and computed styles."
+        }
+      ],
+      "estimatedMinutes": 15,
+      "prerequisites": [
+        "m01-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "El navegador no aplica CSS línea a línea mientras lee el archivo. Primero construye dos representaciones del documento:\n\n- El **DOM**, un árbol con los elementos HTML.\n- El **CSSOM**, un modelo con las reglas CSS disponibles.\n\nDespués combina ambos: para cada elemento busca las reglas que coinciden, resuelve la cascada y calcula un **estilo computado**. Solo entonces puede calcular el layout y pintar.",
+            "en": "The browser does not apply CSS line by line while reading the file. First it builds two representations of the document:\n\n- The **DOM**, a tree of HTML elements.\n- The **CSSOM**, a model of the available CSS rules.\n\nThen it combines them: for each element it finds matching rules, resolves the cascade, and computes a **computed style**. Only then can it lay out boxes and paint."
+          }
+        },
+        {
+          "type": "steps",
+          "title": {
+            "es": "Del archivo al píxel",
+            "en": "From file to pixel"
+          },
+          "items": [
+            {
+              "title": {
+                "es": "Construir el DOM",
+                "en": "Build the DOM"
+              },
+              "body": {
+                "es": "El HTML se parsea y se convierte en un árbol de nodos. Una etiqueta mal cerrada puede cambiar la estructura que verá CSS.",
+                "en": "HTML is parsed into a tree of nodes. A malformed tag can change the structure CSS will see."
+              }
+            },
+            {
+              "title": {
+                "es": "Construir el CSSOM",
+                "en": "Build the CSSOM"
+              },
+              "body": {
+                "es": "Se cargan las hojas, se descartan las declaraciones inválidas y se conserva cada regla con su selector y su orden.",
+                "en": "Stylesheets load, invalid declarations are dropped, and each rule is kept with its selector and order."
+              }
+            },
+            {
+              "title": {
+                "es": "Resolver la cascada",
+                "en": "Resolve the cascade"
+              },
+              "body": {
+                "es": "Para cada elemento se reúnen las reglas que coinciden. Origen, importancia, capas, especificidad y orden deciden qué valor gana.",
+                "en": "For each element, matching rules are collected. Origin, importance, layers, specificity, and order decide which value wins."
+              }
+            },
+            {
+              "title": {
+                "es": "Calcular estilos y layout",
+                "en": "Compute styles and layout"
+              },
+              "body": {
+                "es": "Los valores relativos se resuelven (por ejemplo, `2rem` pasa a píxeles) y el motor calcula la caja de cada elemento.",
+                "en": "Relative values are resolved (for example, `2rem` becomes pixels), and the engine calculates each element's box."
+              }
+            },
+            {
+              "title": {
+                "es": "Pintar y componer",
+                "en": "Paint and composite"
+              },
+              "body": {
+                "es": "El navegador dibuja las capas y las combina en la pantalla. Un cambio de layout puede obligar a repetir parte de este trabajo.",
+                "en": "The browser paints layers and composites them on screen. A layout change may repeat part of this work."
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "body": {
+            "es": "Una regla que no coincide con ningún elemento **no participa**. Escribir `.card h2` cuando el HTML usa `class=\"tarjeta\"` no es un error de sintaxis: es una regla válida que no encuentra destino. Del mismo modo, una declaración con un valor inválido se descarta sin detener el resto de la hoja.",
+            "en": "A rule that matches no element **does not participate**. Writing `.card h2` when the HTML uses `class=\"tarjeta\"` is not a syntax error: it is a valid rule with no target. Likewise, a declaration with an invalid value is dropped without stopping the rest of the stylesheet."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "La primera regla encuentra un h2 dentro de .panel; la segunda busca .card y no actúa.",
+            "en": "The first rule finds an h2 inside .panel; the second looks for .card and does nothing."
+          },
+          "code": ".panel h2 {\n  color: #0f766e;\n}\n\n.card h2 {\n  color: crimson;\n}"
+        },
+        {
+          "type": "demo",
+          "title": {
+            "es": "El selector decide si la regla participa",
+            "en": "The selector decides whether the rule participates"
+          },
+          "caption": {
+            "es": "Compara una regla que coincide con una que no. El CSS inválido o no coincidente no “casi funciona”: simplemente no se aplica.",
+            "en": "Compare a matching rule with an unmatched one. Invalid or unmatched CSS does not “almost work”: it simply does not apply."
+          },
+          "html": "<div class=\"panel\">\n  <p class=\"kicker\">Render</p>\n  <h2>Estilos computados</h2>\n  <p class=\"note\">El navegador resuelve reglas, no intenciones.</p>\n</div>",
+          "css": "",
+          "variants": [
+            {
+              "label": {
+                "es": "Sin CSS",
+                "en": "No CSS"
+              },
+              "css": ""
+            },
+            {
+              "label": {
+                "es": "Selector correcto",
+                "en": "Matching selector"
+              },
+              "css": ".panel {\n  max-width: 340px;\n  margin: 24px auto;\n  padding: 20px;\n  border: 1px solid #e1d8c6;\n  border-radius: 16px;\n  background: #fffdf8;\n  font-family: system-ui, sans-serif;\n}\n\n.panel h2 {\n  color: #0f766e;\n}\n\n.note {\n  color: #6d6759;\n}"
+            },
+            {
+              "label": {
+                "es": "Selector que no coincide",
+                "en": "Unmatched selector"
+              },
+              "css": ".panel {\n  max-width: 340px;\n  margin: 24px auto;\n  padding: 20px;\n  border: 1px solid #e1d8c6;\n  border-radius: 16px;\n  background: #fffdf8;\n  font-family: system-ui, sans-serif;\n}\n\n.card h2 {\n  color: crimson;\n}\n\n.card .note {\n  color: red;\n}"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": {
+            "es": "Los valores inválidos se descartan",
+            "en": "Invalid values are dropped"
+          },
+          "body": {
+            "es": "Si una declaración no es válida, el navegador la ignora y continúa con las demás. Por eso una propiedad desconocida no rompe toda la hoja, pero tampoco produce el efecto esperado.",
+            "en": "If a declaration is invalid, the browser ignores it and continues with the rest. That is why an unknown property does not break the whole stylesheet, but it does not produce the expected effect either."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Creer que CSS se aplica antes de construir el DOM",
+                "en": "Thinking CSS applies before the DOM exists"
+              },
+              "body": {
+                "es": "Sin árbol de elementos no hay nada que seleccionar. La estructura HTML forma parte del resultado, no un detalle separado.",
+                "en": "Without an element tree there is nothing to select. HTML structure is part of the result, not a separate detail."
+              }
+            },
+            {
+              "title": {
+                "es": "Suponer que una regla inválida rompe toda la hoja",
+                "en": "Assuming one invalid rule breaks the stylesheet"
+              },
+              "body": {
+                "es": "El navegador recupera y sigue. El problema suele ser local: una declaración descartada o un selector que no coincide.",
+                "en": "The browser recovers and continues. The problem is usually local: a dropped declaration or an unmatched selector."
+              }
+            },
+            {
+              "title": {
+                "es": "Confundir el valor declarado con el valor computado",
+                "en": "Confusing the declared value with the computed value"
+              },
+              "body": {
+                "es": "Escribes `2rem`, pero el estilo computado puede ser `32px`. Herramientas y ejercicios comparan el resultado resuelto, no el texto fuente.",
+                "en": "You write `2rem`, but the computed style may be `32px`. Tools and exercises compare the resolved result, not the source text."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué ocurre si un selector no coincide con ningún elemento?",
+            "en": "What happens when a selector matches no element?"
+          },
+          "options": [
+            {
+              "es": "La página deja de renderizarse.",
+              "en": "The page stops rendering."
+            },
+            {
+              "es": "La regla se ignora para ese documento.",
+              "en": "The rule is ignored for that document."
+            },
+            {
+              "es": "El navegador aplica la regla al body.",
+              "en": "The browser applies the rule to the body."
+            },
+            {
+              "es": "Se lanza un error de JavaScript.",
+              "en": "A JavaScript error is thrown."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "La regla es válida, pero no encuentra elementos a los que aplicarse. No hay error de sintaxis ni efecto visual.",
+            "en": "The rule is valid but finds no elements to apply to. There is no syntax error and no visual effect."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "El navegador construye el DOM y el CSSOM antes de calcular estilos.",
+              "en": "The browser builds the DOM and CSSOM before computing styles."
+            },
+            {
+              "es": "Solo participan las reglas cuyos selectores coinciden.",
+              "en": "Only rules whose selectors match participate."
+            },
+            {
+              "es": "La cascada resuelve conflictos y produce estilos computados.",
+              "en": "The cascade resolves conflicts and produces computed styles."
+            },
+            {
+              "es": "El layout usa esos estilos para calcular cajas; después se pinta.",
+              "en": "Layout uses those styles to calculate boxes; then the page is painted."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m01-l02-01",
+        "ex-m01-l02-02"
+      ],
+      "relatedLessonIds": [
+        "m01-l01",
+        "m01-l03"
+      ],
+      "tags": [
+        "renderizado",
+        "cascada",
+        "selectores",
+        "estilos-computados"
+      ]
+    },
+    {
+      "id": "m01-l03",
+      "moduleId": "m01",
+      "order": 3,
+      "title": {
+        "es": "CSS modular: estado y compatibilidad",
+        "en": "Modular CSS: status and compatibility"
+      },
+      "dek": {
+        "es": "CSS no tiene una única versión. Cada módulo avanza por su cuenta y conviene distinguir lo estable de lo experimental antes de confiar en una función.",
+        "en": "CSS has no single version. Each module moves at its own pace, and it pays to distinguish stable features from experimental ones before relying on them."
+      },
+      "objectives": [
+        {
+          "es": "Distinguir módulos, niveles y estados de compatibilidad.",
+          "en": "Distinguish modules, levels, and compatibility statuses."
+        },
+        {
+          "es": "Usar `@supports` para aplicar mejoras progresivas.",
+          "en": "Use `@supports` for progressive enhancement."
+        },
+        {
+          "es": "Evitar afirmaciones universales sobre soporte de navegadores.",
+          "en": "Avoid universal claims about browser support."
+        }
+      ],
+      "estimatedMinutes": 14,
+      "prerequisites": [
+        "m01-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "CSS es un conjunto de módulos. **Grid**, **Flexbox**, **Color**, **Cascada**, **Animaciones** y **Container Queries** son especificaciones distintas, con niveles y ritmos de adopción distintos. No existe un “CSS 6” que las englobe.\n\nPor eso una pregunta útil no es “¿qué versión de CSS es?”, sino “¿qué módulo y qué función necesito, y cómo se comporta si no está disponible?”.",
+            "en": "CSS is a set of modules. **Grid**, **Flexbox**, **Color**, **Cascade**, **Animations**, and **Container Queries** are separate specifications with different levels and adoption rates. There is no “CSS 6” that covers them all.\n\nSo the useful question is not “which CSS version is this?”, but “which module and feature do I need, and how does it behave when unavailable?”."
+          }
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Estados que conviene distinguir",
+            "en": "Statuses worth distinguishing"
+          },
+          "caption": {
+            "es": "Etiquetas orientativas. La compatibilidad concreta se comprueba en la referencia local y en pruebas reales.",
+            "en": "Guidance labels. Concrete support is checked in the local reference and real tests."
+          },
+          "headers": [
+            {
+              "es": "Estado",
+              "en": "Status"
+            },
+            {
+              "es": "Qué significa",
+              "en": "What it means"
+            },
+            {
+              "es": "Ejemplo",
+              "en": "Example"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Estable y ampliamente disponible",
+                "en": "Stable and widely available"
+              },
+              {
+                "es": "Se puede usar como base con confianza razonable.",
+                "en": "Can be used as a foundation with reasonable confidence."
+              },
+              {
+                "es": "`display: grid`, `gap`",
+                "en": "`display: grid`, `gap`"
+              }
+            ],
+            [
+              {
+                "es": "Estándar reciente con adopción desigual",
+                "en": "Recent standard with uneven adoption"
+              },
+              {
+                "es": "Funciona en navegadores actuales, pero conviene probar y ofrecer alternativa.",
+                "en": "Works in current browsers, but test it and provide a fallback."
+              },
+              {
+                "es": "`:has()`, `@container`",
+                "en": "`:has()`, `@container`"
+              }
+            ],
+            [
+              {
+                "es": "Experimental o borrador",
+                "en": "Experimental or draft"
+              },
+              {
+                "es": "Puede cambiar o faltar en navegadores; no lo uses como única vía.",
+                "en": "May change or be missing; do not rely on it as the only path."
+              },
+              {
+                "es": "Anchor positioning",
+                "en": "Anchor positioning"
+              }
+            ],
+            [
+              {
+                "es": "Obsoleto",
+                "en": "Deprecated"
+              },
+              {
+                "es": "Se mantiene por compatibilidad; existe una alternativa moderna.",
+                "en": "Kept for compatibility; a modern alternative exists."
+              },
+              {
+                "es": "`clip` frente a `clip-path`",
+                "en": "`clip` versus `clip-path`"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "La base funciona sin container queries; la mejora se aplica solo si el navegador la entiende.",
+            "en": "The base works without container queries; the enhancement applies only if the browser understands it."
+          },
+          "code": ".card {\n  padding: 1rem;\n}\n\n@supports (container-type: inline-size) {\n  .card {\n    container-type: inline-size;\n  }\n\n  @container (min-width: 30rem) {\n    .card__body {\n      display: grid;\n      grid-template-columns: 1fr 1fr;\n    }\n  }\n}"
+        },
+        {
+          "type": "steps",
+          "title": {
+            "es": "Mejora progresiva en tres pasos",
+            "en": "Progressive enhancement in three steps"
+          },
+          "items": [
+            {
+              "title": {
+                "es": "Haz que la base funcione",
+                "en": "Make the base work"
+              },
+              "body": {
+                "es": "Empieza con HTML semántico y estilos simples que cualquier navegador objetivo pueda mostrar.",
+                "en": "Start with semantic HTML and simple styles that every target browser can render."
+              }
+            },
+            {
+              "title": {
+                "es": "Añade una feature query",
+                "en": "Add a feature query"
+              },
+              "body": {
+                "es": "Envuelve la mejora en `@supports` para que solo se aplique cuando la función existe.",
+                "en": "Wrap the enhancement in `@supports` so it applies only when the feature exists."
+              }
+            },
+            {
+              "title": {
+                "es": "Prueba ambos caminos",
+                "en": "Test both paths"
+              },
+              "body": {
+                "es": "Verifica el resultado con la función disponible y sin ella. Una captura en un solo navegador no demuestra compatibilidad.",
+                "en": "Verify the result with and without the feature. A screenshot in one browser does not prove compatibility."
+              }
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "compat",
+          "title": {
+            "es": "Una referencia, no una promesa",
+            "en": "A reference, not a promise"
+          },
+          "body": {
+            "es": "El curso se apoya en CSS Snapshot 2026, las especificaciones del W3C y MDN. Aun así, el soporte cambia: comprueba tu matriz de navegadores antes de afirmar que algo funciona en todas partes.",
+            "en": "The course relies on CSS Snapshot 2026, W3C specifications, and MDN. Support still changes: check your browser matrix before claiming something works everywhere."
+          }
+        },
+        {
+          "type": "comparison",
+          "title": {
+            "es": "Detectar funciones, no navegadores",
+            "en": "Detect features, not browsers"
+          },
+          "bad": {
+            "label": {
+              "es": "Evitar",
+              "en": "Avoid"
+            },
+            "code": "/* Frágil: el agente cambia y la versión no predice la función. */\nif (isBrowserX && version > 42) {\n  enableGridLayout();\n}",
+            "note": {
+              "es": "La detección por navegador envejece mal y no dice si la función concreta está disponible.",
+              "en": "Browser sniffing ages badly and does not tell you whether the concrete feature is available."
+            }
+          },
+          "good": {
+            "label": {
+              "es": "Preferir",
+              "en": "Prefer"
+            },
+            "code": ".layout {\n  display: block; /* base */\n}\n\n@supports (display: grid) {\n  .layout {\n    display: grid;\n    gap: 1rem;\n  }\n}",
+            "note": {
+              "es": "La consulta pregunta por la función y deja un camino claro cuando no existe.",
+              "en": "The query asks about the feature and leaves a clear path when it is missing."
+            }
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Hablar de “CSS 4” como una versión cerrada",
+                "en": "Treating “CSS 4” as a closed version"
+              },
+              "body": {
+                "es": "Los módulos tienen niveles independientes. Una función puede ser estable en un módulo y otra seguir en borrador.",
+                "en": "Modules have independent levels. One feature may be stable in one module while another is still a draft."
+              }
+            },
+            {
+              "title": {
+                "es": "Generalizar desde un solo navegador",
+                "en": "Generalizing from one browser"
+              },
+              "body": {
+                "es": "Que funcione en tu equipo no demuestra que funcione en todos los navegadores objetivo.",
+                "en": "Working on your machine does not prove it works in every target browser."
+              }
+            },
+            {
+              "title": {
+                "es": "Confundir @supports con un polyfill",
+                "en": "Confusing @supports with a polyfill"
+              },
+              "body": {
+                "es": "`@supports` elige un camino; no implementa la función que falta.",
+                "en": "`@supports` chooses a path; it does not implement the missing feature."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Cuál de estas prácticas es mejora progresiva?",
+            "en": "Which of these practices is progressive enhancement?"
+          },
+          "options": [
+            {
+              "es": "Usar solo funciones experimentales y avisar al usuario.",
+              "en": "Use only experimental features and warn the user."
+            },
+            {
+              "es": "Ofrecer una base funcional y añadir una mejora con @supports.",
+              "en": "Provide a working base and add an enhancement with @supports."
+            },
+            {
+              "es": "Detectar el nombre del navegador para decidir el CSS.",
+              "en": "Detect the browser name to decide the CSS."
+            },
+            {
+              "es": "Ocultar el contenido si una función no está disponible.",
+              "en": "Hide content when a feature is unavailable."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "La mejora progresiva garantiza una experiencia básica y añade capacidades cuando el navegador las admite.",
+            "en": "Progressive enhancement guarantees a basic experience and adds capabilities when the browser supports them."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "CSS es modular: no hay una versión única que lo abarque todo.",
+              "en": "CSS is modular: no single version covers everything."
+            },
+            {
+              "es": "Cada función tiene su propio estado de estabilidad y adopción.",
+              "en": "Each feature has its own stability and adoption status."
+            },
+            {
+              "es": "`@supports` permite aplicar mejoras sin romper la base.",
+              "en": "`@supports` applies enhancements without breaking the base."
+            },
+            {
+              "es": "No afirmes compatibilidad universal sin probarla.",
+              "en": "Do not claim universal compatibility without testing it."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m01-l03-01"
+      ],
+      "relatedLessonIds": [
+        "m01-l02",
+        "m02-l01"
+      ],
+      "tags": [
+        "estandares",
+        "compatibilidad",
+        "supports",
+        "modulos"
+      ]
+    }
+  ]
+}

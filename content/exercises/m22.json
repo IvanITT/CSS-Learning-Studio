@@ -1,0 +1,1095 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m22",
+  "exercises": [
+    {
+      "id": "ex-m22-l01-01",
+      "lessonId": "m22-l01",
+      "family": "architecture",
+      "title": {
+        "es": "Capas y tokens para una tarjeta",
+        "en": "Layers and tokens for a card"
+      },
+      "prompt": {
+        "es": "La tarjeta funciona por accidente: usa valores sueltos y un !important. Reorganízala con una capa de componentes y tokens semánticos, sin cambiar su aspecto.",
+        "en": "The card works by accident: it uses loose values and an !important. Reorganize it with a component layer and semantic tokens, without changing its appearance."
+      },
+      "instructions": {
+        "es": [
+          "Declara una capa llamada components.",
+          "Define --color-accent como #0f766e y úsalo en el título.",
+          "El borde de la tarjeta debe usar var(--color-border).",
+          "No debe quedar ningún !important."
+        ],
+        "en": [
+          "Declare a layer named components.",
+          "Define --color-accent as #0f766e and use it on the title.",
+          "The card border must use var(--color-border).",
+          "No !important may remain."
+        ]
+      },
+      "html": "<article class=\"card\">\n  <h2 class=\"title\">Panel de control</h2>\n  <p class=\"muted\">Datos actualizados</p>\n</article>",
+      "css": ".card {\n  border: 1px solid #d9d4c7;\n  padding: 1rem;\n  background-color: #ffffff;\n}\n\n.title {\n  color: #0f766e !important;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Existe una capa components",
+            "en": "A components layer exists"
+          },
+          "why": {
+            "es": "La capa separa componentes de base y utilidades.",
+            "en": "The layer separates components from base and utilities."
+          },
+          "hint": {
+            "es": "Escribe @layer components { ... }.",
+            "en": "Write @layer components { ... }."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "layer",
+            "condition": "components"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El token --color-accent vale #0f766e",
+            "en": "The --color-accent token is #0f766e"
+          },
+          "why": {
+            "es": "El color debe tener un nombre semántico y una fuente única.",
+            "en": "The color needs a semantic name and a single source."
+          },
+          "hint": {
+            "es": "Declara --color-accent: #0f766e en :root.",
+            "en": "Declare --color-accent: #0f766e on :root."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--color-accent",
+            "value": "#0f766e",
+            "usedBy": ".title"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El borde usa un token",
+            "en": "The border uses a token"
+          },
+          "why": {
+            "es": "El color del borde no debe estar repetido en cada componente.",
+            "en": "The border color must not be repeated in every component."
+          },
+          "hint": {
+            "es": "Usa border: 1px solid var(--color-border).",
+            "en": "Use border: 1px solid var(--color-border)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "border",
+            "value": {
+              "kind": "contains",
+              "value": "var(--color-border)"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El título resuelve al color esperado",
+            "en": "The title resolves to the expected color"
+          },
+          "why": {
+            "es": "El token debe llegar al componente y producir el mismo resultado.",
+            "en": "The token must reach the component and produce the same result."
+          },
+          "hint": {
+            "es": "Aplica color: var(--color-accent) al título.",
+            "en": "Apply color: var(--color-accent) to the title."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".title",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "No se usa !important",
+            "en": "No !important is used"
+          },
+          "why": {
+            "es": "La capa y la especificidad deben resolver el conflicto.",
+            "en": "The layer and specificity must resolve the conflict."
+          },
+          "hint": {
+            "es": "Elimina !important del color del título.",
+            "en": "Remove !important from the title color."
+          },
+          "check": {
+            "type": "prohibited",
+            "important": true
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Los tokens pueden vivir en :root, fuera de la capa.",
+          "en": "Tokens can live on :root, outside the layer."
+        },
+        {
+          "es": "Una capa no cambia el aspecto por sí sola; solo el orden de la cascada.",
+          "en": "A layer does not change appearance by itself; only cascade order."
+        }
+      ],
+      "solution": {
+        "css": ":root {\n  --color-accent: #0f766e;\n  --color-border: #d9d4c7;\n}\n\n@layer components {\n  .card {\n    border: 1px solid var(--color-border);\n    padding: 1rem;\n    background-color: #ffffff;\n  }\n\n  .title {\n    color: var(--color-accent);\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "layer",
+        "tokens",
+        "custom-properties"
+      ],
+      "concepts": [
+        "cascada-por-capas",
+        "tokens-semanticos"
+      ],
+      "moduleId": "m22",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Capas y tokens para una tarjeta» con una cascada explícita y colores con nombre.",
+          "en": "You solved “Layers and tokens for a card” with an explicit cascade and named colors."
+        },
+        "fail": {
+          "es": "Revisa la capa, los tokens y el uso de var(). Si el color no cambia, comprueba que el token esté definido y aplicado.",
+          "en": "Review the layer, the tokens, and the use of var(). If the color does not change, check that the token is defined and applied."
+        }
+      }
+    },
+    {
+      "id": "ex-m22-l03-01",
+      "lessonId": "m22-l03",
+      "family": "architecture",
+      "title": {
+        "es": "Del número mágico al token",
+        "en": "From magic number to token"
+      },
+      "prompt": {
+        "es": "El panel usa 17px y un selector por ubicación. Sustituye el valor por un token de espacio y da al título su propio selector, sin alterar el diseño.",
+        "en": "The panel uses 17px and a location selector. Replace the value with a spacing token and give the title its own selector, without changing the design."
+      },
+      "instructions": {
+        "es": [
+          "Define --space-4 como 1rem y úsalo en el relleno del panel.",
+          "El relleno superior debe resolverse a 16px.",
+          "El título debe tener su propio selector .panel-title.",
+          "No debe quedar el selector .panel .panel-title."
+        ],
+        "en": [
+          "Define --space-4 as 1rem and use it for the panel padding.",
+          "The top padding must resolve to 16px.",
+          "The title must have its own .panel-title selector.",
+          "The .panel .panel-title selector must not remain."
+        ]
+      },
+      "html": "<section class=\"panel\">\n  <h2 class=\"panel-title\">Estado del proyecto</h2>\n  <p class=\"panel-body\">Sin incidencias abiertas.</p>\n</section>",
+      "css": ".panel {\n  padding: 17px;\n  border: 1px solid #d9d4c7;\n  background-color: #ffffff;\n}\n\n.panel .panel-title {\n  margin: 0 0 0.5rem;\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El token --space-4 vale 1rem",
+            "en": "The --space-4 token is 1rem"
+          },
+          "why": {
+            "es": "El espacio debe formar parte de una escala reutilizable.",
+            "en": "Spacing must belong to a reusable scale."
+          },
+          "hint": {
+            "es": "Declara --space-4: 1rem en :root.",
+            "en": "Declare --space-4: 1rem on :root."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--space-4",
+            "value": "1rem",
+            "usedBy": ".panel"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El panel usa el token en padding",
+            "en": "The panel uses the token in padding"
+          },
+          "why": {
+            "es": "Definir un token sin usarlo no mejora la mantenibilidad.",
+            "en": "Defining a token without using it does not improve maintainability."
+          },
+          "hint": {
+            "es": "Usa padding: var(--space-4).",
+            "en": "Use padding: var(--space-4)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel",
+            "property": "padding",
+            "value": {
+              "kind": "contains",
+              "value": "var(--space-4)"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El relleno superior mide 16px",
+            "en": "The top padding measures 16px"
+          },
+          "why": {
+            "es": "El token debe resolver al valor que el diseño espera.",
+            "en": "The token must resolve to the value the design expects."
+          },
+          "hint": {
+            "es": "Comprueba el padding-top en el navegador.",
+            "en": "Check padding-top in the browser."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "padding-top",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El título tiene un selector propio",
+            "en": "The title has its own selector"
+          },
+          "why": {
+            "es": "El componente no debe depender de su contenedor.",
+            "en": "The component must not depend on its container."
+          },
+          "hint": {
+            "es": "Escribe una regla .panel-title.",
+            "en": "Write a .panel-title rule."
+          },
+          "check": {
+            "type": "selector-usage",
+            "selector": ".panel-title"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "No queda el selector por ubicación",
+            "en": "The location selector is gone"
+          },
+          "why": {
+            "es": "El selector descendiente acopla el título al panel.",
+            "en": "The descendant selector couples the title to the panel."
+          },
+          "hint": {
+            "es": "Elimina .panel .panel-title.",
+            "en": "Remove .panel .panel-title."
+          },
+          "check": {
+            "type": "prohibited",
+            "selector": ".panel .panel-title"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El token debe usarse en el panel; no basta con declararlo.",
+          "en": "The token must be used on the panel; declaring it is not enough."
+        },
+        {
+          "es": "El margen del título puede seguir usando valores, pero su selector no debe depender del panel.",
+          "en": "The title margin can still use values, but its selector must not depend on the panel."
+        }
+      ],
+      "solution": {
+        "css": ":root {\n  --space-4: 1rem;\n}\n\n.panel {\n  padding: var(--space-4);\n  border: 1px solid #d9d4c7;\n  background-color: #ffffff;\n}\n\n.panel-title {\n  margin-block: 0 0.5rem;\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "tokens",
+        "refactor",
+        "selectores"
+      ],
+      "concepts": [
+        "escala-de-espaciado",
+        "propiedad-del-componente"
+      ],
+      "moduleId": "m22",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Del número mágico al token» con una escala de espacio y un selector independiente.",
+          "en": "You solved “From magic number to token” with a spacing scale and an independent selector."
+        },
+        "fail": {
+          "es": "Revisa la definición y el uso de --space-4, y elimina el selector descendiente del título.",
+          "en": "Review the definition and use of --space-4, and remove the descendant selector for the title."
+        }
+      }
+    },
+    {
+      "id": "ex-m22-l01-02",
+      "lessonId": "m22-l01",
+      "family": "architecture",
+      "title": {
+        "es": "Utilidad que gana por capa",
+        "en": "Utility that wins by layer"
+      },
+      "prompt": {
+        "es": "El aviso de stock usa !important para imponerse a la tarjeta. Reorganiza el CSS en capas para que la utilidad gane por orden y use un token de color.",
+        "en": "The stock alert uses !important to beat the card. Reorganize the CSS into layers so the utility wins by order and uses a color token."
+      },
+      "instructions": {
+        "es": [
+          "Declara las capas components y utilities en ese orden.",
+          "Define --color-alert como #b45309.",
+          "La utilidad .text-alert debe usar var(--color-alert).",
+          "No debe quedar ningún !important."
+        ],
+        "en": [
+          "Declare the components and utilities layers in that order.",
+          "Define --color-alert as #b45309.",
+          "The .text-alert utility must use var(--color-alert).",
+          "No !important may remain."
+        ]
+      },
+      "html": "<p class=\"card text-alert\">Stock bajo</p>",
+      "css": ".card {\n  background-color: #fffdf8;\n  color: #1b1a16;\n  padding: 1rem;\n}\n\n.text-alert {\n  color: #b45309 !important;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Las capas están declaradas en orden",
+            "en": "The layers are declared in order"
+          },
+          "why": {
+            "es": "El orden explícito evita depender de la posición de los archivos.",
+            "en": "The explicit order avoids depending on file position."
+          },
+          "hint": {
+            "es": "Escribe @layer components, utilities;.",
+            "en": "Write @layer components, utilities;."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "layer",
+            "condition": "components,utilities"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El token de alerta existe y se usa",
+            "en": "The alert token exists and is used"
+          },
+          "why": {
+            "es": "El color debe tener un nombre semántico y una fuente única.",
+            "en": "The color needs a semantic name and a single source."
+          },
+          "hint": {
+            "es": "Declara --color-alert: #b45309 en :root.",
+            "en": "Declare --color-alert: #b45309 on :root."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--color-alert",
+            "value": "#b45309",
+            "usedBy": ".text-alert"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La utilidad consume el token",
+            "en": "The utility consumes the token"
+          },
+          "why": {
+            "es": "Una utilidad debe leer la decisión, no repetir el literal.",
+            "en": "A utility must read the decision, not repeat the literal."
+          },
+          "hint": {
+            "es": "Usa color: var(--color-alert) en .text-alert.",
+            "en": "Use color: var(--color-alert) in .text-alert."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".text-alert",
+            "property": "color",
+            "value": {
+              "kind": "contains",
+              "value": "var(--color-alert)"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El color final es el esperado",
+            "en": "The final color is the expected one"
+          },
+          "why": {
+            "es": "La capa de utilidades debe ganar sin !important.",
+            "en": "The utilities layer must win without !important."
+          },
+          "hint": {
+            "es": "Comprueba el color computado de .text-alert.",
+            "en": "Check the computed color of .text-alert."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".text-alert",
+            "property": "color",
+            "equals": "#b45309"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "No se usa !important",
+            "en": "No !important is used"
+          },
+          "why": {
+            "es": "La cascada por capas debe resolver el conflicto.",
+            "en": "The layer cascade must resolve the conflict."
+          },
+          "hint": {
+            "es": "Elimina !important del color de la utilidad.",
+            "en": "Remove !important from the utility color."
+          },
+          "check": {
+            "type": "prohibited",
+            "important": true
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "La capa de utilidades va después de components en la declaración.",
+          "en": "The utilities layer comes after components in the declaration."
+        },
+        {
+          "es": "Un token en :root puede quedar fuera de las capas.",
+          "en": "A token on :root can stay outside the layers."
+        }
+      ],
+      "solution": {
+        "css": ":root {\n  --color-alert: #b45309;\n}\n\n@layer components, utilities;\n\n@layer components {\n  .card {\n    background-color: #fffdf8;\n    color: #1b1a16;\n    padding: 1rem;\n  }\n}\n\n@layer utilities {\n  .text-alert {\n    color: var(--color-alert);\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "layer",
+        "utilities",
+        "tokens"
+      ],
+      "concepts": [
+        "cascada-por-capas",
+        "utilidad-sin-important"
+      ],
+      "moduleId": "m22",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Utilidad que gana por capa» con orden explícito y un token.",
+          "en": "You solved “Utility that wins by layer” with explicit order and a token."
+        },
+        "fail": {
+          "es": "Revisa el orden de @layer, el token y el uso de var(). La utilidad no necesita !important.",
+          "en": "Review the @layer order, the token, and the use of var(). The utility does not need !important."
+        }
+      }
+    },
+    {
+      "id": "ex-m22-l02-01",
+      "lessonId": "m22-l02",
+      "family": "architecture",
+      "title": {
+        "es": "Estado de carga con atributo",
+        "en": "Loading state with an attribute"
+      },
+      "prompt": {
+        "es": "La tarjeta marca su estado de carga con una clase extra. Usa el atributo data-state que ya existe como única fuente y ajusta la opacidad a 0.6.",
+        "en": "The card marks its loading state with an extra class. Use the existing data-state attribute as the single source and set opacity to 0.6."
+      },
+      "instructions": {
+        "es": [
+          "El estado debe seleccionarse con [data-state=\"busy\"].",
+          "La opacidad del estado ocupado debe ser 0.6.",
+          "No debe quedar el selector .card.busy.",
+          "El fondo de la tarjeta debe seguir siendo #fffdf8."
+        ],
+        "en": [
+          "The state must be selected with [data-state=\"busy\"].",
+          "The busy state opacity must be 0.6.",
+          "The .card.busy selector must not remain.",
+          "The card background must remain #fffdf8."
+        ]
+      },
+      "html": "<article class=\"card busy\" data-state=\"busy\">\n  <h2 class=\"card-title\">Sincronizando</h2>\n  <p>Espera un momento.</p>\n</article>",
+      "css": ".card {\n  background-color: #fffdf8;\n  padding: 1rem;\n}\n\n.card.busy {\n  opacity: 0.4;\n}\n\n.card-title {\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El estado usa el atributo",
+            "en": "The state uses the attribute"
+          },
+          "why": {
+            "es": "El atributo ya comunica el estado y evita duplicar fuentes de verdad.",
+            "en": "The attribute already communicates state and avoids duplicate sources of truth."
+          },
+          "hint": {
+            "es": "Escribe una regla .card[data-state=\"busy\"].",
+            "en": "Write a .card[data-state=\"busy\"] rule."
+          },
+          "check": {
+            "type": "selector-usage",
+            "selector": ".card[data-state=\"busy\"]"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La opacidad del estado es 0.6",
+            "en": "The state opacity is 0.6"
+          },
+          "why": {
+            "es": "El valor debe declararse en la regla del atributo.",
+            "en": "The value must be declared in the attribute rule."
+          },
+          "hint": {
+            "es": "Dentro de la regla, usa opacity: 0.6.",
+            "en": "Inside the rule, use opacity: 0.6."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card[data-state=\"busy\"]",
+            "property": "opacity",
+            "value": {
+              "number": 0.6
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El navegador calcula 0.6",
+            "en": "The browser computes 0.6"
+          },
+          "why": {
+            "es": "La regla del atributo debe ser la que gana.",
+            "en": "The attribute rule must be the one that wins."
+          },
+          "hint": {
+            "es": "Comprueba opacity en .card.",
+            "en": "Check opacity on .card."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "opacity",
+            "equals": {
+              "number": 0.6
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La clase de estado desaparece",
+            "en": "The state class is gone"
+          },
+          "why": {
+            "es": "Mantener clase y atributo permite que se desincronicen.",
+            "en": "Keeping both class and attribute lets them get out of sync."
+          },
+          "hint": {
+            "es": "Elimina la regla .card.busy.",
+            "en": "Remove the .card.busy rule."
+          },
+          "check": {
+            "type": "prohibited",
+            "selector": ".card.busy"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La tarjeta conserva su fondo",
+            "en": "The card keeps its background"
+          },
+          "why": {
+            "es": "El estado de carga no debe cambiar la superficie.",
+            "en": "The loading state must not change the surface."
+          },
+          "hint": {
+            "es": "No cambies background-color en .card.",
+            "en": "Do not change background-color on .card."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "background-color",
+            "equals": "#fffdf8"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El atributo data-state ya está en el HTML; no necesitas añadir clases.",
+          "en": "The data-state attribute is already in the HTML; you do not need extra classes."
+        },
+        {
+          "es": "Los selectores de atributo no suben la especificidad más que una clase.",
+          "en": "Attribute selectors do not raise specificity more than a class."
+        }
+      ],
+      "solution": {
+        "css": ".card {\n  background-color: #fffdf8;\n  padding: 1rem;\n}\n\n.card[data-state=\"busy\"] {\n  opacity: 0.6;\n}\n\n.card-title {\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "estados",
+        "data-state",
+        "selectores"
+      ],
+      "concepts": [
+        "fuente-unica-de-estado",
+        "selector-de-atributo"
+      ],
+      "moduleId": "m22",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Estado de carga con atributo» con una sola fuente de estado.",
+          "en": "You solved “Loading state with an attribute” with a single state source."
+        },
+        "fail": {
+          "es": "Revisa el selector de atributo y elimina .card.busy. La opacidad debe ser 0.6.",
+          "en": "Review the attribute selector and remove .card.busy. Opacity must be 0.6."
+        }
+      }
+    },
+    {
+      "id": "ex-m22-l02-02",
+      "lessonId": "m22-l02",
+      "family": "architecture",
+      "title": {
+        "es": "Base :where() fácil de sobrescribir",
+        "en": "Base :where() that is easy to override"
+      },
+      "prompt": {
+        "es": "El estilo base de los títulos tiene demasiada especificidad y el destacado no puede cambiar su margen. Baja la base con :where() para que .lead gane.",
+        "en": "The heading base style has too much specificity and the featured item cannot change its margin. Lower the base with :where() so .lead can win."
+      },
+      "instructions": {
+        "es": [
+          "La base debe escribirse como :where(.prose) h2.",
+          "El margen de bloque base debe ser 0 0.5rem.",
+          "El título normal debe conservar 8px de margen inferior.",
+          "El destacado debe resolver 32px de margen inferior."
+        ],
+        "en": [
+          "The base must be written as :where(.prose) h2.",
+          "The base block margin must be 0 0.5rem.",
+          "The normal heading must keep an 8px bottom margin.",
+          "The featured heading must resolve to a 32px bottom margin."
+        ]
+      },
+      "html": "<div class=\"prose\">\n  <h2 class=\"base-heading\">Normal</h2>\n  <h2 class=\"lead\">Destacado</h2>\n</div>",
+      "css": ".prose h2 {\n  margin: 0 0 8px;\n  color: #1b1a16;\n}\n\n.lead {\n  margin-block-end: 2rem;\n  color: #b45309;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La base usa :where()",
+            "en": "The base uses :where()"
+          },
+          "why": {
+            "es": ":where() aporta cero especificidad y deja ganar al componente.",
+            "en": ":where() contributes zero specificity and lets the component win."
+          },
+          "hint": {
+            "es": "Escribe :where(.prose) h2 { ... }.",
+            "en": "Write :where(.prose) h2 { ... }."
+          },
+          "check": {
+            "type": "selector-usage",
+            "selector": ":where(.prose) h2"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El margen base usa la escala",
+            "en": "The base margin uses the scale"
+          },
+          "why": {
+            "es": "0.5rem es el espacio previsto entre título y texto.",
+            "en": "0.5rem is the intended space between heading and text."
+          },
+          "hint": {
+            "es": "Declara margin-block: 0 0.5rem.",
+            "en": "Declare margin-block: 0 0.5rem."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ":where(.prose) h2",
+            "property": "margin-block",
+            "value": {
+              "kind": "contains",
+              "value": "0.5rem"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El título normal conserva 8px",
+            "en": "The normal heading keeps 8px"
+          },
+          "why": {
+            "es": "Bajar la especificidad no debe cambiar el aspecto base.",
+            "en": "Lowering specificity must not change the base appearance."
+          },
+          "hint": {
+            "es": "Comprueba margin-bottom en .base-heading.",
+            "en": "Check margin-bottom on .base-heading."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".base-heading",
+            "property": "margin-bottom",
+            "equals": {
+              "px": 8,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El destacado gana con 32px",
+            "en": "The featured item wins with 32px"
+          },
+          "why": {
+            "es": "La clase .lead debe poder sobrescribir la base.",
+            "en": "The .lead class must be able to override the base."
+          },
+          "hint": {
+            "es": "Comprueba margin-bottom en .lead.",
+            "en": "Check margin-bottom on .lead."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".lead",
+            "property": "margin-bottom",
+            "equals": {
+              "px": 32,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El destacado declara 2rem",
+            "en": "The featured item declares 2rem"
+          },
+          "why": {
+            "es": "El valor debe existir en la fuente, no solo en el resultado.",
+            "en": "The value must exist in the source, not only in the result."
+          },
+          "hint": {
+            "es": "Declara margin-block-end: 2rem en .lead.",
+            "en": "Declare margin-block-end: 2rem on .lead."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".lead",
+            "property": "margin-block-end",
+            "value": {
+              "px": 32,
+              "tolerance": 0.5
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": ":where() no aporta especificidad; el selector interior sigue contando para la coincidencia.",
+          "en": ":where() adds no specificity; the inner selector still counts for matching."
+        },
+        {
+          "es": "Coloca .lead después de la base para que el orden también ayude.",
+          "en": "Place .lead after the base so order helps too."
+        }
+      ],
+      "solution": {
+        "css": ":where(.prose) h2 {\n  margin-block: 0 0.5rem;\n  color: #1b1a16;\n}\n\n.lead {\n  margin-block-end: 2rem;\n  color: #b45309;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "where",
+        "especificidad",
+        "base"
+      ],
+      "concepts": [
+        "especificidad-cero",
+        "estilo-base-sobrescribible"
+      ],
+      "moduleId": "m22",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Base :where() fácil de sobrescribir» con una base de especificidad cero.",
+          "en": "You solved “Base :where() that is easy to override” with a zero-specificity base."
+        },
+        "fail": {
+          "es": "Revisa :where(), margin-block y el orden de .lead. La base no debe imponerse al destacado.",
+          "en": "Review :where(), margin-block, and the .lead order. The base must not beat the featured item."
+        }
+      }
+    },
+    {
+      "id": "ex-m22-l03-02",
+      "lessonId": "m22-l03",
+      "family": "architecture",
+      "title": {
+        "es": "Sombra tokenizada sin cambiar el aspecto",
+        "en": "Tokenized shadow without changing appearance"
+      },
+      "prompt": {
+        "es": "El color de la sombra está repetido en dos capas. Conviértelo en un token y úsalo en ambas, manteniendo exactamente la misma elevación.",
+        "en": "The shadow color is repeated across two layers. Turn it into a token and use it in both, keeping exactly the same elevation."
+      },
+      "instructions": {
+        "es": [
+          "Define --shadow-color como rgb(27 26 22 / 0.12).",
+          "Las dos capas de box-shadow deben usar var(--shadow-color).",
+          "La elevación de 0 16px 32px debe mantenerse.",
+          "El fondo de la tarjeta debe seguir siendo #fffdf8."
+        ],
+        "en": [
+          "Define --shadow-color as rgb(27 26 22 / 0.12).",
+          "Both box-shadow layers must use var(--shadow-color).",
+          "The 0 16px 32px elevation must remain.",
+          "The tile background must remain #fffdf8."
+        ]
+      },
+      "html": "<article class=\"tile\">\n  <h2 class=\"tile-title\">Actividad</h2>\n  <p>Últimos cambios del equipo.</p>\n</article>",
+      "css": ".tile {\n  background-color: #fffdf8;\n  padding: 1rem;\n  box-shadow:\n    0 2px 4px rgb(27 26 22 / 0.12),\n    0 16px 32px rgb(27 26 22 / 0.12);\n}\n\n.tile-title {\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El token de sombra existe",
+            "en": "The shadow token exists"
+          },
+          "why": {
+            "es": "El color repetido debe tener una fuente única.",
+            "en": "The repeated color needs a single source."
+          },
+          "hint": {
+            "es": "Declara --shadow-color: rgb(27 26 22 / 0.12) en :root.",
+            "en": "Declare --shadow-color: rgb(27 26 22 / 0.12) on :root."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--shadow-color",
+            "value": "rgb(27 26 22 / 0.12)",
+            "usedBy": ".tile"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La sombra usa el token",
+            "en": "The shadow uses the token"
+          },
+          "why": {
+            "es": "Definir el token sin aplicarlo no elimina la repetición.",
+            "en": "Defining the token without applying it does not remove repetition."
+          },
+          "hint": {
+            "es": "Usa var(--shadow-color) en ambas capas de box-shadow.",
+            "en": "Use var(--shadow-color) in both box-shadow layers."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".tile",
+            "property": "box-shadow",
+            "value": {
+              "kind": "contains",
+              "value": "var(--shadow-color)"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La elevación no cambia",
+            "en": "The elevation does not change"
+          },
+          "why": {
+            "es": "Un refactor debe preservar el resultado visible.",
+            "en": "A refactor must preserve the visible result."
+          },
+          "hint": {
+            "es": "Comprueba que box-shadow conserva 0 16px 32px.",
+            "en": "Check that box-shadow keeps 0 16px 32px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".tile",
+            "property": "box-shadow",
+            "equals": {
+              "kind": "contains",
+              "value": "0px 16px 32px"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La tarjeta conserva su fondo",
+            "en": "The tile keeps its background"
+          },
+          "why": {
+            "es": "El cambio de color de sombra no debe tocar la superficie.",
+            "en": "Changing the shadow color must not touch the surface."
+          },
+          "hint": {
+            "es": "No cambies background-color en .tile.",
+            "en": "Do not change background-color on .tile."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".tile",
+            "property": "background-color",
+            "equals": "#fffdf8"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El token puede representar solo el color; las medidas siguen en box-shadow.",
+          "en": "The token can represent only the color; measurements stay in box-shadow."
+        },
+        {
+          "es": "Dos usos de var() en la misma propiedad son válidos.",
+          "en": "Two uses of var() in the same property are valid."
+        }
+      ],
+      "solution": {
+        "css": ":root {\n  --shadow-color: rgb(27 26 22 / 0.12);\n}\n\n.tile {\n  background-color: #fffdf8;\n  padding: 1rem;\n  box-shadow:\n    0 2px 4px var(--shadow-color),\n    0 16px 32px var(--shadow-color);\n}\n\n.tile-title {\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "tokens",
+        "box-shadow",
+        "refactor"
+      ],
+      "concepts": [
+        "token-de-sombra",
+        "refactor-sin-cambios"
+      ],
+      "moduleId": "m22",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Sombra tokenizada sin cambiar el aspecto» con una sola fuente de color.",
+          "en": "You solved “Tokenized shadow without changing appearance” with a single color source."
+        },
+        "fail": {
+          "es": "Revisa la definición de --shadow-color y su uso en ambas capas. La elevación debe ser idéntica.",
+          "en": "Review the --shadow-color definition and its use in both layers. Elevation must be identical."
+        }
+      }
+    }
+  ]
+}

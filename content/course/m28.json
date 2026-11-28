@@ -1,0 +1,735 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m28",
+    "order": 28,
+    "slug": "proyecto-final",
+    "title": {
+      "es": "Proyecto final: sistema y página",
+      "en": "Capstone: system and page"
+    },
+    "summary": {
+      "es": "Integra todo el curso en una página coherente: tokens, capas, composición, estados, accesibilidad y una auditoría final que puedas defender.",
+      "en": "Integrate the whole course into a coherent page: tokens, layers, composition, states, accessibility, and a final audit you can defend."
+    },
+    "level": "advanced",
+    "prerequisites": [
+      "m01",
+      "m02",
+      "m03",
+      "m04",
+      "m05",
+      "m06",
+      "m07",
+      "m08",
+      "m09",
+      "m10",
+      "m11",
+      "m12",
+      "m13",
+      "m14",
+      "m15",
+      "m16",
+      "m17",
+      "m18",
+      "m19",
+      "m20",
+      "m21",
+      "m22",
+      "m23",
+      "m24",
+      "m25",
+      "m26",
+      "m27"
+    ],
+    "estimatedMinutes": 120,
+    "plannedLessons": 3,
+    "tags": [
+      "capstone",
+      "sistema-de-diseno",
+      "auditoria",
+      "proyecto"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m28-l01",
+      "moduleId": "m28",
+      "order": 1,
+      "title": {
+        "es": "Planificar el sistema",
+        "en": "Plan the system"
+      },
+      "dek": {
+        "es": "Antes de construir componentes, decide tokens, capas y nombres. Un sistema pequeño y coherente vale más que una biblioteca enorme sin criterio.",
+        "en": "Before building components, decide tokens, layers, and names. A small, coherent system is worth more than a huge library without judgment."
+      },
+      "objectives": [
+        {
+          "es": "Definir tokens de color, espacio y tipografía.",
+          "en": "Define color, spacing, and type tokens."
+        },
+        {
+          "es": "Establecer un orden de capas y una convención de nombres.",
+          "en": "Establish layer order and a naming convention."
+        },
+        {
+          "es": "Inventariar componentes y estados antes de escribir CSS.",
+          "en": "Inventory components and states before writing CSS."
+        }
+      ],
+      "estimatedMinutes": 40,
+      "prerequisites": [
+        "m27-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Un sistema de diseño en CSS no empieza con botones: empieza con decisiones. Color de texto, color secundario, superficie, marca, borde; una escala de espacio de cuatro o cinco pasos; una escala tipográfica limitada; radios y sombras con pocos valores. Cada token debe describir un papel, no un pigmento.\n\nDespués vienen las capas y los nombres. Un orden habitual es reset, base, layout, components, utilities. Los nombres de componente describen la pieza (.card, .badge), no su ubicación. Los estados se documentan aparte: hover, focus-visible, disabled, seleccionado, error. Si un estado no está en el inventario, no existe para quien lo implementa.",
+            "en": "A CSS design system does not start with buttons: it starts with decisions. Text color, secondary color, surface, brand, border; a four- or five-step spacing scale; a limited type scale; a few radii and shadows. Every token must describe a role, not a pigment.\n\nThen come layers and names. A common order is reset, base, layout, components, utilities. Component names describe the piece (.card, .badge), not its location. States are documented separately: hover, focus-visible, disabled, selected, error. If a state is not in the inventory, it does not exist for the person implementing it."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Un núcleo de tokens suficiente",
+            "en": "A sufficient token core"
+          },
+          "code": "@layer reset, base, layout, components, utilities;\n\n:root {\n  --color-text: #1b1a16;\n  --color-muted: #6b6b6b;\n  --color-surface: #ffffff;\n  --color-brand: #0f766e;\n  --color-border: #d9d4c7;\n  --space-1: 0.25rem;\n  --space-2: 0.5rem;\n  --space-4: 1rem;\n  --space-6: 1.5rem;\n  --radius: 0.75rem;\n  --step-0: 1rem;\n  --step-1: 1.25rem;\n  --step-2: 1.563rem;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Categorías de token",
+            "en": "Token categories"
+          },
+          "headers": [
+            {
+              "es": "Categoría",
+              "en": "Category"
+            },
+            {
+              "es": "Ejemplos",
+              "en": "Examples"
+            },
+            {
+              "es": "Regla",
+              "en": "Rule"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Color",
+                "en": "Color"
+              },
+              {
+                "es": "--color-text, --color-brand",
+                "en": "--color-text, --color-brand"
+              },
+              {
+                "es": "Describe un papel, no un tono.",
+                "en": "Describe a role, not a hue."
+              }
+            ],
+            [
+              {
+                "es": "Espacio",
+                "en": "Space"
+              },
+              {
+                "es": "--space-2, --space-4",
+                "en": "--space-2, --space-4"
+              },
+              {
+                "es": "Escala corta y consistente.",
+                "en": "Short, consistent scale."
+              }
+            ],
+            [
+              {
+                "es": "Tipografía",
+                "en": "Typography"
+              },
+              {
+                "es": "--step-0, --step-2",
+                "en": "--step-0, --step-2"
+              },
+              {
+                "es": "Pocos pasos, bien espaciados.",
+                "en": "Few steps, well spaced."
+              }
+            ],
+            [
+              {
+                "es": "Forma",
+                "en": "Shape"
+              },
+              {
+                "es": "--radius",
+                "en": "--radius"
+              },
+              {
+                "es": "Una o dos medidas.",
+                "en": "One or two measures."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "Documenta los estados",
+            "en": "Document the states"
+          },
+          "body": {
+            "es": "Un botón sin estado disabled documentado se implementa de tres formas distintas. Anota qué selector representa cada estado y qué cambio visual lo acompaña. La documentación más útil es la que evita una decisión repetida.",
+            "en": "A button without a documented disabled state gets implemented three different ways. Note which selector represents each state and what visual change accompanies it. The most useful documentation prevents a repeated decision."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Empezar por los componentes",
+                "en": "Starting with components"
+              },
+              "body": {
+                "es": "Si los botones se escriben antes de los tokens, cada uno inventa su color y su radio. Define el núcleo primero.",
+                "en": "If buttons are written before tokens, each invents its own color and radius. Define the core first."
+              }
+            },
+            {
+              "title": {
+                "es": "Crear cincuenta tokens",
+                "en": "Creating fifty tokens"
+              },
+              "body": {
+                "es": "Una escala enorme no es un sistema, es una lista. Empieza con lo que realmente se repite.",
+                "en": "A huge scale is not a system, it is a list. Start with what actually repeats."
+              }
+            },
+            {
+              "title": {
+                "es": "Nombrar por pigmento",
+                "en": "Naming by pigment"
+              },
+              "body": {
+                "es": "--azul-500 se rompe cuando el tema cambia. --color-accent sobrevive.",
+                "en": "--blue-500 breaks when the theme changes. --color-accent survives."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Cuál es un token semántico adecuado para texto secundario?",
+            "en": "Which is a suitable semantic token for secondary text?"
+          },
+          "options": [
+            {
+              "es": "--gris-500",
+              "en": "--gray-500"
+            },
+            {
+              "es": "--color-text-muted",
+              "en": "--color-text-muted"
+            },
+            {
+              "es": "--hex-6b6b6b",
+              "en": "--hex-6b6b6b"
+            },
+            {
+              "es": "--texto2",
+              "en": "--text2"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "--color-text-muted describe el papel del color y sigue teniendo sentido si cambia el valor. Los nombres por pigmento o por hex se vuelven falsos.",
+            "en": "--color-text-muted describes the color's role and still makes sense if the value changes. Pigment or hex names become false."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Primero decisiones, después componentes.",
+              "en": "Decisions first, components second."
+            },
+            {
+              "es": "Tokens semánticos y escalas cortas.",
+              "en": "Semantic tokens and short scales."
+            },
+            {
+              "es": "Documenta estados antes de implementarlos.",
+              "en": "Document states before implementing them."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m28-l01-01"
+      ],
+      "relatedLessonIds": [
+        "m28-l02",
+        "m28-l03"
+      ],
+      "tags": [
+        "tokens",
+        "capas",
+        "sistema"
+      ]
+    },
+    {
+      "id": "m28-l02",
+      "moduleId": "m28",
+      "order": 2,
+      "title": {
+        "es": "Construir la página",
+        "en": "Build the page"
+      },
+      "dek": {
+        "es": "Con el sistema decidido, la página se compone: armazón, hero, secciones, tarjetas y formulario. Cada pieza usa los mismos tokens.",
+        "en": "With the system decided, the page composes: shell, hero, sections, cards, and form. Every piece uses the same tokens."
+      },
+      "objectives": [
+        {
+          "es": "Componer una página con el armazón y las secciones.",
+          "en": "Compose a page with the shell and sections."
+        },
+        {
+          "es": "Reutilizar tokens en todos los componentes.",
+          "en": "Reuse tokens across all components."
+        },
+        {
+          "es": "Mantener el responsive sin romper el orden del DOM.",
+          "en": "Keep responsive behavior without breaking DOM order."
+        }
+      ],
+      "estimatedMinutes": 40,
+      "prerequisites": [
+        "m28-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "La página del proyecto reutiliza el armazón de tres filas, un ancho de lectura y una cuadrícula de secciones. El hero puede tener dos columnas en pantalla ancha y una en estrecha. Las tarjetas usan el mismo radio, borde y espacio que el resto. El formulario comparte tipografía, bordes y foco.\n\nLa tentación es añadir una regla nueva por sección. Resiste: si una sección necesita un color, un espacio o un radio que no existe, primero pregunta si es una decisión del sistema o una excepción. Las excepciones se documentan; las decisiones se convierten en tokens.",
+            "en": "The project page reuses the three-row shell, a reading width, and a section grid. The hero can have two columns on wide screens and one on narrow screens. Cards use the same radius, border, and spacing as everything else. The form shares typography, borders, and focus.\n\nThe temptation is to add a new rule for each section. Resist: if a section needs a color, space, or radius that does not exist, first ask whether it is a system decision or an exception. Exceptions are documented; decisions become tokens."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Armazón, hero y reflujo",
+            "en": "Shell, hero, and reflow"
+          },
+          "code": ".page {\n  min-height: 100svh;\n  display: grid;\n  grid-template-rows: auto 1fr auto;\n}\n\n.hero {\n  display: grid;\n  grid-template-columns: 1.2fr 1fr;\n  gap: var(--space-6);\n  align-items: start;\n}\n\n@media (max-width: 48rem) {\n  .hero {\n    grid-template-columns: 1fr;\n  }\n}\n\n.card {\n  padding: var(--space-4);\n  border: 1px solid var(--color-border);\n  border-radius: var(--radius);\n  background-color: var(--color-surface);\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Secciones y patrones",
+            "en": "Sections and patterns"
+          },
+          "headers": [
+            {
+              "es": "Sección",
+              "en": "Section"
+            },
+            {
+              "es": "Patrón",
+              "en": "Pattern"
+            },
+            {
+              "es": "Riesgo",
+              "en": "Risk"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Armazón",
+                "en": "Shell"
+              },
+              {
+                "es": "Grid de filas auto 1fr auto.",
+                "en": "Grid rows auto 1fr auto."
+              },
+              {
+                "es": "Alturas mágicas.",
+                "en": "Magic heights."
+              }
+            ],
+            [
+              {
+                "es": "Hero",
+                "en": "Hero"
+              },
+              {
+                "es": "Dos columnas que refluyen.",
+                "en": "Two columns that reflow."
+              },
+              {
+                "es": "Texto e imagen desalineados.",
+                "en": "Text and image misaligned."
+              }
+            ],
+            [
+              {
+                "es": "Tarjetas",
+                "en": "Cards"
+              },
+              {
+                "es": "Grid automático con mínimo.",
+                "en": "Automatic grid with a minimum."
+              },
+              {
+                "es": "Columnas fijas que desbordan.",
+                "en": "Fixed columns that overflow."
+              }
+            ],
+            [
+              {
+                "es": "Formulario",
+                "en": "Form"
+              },
+              {
+                "es": "Etiquetas visibles y foco.",
+                "en": "Visible labels and focus."
+              },
+              {
+                "es": "Placeholder como etiqueta.",
+                "en": "Placeholder as a label."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Espaciado improvisado por sección",
+                "en": "Improvised spacing per section"
+              },
+              "body": {
+                "es": "2rem aquí, 30px allí y 1.75rem al final rompen el ritmo. Usa la escala y documenta la excepción si es real.",
+                "en": "2rem here, 30px there, and 1.75rem at the end break the rhythm. Use the scale and document the exception if it is real."
+              }
+            },
+            {
+              "title": {
+                "es": "Reordenar el hero solo visualmente",
+                "en": "Reordering the hero only visually"
+              },
+              "body": {
+                "es": "Si la imagen debe ir antes en móvil, cámbiala en el HTML. El orden visual y el de lectura deben coincidir.",
+                "en": "If the image must come first on mobile, change it in HTML. Visual and reading order must match."
+              }
+            },
+            {
+              "title": {
+                "es": "Olvidar el foco en el formulario",
+                "en": "Forgetting focus in the form"
+              },
+              "body": {
+                "es": "Los campos también necesitan :focus-visible. Un borde de color no sustituye a un anillo claro.",
+                "en": "Fields also need :focus-visible. A colored border does not replace a clear ring."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué disposición mantiene el pie al final de una página corta?",
+            "en": "Which layout keeps the footer at the end of a short page?"
+          },
+          "options": [
+            {
+              "es": "display: block con height: 100vh",
+              "en": "display: block with height: 100vh"
+            },
+            {
+              "es": "Grid de filas auto 1fr auto con min-height",
+              "en": "Grid rows auto 1fr auto with min-height"
+            },
+            {
+              "es": "position: absolute en el footer",
+              "en": "position: absolute on the footer"
+            },
+            {
+              "es": "float: left en el main",
+              "en": "float: left on main"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "La fila 1fr absorbe el espacio sobrante y empuja el pie al final sin coordenadas ni alturas fijas.",
+            "en": "The 1fr row absorbs leftover space and pushes the footer to the end without coordinates or fixed heights."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "La página reutiliza el armazón y los tokens.",
+              "en": "The page reuses the shell and tokens."
+            },
+            {
+              "es": "Cada sección elige un patrón, no una regla nueva.",
+              "en": "Each section chooses a pattern, not a new rule."
+            },
+            {
+              "es": "El responsive no debe romper el orden del DOM.",
+              "en": "Responsive behavior must not break DOM order."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m28-l02-01"
+      ],
+      "relatedLessonIds": [
+        "m28-l01",
+        "m28-l03"
+      ],
+      "tags": [
+        "composicion",
+        "hero",
+        "tokens"
+      ]
+    },
+    {
+      "id": "m28-l03",
+      "moduleId": "m28",
+      "order": 3,
+      "title": {
+        "es": "Auditar, documentar y entregar",
+        "en": "Audit, document, and ship"
+      },
+      "dek": {
+        "es": "La entrega incluye lo que se ve y lo que se comprueba: teclado, zoom, contraste, movimiento reducido y una nota de las decisiones.",
+        "en": "Delivery includes what is seen and what is tested: keyboard, zoom, contrast, reduced motion, and a note of the decisions."
+      },
+      "objectives": [
+        {
+          "es": "Ejecutar una auditoría final reproducible.",
+          "en": "Run a reproducible final audit."
+        },
+        {
+          "es": "Documentar tokens, estados y excepciones.",
+          "en": "Document tokens, states, and exceptions."
+        },
+        {
+          "es": "Entregar sin deuda obvia de accesibilidad.",
+          "en": "Ship without obvious accessibility debt."
+        }
+      ],
+      "estimatedMinutes": 40,
+      "prerequisites": [
+        "m28-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Una auditoría final no busca perfección estética: busca fallos que impidan usar la página. Recorre el teclado de principio a fin, comprueba que el foco se ve y que no queda atrapado. Amplía al 200%, reduce el ancho a 320px y verifica que no hay scroll horizontal ni texto cortado. Activa movimiento reducido y revisa el contraste del texto secundario.\n\nDocumenta lo que otra persona necesita para mantener la página: dónde viven los tokens, qué capas existen, qué estados tiene cada componente y qué excepciones se permitieron. Un README breve con esa información ahorra más tiempo que cien comentarios dispersos.",
+            "en": "A final audit does not seek aesthetic perfection: it seeks failures that prevent people from using the page. Walk the keyboard from start to finish, check that focus is visible and not trapped. Zoom to 200%, reduce width to 320px, and verify there is no horizontal scroll or clipped text. Enable reduced motion and review secondary text contrast.\n\nDocument what another person needs to maintain the page: where tokens live, which layers exist, which states each component has, and which exceptions were allowed. A short README with that information saves more time than a hundred scattered comments."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Último ajuste: movimiento y foco",
+            "en": "Final touch: motion and focus"
+          },
+          "code": ".cta {\n  transition: background-color 160ms ease;\n}\n\n.cta:focus-visible {\n  outline-width: 2px;\n  outline-style: solid;\n  outline-color: #0f766e;\n  outline-offset: 2px;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .cta {\n    transition: none;\n  }\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Auditoría y acción",
+            "en": "Audit and action"
+          },
+          "headers": [
+            {
+              "es": "Prueba",
+              "en": "Test"
+            },
+            {
+              "es": "Fallo típico",
+              "en": "Typical failure"
+            },
+            {
+              "es": "Acción",
+              "en": "Action"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Teclado",
+                "en": "Keyboard"
+              },
+              {
+                "es": "Foco invisible o atrapado.",
+                "en": "Invisible or trapped focus."
+              },
+              {
+                "es": "Restaurar :focus-visible y revisar el orden.",
+                "en": "Restore :focus-visible and review order."
+              }
+            ],
+            [
+              {
+                "es": "320px",
+                "en": "320px"
+              },
+              {
+                "es": "Scroll horizontal.",
+                "en": "Horizontal scroll."
+              },
+              {
+                "es": "min-width: 0 y overflow-wrap.",
+                "en": "min-width: 0 and overflow-wrap."
+              }
+            ],
+            [
+              {
+                "es": "Zoom 200%",
+                "en": "200% zoom"
+              },
+              {
+                "es": "Texto cortado por alturas fijas.",
+                "en": "Text clipped by fixed heights."
+              },
+              {
+                "es": "Cambiar height por min-height.",
+                "en": "Change height to min-height."
+              }
+            ],
+            [
+              {
+                "es": "Movimiento reducido",
+                "en": "Reduced motion"
+              },
+              {
+                "es": "Animación infinita.",
+                "en": "Infinite animation."
+              },
+              {
+                "es": "Detener en la media query.",
+                "en": "Stop it in the media query."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Declarar terminado tras mirar una captura",
+                "en": "Declaring it done after looking at a screenshot"
+              },
+              "body": {
+                "es": "Una captura no muestra foco, teclado, zoom ni contraste. La entrega necesita pruebas, no impresiones.",
+                "en": "A screenshot does not show focus, keyboard, zoom, or contrast. Delivery needs tests, not impressions."
+              }
+            },
+            {
+              "title": {
+                "es": "No documentar excepciones",
+                "en": "Not documenting exceptions"
+              },
+              "body": {
+                "es": "El siguiente cambio copiará la excepción o la romperá. Anota por qué existe y dónde se aplica.",
+                "en": "The next change will copy or break the exception. Note why it exists and where it applies."
+              }
+            },
+            {
+              "title": {
+                "es": "Entregar CSS muerto",
+                "en": "Shipping dead CSS"
+              },
+              "body": {
+                "es": "Las reglas que ya no se usan confunden y pesan. Verifica su uso y elimínalas antes de cerrar.",
+                "en": "Unused rules confuse and add weight. Verify their use and remove them before closing."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué prueba debería formar parte de la auditoría final?",
+            "en": "Which test should be part of the final audit?"
+          },
+          "options": [
+            {
+              "es": "Recorrer la página solo con teclado",
+              "en": "Walk the page with the keyboard only"
+            },
+            {
+              "es": "Cambiar el logo",
+              "en": "Change the logo"
+            },
+            {
+              "es": "Añadir más animaciones",
+              "en": "Add more animations"
+            },
+            {
+              "es": "Ocultar el foco para limpiar",
+              "en": "Hide focus to clean up"
+            }
+          ],
+          "answer": 0,
+          "explanation": {
+            "es": "El recorrido con teclado revela orden, foco y trampas. Es una de las comprobaciones con más impacto y menos coste.",
+            "en": "The keyboard walk reveals order, focus, and traps. It is one of the highest-impact, lowest-cost checks."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Audita teclado, 320px, 200% y movimiento reducido.",
+              "en": "Audit keyboard, 320px, 200%, and reduced motion."
+            },
+            {
+              "es": "Documenta tokens, capas, estados y excepciones.",
+              "en": "Document tokens, layers, states, and exceptions."
+            },
+            {
+              "es": "Entregar es demostrar, no suponer.",
+              "en": "Shipping is proving, not assuming."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m28-l03-01",
+        "ex-m28-l03-02"
+      ],
+      "relatedLessonIds": [
+        "m28-l01",
+        "m28-l02"
+      ],
+      "tags": [
+        "auditoria",
+        "documentacion",
+        "entrega"
+      ]
+    }
+  ]
+}

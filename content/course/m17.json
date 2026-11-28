@@ -1,0 +1,698 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m17",
+    "order": 17,
+    "slug": "custom-properties-design-tokens",
+    "title": {
+      "es": "Custom properties y design tokens",
+      "en": "Custom properties and design tokens"
+    },
+    "summary": {
+      "es": "Variables con herencia, tokens con intención y temas que se cambian en un sitio. La base para un sistema de diseño coherente sin duplicar valores.",
+      "en": "Variables with inheritance, tokens with intent, and themes changed in one place. The foundation for a coherent design system without duplicated values."
+    },
+    "level": "intermediate",
+    "prerequisites": [
+      "m06",
+      "m10"
+    ],
+    "estimatedMinutes": 54,
+    "plannedLessons": 3,
+    "tags": [
+      "custom-properties",
+      "design-tokens",
+      "temas"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m17-l01",
+      "moduleId": "m17",
+      "order": 1,
+      "title": {
+        "es": "Variables, herencia y var()",
+        "en": "Variables, inheritance, and var()"
+      },
+      "dek": {
+        "es": "Una custom property es una propiedad CSS cuyo valor puedes reutilizar. Se hereda como color o font-family, se resuelve en tiempo de cómputo y tiene reglas propias cuando falta.",
+        "en": "A custom property is a CSS property whose value you can reuse. It inherits like color or font-family, resolves at computed-value time, and has its own rules when missing."
+      },
+      "objectives": [
+        {
+          "es": "Declarar y consumir custom properties.",
+          "en": "Declare and consume custom properties."
+        },
+        {
+          "es": "Usar el valor de reserva de var().",
+          "en": "Use var()'s fallback value."
+        },
+        {
+          "es": "Explicar el alcance por herencia y el valor inválido.",
+          "en": "Explain scope through inheritance and invalid values."
+        }
+      ],
+      "estimatedMinutes": 18,
+      "prerequisites": [
+        "m16-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Las custom properties empiezan por dos guiones: --brand: #0f766e. No son variables de preprocesador: existen en el CSS en tiempo de ejecución y se leen con var(--brand). Se heredan por defecto, así que declararlas en :root las hace visibles en todo el documento; declararlas en un componente limita su alcance a ese subárbol.\n\nLa sustitución ocurre en tiempo de cómputo. Si la propiedad no existe y no hay valor de reserva, la declaración que usa var() queda inválida y el navegador aplica el valor heredado o inicial de esa propiedad. var(--brand, #0f766e) usa el segundo argumento cuando la variable no está definida. Los nombres distinguen mayúsculas y minúsculas, y el valor puede contener casi cualquier token, incluidos varios valores para un shorthand.",
+            "en": "Custom properties start with two dashes: --brand: #0f766e. They are not preprocessor variables: they exist in CSS at runtime and are read with var(--brand). They inherit by default, so declaring them on :root makes them visible across the document; declaring them on a component limits their scope to that subtree.\n\nSubstitution happens at computed-value time. If the property is missing and there is no fallback, the declaration using var() becomes invalid and the browser applies the inherited or initial value of that property. var(--brand, #0f766e) uses the second argument when the variable is undefined. Names are case-sensitive, and the value can contain almost any token stream, including multiple values for a shorthand."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Token global y ajuste local",
+            "en": "Global token and local override"
+          },
+          "code": ":root {\n  --brand: #0f766e;\n  --space: 1rem;\n}\n\n.button {\n  background-color: var(--brand);\n  padding: var(--space) calc(var(--space) * 1.5);\n  color: var(--on-brand, #ffffff);\n}\n\n.callout {\n  --brand: #b45309;\n  border-color: var(--brand);\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Reglas de las custom properties",
+            "en": "Custom property rules"
+          },
+          "headers": [
+            {
+              "es": "Aspecto",
+              "en": "Aspect"
+            },
+            {
+              "es": "Comportamiento",
+              "en": "Behavior"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Sintaxis",
+                "en": "Syntax"
+              },
+              {
+                "es": "Debe empezar por --; el nombre distingue mayúsculas.",
+                "en": "Must start with --; the name is case-sensitive."
+              }
+            ],
+            [
+              {
+                "es": "Herencia",
+                "en": "Inheritance"
+              },
+              {
+                "es": "Sí, por defecto. El hijo puede sobrescribirla.",
+                "en": "Yes, by default. A child can override it."
+              }
+            ],
+            [
+              {
+                "es": "Uso",
+                "en": "Use"
+              },
+              {
+                "es": "var(--name) o var(--name, reserva).",
+                "en": "var(--name) or var(--name, fallback)."
+              }
+            ],
+            [
+              {
+                "es": "Valor ausente",
+                "en": "Missing value"
+              },
+              {
+                "es": "La declaración se invalida en tiempo de cómputo.",
+                "en": "The declaration becomes invalid at computed-value time."
+              }
+            ],
+            [
+              {
+                "es": "Media queries",
+                "en": "Media queries"
+              },
+              {
+                "es": "No se pueden usar directamente en condiciones de @media.",
+                "en": "Cannot be used directly in @media conditions."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "Sin reserva, el fallo es silencioso",
+            "en": "Without a fallback, failure is silent"
+          },
+          "body": {
+            "es": "Un nombre mal escrito no rompe el archivo: invalida la declaración que lo usa. En propiedades como color, el texto puede pasar a heredar un valor inesperado. Usa reservas en las variables críticas y revisa la ortografía.",
+            "en": "A misspelled name does not break the file: it invalidates the declaration that uses it. In properties like color, text may inherit an unexpected value. Use fallbacks for critical variables and check spelling."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Escribir $brand o @brand",
+                "en": "Writing $brand or @brand"
+              },
+              "body": {
+                "es": "Esos nombres pertenecen a preprocesadores. En CSS puro, la variable debe empezar por --.",
+                "en": "Those names belong to preprocessors. In plain CSS, the variable must start with --."
+              }
+            },
+            {
+              "title": {
+                "es": "Intentar usar var() en una media query",
+                "en": "Trying to use var() in a media query"
+              },
+              "body": {
+                "es": "Las condiciones de @media no aceptan custom properties. Cambia el valor de una propiedad o usa una style query de contenedor.",
+                "en": "@media conditions do not accept custom properties. Change a property value or use a container style query."
+              }
+            },
+            {
+              "title": {
+                "es": "Pensar que la variable se sustituye al escribir",
+                "en": "Thinking the variable is substituted at author time"
+              },
+              "body": {
+                "es": "La sustitución ocurre al calcular estilos. Un cambio en la variable afecta a todo lo que la usa, sin reescribir reglas.",
+                "en": "Substitution happens at computed-style time. A change to the variable affects everything that uses it, without rewriting rules."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué valor usa var(--brand, #0f766e) si --brand no está definida?",
+            "en": "What value does var(--brand, #0f766e) use if --brand is not defined?"
+          },
+          "options": [
+            {
+              "es": "Nada: la propiedad se ignora.",
+              "en": "Nothing: the property is ignored."
+            },
+            {
+              "es": "#0f766e, el valor de reserva.",
+              "en": "#0f766e, the fallback value."
+            },
+            {
+              "es": "La palabra brand.",
+              "en": "The word brand."
+            },
+            {
+              "es": "El color heredado siempre.",
+              "en": "The inherited color always."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "El segundo argumento de var() es la reserva y se usa cuando la variable no existe o es inválida.",
+            "en": "The second var() argument is the fallback and is used when the variable is missing or invalid."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Las custom properties se declaran con -- y se leen con var().",
+              "en": "Custom properties are declared with -- and read with var()."
+            },
+            {
+              "es": "Se heredan: el alcance depende de dónde las declares.",
+              "en": "They inherit: scope depends on where you declare them."
+            },
+            {
+              "es": "Sin valor y sin reserva, la declaración se invalida.",
+              "en": "With no value and no fallback, the declaration becomes invalid."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m17-l01-01",
+        "ex-m17-l01-02",
+        "ex-m17-l01-03"
+      ],
+      "relatedLessonIds": [
+        "m16-l03",
+        "m17-l02"
+      ],
+      "tags": [
+        "custom-properties",
+        "var",
+        "herencia"
+      ]
+    },
+    {
+      "id": "m17-l02",
+      "moduleId": "m17",
+      "order": 2,
+      "title": {
+        "es": "Design tokens y temas",
+        "en": "Design tokens and themes"
+      },
+      "dek": {
+        "es": "Un token es una decisión de diseño con nombre. Separar valores primitivos de tokens semánticos permite cambiar un tema sin tocar cada componente.",
+        "en": "A token is a named design decision. Separating primitive values from semantic tokens lets you change a theme without touching every component."
+      },
+      "objectives": [
+        {
+          "es": "Organizar tokens primitivos y semánticos.",
+          "en": "Organize primitive and semantic tokens."
+        },
+        {
+          "es": "Construir un tema claro y otro oscuro.",
+          "en": "Build a light and a dark theme."
+        },
+        {
+          "es": "Registrar una custom property con @property.",
+          "en": "Register a custom property with @property."
+        }
+      ],
+      "estimatedMinutes": 18,
+      "prerequisites": [
+        "m17-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Los tokens primitivos describen la paleta y la escala: --teal-700, --space-4, --radius-md. Los semánticos describen el papel: --surface, --ink, --border, --brand. Los componentes usan los semánticos; así un cambio de tema reasigna los semánticos sin tocar cada tarjeta o botón.\n\nLos temas se suelen implementar con :root para el caso base y un selector como [data-theme=\"dark\"] para el alternativo. @property permite registrar una custom property con un tipo, si se hereda y un valor inicial; entonces el navegador puede validarla y animarla. No registres todo: hazlo cuando necesites tipado, animación o un valor inicial fiable.",
+            "en": "Primitive tokens describe the palette and scale: --teal-700, --space-4, --radius-md. Semantic tokens describe the role: --surface, --ink, --border, --brand. Components use the semantic ones; that way a theme change reassigns semantics without touching every card or button.\n\nThemes are usually implemented with :root for the base case and a selector such as [data-theme=\"dark\"] for the alternative. @property registers a custom property with a type, whether it inherits, and an initial value; the browser can then validate and animate it. Do not register everything: do it when you need typing, animation, or a reliable initial value."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Dos capas de tokens y un tema",
+            "en": "Two token layers and a theme"
+          },
+          "code": ":root {\n  --teal-700: #0f766e;\n  --paper: #ffffff;\n  --ink-900: #1b1a16;\n  --surface: var(--paper);\n  --ink: var(--ink-900);\n  --brand: var(--teal-700);\n}\n\n[data-theme=\"dark\"] {\n  --surface: #10231f;\n  --ink: #f0fdfa;\n}\n\n.card {\n  background-color: var(--surface);\n  color: var(--ink);\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Capas de tokens",
+            "en": "Token layers"
+          },
+          "headers": [
+            {
+              "es": "Capa",
+              "en": "Layer"
+            },
+            {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            {
+              "es": "Quién la usa",
+              "en": "Who uses it"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Primitiva",
+                "en": "Primitive"
+              },
+              {
+                "es": "--teal-700: #0f766e",
+                "en": "--teal-700: #0f766e"
+              },
+              {
+                "es": "La capa semántica.",
+                "en": "The semantic layer."
+              }
+            ],
+            [
+              {
+                "es": "Semántica",
+                "en": "Semantic"
+              },
+              {
+                "es": "--brand: var(--teal-700)",
+                "en": "--brand: var(--teal-700)"
+              },
+              {
+                "es": "Componentes y layouts.",
+                "en": "Components and layouts."
+              }
+            ],
+            [
+              {
+                "es": "De componente",
+                "en": "Component"
+              },
+              {
+                "es": "--card-padding: var(--space-4)",
+                "en": "--card-padding: var(--space-4)"
+              },
+              {
+                "es": "El propio componente.",
+                "en": "The component itself."
+              }
+            ],
+            [
+              {
+                "es": "Registrada",
+                "en": "Registered"
+              },
+              {
+                "es": "@property --angle { syntax: \"<angle>\"; … }",
+                "en": "@property --angle { syntax: \"<angle>\"; … }"
+              },
+              {
+                "es": "Animaciones y tipado.",
+                "en": "Animations and typing."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "Un token no es un valor suelto",
+            "en": "A token is not a loose value"
+          },
+          "body": {
+            "es": "Si cada color tiene un token pero no existe un par de contraste para fondo y texto, el tema acabará con combinaciones ilegibles. Diseña parejas semánticas: --surface con --ink, --brand con --on-brand.",
+            "en": "If every color has a token but there is no contrast pair for background and text, the theme will end up with unreadable combinations. Design semantic pairs: --surface with --ink, --brand with --on-brand."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar primitivas directamente en componentes",
+                "en": "Using primitives directly in components"
+              },
+              "body": {
+                "es": "Si una tarjeta usa --teal-700 en lugar de --brand, cambiar de marca obliga a buscar todas las referencias. Los componentes deben hablar en semántica.",
+                "en": "If a card uses --teal-700 instead of --brand, changing brands forces you to find every reference. Components should speak semantics."
+              }
+            },
+            {
+              "title": {
+                "es": "Definir el tema oscuro en el mismo selector",
+                "en": "Defining the dark theme on the same selector"
+              },
+              "body": {
+                "es": "Si ambos temas se declaran en :root, gana el último. Usa selectores distintos y asegúrate de que el tema se pueda activar.",
+                "en": "If both themes are declared on :root, the last one wins. Use distinct selectors and make sure the theme can be activated."
+              }
+            },
+            {
+              "title": {
+                "es": "Registrar propiedades sin valor inicial válido",
+                "en": "Registering properties without a valid initial value"
+              },
+              "body": {
+                "es": "@property exige que initial-value sea válido para el syntax. Si no lo es, el registro falla y la propiedad se comporta como no registrada.",
+                "en": "@property requires initial-value to be valid for the syntax. If it is not, registration fails and the property behaves as unregistered."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué token describe mejor un papel del sistema y no un color concreto?",
+            "en": "Which token better describes a system role rather than a specific color?"
+          },
+          "options": [
+            {
+              "es": "--teal-700",
+              "en": "--teal-700"
+            },
+            {
+              "es": "--surface",
+              "en": "--surface"
+            },
+            {
+              "es": "--hex-0f766e",
+              "en": "--hex-0f766e"
+            },
+            {
+              "es": "--green",
+              "en": "--green"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "--surface describe un papel: el fondo de una superficie. --teal-700 describe un valor concreto de la paleta.",
+            "en": "--surface describes a role: the background of a surface. --teal-700 describes a specific palette value."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Separa primitivas, semánticas y tokens de componente.",
+              "en": "Separate primitives, semantics, and component tokens."
+            },
+            {
+              "es": "Los temas reasignan semánticas, no valores sueltos.",
+              "en": "Themes reassign semantics, not loose values."
+            },
+            {
+              "es": "@property añade tipo, herencia y valor inicial.",
+              "en": "@property adds type, inheritance, and an initial value."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m17-l02-01",
+        "ex-m17-l02-02",
+        "ex-m17-l02-03"
+      ],
+      "relatedLessonIds": [
+        "m17-l01",
+        "m17-l03"
+      ],
+      "tags": [
+        "design-tokens",
+        "temas",
+        "@property"
+      ]
+    },
+    {
+      "id": "m17-l03",
+      "moduleId": "m17",
+      "order": 3,
+      "title": {
+        "es": "Patrones de composición",
+        "en": "Composition patterns"
+      },
+      "dek": {
+        "es": "Las custom properties permiten que un componente exponga ajustes sin duplicar reglas. calc, los interruptores y las propiedades registradas convierten esa idea en un pequeño sistema.",
+        "en": "Custom properties let a component expose knobs without duplicating rules. calc, toggles, and registered properties turn that idea into a small system."
+      },
+      "objectives": [
+        {
+          "es": "Exponer ajustes locales con valores de reserva.",
+          "en": "Expose local knobs with fallback values."
+        },
+        {
+          "es": "Combinar tokens con calc y clamp.",
+          "en": "Combine tokens with calc and clamp."
+        },
+        {
+          "es": "Animar una custom property registrada.",
+          "en": "Animate a registered custom property."
+        }
+      ],
+      "estimatedMinutes": 18,
+      "prerequisites": [
+        "m17-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Un componente puede declarar sus propios ajustes con reserva: padding: var(--card-padding, 1rem). Quien lo usa puede sobrescribir --card-padding en el elemento concreto sin tocar la hoja global. Es una API ligera, pero conviene documentarla: un token local sin nombre claro se convierte en magia.\n\ncalc combina longitudes, porcentajes y números, y exige espacios alrededor de + y -. Las custom properties pueden actuar como interruptores: --flip: -1 multiplica una traslación o una escala. Para animar o interpolar una custom property, regístrala con @property; sin registro, el navegador la trata como texto y no puede interpolar entre valores.",
+            "en": "A component can declare its own knobs with a fallback: padding: var(--card-padding, 1rem). Whoever uses it can override --card-padding on that specific element without touching the global stylesheet. It is a lightweight API, but document it: a local token with an unclear name becomes magic.\n\ncalc combines lengths, percentages, and numbers, and requires spaces around + and -. Custom properties can act as switches: --flip: -1 multiplies a translation or scale. To animate or interpolate a custom property, register it with @property; without registration, the browser treats it as text and cannot interpolate between values."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Ajustes locales, cálculo y animación",
+            "en": "Local knobs, math, and animation"
+          },
+          "code": ".card {\n  --card-padding: 1rem;\n  --flip: 1;\n  padding: var(--card-padding);\n  transform: scaleY(var(--flip));\n}\n\n.card.compact {\n  --card-padding: 0.5rem;\n}\n\n:root {\n  --gap: 1rem;\n}\n\n.stack > * + * {\n  margin-top: calc(var(--gap) * 2);\n}\n\n@property --angle {\n  syntax: \"<angle>\";\n  inherits: false;\n  initial-value: 0deg;\n}"
+        },
+        {
+          "type": "steps",
+          "title": {
+            "es": "Cómo diseñar un ajuste local",
+            "en": "How to design a local knob"
+          },
+          "items": [
+            {
+              "title": {
+                "es": "Elige el nombre por su efecto",
+                "en": "Name it by effect"
+              },
+              "body": {
+                "es": "Prefiere --card-padding a --p. El nombre debe explicar qué cambia.",
+                "en": "Prefer --card-padding over --p. The name should explain what changes."
+              }
+            },
+            {
+              "title": {
+                "es": "Da siempre una reserva",
+                "en": "Always provide a fallback"
+              },
+              "body": {
+                "es": "var(--card-padding, 1rem) mantiene el componente usable aunque nadie defina el ajuste.",
+                "en": "var(--card-padding, 1rem) keeps the component usable even if nobody defines the knob."
+              }
+            },
+            {
+              "title": {
+                "es": "Documenta el punto de override",
+                "en": "Document the override point"
+              },
+              "body": {
+                "es": "Indica en el componente o en el sistema qué variable puede sobrescribir quien lo usa.",
+                "en": "State in the component or system which variable a consumer may override."
+              }
+            },
+            {
+              "title": {
+                "es": "No expongas de más",
+                "en": "Do not expose too much"
+              },
+              "body": {
+                "es": "Cada variable pública es un contrato. Si un ajuste no debe cambiarse, no lo conviertas en token.",
+                "en": "Every public variable is a contract. If an adjustment should not change, do not turn it into a token."
+              }
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "calc necesita espacios",
+            "en": "calc needs spaces"
+          },
+          "body": {
+            "es": "calc(var(--gap)+2px) no es válido: los operadores + y - deben ir rodeados de espacios. calc(var(--gap) + 2px) sí lo es. La multiplicación y la división no tienen esa exigencia, pero mantener el estilo evita errores.",
+            "en": "calc(var(--gap)+2px) is invalid: the + and - operators must be surrounded by spaces. calc(var(--gap) + 2px) is valid. Multiplication and division do not require it, but consistent style avoids mistakes."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Animar una variable sin registrar",
+                "en": "Animating an unregistered variable"
+              },
+              "body": {
+                "es": "Sin @property, el navegador no sabe que es un ángulo o un número y no puede interpolar. Registra el tipo antes de animar.",
+                "en": "Without @property, the browser does not know it is an angle or a number and cannot interpolate. Register the type before animating."
+              }
+            },
+            {
+              "title": {
+                "es": "Concatenar unidades en la variable",
+                "en": "Baking units into the variable"
+              },
+              "body": {
+                "es": "Si --gap ya incluye px, calc(var(--gap) * 2) funciona, pero no puedes reutilizarla como número. Separa escala y unidad cuando necesites ambas.",
+                "en": "If --gap already includes px, calc(var(--gap) * 2) works, but you cannot reuse it as a number. Separate scale and unit when you need both."
+              }
+            },
+            {
+              "title": {
+                "es": "Crear una red de tokens imposible de seguir",
+                "en": "Creating an untraceable token network"
+              },
+              "body": {
+                "es": "Demasiadas capas de alias hacen difícil saber qué valor se aplica. Mantén tres capas como máximo y documenta las excepciones.",
+                "en": "Too many alias layers make it hard to know which value applies. Keep at most three layers and document exceptions."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué expresión de calc es válida?",
+            "en": "Which calc expression is valid?"
+          },
+          "options": [
+            {
+              "es": "calc(var(--gap)+2px)",
+              "en": "calc(var(--gap)+2px)"
+            },
+            {
+              "es": "calc(var(--gap) + 2px)",
+              "en": "calc(var(--gap) + 2px)"
+            },
+            {
+              "es": "calc(var(--gap) +2px)",
+              "en": "calc(var(--gap) +2px)"
+            },
+            {
+              "es": "calc(var(--gap)  +  2 px)",
+              "en": "calc(var(--gap)  +  2 px)"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "Los operadores + y - exigen espacio antes y después. Las otras formas no cumplen la gramática de calc.",
+            "en": "The + and - operators require a space before and after. The other forms do not satisfy calc's grammar."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Los ajustes locales con reserva son una API de componente.",
+              "en": "Local knobs with fallbacks are a component API."
+            },
+            {
+              "es": "calc exige espacios alrededor de + y -.",
+              "en": "calc requires spaces around + and -."
+            },
+            {
+              "es": "@property permite tipar y animar custom properties.",
+              "en": "@property lets you type and animate custom properties."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m17-l03-01",
+        "ex-m17-l03-02"
+      ],
+      "relatedLessonIds": [
+        "m17-l01",
+        "m17-l02"
+      ],
+      "tags": [
+        "calc",
+        "custom-properties",
+        "@property",
+        "componentes"
+      ]
+    }
+  ]
+}

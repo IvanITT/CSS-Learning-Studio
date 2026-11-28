@@ -1,0 +1,1489 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m07",
+  "exercises": [
+    {
+      "id": "ex-m07-l01-01",
+      "lessonId": "m07-l01",
+      "family": "units",
+      "title": {
+        "es": "Título en rem",
+        "en": "A heading in rem"
+      },
+      "prompt": {
+        "es": "La raíz mide 20px. El título debe medir el doble de la raíz usando rem, no un valor fijo en píxeles.",
+        "en": "The root is 20px. The heading must be twice the root using rem, not a fixed pixel value."
+      },
+      "instructions": {
+        "es": [
+          "html debe conservar font-size: 20px.",
+          "La regla .title debe usar 2rem.",
+          "El título debe medir 40px.",
+          "El texto .lead debe seguir midiendo 20px."
+        ],
+        "en": [
+          "html must keep font-size: 20px.",
+          "The .title rule must use 2rem.",
+          "The heading must be 40px.",
+          "The .lead text must stay 20px."
+        ]
+      },
+      "html": "<h1 class=\"title\">Escala relativa</h1>\n<p class=\"lead\">La raíz marca el ritmo del documento.</p>",
+      "css": "html {\n  font-size: 20px;\n}\n\n.title {\n  font-size: 32px;\n}\n\n.lead {\n  font-size: 1rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La raíz mide 20px",
+            "en": "The root is 20px"
+          },
+          "why": {
+            "es": "rem se calcula contra este valor.",
+            "en": "rem resolves against this value."
+          },
+          "hint": {
+            "es": "Conserva html { font-size: 20px; }.",
+            "en": "Keep html { font-size: 20px; }."
+          },
+          "check": {
+            "type": "computed",
+            "selector": "html",
+            "property": "font-size",
+            "equals": {
+              "px": 20,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La regla .title usa 2rem",
+            "en": "The .title rule uses 2rem"
+          },
+          "why": {
+            "es": "La intención relativa debe verse en la fuente.",
+            "en": "The relative intent must be visible in the source."
+          },
+          "hint": {
+            "es": "Cambia 32px por 2rem.",
+            "en": "Change 32px to 2rem."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".title",
+            "property": "font-size",
+            "value": "2rem"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El título mide 40px",
+            "en": "The heading is 40px"
+          },
+          "why": {
+            "es": "2 × 20px = 40px.",
+            "en": "2 × 20px = 40px."
+          },
+          "hint": {
+            "es": "Comprueba el valor calculado.",
+            "en": "Check the computed value."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".title",
+            "property": "font-size",
+            "equals": {
+              "px": 40,
+              "tolerance": 0.6
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La regla .title usa la unidad rem",
+            "en": "The .title rule uses the rem unit"
+          },
+          "why": {
+            "es": "El ejercicio evalúa la unidad, no solo el resultado.",
+            "en": "The exercise evaluates the unit, not only the result."
+          },
+          "hint": {
+            "es": "Escribe el tamaño en rem.",
+            "en": "Write the size in rem."
+          },
+          "check": {
+            "type": "unit-usage",
+            "unit": "rem",
+            "selector": ".title"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "rem siempre mira el font-size de html.",
+          "en": "rem always looks at html's font-size."
+        },
+        {
+          "es": "2rem con una raíz de 20px produce 40px.",
+          "en": "2rem with a 20px root produces 40px."
+        }
+      ],
+      "solution": {
+        "css": "html {\n  font-size: 20px;\n}\n\n.title {\n  font-size: 2rem;\n}\n\n.lead {\n  font-size: 1rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "rem",
+        "tipografia"
+      ],
+      "concepts": [
+        "unidad-rem"
+      ],
+      "moduleId": "m07",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Título en rem» con los valores y relaciones correctos.",
+          "en": "You solved “A heading in rem” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m07-l01-02",
+      "lessonId": "m07-l01",
+      "family": "units",
+      "title": {
+        "es": "Un hijo en em",
+        "en": "A child in em"
+      },
+      "prompt": {
+        "es": "El contenedor mide 20px. El hijo debe medir una vez y media el tamaño del contenedor usando em.",
+        "en": "The container is 20px. The child must be one and a half times the container size using em."
+      },
+      "instructions": {
+        "es": [
+          "La regla .child debe usar 1.5em.",
+          "El hijo debe medir 30px.",
+          "El padre debe conservar 20px.",
+          "No uses rem para el hijo."
+        ],
+        "en": [
+          "The .child rule must use 1.5em.",
+          "The child must be 30px.",
+          "The parent must keep 20px.",
+          "Do not use rem for the child."
+        ]
+      },
+      "html": "<div class=\"parent\">\n  <p class=\"child\">Texto proporcionado al contenedor.</p>\n</div>",
+      "css": ".parent {\n  font-size: 20px;\n}\n\n.child {\n  font-size: 16px;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El padre mide 20px",
+            "en": "The parent is 20px"
+          },
+          "why": {
+            "es": "Es la referencia de em.",
+            "en": "It is the em reference."
+          },
+          "hint": {
+            "es": "Conserva .parent { font-size: 20px; }.",
+            "en": "Keep .parent { font-size: 20px; }."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".parent",
+            "property": "font-size",
+            "equals": {
+              "px": 20,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La regla .child usa 1.5em",
+            "en": "The .child rule uses 1.5em"
+          },
+          "why": {
+            "es": "em se calcula con el tamaño del propio elemento.",
+            "en": "em resolves against the element's own size."
+          },
+          "hint": {
+            "es": "Cambia 16px por 1.5em.",
+            "en": "Change 16px to 1.5em."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".child",
+            "property": "font-size",
+            "value": "1.5em"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El hijo mide 30px",
+            "en": "The child is 30px"
+          },
+          "why": {
+            "es": "1.5 × 20px = 30px.",
+            "en": "1.5 × 20px = 30px."
+          },
+          "hint": {
+            "es": "Comprueba el tamaño calculado.",
+            "en": "Check the computed size."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".child",
+            "property": "font-size",
+            "equals": {
+              "px": 30,
+              "tolerance": 0.6
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La regla .child usa em",
+            "en": "The .child rule uses em"
+          },
+          "why": {
+            "es": "La unidad debe ser em, no rem.",
+            "en": "The unit must be em, not rem."
+          },
+          "hint": {
+            "es": "Escribe 1.5em.",
+            "en": "Write 1.5em."
+          },
+          "check": {
+            "type": "unit-usage",
+            "unit": "em",
+            "selector": ".child"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "em depende del font-size del elemento, que hereda del padre.",
+          "en": "em depends on the element's font-size, inherited from the parent."
+        },
+        {
+          "es": "1.5em en un contexto de 20px son 30px.",
+          "en": "1.5em in a 20px context is 30px."
+        }
+      ],
+      "solution": {
+        "css": ".parent {\n  font-size: 20px;\n}\n\n.child {\n  font-size: 1.5em;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "em",
+        "herencia"
+      ],
+      "concepts": [
+        "unidad-em"
+      ],
+      "moduleId": "m07",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Un hijo en em» con los valores y relaciones correctos.",
+          "en": "You solved “A child in em” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m07-l01-03",
+      "lessonId": "m07-l01",
+      "family": "units",
+      "title": {
+        "es": "Altura de línea sin unidad",
+        "en": "Unitless line height"
+      },
+      "prompt": {
+        "es": "El párrafo tiene 20px de texto, pero su altura de línea está fijada en rem. Cámbiala a un número sin unidad para que escale con el texto.",
+        "en": "The paragraph has 20px text, but its line height is fixed in rem. Change it to a unitless number so it scales with the text."
+      },
+      "instructions": {
+        "es": [
+          "La regla .copy debe usar line-height: 1.6.",
+          "La altura de línea calculada debe ser 32px.",
+          "El tamaño de fuente debe seguir en 20px.",
+          "El color debe conservar #1b1a16."
+        ],
+        "en": [
+          "The .copy rule must use line-height: 1.6.",
+          "The computed line height must be 32px.",
+          "The font size must stay 20px.",
+          "The color must keep #1b1a16."
+        ]
+      },
+      "html": "<p class=\"copy\">Una línea cómoda se calcula con el texto, no contra el texto.</p>",
+      "css": ".copy {\n  color: #1b1a16;\n  font-size: 20px;\n  line-height: 1.5rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La regla usa line-height: 1.6",
+            "en": "The rule uses line-height: 1.6"
+          },
+          "why": {
+            "es": "El número sin unidad se multiplica por el tamaño de fuente.",
+            "en": "The unitless number multiplies the font size."
+          },
+          "hint": {
+            "es": "Sustituye 1.5rem por 1.6.",
+            "en": "Replace 1.5rem with 1.6."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".copy",
+            "property": "line-height",
+            "value": {
+              "number": 1.6,
+              "tolerance": 0.01
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La línea calculada mide 32px",
+            "en": "The computed line is 32px"
+          },
+          "why": {
+            "es": "1.6 × 20px = 32px.",
+            "en": "1.6 × 20px = 32px."
+          },
+          "hint": {
+            "es": "Comprueba el valor calculado de line-height.",
+            "en": "Check the computed line-height value."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".copy",
+            "property": "line-height",
+            "equals": {
+              "px": 32,
+              "tolerance": 0.6
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El texto mide 20px",
+            "en": "The text is 20px"
+          },
+          "why": {
+            "es": "La base del cálculo debe seguir siendo 20px.",
+            "en": "The calculation base must remain 20px."
+          },
+          "hint": {
+            "es": "Conserva font-size: 20px.",
+            "en": "Keep font-size: 20px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".copy",
+            "property": "font-size",
+            "equals": {
+              "px": 20,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El color sigue siendo #1b1a16",
+            "en": "The color is still #1b1a16"
+          },
+          "why": {
+            "es": "El cambio de unidad no debe alterar el color.",
+            "en": "Changing the unit must not alter the color."
+          },
+          "hint": {
+            "es": "No toques color.",
+            "en": "Do not touch color."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".copy",
+            "property": "color",
+            "equals": "#1b1a16"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "line-height acepta un número que se multiplica por el font-size.",
+          "en": "line-height accepts a number that multiplies the font-size."
+        },
+        {
+          "es": "1.6rem sería una altura fija; 1.6 es proporcional.",
+          "en": "1.6rem would be a fixed height; 1.6 is proportional."
+        }
+      ],
+      "solution": {
+        "css": ".copy {\n  color: #1b1a16;\n  font-size: 20px;\n  line-height: 1.6;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "line-height",
+        "unidades"
+      ],
+      "concepts": [
+        "line-height-sin-unidad"
+      ],
+      "moduleId": "m07",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Altura de línea sin unidad» con los valores y relaciones correctos.",
+          "en": "You solved “Unitless line height” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m07-l02-01",
+      "lessonId": "m07-l02",
+      "family": "percentages",
+      "title": {
+        "es": "Mitad del escenario",
+        "en": "Half the stage"
+      },
+      "prompt": {
+        "es": "El escenario mide 800px. El panel debe ocupar la mitad exacta usando un porcentaje, no un ancho fijo.",
+        "en": "The stage is 800px. The panel must take exactly half using a percentage, not a fixed width."
+      },
+      "instructions": {
+        "es": [
+          "La regla .panel debe usar width: 50%.",
+          "El panel debe medir 400px de ancho.",
+          "El escenario debe conservar 800px.",
+          "El fondo del panel debe seguir #f0fdfa."
+        ],
+        "en": [
+          "The .panel rule must use width: 50%.",
+          "The panel must be 400px wide.",
+          "The stage must keep 800px.",
+          "The panel background must stay #f0fdfa."
+        ]
+      },
+      "html": "<div class=\"stage\">\n  <div class=\"panel\">Mitad del escenario</div>\n</div>",
+      "css": ".stage {\n  width: 800px;\n}\n\n.panel {\n  width: 30%;\n  background-color: #f0fdfa;\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El escenario mide 800px",
+            "en": "The stage is 800px"
+          },
+          "why": {
+            "es": "Es la base del porcentaje.",
+            "en": "It is the percentage basis."
+          },
+          "hint": {
+            "es": "Conserva .stage { width: 800px; }.",
+            "en": "Keep .stage { width: 800px; }."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".stage",
+            "property": "width",
+            "equals": {
+              "px": 800,
+              "tolerance": 2
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La regla .panel usa 50%",
+            "en": "The .panel rule uses 50%"
+          },
+          "why": {
+            "es": "El porcentaje debe estar en la fuente.",
+            "en": "The percentage must be in the source."
+          },
+          "hint": {
+            "es": "Cambia 30% por 50%.",
+            "en": "Change 30% to 50%."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel",
+            "property": "width",
+            "value": "50%"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El panel mide 400px",
+            "en": "The panel is 400px"
+          },
+          "why": {
+            "es": "50% de 800px = 400px.",
+            "en": "50% of 800px = 400px."
+          },
+          "hint": {
+            "es": "Mide la caja del panel.",
+            "en": "Measure the panel box."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".panel",
+            "metric": "width",
+            "px": 400,
+            "tolerance": 2
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El fondo sigue en #f0fdfa",
+            "en": "The background stays #f0fdfa"
+          },
+          "why": {
+            "es": "El tamaño no debe cambiar el color.",
+            "en": "The size must not change the color."
+          },
+          "hint": {
+            "es": "Conserva background-color.",
+            "en": "Keep background-color."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "background-color",
+            "equals": "#f0fdfa"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "width porcentual se calcula contra el ancho del contenedor.",
+          "en": "Percentage width resolves against the container width."
+        },
+        {
+          "es": "800 × 0.5 = 400.",
+          "en": "800 × 0.5 = 400."
+        }
+      ],
+      "solution": {
+        "css": ".stage {\n  width: 800px;\n}\n\n.panel {\n  width: 50%;\n  background-color: #f0fdfa;\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "porcentajes",
+        "width"
+      ],
+      "concepts": [
+        "porcentaje-width"
+      ],
+      "moduleId": "m07",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Mitad del escenario» con los valores y relaciones correctos.",
+          "en": "You solved “Half the stage” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m07-l02-02",
+      "lessonId": "m07-l02",
+      "family": "percentages",
+      "title": {
+        "es": "Padding que mira al ancho",
+        "en": "Padding that looks at width"
+      },
+      "prompt": {
+        "es": "La tarjeta debe tener un padding superior del 10% de su contenedor de 600px. Recuerda que el padding vertical también usa el ancho como referencia.",
+        "en": "The card needs top padding equal to 10% of its 600px container. Remember that vertical padding also uses width as its reference."
+      },
+      "instructions": {
+        "es": [
+          "La regla .card debe usar padding-top: 10%.",
+          "El padding superior calculado debe ser 60px.",
+          "El contenedor .frame debe medir 600px.",
+          "El fondo de la tarjeta debe seguir #f0fdfa."
+        ],
+        "en": [
+          "The .card rule must use padding-top: 10%.",
+          "The computed top padding must be 60px.",
+          "The .frame container must be 600px.",
+          "The card background must stay #f0fdfa."
+        ]
+      },
+      "html": "<div class=\"frame\">\n  <div class=\"card\">Contenido con aire arriba</div>\n</div>",
+      "css": ".frame {\n  width: 600px;\n}\n\n.card {\n  padding-top: 24px;\n  background-color: #f0fdfa;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El contenedor mide 600px",
+            "en": "The container is 600px"
+          },
+          "why": {
+            "es": "El porcentaje se calcula contra este ancho.",
+            "en": "The percentage resolves against this width."
+          },
+          "hint": {
+            "es": "Conserva .frame { width: 600px; }.",
+            "en": "Keep .frame { width: 600px; }."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".frame",
+            "property": "width",
+            "equals": {
+              "px": 600,
+              "tolerance": 2
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La regla usa padding-top: 10%",
+            "en": "The rule uses padding-top: 10%"
+          },
+          "why": {
+            "es": "La propiedad larga deja claro qué lado se mide.",
+            "en": "The longhand makes the measured side clear."
+          },
+          "hint": {
+            "es": "Cambia 24px por 10%.",
+            "en": "Change 24px to 10%."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "padding-top",
+            "value": "10%"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El padding superior calculado es 60px",
+            "en": "The computed top padding is 60px"
+          },
+          "why": {
+            "es": "10% de 600px = 60px, aunque sea un lado vertical.",
+            "en": "10% of 600px = 60px, even on a vertical side."
+          },
+          "hint": {
+            "es": "Comprueba padding-top en el navegador.",
+            "en": "Check padding-top in the browser."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "padding-top",
+            "equals": {
+              "px": 60,
+              "tolerance": 0.6
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El fondo sigue en #f0fdfa",
+            "en": "The background stays #f0fdfa"
+          },
+          "why": {
+            "es": "El padding no debe cambiar el color.",
+            "en": "Padding must not change the color."
+          },
+          "hint": {
+            "es": "Conserva background-color.",
+            "en": "Keep background-color."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "background-color",
+            "equals": "#f0fdfa"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El padding porcentual usa el ancho del contenedor incluso arriba y abajo.",
+          "en": "Percentage padding uses the container width even for top and bottom."
+        },
+        {
+          "es": "600 × 0.10 = 60.",
+          "en": "600 × 0.10 = 60."
+        }
+      ],
+      "solution": {
+        "css": ".frame {\n  width: 600px;\n}\n\n.card {\n  padding-top: 10%;\n  background-color: #f0fdfa;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "porcentajes",
+        "padding"
+      ],
+      "concepts": [
+        "porcentaje-padding"
+      ],
+      "moduleId": "m07",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Padding que mira al ancho» con los valores y relaciones correctos.",
+          "en": "You solved “Padding that looks at width” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m07-l02-03",
+      "lessonId": "m07-l02",
+      "family": "percentages",
+      "title": {
+        "es": "Escalar el texto al 125%",
+        "en": "Scale text to 125%"
+      },
+      "prompt": {
+        "es": "El texto hijo debe medir el 125% del padre, que tiene 16px. Usa un porcentaje en font-size y evita un valor fijo.",
+        "en": "The child text must be 125% of the parent, which is 16px. Use a percentage in font-size and avoid a fixed value."
+      },
+      "instructions": {
+        "es": [
+          "La regla .child debe usar font-size: 125%.",
+          "El hijo debe medir 20px.",
+          "El padre debe conservar 16px.",
+          "No cambies el color del padre."
+        ],
+        "en": [
+          "The .child rule must use font-size: 125%.",
+          "The child must be 20px.",
+          "The parent must keep 16px.",
+          "Do not change the parent color."
+        ]
+      },
+      "html": "<div class=\"parent\">\n  <p class=\"child\">Texto escalado respecto al padre.</p>\n</div>",
+      "css": ".parent {\n  color: #1b1a16;\n  font-size: 16px;\n}\n\n.child {\n  font-size: 18px;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La regla .child usa 125%",
+            "en": "The .child rule uses 125%"
+          },
+          "why": {
+            "es": "El porcentaje expresa la relación con el padre.",
+            "en": "The percentage expresses the relation to the parent."
+          },
+          "hint": {
+            "es": "Cambia 18px por 125%.",
+            "en": "Change 18px to 125%."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".child",
+            "property": "font-size",
+            "value": "125%"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El hijo mide 20px",
+            "en": "The child is 20px"
+          },
+          "why": {
+            "es": "125% de 16px = 20px.",
+            "en": "125% of 16px = 20px."
+          },
+          "hint": {
+            "es": "Comprueba el tamaño calculado.",
+            "en": "Check the computed size."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".child",
+            "property": "font-size",
+            "equals": {
+              "px": 20,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El padre mide 16px",
+            "en": "The parent is 16px"
+          },
+          "why": {
+            "es": "La base debe permanecer estable.",
+            "en": "The basis must remain stable."
+          },
+          "hint": {
+            "es": "Conserva font-size: 16px.",
+            "en": "Keep font-size: 16px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".parent",
+            "property": "font-size",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La regla .child usa la unidad %",
+            "en": "The .child rule uses the % unit"
+          },
+          "why": {
+            "es": "La solución debe ser porcentual.",
+            "en": "The solution must be percentage-based."
+          },
+          "hint": {
+            "es": "Escribe 125%.",
+            "en": "Write 125%."
+          },
+          "check": {
+            "type": "unit-usage",
+            "unit": "%",
+            "selector": ".child"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "font-size porcentual se calcula contra el tamaño heredado.",
+          "en": "Percentage font-size resolves against the inherited size."
+        },
+        {
+          "es": "16 × 1.25 = 20.",
+          "en": "16 × 1.25 = 20."
+        }
+      ],
+      "solution": {
+        "css": ".parent {\n  color: #1b1a16;\n  font-size: 16px;\n}\n\n.child {\n  font-size: 125%;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "porcentajes",
+        "font-size"
+      ],
+      "concepts": [
+        "porcentaje-font-size"
+      ],
+      "moduleId": "m07",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Escalar el texto al 125%» con los valores y relaciones correctos.",
+          "en": "You solved “Scale text to 125%” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m07-l03-01",
+      "lessonId": "m07-l03",
+      "family": "functions",
+      "title": {
+        "es": "Restar con calc()",
+        "en": "Subtract with calc()"
+      },
+      "prompt": {
+        "es": "El panel debe ocupar todo el ancho del marco menos 40px de espacio. Usa calc() para mezclar el porcentaje con una longitud fija.",
+        "en": "The panel must fill the frame width minus 40px of space. Use calc() to mix a percentage with a fixed length."
+      },
+      "instructions": {
+        "es": [
+          "La regla .panel debe usar width: calc(100% - 40px).",
+          "El panel debe medir 560px dentro de un marco de 600px.",
+          "El fondo debe seguir #f0fdfa.",
+          "No uses un ancho fijo en píxeles."
+        ],
+        "en": [
+          "The .panel rule must use width: calc(100% - 40px).",
+          "The panel must be 560px inside a 600px frame.",
+          "The background must stay #f0fdfa.",
+          "Do not use a fixed pixel width."
+        ]
+      },
+      "html": "<div class=\"frame\">\n  <div class=\"panel\">Ancho calculado</div>\n</div>",
+      "css": ".frame {\n  width: 600px;\n}\n\n.panel {\n  width: 100%;\n  background-color: #f0fdfa;\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La regla .panel contiene calc(",
+            "en": "The .panel rule contains calc("
+          },
+          "why": {
+            "es": "calc() permite restar una longitud fija de un porcentaje.",
+            "en": "calc() subtracts a fixed length from a percentage."
+          },
+          "hint": {
+            "es": "Escribe width: calc(100% - 40px).",
+            "en": "Write width: calc(100% - 40px)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel",
+            "property": "width",
+            "value": {
+              "kind": "contains",
+              "value": "calc("
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La regla usa la función calc()",
+            "en": "The rule uses the calc() function"
+          },
+          "why": {
+            "es": "La función debe estar en width.",
+            "en": "The function must be in width."
+          },
+          "hint": {
+            "es": "Incluye calc() en la propiedad width.",
+            "en": "Include calc() in the width property."
+          },
+          "check": {
+            "type": "function-usage",
+            "name": "calc",
+            "selector": ".panel",
+            "property": "width"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El panel mide 560px",
+            "en": "The panel is 560px"
+          },
+          "why": {
+            "es": "600px menos 40px son 560px.",
+            "en": "600px minus 40px is 560px."
+          },
+          "hint": {
+            "es": "Comprueba el ancho real.",
+            "en": "Check the actual width."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "width",
+            "equals": {
+              "px": 560,
+              "tolerance": 2
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El fondo sigue en #f0fdfa",
+            "en": "The background stays #f0fdfa"
+          },
+          "why": {
+            "es": "El cálculo no debe alterar el color.",
+            "en": "The calculation must not alter the color."
+          },
+          "hint": {
+            "es": "Conserva background-color.",
+            "en": "Keep background-color."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "background-color",
+            "equals": "#f0fdfa"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Deja espacios alrededor del signo menos: calc(100% - 40px).",
+          "en": "Leave spaces around the minus sign: calc(100% - 40px)."
+        },
+        {
+          "es": "El marco mide 600px; 600 - 40 = 560.",
+          "en": "The frame is 600px; 600 - 40 = 560."
+        }
+      ],
+      "solution": {
+        "css": ".frame {\n  width: 600px;\n}\n\n.panel {\n  width: calc(100% - 40px);\n  background-color: #f0fdfa;\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "calc",
+        "width"
+      ],
+      "concepts": [
+        "funcion-calc"
+      ],
+      "moduleId": "m07",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Restar con calc()» con los valores y relaciones correctos.",
+          "en": "You solved “Subtract with calc()” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m07-l03-02",
+      "lessonId": "m07-l03",
+      "family": "functions",
+      "title": {
+        "es": "Un título con límites",
+        "en": "A heading with limits"
+      },
+      "prompt": {
+        "es": "El título debe crecer con el viewport, pero nunca bajar de 1rem ni superar 1.5rem. Usa clamp() en lugar de un tamaño fijo.",
+        "en": "The heading must grow with the viewport but never go below 1rem or above 1.5rem. Use clamp() instead of a fixed size."
+      },
+      "instructions": {
+        "es": [
+          "La regla .title debe usar clamp(1rem, 2.5vw, 1.5rem).",
+          "El título debe medir 24px en el viewport de prueba.",
+          "El color debe conservar #0f766e.",
+          "No uses media queries."
+        ],
+        "en": [
+          "The .title rule must use clamp(1rem, 2.5vw, 1.5rem).",
+          "The heading must be 24px in the test viewport.",
+          "The color must keep #0f766e.",
+          "Do not use media queries."
+        ]
+      },
+      "html": "<h1 class=\"title\">Tipografía fluida con límites</h1>",
+      "css": ".title {\n  color: #0f766e;\n  font-size: 2rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La regla contiene clamp(",
+            "en": "The rule contains clamp("
+          },
+          "why": {
+            "es": "clamp mantiene el valor preferido dentro de un rango.",
+            "en": "clamp keeps the preferred value inside a range."
+          },
+          "hint": {
+            "es": "Escribe font-size: clamp(1rem, 2.5vw, 1.5rem).",
+            "en": "Write font-size: clamp(1rem, 2.5vw, 1.5rem)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".title",
+            "property": "font-size",
+            "value": {
+              "kind": "contains",
+              "value": "clamp("
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La regla usa la función clamp()",
+            "en": "The rule uses the clamp() function"
+          },
+          "why": {
+            "es": "La función debe estar en font-size.",
+            "en": "The function must be in font-size."
+          },
+          "hint": {
+            "es": "Incluye clamp() en font-size.",
+            "en": "Include clamp() in font-size."
+          },
+          "check": {
+            "type": "function-usage",
+            "name": "clamp",
+            "selector": ".title",
+            "property": "font-size"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El título se limita a 24px",
+            "en": "The heading clamps to 24px"
+          },
+          "why": {
+            "es": "2.5vw supera el máximo en 1024px, así que gana 1.5rem.",
+            "en": "2.5vw exceeds the maximum at 1024px, so 1.5rem wins."
+          },
+          "hint": {
+            "es": "Comprueba el tamaño calculado.",
+            "en": "Check the computed size."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".title",
+            "property": "font-size",
+            "equals": {
+              "px": 24,
+              "tolerance": 0.6
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El color sigue en #0f766e",
+            "en": "The color stays #0f766e"
+          },
+          "why": {
+            "es": "El tamaño no debe cambiar la identidad.",
+            "en": "Size must not change the identity."
+          },
+          "hint": {
+            "es": "Conserva color: #0f766e.",
+            "en": "Keep color: #0f766e."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".title",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "clamp(mínimo, preferido, máximo) recorta el valor preferido.",
+          "en": "clamp(minimum, preferred, maximum) clamps the preferred value."
+        },
+        {
+          "es": "En 1024px, 2.5vw son 25.6px; el máximo de 1.5rem son 24px.",
+          "en": "At 1024px, 2.5vw is 25.6px; the 1.5rem maximum is 24px."
+        }
+      ],
+      "solution": {
+        "css": ".title {\n  color: #0f766e;\n  font-size: clamp(1rem, 2.5vw, 1.5rem);\n}\n",
+        "html": null
+      },
+      "tags": [
+        "clamp",
+        "tipografia"
+      ],
+      "concepts": [
+        "funcion-clamp"
+      ],
+      "moduleId": "m07",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Un título con límites» con los valores y relaciones correctos.",
+          "en": "You solved “A heading with limits” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m07-l03-03",
+      "lessonId": "m07-l03",
+      "family": "functions",
+      "title": {
+        "es": "Nunca más de 30rem",
+        "en": "Never wider than 30rem"
+      },
+      "prompt": {
+        "es": "La tarjeta debe ocupar el ancho disponible, pero sin superar 30rem. Usa min() para elegir el menor de los dos límites.",
+        "en": "The card must fill the available width without exceeding 30rem. Use min() to choose the smaller of the two limits."
+      },
+      "instructions": {
+        "es": [
+          "La regla .card debe usar width: min(100%, 30rem).",
+          "La tarjeta debe medir 480px dentro de un escenario de 800px.",
+          "El fondo debe seguir #f0fdfa.",
+          "No uses max-width para este ejercicio."
+        ],
+        "en": [
+          "The .card rule must use width: min(100%, 30rem).",
+          "The card must be 480px inside an 800px stage.",
+          "The background must stay #f0fdfa.",
+          "Do not use max-width for this exercise."
+        ]
+      },
+      "html": "<div class=\"stage\">\n  <div class=\"card\">Ancho contenido por min()</div>\n</div>",
+      "css": ".stage {\n  width: 800px;\n}\n\n.card {\n  width: 100%;\n  background-color: #f0fdfa;\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La regla contiene min(",
+            "en": "The rule contains min("
+          },
+          "why": {
+            "es": "min() elige el menor de sus argumentos.",
+            "en": "min() chooses the smaller argument."
+          },
+          "hint": {
+            "es": "Escribe width: min(100%, 30rem).",
+            "en": "Write width: min(100%, 30rem)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "width",
+            "value": {
+              "kind": "contains",
+              "value": "min("
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La regla usa la función min()",
+            "en": "The rule uses the min() function"
+          },
+          "why": {
+            "es": "La función debe estar en width.",
+            "en": "The function must be in width."
+          },
+          "hint": {
+            "es": "Incluye min() en width.",
+            "en": "Include min() in width."
+          },
+          "check": {
+            "type": "function-usage",
+            "name": "min",
+            "selector": ".card",
+            "property": "width"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La tarjeta mide 480px",
+            "en": "The card is 480px"
+          },
+          "why": {
+            "es": "30rem son 480px y es menor que 800px.",
+            "en": "30rem is 480px and is smaller than 800px."
+          },
+          "hint": {
+            "es": "Comprueba el ancho calculado.",
+            "en": "Check the computed width."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "width",
+            "equals": {
+              "px": 480,
+              "tolerance": 2
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El fondo sigue en #f0fdfa",
+            "en": "The background stays #f0fdfa"
+          },
+          "why": {
+            "es": "El límite no debe cambiar el color.",
+            "en": "The limit must not change the color."
+          },
+          "hint": {
+            "es": "Conserva background-color.",
+            "en": "Keep background-color."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "background-color",
+            "equals": "#f0fdfa"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "min() no es lo mismo que un máximo: elige el valor menor entre sus argumentos.",
+          "en": "min() is not the same as a maximum: it chooses the smaller of its arguments."
+        },
+        {
+          "es": "30rem con raíz de 16px son 480px.",
+          "en": "30rem with a 16px root is 480px."
+        }
+      ],
+      "solution": {
+        "css": ".stage {\n  width: 800px;\n}\n\n.card {\n  width: min(100%, 30rem);\n  background-color: #f0fdfa;\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "min",
+        "width"
+      ],
+      "concepts": [
+        "funcion-min"
+      ],
+      "moduleId": "m07",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Nunca más de 30rem» con los valores y relaciones correctos.",
+          "en": "You solved “Never wider than 30rem” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    }
+  ]
+}

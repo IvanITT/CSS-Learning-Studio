@@ -1,0 +1,1592 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m16",
+  "exercises": [
+    {
+      "id": "ex-m16-l01-01",
+      "lessonId": "m16-l01",
+      "family": "container-queries",
+      "title": {
+        "es": "La tarjeta cambia según su hueco",
+        "en": "The card changes with its slot"
+      },
+      "prompt": {
+        "es": "La tarjeta debe ser un bloque en huecos estrechos y pasar a fila cuando su contenedor tenga al menos 420 px. La consulta debe apuntar al hueco, no al viewport.",
+        "en": "The card must be a block in narrow slots and switch to a row when its container is at least 420 px. The query must target the slot, not the viewport."
+      },
+      "instructions": {
+        "es": [
+          "El envoltorio .slot debe ser un contenedor consultable por ancho y llamarse card.",
+          "Añade @container card (min-width: 420px).",
+          "La tarjeta debe ser block a 360 px y flex a 600 px."
+        ],
+        "en": [
+          "The .slot wrapper must be a width-queryable container named card.",
+          "Add @container card (min-width: 420px).",
+          "The card must be block at 360 px and flex at 600 px."
+        ]
+      },
+      "html": "<div class=\"slot\">\n  <article class=\"card\">\n    <h2 class=\"card-title\">Plan</h2>\n    <p class=\"card-copy\">Todo incluido.</p>\n  </article>\n</div>",
+      "css": ".slot {\n  width: 100%;\n}\n\n.card {\n  display: block;\n  padding: 12px;\n  background-color: #f8f5ec;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El hueco es consultable por ancho",
+            "en": "The slot is width-queryable"
+          },
+          "why": {
+            "es": "inline-size permite consultar el ancho sin contener la altura.",
+            "en": "inline-size allows width queries without containing height."
+          },
+          "hint": {
+            "es": "Añade container-type: inline-size a .slot.",
+            "en": "Add container-type: inline-size to .slot."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".slot",
+            "property": "container-type",
+            "value": "inline-size"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El contenedor tiene nombre",
+            "en": "The container has a name"
+          },
+          "why": {
+            "es": "El nombre evita depender del contenedor más cercano sin querer.",
+            "en": "The name avoids depending on the nearest container by accident."
+          },
+          "hint": {
+            "es": "Añade container-name: card.",
+            "en": "Add container-name: card."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".slot",
+            "property": "container-name",
+            "value": "card"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Existe la consulta de contenedor",
+            "en": "The container query exists"
+          },
+          "why": {
+            "es": "La condición debe pedir 420 px de ancho.",
+            "en": "The condition must ask for 420 px of width."
+          },
+          "hint": {
+            "es": "Escribe @container card (min-width: 420px).",
+            "en": "Write @container card (min-width: 420px)."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "container",
+            "condition": "min-width: 420px"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "A 360 px la tarjeta es bloque",
+            "en": "At 360 px the card is a block"
+          },
+          "why": {
+            "es": "En un hueco estrecho la composición vertical es la base.",
+            "en": "In a narrow slot the vertical composition is the base."
+          },
+          "hint": {
+            "es": "No pongas flex fuera de la consulta.",
+            "en": "Do not put flex outside the query."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 360,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "computed",
+                    "selector": ".card",
+                    "property": "display",
+                    "equals": "block"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "A 600 px la tarjeta es flex",
+            "en": "At 600 px the card is flex"
+          },
+          "why": {
+            "es": "El hueco ancho debe activar la fila.",
+            "en": "The wide slot must enable the row."
+          },
+          "hint": {
+            "es": "Dentro de @container, usa display: flex.",
+            "en": "Inside @container, use display: flex."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 600,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "computed",
+                    "selector": ".card",
+                    "property": "display",
+                    "equals": "flex"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "La consulta se resuelve contra un ancestro con container-type, nunca contra la propia tarjeta.",
+          "en": "The query resolves against an ancestor with container-type, never the card itself."
+        },
+        {
+          "es": "A 600px de viewport el hueco mide 584px; a 360px mide 344px.",
+          "en": "At a 600px viewport the slot is 584px; at 360px it is 344px."
+        }
+      ],
+      "solution": {
+        "css": ".slot {\n  width: 100%;\n  container-type: inline-size;\n  container-name: card;\n}\n\n.card {\n  display: block;\n  padding: 12px;\n  background-color: #f8f5ec;\n}\n\n@container card (min-width: 420px) {\n  .card {\n    display: flex;\n    gap: 16px;\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "container-queries",
+        "container-type",
+        "responsive"
+      ],
+      "concepts": [
+        "consulta-de-contenedor",
+        "container-type"
+      ],
+      "moduleId": "m16",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «La tarjeta cambia según su hueco» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “The card changes with its slot” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m16-l02-01",
+      "lessonId": "m16-l02",
+      "family": "container-queries",
+      "title": {
+        "es": "Tipografía ligada al contenedor",
+        "en": "Typography tied to the container"
+      },
+      "prompt": {
+        "es": "El título debe escalar con el ancho de su panel, no con la ventana. El panel mide 400 px y el título debe quedar en 20 px, con un mínimo y un máximo legibles.",
+        "en": "The title must scale with its panel's width, not the window. The panel is 400 px wide and the title must land at 20 px, with readable minimum and maximum."
+      },
+      "instructions": {
+        "es": [
+          "El panel debe ser un contenedor consultable por ancho.",
+          "El título debe usar clamp con 5cqi como valor preferido.",
+          "El título debe medir 20 px y la etiqueta debe conservar 12 px."
+        ],
+        "en": [
+          "The panel must be a width-queryable container.",
+          "The title must use clamp with 5cqi as the preferred value.",
+          "The title must measure 20 px and the label must keep 12 px."
+        ]
+      },
+      "html": "<div class=\"panel\">\n  <p class=\"label\">Etiqueta</p>\n  <h2 class=\"heading\">Título del panel</h2>\n</div>",
+      "css": ".panel {\n  width: 400px;\n  background-color: #f8f5ec;\n}\n\n.heading {\n  font-size: 1rem;\n  color: #10231f;\n}\n\n.label {\n  font-size: 0.75rem;\n  color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El panel es consultable",
+            "en": "The panel is queryable"
+          },
+          "why": {
+            "es": "Las unidades cqi necesitan un contenedor declarado.",
+            "en": "cqi units need a declared container."
+          },
+          "hint": {
+            "es": "Añade container-type: inline-size a .panel.",
+            "en": "Add container-type: inline-size to .panel."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel",
+            "property": "container-type",
+            "value": "inline-size"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El título usa cqi",
+            "en": "The title uses cqi"
+          },
+          "why": {
+            "es": "La unidad se resuelve contra el contenedor.",
+            "en": "The unit resolves against the container."
+          },
+          "hint": {
+            "es": "Incluye 5cqi en font-size.",
+            "en": "Include 5cqi in font-size."
+          },
+          "check": {
+            "type": "unit-usage",
+            "unit": "cqi",
+            "selector": ".heading"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El tamaño está limitado con clamp",
+            "en": "The size is limited with clamp"
+          },
+          "why": {
+            "es": "El mínimo y el máximo protegen la legibilidad.",
+            "en": "The minimum and maximum protect readability."
+          },
+          "hint": {
+            "es": "Usa clamp(0.75rem, 5cqi, 1.5rem).",
+            "en": "Use clamp(0.75rem, 5cqi, 1.5rem)."
+          },
+          "check": {
+            "type": "function-usage",
+            "name": "clamp",
+            "selector": ".heading"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El título mide 20 px en el panel de 400 px",
+            "en": "The title is 20 px in the 400 px panel"
+          },
+          "why": {
+            "es": "5cqi de 400 px son 20 px.",
+            "en": "5cqi of 400 px is 20 px."
+          },
+          "hint": {
+            "es": "Revisa que el panel no tenga padding que reduzca el contenedor.",
+            "en": "Check that the panel has no padding reducing the container."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".heading",
+            "property": "font-size",
+            "equals": {
+              "px": 20,
+              "tolerance": 0.6
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La etiqueta conserva 12 px",
+            "en": "The label keeps 12 px"
+          },
+          "why": {
+            "es": "No todas las tipografías deben ser fluidas.",
+            "en": "Not every piece of type must be fluid."
+          },
+          "hint": {
+            "es": "No cambies .label.",
+            "en": "Do not change .label."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".label",
+            "property": "font-size",
+            "equals": {
+              "px": 12,
+              "tolerance": 0.6
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "5cqi significa el 5% del ancho del contenedor consultado.",
+          "en": "5cqi means 5% of the queried container's width."
+        },
+        {
+          "es": "El contenedor de consulta usa la caja de contenido para su tamaño.",
+          "en": "The query container uses its content box for its size."
+        }
+      ],
+      "solution": {
+        "css": ".panel {\n  width: 400px;\n  container-type: inline-size;\n  background-color: #f8f5ec;\n}\n\n.heading {\n  font-size: clamp(0.75rem, 5cqi, 1.5rem);\n  color: #10231f;\n}\n\n.label {\n  font-size: 0.75rem;\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "cqi",
+        "clamp",
+        "container-queries"
+      ],
+      "concepts": [
+        "unidades-contenedor",
+        "tipografia-de-componente"
+      ],
+      "moduleId": "m16",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Tipografía ligada al contenedor» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Typography tied to the container” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m16-l01-02",
+      "lessonId": "m16-l01",
+      "family": "container-queries",
+      "title": {
+        "es": "Rejilla que responde a su panel",
+        "en": "Grid that responds to its panel"
+      },
+      "prompt": {
+        "es": "La rejilla debe pasar de una a dos columnas cuando su panel mida al menos 500 px, no cuando lo haga la ventana. El panel debe ser un contenedor consultable con nombre.",
+        "en": "The grid must switch from one to two columns when its panel is at least 500 px, not when the window is. The panel must be a named queryable container."
+      },
+      "instructions": {
+        "es": [
+          "Declara .panel como contenedor inline-size llamado board.",
+          "Añade @container board (min-width: 500px).",
+          "A 400 px debe haber una columna; a 600 px, dos."
+        ],
+        "en": [
+          "Declare .panel as an inline-size container named board.",
+          "Add @container board (min-width: 500px).",
+          "At 400 px there must be one column; at 600 px, two."
+        ]
+      },
+      "html": "<div class=\"panel\">\n  <div class=\"grid\">\n    <article class=\"item\">A</article>\n    <article class=\"item\">B</article>\n  </div>\n</div>",
+      "css": ".panel {\n  width: 100%;\n}\n\n.grid {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 12px;\n}\n\n.item {\n  padding: 12px;\n  background-color: #f0fdfa;\n  color: #10231f;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El panel es consultable por ancho",
+            "en": "The panel is width-queryable"
+          },
+          "why": {
+            "es": "La consulta necesita un contenedor.",
+            "en": "The query needs a container."
+          },
+          "hint": {
+            "es": "Añade container-type: inline-size a .panel.",
+            "en": "Add container-type: inline-size to .panel."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel",
+            "property": "container-type",
+            "value": "inline-size"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El contenedor tiene nombre",
+            "en": "The container has a name"
+          },
+          "why": {
+            "es": "El nombre evita consultar otro ancestro.",
+            "en": "The name avoids querying another ancestor."
+          },
+          "hint": {
+            "es": "Añade container-name: board.",
+            "en": "Add container-name: board."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel",
+            "property": "container-name",
+            "value": "board"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Existe la consulta de 500 px",
+            "en": "The 500 px query exists"
+          },
+          "why": {
+            "es": "El umbral debe referirse al panel.",
+            "en": "The threshold must refer to the panel."
+          },
+          "hint": {
+            "es": "Escribe @container board (min-width: 500px).",
+            "en": "Write @container board (min-width: 500px)."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "container",
+            "condition": "min-width: 500px"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "A 400 px hay una columna",
+            "en": "At 400 px there is one column"
+          },
+          "why": {
+            "es": "El panel estrecho no debe dividir la rejilla.",
+            "en": "The narrow panel must not split the grid."
+          },
+          "hint": {
+            "es": "No pongas dos columnas fuera de la consulta.",
+            "en": "Do not put two columns outside the query."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 400,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "layout",
+                    "selector": ".item",
+                    "metric": "same-column",
+                    "tolerance": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "A 600 px hay dos columnas",
+            "en": "At 600 px there are two columns"
+          },
+          "why": {
+            "es": "El panel ancho debe activar la segunda columna.",
+            "en": "The wide panel must enable the second column."
+          },
+          "hint": {
+            "es": "Dentro de @container, usa 1fr 1fr.",
+            "en": "Inside @container, use 1fr 1fr."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 600,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "layout",
+                    "selector": ".item",
+                    "metric": "same-row",
+                    "tolerance": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "La consulta se resuelve contra .panel, que mide 584px a 600px de ventana.",
+          "en": "The query resolves against .panel, which is 584px at a 600px window."
+        },
+        {
+          "es": "container-name permite distinguir este panel de otros contenedores.",
+          "en": "container-name lets you distinguish this panel from other containers."
+        }
+      ],
+      "solution": {
+        "css": ".panel {\n  width: 100%;\n  container-type: inline-size;\n  container-name: board;\n}\n\n.grid {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 12px;\n}\n\n@container board (min-width: 500px) {\n  .grid {\n    grid-template-columns: 1fr 1fr;\n  }\n}\n\n.item {\n  padding: 12px;\n  background-color: #f0fdfa;\n  color: #10231f;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "container-queries",
+        "grid",
+        "container-name"
+      ],
+      "concepts": [
+        "consulta-de-contenedor",
+        "container-name"
+      ],
+      "moduleId": "m16",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Rejilla que responde a su panel» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Grid that responds to its panel” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m16-l01-03",
+      "lessonId": "m16-l01",
+      "family": "container-queries",
+      "title": {
+        "es": "Relleno según el hueco",
+        "en": "Padding based on the slot"
+      },
+      "prompt": {
+        "es": "La tarjeta debe tener un relleno compacto en huecos estrechos y uno amplio cuando su contenedor supere 480 px. No debe mirar el ancho de la ventana.",
+        "en": "The card must have compact padding in narrow slots and generous padding when its container exceeds 480 px. It must not look at the window width."
+      },
+      "instructions": {
+        "es": [
+          "Convierte .slot en un contenedor consultable por ancho.",
+          "Añade @container (min-width: 480px).",
+          "El relleno base debe ser 12 px y el ancho 24 px."
+        ],
+        "en": [
+          "Turn .slot into a width-queryable container.",
+          "Add @container (min-width: 480px).",
+          "The base padding must be 12 px and the wide one 24 px."
+        ]
+      },
+      "html": "<div class=\"slot\">\n  <article class=\"card\">\n    <h2 class=\"card-title\">Plan</h2>\n    <p class=\"card-copy\">Contenido breve.</p>\n  </article>\n</div>",
+      "css": ".slot {\n  width: 100%;\n}\n\n.card {\n  padding: 12px;\n  border-radius: 8px;\n  background-color: #f8f5ec;\n  color: #10231f;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El hueco es consultable",
+            "en": "The slot is queryable"
+          },
+          "why": {
+            "es": "La tarjeta necesita un contenedor ancestro.",
+            "en": "The card needs a container ancestor."
+          },
+          "hint": {
+            "es": "Añade container-type: inline-size a .slot.",
+            "en": "Add container-type: inline-size to .slot."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".slot",
+            "property": "container-type",
+            "value": "inline-size"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Existe la consulta de 480 px",
+            "en": "The 480 px query exists"
+          },
+          "why": {
+            "es": "El umbral debe ser explícito.",
+            "en": "The threshold must be explicit."
+          },
+          "hint": {
+            "es": "Escribe @container (min-width: 480px).",
+            "en": "Write @container (min-width: 480px)."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "container",
+            "condition": "min-width: 480px"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "A 360 px el relleno es 12 px",
+            "en": "At 360 px the padding is 12 px"
+          },
+          "why": {
+            "es": "El caso estrecho conserva la base.",
+            "en": "The narrow case keeps the base."
+          },
+          "hint": {
+            "es": "No cambies el relleno base.",
+            "en": "Do not change the base padding."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 360,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "computed",
+                    "selector": ".card",
+                    "property": "padding-left",
+                    "equals": {
+                      "px": 12,
+                      "tolerance": 0.6
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "A 700 px el relleno es 24 px",
+            "en": "At 700 px the padding is 24 px"
+          },
+          "why": {
+            "es": "El hueco ancho debe respirar más.",
+            "en": "The wide slot must breathe more."
+          },
+          "hint": {
+            "es": "Dentro de la consulta, usa padding: 24px.",
+            "en": "Inside the query, use padding: 24px."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 700,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "computed",
+                    "selector": ".card",
+                    "property": "padding-left",
+                    "equals": {
+                      "px": 24,
+                      "tolerance": 0.6
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El radio base se conserva",
+            "en": "The base radius is kept"
+          },
+          "why": {
+            "es": "La consulta solo debe cambiar el relleno.",
+            "en": "The query must only change the padding."
+          },
+          "hint": {
+            "es": "Mantén border-radius: 8px.",
+            "en": "Keep border-radius: 8px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "border-radius",
+            "equals": {
+              "px": 8,
+              "tolerance": 0.6
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El contenedor mide 344px a 360px de ventana y 684px a 700px.",
+          "en": "The container is 344px at a 360px window and 684px at 700px."
+        },
+        {
+          "es": "La consulta de contenedor no necesita nombre si solo hay uno.",
+          "en": "The container query does not need a name when there is only one."
+        }
+      ],
+      "solution": {
+        "css": ".slot {\n  width: 100%;\n  container-type: inline-size;\n}\n\n.card {\n  padding: 12px;\n  border-radius: 8px;\n  background-color: #f8f5ec;\n  color: #10231f;\n}\n\n@container (min-width: 480px) {\n  .card {\n    padding: 24px;\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "container-queries",
+        "espaciado",
+        "responsive"
+      ],
+      "concepts": [
+        "container-type",
+        "consulta-de-contenedor"
+      ],
+      "moduleId": "m16",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Relleno según el hueco» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Padding based on the slot” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m16-l02-02",
+      "lessonId": "m16-l02",
+      "family": "container-queries",
+      "title": {
+        "es": "Acciones que se apilan en poco espacio",
+        "en": "Actions that stack in tight space"
+      },
+      "prompt": {
+        "es": "Los botones deben compartir fila en una barra amplia y apilarse cuando la barra mida 380 px o menos. La decisión depende del componente, no de la pantalla.",
+        "en": "The buttons must share a row in a wide bar and stack when the bar is 380 px or less. The decision depends on the component, not the screen."
+      },
+      "instructions": {
+        "es": [
+          "Convierte .toolbar en contenedor consultable por ancho.",
+          "Añade @container (max-width: 380px) con flex-direction: column.",
+          "La fila base debe usar display: flex y gap: 8px."
+        ],
+        "en": [
+          "Turn .toolbar into a width-queryable container.",
+          "Add @container (max-width: 380px) with flex-direction: column.",
+          "The base row must use display: flex and gap: 8px."
+        ]
+      },
+      "html": "<div class=\"toolbar\">\n  <div class=\"actions\">\n    <button class=\"action\" type=\"button\">Guardar</button>\n    <button class=\"action\" type=\"button\">Cancelar</button>\n  </div>\n</div>",
+      "css": ".toolbar {\n  width: 100%;\n}\n\n.actions {\n  display: block;\n}\n\n.action {\n  display: block;\n  width: 100%;\n  padding: 8px 12px;\n  border: 0;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La barra es consultable",
+            "en": "The bar is queryable"
+          },
+          "why": {
+            "es": "La consulta debe medir la barra.",
+            "en": "The query must measure the bar."
+          },
+          "hint": {
+            "es": "Añade container-type: inline-size a .toolbar.",
+            "en": "Add container-type: inline-size to .toolbar."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".toolbar",
+            "property": "container-type",
+            "value": "inline-size"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Existe la consulta de 380 px o menos",
+            "en": "The 380 px or less query exists"
+          },
+          "why": {
+            "es": "El caso estrecho debe detectarse.",
+            "en": "The narrow case must be detected."
+          },
+          "hint": {
+            "es": "Escribe @container (max-width: 380px).",
+            "en": "Write @container (max-width: 380px)."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "container",
+            "condition": "max-width: 380px"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "A 800 px los botones comparten fila",
+            "en": "At 800 px the buttons share a row"
+          },
+          "why": {
+            "es": "La barra ancha usa flex.",
+            "en": "The wide bar uses flex."
+          },
+          "hint": {
+            "es": "Pon display: flex en .actions.",
+            "en": "Set display: flex on .actions."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 800,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "layout",
+                    "selector": ".action",
+                    "metric": "same-row",
+                    "tolerance": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "A 360 px los botones se apilan",
+            "en": "At 360 px the buttons stack"
+          },
+          "why": {
+            "es": "La barra estrecha debe usar columna.",
+            "en": "The narrow bar must use a column."
+          },
+          "hint": {
+            "es": "Dentro de la consulta, usa flex-direction: column.",
+            "en": "Inside the query, use flex-direction: column."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 360,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "layout",
+                    "selector": ".action",
+                    "metric": "same-column",
+                    "tolerance": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El gap es 8 px",
+            "en": "The gap is 8 px"
+          },
+          "why": {
+            "es": "La separación debe ser explícita.",
+            "en": "The spacing must be explicit."
+          },
+          "hint": {
+            "es": "Añade gap: 8px a .actions.",
+            "en": "Add gap: 8px to .actions."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".actions",
+            "property": "gap",
+            "equals": {
+              "px": 8,
+              "tolerance": 0.6
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "max-width en una consulta de contenedor pregunta si el contenedor es igual o menor.",
+          "en": "max-width in a container query asks whether the container is that size or smaller."
+        },
+        {
+          "es": "La barra mide 344px a 360px de ventana, por debajo del umbral.",
+          "en": "The bar is 344px at a 360px window, below the threshold."
+        }
+      ],
+      "solution": {
+        "css": ".toolbar {\n  width: 100%;\n  container-type: inline-size;\n}\n\n.actions {\n  display: flex;\n  gap: 8px;\n}\n\n.action {\n  padding: 8px 12px;\n  border: 0;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n\n@container (max-width: 380px) {\n  .actions {\n    flex-direction: column;\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "container-queries",
+        "flex",
+        "patrones"
+      ],
+      "concepts": [
+        "consulta-de-contenedor",
+        "componente-responsivo"
+      ],
+      "moduleId": "m16",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Acciones que se apilan en poco espacio» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Actions that stack in tight space” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m16-l02-03",
+      "lessonId": "m16-l02",
+      "family": "container-queries",
+      "title": {
+        "es": "Tema del contenedor con style()",
+        "en": "Container theme with style()"
+      },
+      "prompt": {
+        "es": "La tarjeta debe cambiar de tema según el valor de una custom property en su contenedor. No debe usar una media query de color del sistema ni duplicar la tarjeta.",
+        "en": "The card must change theme based on a custom property value on its container. It must not use a system color media query or duplicate the card."
+      },
+      "instructions": {
+        "es": [
+          "Declara --tone: dark en .slot.dark y convierte .slot en contenedor.",
+          "Añade @container theme style(--tone: dark).",
+          "La tarjeta debe pasar a fondo #10231f y texto #f0fdfa."
+        ],
+        "en": [
+          "Declare --tone: dark on .slot.dark and turn .slot into a container.",
+          "Add @container theme style(--tone: dark).",
+          "The card must switch to #10231f background and #f0fdfa text."
+        ]
+      },
+      "html": "<div class=\"slot dark\">\n  <article class=\"card\">\n    <h2 class=\"card-title\">Plan</h2>\n    <p class=\"card-copy\">Tema del contenedor.</p>\n  </article>\n</div>",
+      "css": ".slot {\n  width: 100%;\n}\n\n.card {\n  padding: 16px;\n  background-color: #ffffff;\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El hueco es un contenedor",
+            "en": "The slot is a container"
+          },
+          "why": {
+            "es": "La consulta necesita un contenedor con nombre.",
+            "en": "The query needs a named container."
+          },
+          "hint": {
+            "es": "Añade container-type: inline-size y container-name: theme.",
+            "en": "Add container-type: inline-size and container-name: theme."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".slot",
+            "property": "container-type",
+            "value": "inline-size"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Existe la consulta de estilo",
+            "en": "The style query exists"
+          },
+          "why": {
+            "es": "El tema se expresa como custom property.",
+            "en": "The theme is expressed as a custom property."
+          },
+          "hint": {
+            "es": "Escribe @container theme style(--tone: dark).",
+            "en": "Write @container theme style(--tone: dark)."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "container",
+            "condition": "style(--tone: dark)"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La tarjeta usa la superficie oscura",
+            "en": "The card uses the dark surface"
+          },
+          "why": {
+            "es": "La consulta debe aplicar el fondo.",
+            "en": "The query must apply the background."
+          },
+          "hint": {
+            "es": "Dentro de la consulta, usa background-color: #10231f.",
+            "en": "Inside the query, use background-color: #10231f."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "background-color",
+            "equals": "#10231f"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La tarjeta usa texto claro",
+            "en": "The card uses light text"
+          },
+          "why": {
+            "es": "El par completo debe cambiar.",
+            "en": "The whole pair must change."
+          },
+          "hint": {
+            "es": "Dentro de la consulta, usa color: #f0fdfa.",
+            "en": "Inside the query, use color: #f0fdfa."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "color",
+            "equals": "#f0fdfa"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El contenedor declara el tono",
+            "en": "The container declares the tone"
+          },
+          "why": {
+            "es": "La consulta de estilo lee esa propiedad.",
+            "en": "The style query reads that property."
+          },
+          "hint": {
+            "es": "Añade .slot.dark { --tone: dark; }.",
+            "en": "Add .slot.dark { --tone: dark; }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".slot.dark",
+            "property": "--tone",
+            "value": "dark"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "style() consulta el valor computado de una custom property en el contenedor.",
+          "en": "style() queries the computed value of a custom property on the container."
+        },
+        {
+          "es": "La custom property debe estar en el contenedor o heredarse hacia él.",
+          "en": "The custom property must be on the container or inherited into it."
+        }
+      ],
+      "solution": {
+        "css": ".slot {\n  width: 100%;\n  container-type: inline-size;\n  container-name: theme;\n}\n\n.slot.dark {\n  --tone: dark;\n}\n\n.card {\n  padding: 16px;\n  background-color: #ffffff;\n  color: #1b1a16;\n}\n\n@container theme style(--tone: dark) {\n  .card {\n    background-color: #10231f;\n    color: #f0fdfa;\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "container-queries",
+        "style-queries",
+        "temas"
+      ],
+      "concepts": [
+        "consulta-de-estilo",
+        "custom-property"
+      ],
+      "moduleId": "m16",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Tema del contenedor con style()» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Container theme with style()” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m16-l03-01",
+      "lessonId": "m16-l03",
+      "family": "container-queries",
+      "title": {
+        "es": "Mejora tipográfica sin romper la base",
+        "en": "Typographic enhancement without breaking the base"
+      },
+      "prompt": {
+        "es": "La tarjeta debe ser legible sin consultas y aumentar su tipografía solo cuando el panel sea ancho. La base debe funcionar en el caso estrecho.",
+        "en": "The card must be readable without queries and increase its type size only when the panel is wide. The base must work in the narrow case."
+      },
+      "instructions": {
+        "es": [
+          "La base debe usar font-size: 1rem.",
+          "Convierte .panel en contenedor y añade @container (min-width: 500px).",
+          "Dentro de la consulta, sube el tamaño a 1.125rem."
+        ],
+        "en": [
+          "The base must use font-size: 1rem.",
+          "Turn .panel into a container and add @container (min-width: 500px).",
+          "Inside the query, raise the size to 1.125rem."
+        ]
+      },
+      "html": "<div class=\"panel\">\n  <article class=\"card\">\n    <h2 class=\"card-title\">Plan</h2>\n    <p class=\"card-copy\">Lectura cómoda en cualquier hueco.</p>\n  </article>\n</div>",
+      "css": ".panel {\n  width: 100%;\n}\n\n.card {\n  padding: 16px;\n  font-size: 1.125rem;\n  background-color: #f8f5ec;\n  color: #10231f;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El panel es consultable",
+            "en": "The panel is queryable"
+          },
+          "why": {
+            "es": "La mejora necesita un contenedor.",
+            "en": "The enhancement needs a container."
+          },
+          "hint": {
+            "es": "Añade container-type: inline-size a .panel.",
+            "en": "Add container-type: inline-size to .panel."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel",
+            "property": "container-type",
+            "value": "inline-size"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Existe la consulta de 500 px",
+            "en": "The 500 px query exists"
+          },
+          "why": {
+            "es": "La mejora se activa por ancho del panel.",
+            "en": "The enhancement activates by panel width."
+          },
+          "hint": {
+            "es": "Escribe @container (min-width: 500px).",
+            "en": "Write @container (min-width: 500px)."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "container",
+            "condition": "min-width: 500px"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "A 360 px el texto mide 16 px",
+            "en": "At 360 px the text is 16 px"
+          },
+          "why": {
+            "es": "La base debe seguir siendo legible.",
+            "en": "The base must remain readable."
+          },
+          "hint": {
+            "es": "No pongas 1.125rem en la regla base.",
+            "en": "Do not put 1.125rem on the base rule."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 360,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "computed",
+                    "selector": ".card",
+                    "property": "font-size",
+                    "equals": {
+                      "px": 16,
+                      "tolerance": 0.6
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "A 700 px el texto mide 18 px",
+            "en": "At 700 px the text is 18 px"
+          },
+          "why": {
+            "es": "La mejora debe aplicarse en paneles anchos.",
+            "en": "The enhancement must apply in wide panels."
+          },
+          "hint": {
+            "es": "Dentro de la consulta, usa font-size: 1.125rem.",
+            "en": "Inside the query, use font-size: 1.125rem."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 700,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "computed",
+                    "selector": ".card",
+                    "property": "font-size",
+                    "equals": {
+                      "px": 18,
+                      "tolerance": 0.6
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El fondo base no cambia",
+            "en": "The base background does not change"
+          },
+          "why": {
+            "es": "La mejora debe ser incremental.",
+            "en": "The enhancement must be incremental."
+          },
+          "hint": {
+            "es": "Mantén background-color: #f8f5ec.",
+            "en": "Keep background-color: #f8f5ec."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "background-color",
+            "equals": "#f8f5ec"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "La mejora progresiva empieza por un resultado usable sin la función nueva.",
+          "en": "Progressive enhancement starts with a usable result without the new feature."
+        },
+        {
+          "es": "El panel mide 344px a 360px y 684px a 700px.",
+          "en": "The panel is 344px at 360px and 684px at 700px."
+        }
+      ],
+      "solution": {
+        "css": ".panel {\n  width: 100%;\n  container-type: inline-size;\n}\n\n.card {\n  padding: 16px;\n  font-size: 1rem;\n  background-color: #f8f5ec;\n  color: #10231f;\n}\n\n@container (min-width: 500px) {\n  .card {\n    font-size: 1.125rem;\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "container-queries",
+        "mejora-progresiva",
+        "tipografia"
+      ],
+      "concepts": [
+        "mejora-progresiva",
+        "container-type"
+      ],
+      "moduleId": "m16",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Mejora tipográfica sin romper la base» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Typographic enhancement without breaking the base” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m16-l03-02",
+      "lessonId": "m16-l03",
+      "family": "container-queries",
+      "title": {
+        "es": "Consulta protegida con @supports",
+        "en": "Query guarded with @supports"
+      },
+      "prompt": {
+        "es": "La rejilla debe funcionar en una columna aunque el navegador no entienda container queries. Cuando las entienda, debe pasar a dos columnas si su panel mide al menos 520 px.",
+        "en": "The grid must work in one column even if the browser does not understand container queries. When it does, it must switch to two columns if its panel is at least 520 px."
+      },
+      "instructions": {
+        "es": [
+          "La rejilla base debe tener una columna.",
+          "Envuelve container-type en @supports (container-type: inline-size).",
+          "Añade @container (min-width: 520px) con dos columnas."
+        ],
+        "en": [
+          "The base grid must have one column.",
+          "Wrap container-type in @supports (container-type: inline-size).",
+          "Add @container (min-width: 520px) with two columns."
+        ]
+      },
+      "html": "<div class=\"panel\">\n  <section class=\"grid\">\n    <article class=\"cell\">A</article>\n    <article class=\"cell\">B</article>\n  </section>\n</div>",
+      "css": ".panel {\n  width: 100%;\n}\n\n.grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 12px;\n}\n\n.cell {\n  padding: 12px;\n  background-color: #f0fdfa;\n  color: #10231f;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Existe la protección @supports",
+            "en": "The @supports guard exists"
+          },
+          "why": {
+            "es": "La mejora debe comprobar la función.",
+            "en": "The enhancement must check the feature."
+          },
+          "hint": {
+            "es": "Añade @supports (container-type: inline-size).",
+            "en": "Add @supports (container-type: inline-size)."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "supports",
+            "condition": "container-type: inline-size"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El panel es consultable",
+            "en": "The panel is queryable"
+          },
+          "why": {
+            "es": "La consulta necesita el contenedor.",
+            "en": "The query needs the container."
+          },
+          "hint": {
+            "es": "Dentro de @supports, añade container-type: inline-size a .panel.",
+            "en": "Inside @supports, add container-type: inline-size to .panel."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel",
+            "property": "container-type",
+            "value": "inline-size"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Existe la consulta de 520 px",
+            "en": "The 520 px query exists"
+          },
+          "why": {
+            "es": "El umbral debe ser explícito.",
+            "en": "The threshold must be explicit."
+          },
+          "hint": {
+            "es": "Escribe @container (min-width: 520px).",
+            "en": "Write @container (min-width: 520px)."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "container",
+            "condition": "min-width: 520px"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "A 600 px hay dos columnas",
+            "en": "At 600 px there are two columns"
+          },
+          "why": {
+            "es": "El panel ancho activa la mejora.",
+            "en": "The wide panel enables the enhancement."
+          },
+          "hint": {
+            "es": "Dentro de @container, usa 1fr 1fr.",
+            "en": "Inside @container, use 1fr 1fr."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 600,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "layout",
+                    "selector": ".cell",
+                    "metric": "same-row",
+                    "tolerance": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "A 360 px hay una columna",
+            "en": "At 360 px there is one column"
+          },
+          "why": {
+            "es": "La base debe seguir usable.",
+            "en": "The base must remain usable."
+          },
+          "hint": {
+            "es": "Pon una sola columna en .grid.",
+            "en": "Put a single column on .grid."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 360,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "layout",
+                    "selector": ".cell",
+                    "metric": "same-column",
+                    "tolerance": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "@supports pregunta si el navegador reconoce una declaración.",
+          "en": "@supports asks whether the browser recognizes a declaration."
+        },
+        {
+          "es": "El panel mide 584px a 600px de ventana, por encima de 520px.",
+          "en": "The panel is 584px at a 600px window, above 520px."
+        }
+      ],
+      "solution": {
+        "css": ".panel {\n  width: 100%;\n}\n\n.grid {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 12px;\n}\n\n@supports (container-type: inline-size) {\n  .panel {\n    container-type: inline-size;\n  }\n}\n\n@container (min-width: 520px) {\n  .grid {\n    grid-template-columns: 1fr 1fr;\n  }\n}\n\n.cell {\n  padding: 12px;\n  background-color: #f0fdfa;\n  color: #10231f;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "container-queries",
+        "supports",
+        "mejora-progresiva"
+      ],
+      "concepts": [
+        "mejora-progresiva",
+        "supports"
+      ],
+      "moduleId": "m16",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Consulta protegida con @supports» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Query guarded with @supports” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    }
+  ]
+}

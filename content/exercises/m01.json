@@ -1,0 +1,1124 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m01",
+  "exercises": [
+    {
+      "id": "ex-m01-l01-01",
+      "moduleId": "m01",
+      "lessonId": "m01-l01",
+      "family": "declarations",
+      "difficulty": "beginner",
+      "title": {
+        "es": "Tu primera hoja de estilos",
+        "en": "Your first stylesheet"
+      },
+      "prompt": {
+        "es": "Tienes una tarjeta HTML sin estilos. Escribe las reglas CSS necesarias para darle jerarquía, color y espacio, usando solo el archivo de estilos.",
+        "en": "You have an unstyled HTML card. Write the CSS rules needed to give it hierarchy, color, and spacing, using only the stylesheet."
+      },
+      "instructions": {
+        "es": [
+          "Aplica al body una familia tipográfica que termine en sans-serif.",
+          "Haz que el h1 use el color #0f766e y un tamaño de 2rem.",
+          "Da al párrafo .lead una altura de línea de 1.6.",
+          "Convierte .card en una tarjeta: fondo #f0fdfa, relleno de 1rem y radio de 12px.",
+          "Atenúa el texto de .note con el color #475569."
+        ],
+        "en": [
+          "Give the body a font family that ends in sans-serif.",
+          "Make the h1 use #0f766e and a size of 2rem.",
+          "Give the .lead paragraph a line height of 1.6.",
+          "Turn .card into a card: #f0fdfa background, 1rem padding, and a 12px radius.",
+          "Tone down .note text with the color #475569."
+        ]
+      },
+      "html": "<article class=\"card\">\n  <p class=\"eyebrow\">Lección 1</p>\n  <h1>CSS Learning Studio</h1>\n  <p class=\"lead\">La presentación también comunica. Aprende a controlarla con CSS.</p>\n  <p class=\"note\">Edita la hoja de estilos y pulsa Ejecutar.</p>\n</article>",
+      "css": "/* Escribe tus reglas aquí.\n   Write your rules here. */\n",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El cuerpo usa una tipografía sans-serif",
+            "en": "The body uses a sans-serif typeface"
+          },
+          "why": {
+            "es": "La tipografía base se hereda y afecta a todo el documento. Una familia genérica garantiza un resultado coherente aunque la fuente concreta no exista.",
+            "en": "The base typeface is inherited and affects the whole document. A generic family ensures a consistent result even when the specific font is unavailable."
+          },
+          "hint": {
+            "es": "Añade una regla para body y usa font-family con una lista que termine en sans-serif.",
+            "en": "Add a body rule and use font-family with a list ending in sans-serif."
+          },
+          "check": {
+            "type": "rule",
+            "selector": "body",
+            "property": "font-family",
+            "value": {
+              "kind": "contains",
+              "value": "sans-serif"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El h1 es verde azulado (#0f766e)",
+            "en": "The h1 is teal (#0f766e)"
+          },
+          "why": {
+            "es": "El color del título establece la jerarquía visual de la tarjeta.",
+            "en": "The heading color establishes the card's visual hierarchy."
+          },
+          "hint": {
+            "es": "Usa el selector h1 y la propiedad color.",
+            "en": "Use the h1 selector and the color property."
+          },
+          "check": {
+            "type": "computed",
+            "selector": "h1",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El h1 mide 2rem",
+            "en": "The h1 is 2rem"
+          },
+          "why": {
+            "es": "Un tamaño mayor crea un punto de entrada claro. 2rem equivale a 32px con la raíz por defecto.",
+            "en": "A larger size creates a clear entry point. 2rem equals 32px with the default root size."
+          },
+          "hint": {
+            "es": "En la regla h1, añade font-size: 2rem.",
+            "en": "In the h1 rule, add font-size: 2rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": "h1",
+            "property": "font-size",
+            "equals": {
+              "px": 32,
+              "tolerance": 1
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El texto .lead tiene altura de línea 1.6",
+            "en": ".lead text has a line height of 1.6"
+          },
+          "why": {
+            "es": "Una altura de línea cómoda mejora la lectura de los párrafos largos.",
+            "en": "A comfortable line height improves readability for longer paragraphs."
+          },
+          "hint": {
+            "es": "Añade line-height: 1.6 a la regla .lead.",
+            "en": "Add line-height: 1.6 to the .lead rule."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".lead",
+            "property": "line-height",
+            "equals": {
+              "px": 25.6,
+              "tolerance": 0.8
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La tarjeta tiene fondo #f0fdfa",
+            "en": "The card has a #f0fdfa background"
+          },
+          "why": {
+            "es": "El fondo separa la tarjeta del resto de la página sin recurrir a un borde grueso.",
+            "en": "The background separates the card from the page without a heavy border."
+          },
+          "hint": {
+            "es": "Usa background-color en .card.",
+            "en": "Use background-color on .card."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "background-color",
+            "equals": "#f0fdfa"
+          }
+        },
+        {
+          "id": "r6",
+          "label": {
+            "es": "La tarjeta tiene 1rem de relleno",
+            "en": "The card has 1rem of padding"
+          },
+          "why": {
+            "es": "El espacio interior evita que el contenido toque los bordes de la tarjeta.",
+            "en": "Inner space keeps content from touching the card edges."
+          },
+          "hint": {
+            "es": "En .card, añade padding: 1rem.",
+            "en": "On .card, add padding: 1rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "padding",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r7",
+          "label": {
+            "es": "La tarjeta tiene esquinas redondeadas de 12px",
+            "en": "The card has 12px rounded corners"
+          },
+          "why": {
+            "es": "El radio suaviza la forma y ayuda a reconocer la tarjeta como un bloque.",
+            "en": "The radius softens the shape and helps read the card as one block."
+          },
+          "hint": {
+            "es": "Usa border-radius: 12px en .card.",
+            "en": "Use border-radius: 12px on .card."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "border-radius",
+            "equals": {
+              "px": 12,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r8",
+          "label": {
+            "es": "La nota usa el color #475569",
+            "en": "The note uses #475569"
+          },
+          "why": {
+            "es": "Un color más suave reduce el peso visual de la información secundaria.",
+            "en": "A softer color reduces the visual weight of secondary information."
+          },
+          "hint": {
+            "es": "Añade color: #475569 a la regla .note.",
+            "en": "Add color: #475569 to the .note rule."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".note",
+            "property": "color",
+            "equals": "#475569"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Cada regla empieza con un selector y un bloque entre llaves. Para el cuerpo del documento, el selector es body.",
+          "en": "Every rule starts with a selector and a block between braces. For the document body, the selector is body."
+        },
+        {
+          "es": "Las clases se seleccionan con un punto: .card, .lead y .note. No necesitas tocar el HTML.",
+          "en": "Classes are selected with a dot: .card, .lead, and .note. You do not need to touch the HTML."
+        },
+        {
+          "es": "Revisa las tres propiedades de .card: background-color, padding y border-radius. Y no olvides font-size en h1 ni line-height en .lead.",
+          "en": "Review the three .card properties: background-color, padding, and border-radius. And do not forget font-size on h1 or line-height on .lead."
+        }
+      ],
+      "feedback": {
+        "pass": {
+          "es": "La tarjeta ya tiene jerarquía, color y espacio. Has aplicado reglas desde la hoja de estilos, sin tocar el HTML.",
+          "en": "The card now has hierarchy, color, and spacing. You applied rules from the stylesheet without touching the HTML."
+        },
+        "fail": {
+          "es": "Algunos requisitos aún no se cumplen. Revisa cada punto marcado en rojo, ejecuta de nuevo y observa qué cambia en la vista previa.",
+          "en": "Some requirements are not met yet. Review each red item, run again, and observe what changes in the preview."
+        }
+      },
+      "solution": {
+        "css": "body {\n  font-family: system-ui, sans-serif;\n}\n\nh1 {\n  color: #0f766e;\n  font-size: 2rem;\n}\n\n.lead {\n  line-height: 1.6;\n}\n\n.card {\n  background-color: #f0fdfa;\n  padding: 1rem;\n  border-radius: 12px;\n}\n\n.note {\n  color: #475569;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "primeros-pasos",
+        "color",
+        "tipografia",
+        "modelo-de-caja"
+      ],
+      "concepts": [
+        "separacion-de-responsabilidades",
+        "regla-css",
+        "unidades-rem"
+      ]
+    },
+    {
+      "id": "ex-m01-l01-02",
+      "moduleId": "m01",
+      "lessonId": "m01-l01",
+      "family": "fix",
+      "difficulty": "beginner",
+      "title": {
+        "es": "Corrige el selector del aviso",
+        "en": "Fix the notice selector"
+      },
+      "prompt": {
+        "es": "La regla apunta a una clase que no existe. Corrige el selector y completa el estilo del aviso.",
+        "en": "The rule points to a class that does not exist. Fix the selector and complete the notice style."
+      },
+      "instructions": {
+        "es": [
+          "Haz que la regla coincida con .notice.",
+          "Usa el color #b45309 y peso 600.",
+          "Da a .card un padding de 1rem."
+        ],
+        "en": [
+          "Make the rule match .notice.",
+          "Use #b45309 and weight 600.",
+          "Give .card 1rem padding."
+        ]
+      },
+      "html": "<article class=\"card\">\n  <h1>Novedades</h1>\n  <p class=\"notice\">La hoja de estilos ya está conectada.</p>\n</article>",
+      "css": ".aviso {\n  color: #b45309;\n}\n",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El aviso es ámbar",
+            "en": "The notice is amber"
+          },
+          "why": {
+            "es": "El selector debe coincidir con el HTML.",
+            "en": "The selector must match the HTML."
+          },
+          "hint": {
+            "es": "Cambia .aviso por .notice.",
+            "en": "Change .aviso to .notice."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".notice",
+            "property": "color",
+            "equals": "#b45309"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Existe una regla .notice con color #b45309",
+            "en": "A .notice rule has #b45309"
+          },
+          "why": {
+            "es": "La regla debe ser explícita.",
+            "en": "The rule must be explicit."
+          },
+          "hint": {
+            "es": "Actualiza el selector de la regla existente.",
+            "en": "Update the existing rule selector."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".notice",
+            "property": "color",
+            "value": "#b45309"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El aviso pesa 600",
+            "en": "The notice weighs 600"
+          },
+          "why": {
+            "es": "Refuerza la información.",
+            "en": "It strengthens the message."
+          },
+          "hint": {
+            "es": "Añade font-weight: 600.",
+            "en": "Add font-weight: 600."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".notice",
+            "property": "font-weight",
+            "equals": {
+              "number": 600,
+              "tolerance": 1
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La tarjeta tiene 1rem de padding",
+            "en": "The card has 1rem padding"
+          },
+          "why": {
+            "es": "El contenido necesita aire.",
+            "en": "The content needs breathing room."
+          },
+          "hint": {
+            "es": "Añade padding: 1rem a .card.",
+            "en": "Add padding: 1rem to .card."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "padding",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.5
+            }
+          }
+        }
+      ],
+      "hints": [
+        [
+          "El HTML usa class=\"notice\", no class=\"aviso\".",
+          "The HTML uses class=\"notice\", not class=\"aviso\"."
+        ],
+        [
+          "Puedes editar el selector de la regla existente.",
+          "You can edit the existing rule selector."
+        ],
+        [
+          "Añade una regla para .card con padding.",
+          "Add a .card rule with padding."
+        ]
+      ],
+      "feedback": {
+        "pass": {
+          "es": "El aviso ya coincide y la tarjeta respira.",
+          "en": "The notice now matches and the card can breathe."
+        },
+        "fail": {
+          "es": "Revisa el selector y las propiedades que faltan.",
+          "en": "Review the selector and missing properties."
+        }
+      },
+      "solution": {
+        "css": ".notice {\n  color: #b45309;\n  font-weight: 600;\n}\n\n.card {\n  padding: 1rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "selectores",
+        "correccion"
+      ],
+      "concepts": [
+        "selector-clase"
+      ]
+    },
+    {
+      "id": "ex-m01-l01-03",
+      "moduleId": "m01",
+      "lessonId": "m01-l01",
+      "family": "declarations",
+      "difficulty": "beginner",
+      "title": {
+        "es": "Base tipográfica del documento",
+        "en": "Document typographic base"
+      },
+      "prompt": {
+        "es": "Establece una base legible para todo el documento desde una sola hoja.",
+        "en": "Set a readable base for the whole document from one stylesheet."
+      },
+      "instructions": {
+        "es": [
+          "El body debe usar una familia sans-serif y 1.125rem.",
+          "El h1 debe ser #0f766e.",
+          "El lead debe tener line-height 1.7."
+        ],
+        "en": [
+          "Body must use a sans-serif family and 1.125rem.",
+          "H1 must be #0f766e.",
+          "The lead must have line-height 1.7."
+        ]
+      },
+      "html": "<main class=\"page\">\n  <h1>CSS Learning Studio</h1>\n  <p class=\"lead\">Una base clara hace que todo lo demás sea más fácil.</p>\n</main>",
+      "css": "/* Base del documento */\n",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El body usa sans-serif",
+            "en": "Body uses sans-serif"
+          },
+          "why": {
+            "es": "La base se hereda.",
+            "en": "The base is inherited."
+          },
+          "hint": {
+            "es": "Añade font-family a body.",
+            "en": "Add font-family to body."
+          },
+          "check": {
+            "type": "rule",
+            "selector": "body",
+            "property": "font-family",
+            "value": {
+              "kind": "contains",
+              "value": "sans-serif"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El body mide 1.125rem",
+            "en": "Body is 1.125rem"
+          },
+          "why": {
+            "es": "Un texto base algo mayor mejora la lectura.",
+            "en": "A slightly larger base improves reading."
+          },
+          "hint": {
+            "es": "Usa font-size: 1.125rem.",
+            "en": "Use font-size: 1.125rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": "body",
+            "property": "font-size",
+            "equals": {
+              "px": 18,
+              "tolerance": 0.6
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El h1 es #0f766e",
+            "en": "H1 is #0f766e"
+          },
+          "why": {
+            "es": "Marca la jerarquía.",
+            "en": "It marks hierarchy."
+          },
+          "hint": {
+            "es": "Añade color al h1.",
+            "en": "Add color to h1."
+          },
+          "check": {
+            "type": "computed",
+            "selector": "h1",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El lead tiene line-height 1.7",
+            "en": "The lead has line-height 1.7"
+          },
+          "why": {
+            "es": "El párrafo respira.",
+            "en": "The paragraph breathes."
+          },
+          "hint": {
+            "es": "Añade line-height: 1.7 a .lead.",
+            "en": "Add line-height: 1.7 to .lead."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".lead",
+            "property": "line-height",
+            "equals": {
+              "px": 30.6,
+              "tolerance": 0.8
+            }
+          }
+        }
+      ],
+      "hints": [
+        [
+          "El body define la base; h1 y .lead heredan parte.",
+          "Body defines the base; h1 and .lead inherit part of it."
+        ],
+        [
+          "1.125rem equivale a 18px.",
+          "1.125rem equals 18px."
+        ]
+      ],
+      "feedback": {
+        "pass": {
+          "es": "La base tipográfica es coherente.",
+          "en": "The typographic base is coherent."
+        },
+        "fail": {
+          "es": "Comprueba familia, tamaño y altura de línea.",
+          "en": "Check family, size, and line height."
+        }
+      },
+      "solution": {
+        "css": "body {\n  font-family: system-ui, sans-serif;\n  font-size: 1.125rem;\n}\n\nh1 {\n  color: #0f766e;\n}\n\n.lead {\n  line-height: 1.7;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "tipografia",
+        "base"
+      ],
+      "concepts": [
+        "herencia",
+        "rem"
+      ]
+    },
+    {
+      "id": "ex-m01-l02-01",
+      "moduleId": "m01",
+      "lessonId": "m01-l02",
+      "family": "selectors",
+      "difficulty": "beginner",
+      "title": {
+        "es": "Un selector que coincide",
+        "en": "A matching selector"
+      },
+      "prompt": {
+        "es": "La regla usa una clase que no está en el HTML. Haz que el título destacado reciba el estilo.",
+        "en": "The rule uses a class that is not in the HTML. Make the featured title receive the style."
+      },
+      "instructions": {
+        "es": [
+          "El h2 de .card--featured debe ser #0f766e.",
+          "Su tamaño debe ser 1.5rem.",
+          "La tarjeta debe tener padding 1rem y fondo #f0fdfa."
+        ],
+        "en": [
+          "The h2 inside .card--featured must be #0f766e.",
+          "Its size must be 1.5rem.",
+          "The card must have 1rem padding and a #f0fdfa background."
+        ]
+      },
+      "html": "<section class=\"card card--featured\">\n  <h2>Contenido destacado</h2>\n  <p>Una regla solo actúa si su selector coincide.</p>\n</section>",
+      "css": ".featured h2 {\n  color: #0f766e;\n}\n",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El h2 es #0f766e",
+            "en": "The h2 is #0f766e"
+          },
+          "why": {
+            "es": "La regla debe encontrar el elemento.",
+            "en": "The rule must find the element."
+          },
+          "hint": {
+            "es": "Usa .card--featured h2 como selector.",
+            "en": "Use .card--featured h2 as the selector."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card--featured h2",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Existe la regla .card--featured h2",
+            "en": "The .card--featured h2 rule exists"
+          },
+          "why": {
+            "es": "El selector debe coincidir con la estructura.",
+            "en": "The selector must match the structure."
+          },
+          "hint": {
+            "es": "Reemplaza .featured por .card--featured.",
+            "en": "Replace .featured with .card--featured."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card--featured h2",
+            "property": "color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El h2 mide 1.5rem",
+            "en": "The h2 is 1.5rem"
+          },
+          "why": {
+            "es": "Da jerarquía al título.",
+            "en": "It gives hierarchy to the heading."
+          },
+          "hint": {
+            "es": "Añade font-size: 1.5rem.",
+            "en": "Add font-size: 1.5rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card--featured h2",
+            "property": "font-size",
+            "equals": {
+              "px": 24,
+              "tolerance": 0.6
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La tarjeta tiene fondo y padding",
+            "en": "The card has background and padding"
+          },
+          "why": {
+            "es": "El bloque se lee como tarjeta.",
+            "en": "The block reads as a card."
+          },
+          "hint": {
+            "es": "Añade .card con background y padding.",
+            "en": "Add .card with background and padding."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card--featured",
+            "property": "background-color",
+            "equals": "#f0fdfa"
+          }
+        }
+      ],
+      "hints": [
+        [
+          "Mira las clases reales del HTML.",
+          "Look at the actual classes in the HTML."
+        ],
+        [
+          "La clase es .card--featured, con dos guiones.",
+          "The class is .card--featured, with two hyphens."
+        ],
+        [
+          "Añade una regla .card para el fondo y el padding.",
+          "Add a .card rule for background and padding."
+        ]
+      ],
+      "feedback": {
+        "pass": {
+          "es": "El selector coincide y la tarjeta se ve como tal.",
+          "en": "The selector matches and the card looks like one."
+        },
+        "fail": {
+          "es": "Revisa las clases y las propiedades que faltan.",
+          "en": "Review the classes and missing properties."
+        }
+      },
+      "solution": {
+        "css": ".card--featured h2 {\n  color: #0f766e;\n  font-size: 1.5rem;\n}\n\n.card {\n  background-color: #f0fdfa;\n  padding: 1rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "selectores",
+        "clases"
+      ],
+      "concepts": [
+        "selector-clase",
+        "coincidencia"
+      ]
+    },
+    {
+      "id": "ex-m01-l02-02",
+      "moduleId": "m01",
+      "lessonId": "m01-l02",
+      "family": "declarations",
+      "difficulty": "beginner",
+      "title": {
+        "es": "Estilos computados de una etiqueta",
+        "en": "Computed styles for a tag"
+      },
+      "prompt": {
+        "es": "Convierte un texto simple en una etiqueta con tamaño, espacio, fondo y radio.",
+        "en": "Turn plain text into a tag with size, spacing, background, and radius."
+      },
+      "instructions": {
+        "es": [
+          "La etiqueta usa 0.875rem y padding 0.25rem 0.6rem.",
+          "El fondo es #f8edcf y el radio 999px.",
+          "El color del texto es #946200."
+        ],
+        "en": [
+          "The tag uses 0.875rem and 0.25rem 0.6rem padding.",
+          "The background is #f8edcf and the radius 999px.",
+          "The text color is #946200."
+        ]
+      },
+      "html": "<p class=\"tag\">Nuevo</p>",
+      "css": ".tag {\n  font-size: 14px;\n}\n",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La etiqueta mide 0.875rem",
+            "en": "The tag is 0.875rem"
+          },
+          "why": {
+            "es": "El tamaño debe expresarse en rem.",
+            "en": "The size must be expressed in rem."
+          },
+          "hint": {
+            "es": "Cambia 14px por 0.875rem.",
+            "en": "Change 14px to 0.875rem."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".tag",
+            "property": "font-size",
+            "value": {
+              "px": 14,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El padding es 0.25rem 0.6rem",
+            "en": "Padding is 0.25rem 0.6rem"
+          },
+          "why": {
+            "es": "El espacio interior define la píldora.",
+            "en": "Inner space defines the pill."
+          },
+          "hint": {
+            "es": "Usa padding: 0.25rem 0.6rem.",
+            "en": "Use padding: 0.25rem 0.6rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".tag",
+            "property": "padding-top",
+            "equals": {
+              "px": 4,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El fondo es #f8edcf",
+            "en": "The background is #f8edcf"
+          },
+          "why": {
+            "es": "Contrasta con el texto.",
+            "en": "It contrasts with the text."
+          },
+          "hint": {
+            "es": "Añade background-color.",
+            "en": "Add background-color."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".tag",
+            "property": "background-color",
+            "equals": "#f8edcf"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El radio es 999px",
+            "en": "The radius is 999px"
+          },
+          "why": {
+            "es": "Completa la forma.",
+            "en": "It completes the shape."
+          },
+          "hint": {
+            "es": "Añade border-radius: 999px.",
+            "en": "Add border-radius: 999px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".tag",
+            "property": "border-radius",
+            "equals": {
+              "px": 999,
+              "tolerance": 1
+            }
+          }
+        }
+      ],
+      "hints": [
+        [
+          "Puedes mantener una sola regla .tag.",
+          "You can keep a single .tag rule."
+        ],
+        [
+          "0.875rem equivale a 14px, pero la fuente debe usar rem.",
+          "0.875rem equals 14px, but the source must use rem."
+        ]
+      ],
+      "feedback": {
+        "pass": {
+          "es": "La etiqueta está lista y el estilo es explícito.",
+          "en": "The tag is ready and the style is explicit."
+        },
+        "fail": {
+          "es": "Revisa tamaño, espacio, fondo y radio.",
+          "en": "Check size, spacing, background, and radius."
+        }
+      },
+      "solution": {
+        "css": ".tag {\n  font-size: 0.875rem;\n  padding: 0.25rem 0.6rem;\n  background-color: #f8edcf;\n  border-radius: 999px;\n  color: #946200;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "unidades",
+        "etiqueta",
+        "componente"
+      ],
+      "concepts": [
+        "rem",
+        "box-model"
+      ]
+    },
+    {
+      "id": "ex-m01-l03-01",
+      "moduleId": "m01",
+      "lessonId": "m01-l03",
+      "family": "responsive",
+      "difficulty": "intermediate",
+      "title": {
+        "es": "Mejora progresiva con @supports",
+        "en": "Progressive enhancement with @supports"
+      },
+      "prompt": {
+        "es": "La cuadrícula debe funcionar como bloque y convertirse en tres columnas solo cuando el navegador pueda aplicar Grid.",
+        "en": "The grid must work as a block and become three columns only when the browser can apply Grid."
+      },
+      "instructions": {
+        "es": [
+          "La base debe ser display: block.",
+          "Dentro de @supports (display: grid), usa grid con repeat(3, 1fr) y gap 1rem.",
+          "La media query debe activarse a partir de 48rem."
+        ],
+        "en": [
+          "The base must be display: block.",
+          "Inside @supports (display: grid), use grid with repeat(3, 1fr) and 1rem gap.",
+          "The media query must activate from 48rem."
+        ]
+      },
+      "html": "<div class=\"features\">\n  <article>Base</article>\n  <article>Componentes</article>\n  <article>Utilidades</article>\n</div>",
+      "css": ".features {\n  display: block;\n}\n",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Existe una mejora con @supports (display: grid)",
+            "en": "There is an enhancement with @supports (display: grid)"
+          },
+          "why": {
+            "es": "La mejora debe ser condicional.",
+            "en": "The enhancement must be conditional."
+          },
+          "hint": {
+            "es": "Envuelve la mejora en @supports.",
+            "en": "Wrap the enhancement in @supports."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "supports",
+            "condition": "display:grid"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "A 390px la cuadrícula es un bloque",
+            "en": "At 390px the grid is a block"
+          },
+          "why": {
+            "es": "La base debe seguir funcionando.",
+            "en": "The base must keep working."
+          },
+          "hint": {
+            "es": "Mantén display: block fuera de la media query.",
+            "en": "Keep display: block outside the media query."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 390,
+                "height": 800,
+                "checks": [
+                  {
+                    "type": "computed",
+                    "selector": ".features",
+                    "property": "display",
+                    "equals": "block"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "A 1024px la cuadrícula es Grid",
+            "en": "At 1024px the grid is Grid"
+          },
+          "why": {
+            "es": "La mejora se aplica cuando hay espacio.",
+            "en": "The enhancement applies when there is room."
+          },
+          "hint": {
+            "es": "Añade @media (min-width: 48rem) y display:grid.",
+            "en": "Add @media (min-width: 48rem) and display:grid."
+          },
+          "check": {
+            "type": "responsive",
+            "viewports": [
+              {
+                "width": 1024,
+                "height": 768,
+                "checks": [
+                  {
+                    "type": "computed",
+                    "selector": ".features",
+                    "property": "display",
+                    "equals": "grid"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La cuadrícula usa repeat() y gap 1rem",
+            "en": "The grid uses repeat() and 1rem gap"
+          },
+          "why": {
+            "es": "La mejora es explícita y medible.",
+            "en": "The enhancement is explicit and measurable."
+          },
+          "hint": {
+            "es": "Usa grid-template-columns: repeat(3, 1fr) y gap: 1rem.",
+            "en": "Use grid-template-columns: repeat(3, 1fr) and gap: 1rem."
+          },
+          "check": {
+            "type": "function-usage",
+            "name": "repeat",
+            "property": "grid-template-columns"
+          }
+        }
+      ],
+      "hints": [
+        [
+          "La estructura es base → media query → @supports.",
+          "The structure is base → media query → @supports."
+        ],
+        [
+          "Dentro de @supports, añade display: grid y las columnas.",
+          "Inside @supports, add display: grid and the columns."
+        ],
+        [
+          "repeat(3, 1fr) crea tres columnas iguales.",
+          "repeat(3, 1fr) creates three equal columns."
+        ]
+      ],
+      "feedback": {
+        "pass": {
+          "es": "La mejora progresiva funciona en ambos escenarios.",
+          "en": "Progressive enhancement works in both scenarios."
+        },
+        "fail": {
+          "es": "Comprueba la base, la consulta de función y la media query.",
+          "en": "Check the base, the feature query, and the media query."
+        }
+      },
+      "solution": {
+        "css": ".features {\n  display: block;\n}\n\n@media (min-width: 48rem) {\n  @supports (display: grid) {\n    .features {\n      display: grid;\n      grid-template-columns: repeat(3, 1fr);\n      gap: 1rem;\n    }\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "supports",
+        "progresivo",
+        "grid"
+      ],
+      "concepts": [
+        "mejora-progresiva",
+        "feature-query"
+      ]
+    }
+  ]
+}

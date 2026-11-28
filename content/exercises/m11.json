@@ -1,0 +1,1414 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m11",
+  "exercises": [
+    {
+      "id": "ex-m11-l01-01",
+      "lessonId": "m11-l01",
+      "family": "layout",
+      "title": {
+        "es": "Bloques, líneas y píldoras",
+        "en": "Blocks, lines, and pills"
+      },
+      "prompt": {
+        "es": "La etiqueta «Nuevo» debe comportarse como una píldora con ancho y alto propios, y el panel debe contener sus hijos sin que nada se escape. Ahora mismo la etiqueta es inline y el panel no crea contexto.",
+        "en": "The “New” tag must behave like a pill with its own width and height, and the panel must contain its children without anything escaping. Right now the tag is inline and the panel creates no context."
+      },
+      "instructions": {
+        "es": [
+          "La etiqueta .badge debe ser inline-block y medir 96×28 px.",
+          "El panel .panel debe crear un contexto de formato de bloque con flow-root.",
+          "El párrafo .note debe seguir siendo un bloque."
+        ],
+        "en": [
+          "The .badge tag must be inline-block and measure 96×28 px.",
+          "The .panel must create a block formatting context with flow-root.",
+          "The .note paragraph must remain a block."
+        ]
+      },
+      "html": "<section class=\"panel\">\n  <h2 class=\"panel-title\">Resumen mensual</h2>\n  <p class=\"copy\">Tres métricas y una etiqueta.</p>\n  <span class=\"badge\">Nuevo</span>\n  <p class=\"note\">Actualizado cada hora.</p>\n</section>",
+      "css": ".panel {\n  border: 1px solid #d9d4c7;\n  padding: 16px;\n}\n\n.badge {\n  display: inline;\n  background-color: #f0fdfa;\n  color: #0f766e;\n  width: 96px;\n  height: 28px;\n}\n\n.note {\n  display: block;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La etiqueta es inline-block",
+            "en": "The tag is inline-block"
+          },
+          "why": {
+            "es": "Un inline ignora el ancho y el alto.",
+            "en": "An inline box ignores width and height."
+          },
+          "hint": {
+            "es": "Cambia display a inline-block en .badge.",
+            "en": "Change display to inline-block on .badge."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".badge",
+            "property": "display",
+            "equals": "inline-block"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La etiqueta mide 96 px de ancho",
+            "en": "The tag is 96 px wide"
+          },
+          "why": {
+            "es": "El ancho solo se aplica si la caja lo admite.",
+            "en": "Width only applies if the box accepts it."
+          },
+          "hint": {
+            "es": "Mantén width: 96px y usa inline-block.",
+            "en": "Keep width: 96px and use inline-block."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".badge",
+            "metric": "width",
+            "px": 96,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La etiqueta mide 28 px de alto",
+            "en": "The tag is 28 px tall"
+          },
+          "why": {
+            "es": "La altura de un inline no se puede fijar.",
+            "en": "An inline box cannot have its height set."
+          },
+          "hint": {
+            "es": "Comprueba height: 28px con display: inline-block.",
+            "en": "Check height: 28px with display: inline-block."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".badge",
+            "metric": "height",
+            "px": 28,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El panel crea un contexto de bloque",
+            "en": "The panel creates a block context"
+          },
+          "why": {
+            "es": "flow-root contiene hijos flotantes y márgenes internos.",
+            "en": "flow-root contains floated children and inner margins."
+          },
+          "hint": {
+            "es": "Añade display: flow-root a .panel.",
+            "en": "Add display: flow-root to .panel."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "display",
+            "equals": "flow-root"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El párrafo sigue siendo bloque",
+            "en": "The paragraph is still a block"
+          },
+          "why": {
+            "es": "El cambio no debe alcanzar a todos los hijos.",
+            "en": "The change must not reach every child."
+          },
+          "hint": {
+            "es": "No cambies display en .note.",
+            "en": "Do not change display on .note."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".note",
+            "property": "display",
+            "equals": "block"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "display: inline-block coloca la caja en la línea pero le permite width y height.",
+          "en": "display: inline-block keeps the box in the line but lets it accept width and height."
+        },
+        {
+          "es": "flow-root es un display de bloque con contexto de formato propio.",
+          "en": "flow-root is a block display with its own formatting context."
+        }
+      ],
+      "solution": {
+        "css": ".panel {\n  display: flow-root;\n  border: 1px solid #d9d4c7;\n  padding: 16px;\n}\n\n.badge {\n  display: inline-block;\n  background-color: #f0fdfa;\n  color: #0f766e;\n  width: 96px;\n  height: 28px;\n  line-height: 28px;\n  text-align: center;\n}\n\n.note {\n  display: block;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "display",
+        "inline-block",
+        "flow-root"
+      ],
+      "concepts": [
+        "display-externo",
+        "contexto-de-formato"
+      ],
+      "moduleId": "m11",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Bloques, líneas y píldoras» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Blocks, lines, and pills” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m11-l02-01",
+      "lessonId": "m11-l02",
+      "family": "a11y",
+      "title": {
+        "es": "Ocultar sin borrar del mapa",
+        "en": "Hide without deleting from the map"
+      },
+      "prompt": {
+        "es": "El aviso archivado debe seguir reservando su espacio, pero no debe anunciarse. Además, el botón de ayuda necesita un texto solo para lectores de pantalla que no ocupe lugar visible.",
+        "en": "The archived notice must keep its space but must not be announced. The help button also needs screen-reader-only text that takes no visible space."
+      },
+      "instructions": {
+        "es": [
+          "El aviso .ghost debe estar oculto con visibility, no con display.",
+          "El aviso debe conservar 72 px de alto en el layout.",
+          "El texto .sr-only debe quedar recortado a 1 px y posicionado de forma absoluta."
+        ],
+        "en": [
+          "The .ghost notice must be hidden with visibility, not display.",
+          "The notice must keep a 72 px layout height.",
+          "The .sr-only text must be clipped to 1 px and absolutely positioned."
+        ]
+      },
+      "html": "<div class=\"shell\">\n  <p class=\"ghost\">Aviso archivado</p>\n  <p class=\"live\">Todo en orden</p>\n  <button class=\"help\" type=\"button\"><span class=\"sr-only\">Abrir ayuda</span>?</button>\n</div>",
+      "css": ".ghost {\n  display: none;\n  height: 72px;\n}\n\n.live {\n  color: #1b1a16;\n}\n\n.sr-only {\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El aviso usa visibility: hidden",
+            "en": "The notice uses visibility: hidden"
+          },
+          "why": {
+            "es": "El espacio debe conservarse y el contenido no debe anunciarse.",
+            "en": "The space must remain and the content must not be announced."
+          },
+          "hint": {
+            "es": "Sustituye display: none por visibility: hidden en .ghost.",
+            "en": "Replace display: none with visibility: hidden on .ghost."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".ghost",
+            "property": "visibility",
+            "equals": "hidden"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El aviso conserva 72 px de alto",
+            "en": "The notice keeps a 72 px height"
+          },
+          "why": {
+            "es": "display: none colapsa la caja a cero.",
+            "en": "display: none collapses the box to zero."
+          },
+          "hint": {
+            "es": "Comprueba height: 72px con visibility: hidden.",
+            "en": "Check height: 72px with visibility: hidden."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".ghost",
+            "metric": "height",
+            "px": 72,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El mensaje visible sigue visible",
+            "en": "The visible message stays visible"
+          },
+          "why": {
+            "es": "No todo el contenedor debe ocultarse.",
+            "en": "The whole container must not be hidden."
+          },
+          "hint": {
+            "es": "No cambies visibility en .live.",
+            "en": "Do not change visibility on .live."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".live",
+            "property": "visibility",
+            "equals": "visible"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El texto accesible mide 1 px",
+            "en": "The accessible text is 1 px"
+          },
+          "why": {
+            "es": "Debe seguir disponible sin ocupar espacio visible.",
+            "en": "It must remain available without taking visible space."
+          },
+          "hint": {
+            "es": "Añade width: 1px y height: 1px a .sr-only.",
+            "en": "Add width: 1px and height: 1px to .sr-only."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".sr-only",
+            "metric": "width",
+            "px": 1,
+            "tolerance": 0.5
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El texto accesible está posicionado en absoluto",
+            "en": "The accessible text is absolutely positioned"
+          },
+          "why": {
+            "es": "La utilidad se saca del flujo visual.",
+            "en": "The utility leaves the visual flow."
+          },
+          "hint": {
+            "es": "Añade position: absolute a .sr-only.",
+            "en": "Add position: absolute to .sr-only."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".sr-only",
+            "property": "position",
+            "value": "absolute"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "visibility: hidden conserva la caja en el flujo y la oculta del árbol accesible.",
+          "en": "visibility: hidden keeps the box in flow and hides it from the accessibility tree."
+        },
+        {
+          "es": "La utilidad sr-only combina position, tamaño de 1 px y recorte.",
+          "en": "The sr-only utility combines position, 1 px size, and clipping."
+        }
+      ],
+      "solution": {
+        "css": ".ghost {\n  visibility: hidden;\n  height: 72px;\n}\n\n.live {\n  visibility: visible;\n  color: #1b1a16;\n}\n\n.sr-only {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "visibility",
+        "sr-only",
+        "accesibilidad"
+      ],
+      "concepts": [
+        "visibilidad",
+        "texto-para-lectores"
+      ],
+      "moduleId": "m11",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Ocultar sin borrar del mapa» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Hide without deleting from the map” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m11-l03-01",
+      "lessonId": "m11-l03",
+      "family": "overflow",
+      "title": {
+        "es": "Panel con scroll controlado",
+        "en": "Panel with controlled scroll"
+      },
+      "prompt": {
+        "es": "El registro es demasiado largo para la tarjeta. Debe desplazarse dentro de un panel de 120 px de alto, y la fila inferior debe permitir que su contenido se encoja sin desbordar.",
+        "en": "The log is too long for the card. It must scroll inside a 120 px tall panel, and the row below must let its content shrink without overflowing."
+      },
+      "instructions": {
+        "es": [
+          "El panel debe tener max-height: 120px y overflow-y: auto.",
+          "La altura real del panel debe ser 120 px.",
+          "El contenido de .main debe poder encogerse y recortar su desbordamiento."
+        ],
+        "en": [
+          "The panel must have max-height: 120px and overflow-y: auto.",
+          "The panel's actual height must be 120 px.",
+          "The .main content must be able to shrink and clip its overflow."
+        ]
+      },
+      "html": "<section class=\"panel\">\n  <h2>Registro</h2>\n  <p>Línea 01 del registro.</p>\n  <p>Línea 02 del registro.</p>\n  <p>Línea 03 del registro.</p>\n  <p>Línea 04 del registro.</p>\n  <p>Línea 05 del registro.</p>\n  <p>Línea 06 del registro.</p>\n  <p>Línea 07 del registro.</p>\n  <p>Línea 08 del registro.</p>\n</section>\n<div class=\"row\">\n  <div class=\"main\">Identificador-sin-espacios-que-no-deberia-desbordar</div>\n</div>",
+      "css": ".panel {\n  max-height: none;\n  overflow: visible;\n  padding: 0 12px;\n}\n\n.row {\n  display: flex;\n  gap: 8px;\n}\n\n.main {\n  background-color: #f0fdfa;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El panel declara overflow-y: auto",
+            "en": "The panel declares overflow-y: auto"
+          },
+          "why": {
+            "es": "El scroll debe aparecer solo cuando hace falta.",
+            "en": "Scroll should appear only when needed."
+          },
+          "hint": {
+            "es": "Añade overflow-y: auto a .panel.",
+            "en": "Add overflow-y: auto to .panel."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel",
+            "property": "overflow-y",
+            "value": "auto"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El panel limita su altura a 120 px",
+            "en": "The panel limits its height to 120 px"
+          },
+          "why": {
+            "es": "Sin límite, el contenido estira la caja.",
+            "en": "Without a limit, content stretches the box."
+          },
+          "hint": {
+            "es": "Usa max-height: 120px.",
+            "en": "Use max-height: 120px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "max-height",
+            "equals": {
+              "px": 120,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El panel mide 120 px de alto",
+            "en": "The panel is 120 px tall"
+          },
+          "why": {
+            "es": "La altura usada debe coincidir con el límite.",
+            "en": "The used height must match the limit."
+          },
+          "hint": {
+            "es": "Comprueba que el contenido desborde y que max-height sea 120px.",
+            "en": "Check that content overflows and max-height is 120px."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".panel",
+            "metric": "height",
+            "px": 120,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El contenido puede encogerse",
+            "en": "The content can shrink"
+          },
+          "why": {
+            "es": "El mínimo automático de flex impide bajar del contenido mínimo.",
+            "en": "The flex automatic minimum prevents going below minimum content."
+          },
+          "hint": {
+            "es": "Añade min-width: 0 a .main.",
+            "en": "Add min-width: 0 to .main."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".main",
+            "property": "min-width",
+            "equals": {
+              "px": 0,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El contenido recorta su desbordamiento",
+            "en": "The content clips its overflow"
+          },
+          "why": {
+            "es": "La fila debe contener el identificador largo.",
+            "en": "The row must contain the long identifier."
+          },
+          "hint": {
+            "es": "Añade overflow: hidden a .main.",
+            "en": "Add overflow: hidden to .main."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".main",
+            "property": "overflow-x",
+            "equals": "hidden"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "overflow-y: auto crea un contenedor de scroll solo si el contenido no cabe.",
+          "en": "overflow-y: auto creates a scroll container only when content does not fit."
+        },
+        {
+          "es": "El mínimo automático de un ítem flex se desactiva con min-width: 0.",
+          "en": "A flex item's automatic minimum is disabled with min-width: 0."
+        }
+      ],
+      "solution": {
+        "css": ".panel {\n  max-height: 120px;\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  padding: 0 12px;\n}\n\n.row {\n  display: flex;\n  gap: 8px;\n}\n\n.main {\n  min-width: 0;\n  overflow: hidden;\n  background-color: #f0fdfa;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "overflow",
+        "scroll",
+        "min-width"
+      ],
+      "concepts": [
+        "overflow",
+        "scroll-container",
+        "minimo-flex"
+      ],
+      "moduleId": "m11",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Panel con scroll controlado» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Panel with controlled scroll” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m11-l01-02",
+      "lessonId": "m11-l01",
+      "family": "layout",
+      "title": {
+        "es": "Enlaces con caja propia",
+        "en": "Links with their own box"
+      },
+      "prompt": {
+        "es": "Los tres enlaces de la barra deben medir 104×32 px, seguir en la misma línea y no depender de márgenes externos. Ahora son inline y el navegador ignora sus dimensiones.",
+        "en": "The three links in the bar must measure 104×32 px, stay on one line, and avoid outer margins. Right now they are inline and the browser ignores their dimensions."
+      },
+      "instructions": {
+        "es": [
+          "Cada .link debe ser inline-block.",
+          "Cada enlace debe medir 104 px de ancho y 32 px de alto.",
+          "Los tres enlaces deben compartir fila.",
+          "El contenedor .nav debe seguir siendo un bloque."
+        ],
+        "en": [
+          "Each .link must be inline-block.",
+          "Each link must measure 104 px wide and 32 px tall.",
+          "All three links must share one row.",
+          "The .nav container must remain a block."
+        ]
+      },
+      "html": "<nav class=\"nav\" aria-label=\"Principal\">\n  <span class=\"link\">Inicio</span>\n  <span class=\"link\">Guías</span>\n  <span class=\"link\">Acerca</span>\n</nav>",
+      "css": ".nav {\n  width: 360px;\n  padding: 8px;\n  background-color: #f8f5ec;\n}\n\n.link {\n  display: inline;\n  width: 104px;\n  height: 32px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Los enlaces son inline-block",
+            "en": "The links are inline-block"
+          },
+          "why": {
+            "es": "Un inline no acepta ancho ni alto.",
+            "en": "An inline box accepts neither width nor height."
+          },
+          "hint": {
+            "es": "Cambia display a inline-block en .link.",
+            "en": "Change display to inline-block on .link."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".link",
+            "property": "display",
+            "equals": "inline-block"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Cada enlace mide 104 px de ancho",
+            "en": "Each link is 104 px wide"
+          },
+          "why": {
+            "es": "El ancho solo se aplica a cajas que lo admiten.",
+            "en": "Width only applies to boxes that accept it."
+          },
+          "hint": {
+            "es": "Conserva width: 104px y usa inline-block.",
+            "en": "Keep width: 104px and use inline-block."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".link",
+            "metric": "width",
+            "px": 104,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "Cada enlace mide 32 px de alto",
+            "en": "Each link is 32 px tall"
+          },
+          "why": {
+            "es": "La altura de un inline la marca la línea de texto.",
+            "en": "An inline box gets its height from the text line."
+          },
+          "hint": {
+            "es": "Conserva height: 32px con display: inline-block.",
+            "en": "Keep height: 32px with display: inline-block."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".link",
+            "metric": "height",
+            "px": 32,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Los enlaces comparten fila",
+            "en": "The links share one row"
+          },
+          "why": {
+            "es": "inline-block mantiene la caja en la línea.",
+            "en": "inline-block keeps the box in the line."
+          },
+          "hint": {
+            "es": "No uses display: block; los enlaces deben convivir en una fila.",
+            "en": "Do not use display: block; the links must share a row."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".link",
+            "metric": "same-row",
+            "tolerance": 2
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La barra sigue siendo bloque",
+            "en": "The bar remains a block"
+          },
+          "why": {
+            "es": "Solo los enlaces necesitan cambiar su display externo.",
+            "en": "Only the links need a different outer display."
+          },
+          "hint": {
+            "es": "No cambies display a block en .nav.",
+            "en": "Do not set display: block on .nav."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".nav",
+            "property": "display",
+            "equals": "block"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "inline-block coloca la caja en la línea y, por dentro, admite width y height.",
+          "en": "inline-block sits in the line and, inside, accepts width and height."
+        },
+        {
+          "es": "line-height igual a la altura centra el texto sin añadir padding vertical.",
+          "en": "A line-height equal to the height centers the text without extra vertical padding."
+        }
+      ],
+      "solution": {
+        "css": ".nav {\n  width: 360px;\n  padding: 8px;\n  background-color: #f8f5ec;\n}\n\n.link {\n  display: inline-block;\n  width: 104px;\n  height: 32px;\n  line-height: 32px;\n  text-align: center;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "display",
+        "inline-block",
+        "layout"
+      ],
+      "concepts": [
+        "display-externo",
+        "caja-inline"
+      ],
+      "moduleId": "m11",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m11-l01-03",
+      "lessonId": "m11-l01",
+      "family": "layout",
+      "title": {
+        "es": "Panel que abraza la figura flotante",
+        "en": "Panel that wraps the floated figure"
+      },
+      "prompt": {
+        "es": "Una figura flotante de 120×80 px se escapa del panel y el bloque mide menos que ella. El panel debe contener el float sin usar un clearfix ni una altura fija.",
+        "en": "A 120×80 px floated figure escapes its panel and the block ends up shorter than the figure. The panel must contain the float without a clearfix or a fixed height."
+      },
+      "instructions": {
+        "es": [
+          "El panel .panel debe crear un contexto de formato de bloque con flow-root.",
+          "La figura .figure debe seguir flotando a la izquierda.",
+          "La altura real del panel debe ser 80 px, la de la figura.",
+          "La figura debe conservar 120 px de ancho."
+        ],
+        "en": [
+          "The .panel must create a block formatting context with flow-root.",
+          "The .figure must keep floating left.",
+          "The panel's actual height must be 80 px, the figure's height.",
+          "The figure must keep its 120 px width."
+        ]
+      },
+      "html": "<section class=\"panel\">\n  <div class=\"figure\">Figura</div>\n  <p class=\"copy\">Texto que acompaña a la figura flotante.</p>\n</section>\n<p class=\"after\">Después del panel.</p>",
+      "css": ".panel {\n  display: block;\n  width: 360px;\n  padding: 0;\n  background-color: #f8f5ec;\n}\n\n.figure {\n  float: left;\n  width: 120px;\n  height: 80px;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n\n.copy {\n  margin: 0;\n  line-height: 24px;\n}\n\n.after {\n  margin: 0;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El panel crea un contexto de bloque",
+            "en": "The panel creates a block context"
+          },
+          "why": {
+            "es": "flow-root contiene floats sin añadir elementos vacíos.",
+            "en": "flow-root contains floats without adding empty elements."
+          },
+          "hint": {
+            "es": "Añade display: flow-root a .panel.",
+            "en": "Add display: flow-root to .panel."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "display",
+            "equals": "flow-root"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La figura flota a la izquierda",
+            "en": "The figure floats left"
+          },
+          "why": {
+            "es": "El ejercicio trata de contener el float, no de eliminarlo.",
+            "en": "The exercise is about containing the float, not removing it."
+          },
+          "hint": {
+            "es": "Mantén float: left en .figure.",
+            "en": "Keep float: left on .figure."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".figure",
+            "property": "float",
+            "equals": "left"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El panel mide 80 px de alto",
+            "en": "The panel is 80 px tall"
+          },
+          "why": {
+            "es": "Sin contexto, la altura solo cuenta el texto en flujo.",
+            "en": "Without a context, height only counts in-flow text."
+          },
+          "hint": {
+            "es": "Comprueba que flow-root envuelve la figura de 80 px.",
+            "en": "Check that flow-root wraps the 80 px figure."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".panel",
+            "metric": "height",
+            "px": 80,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La figura mide 120 px de ancho",
+            "en": "The figure is 120 px wide"
+          },
+          "why": {
+            "es": "El float debe conservar su tamaño dentro del panel.",
+            "en": "The float must keep its size inside the panel."
+          },
+          "hint": {
+            "es": "No cambies width: 120px en .figure.",
+            "en": "Do not change width: 120px on .figure."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".figure",
+            "metric": "width",
+            "px": 120,
+            "tolerance": 1
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "flow-root es un bloque que establece un contexto de formato propio.",
+          "en": "flow-root is a block that establishes its own formatting context."
+        },
+        {
+          "es": "No hace falta height en el panel: el float de 80 px debe marcar la altura.",
+          "en": "The panel needs no height: the 80 px float should set it."
+        }
+      ],
+      "solution": {
+        "css": ".panel {\n  display: flow-root;\n  width: 360px;\n  padding: 0;\n  background-color: #f8f5ec;\n}\n\n.figure {\n  float: left;\n  width: 120px;\n  height: 80px;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n\n.copy {\n  margin: 0;\n  line-height: 24px;\n}\n\n.after {\n  margin: 0;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "display",
+        "flow-root",
+        "float"
+      ],
+      "concepts": [
+        "contexto-de-formato",
+        "float"
+      ],
+      "moduleId": "m11",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m11-l02-02",
+      "lessonId": "m11-l02",
+      "family": "a11y",
+      "title": {
+        "es": "Aviso oculto con sello visible",
+        "en": "Hidden notice with a visible seal"
+      },
+      "prompt": {
+        "es": "El aviso archivado debe desaparecer para los lectores de pantalla pero conservar su hueco de 64 px. Dentro, el sello «Archivado» debe seguir visible.",
+        "en": "The archived notice must disappear for screen readers while keeping its 64 px slot. Inside it, the “Archived” seal must remain visible."
+      },
+      "instructions": {
+        "es": [
+          "El aviso .notice debe ocultarse con visibility: hidden, no con display: none.",
+          "El aviso debe conservar 64 px de altura real.",
+          "El sello .seal debe recuperar visibility: visible.",
+          "El aviso debe seguir generando una caja de bloque."
+        ],
+        "en": [
+          "The .notice must be hidden with visibility: hidden, not display: none.",
+          "The notice must keep a real height of 64 px.",
+          "The .seal must restore visibility: visible.",
+          "The notice must still generate a block box."
+        ]
+      },
+      "html": "<div class=\"notice\">\n  <p class=\"message\">Este aviso ya no está activo.</p>\n  <span class=\"seal\">Archivado</span>\n</div>\n<p class=\"next\">Siguiente aviso</p>",
+      "css": ".notice {\n  display: none;\n  height: 64px;\n  padding: 8px;\n  box-sizing: border-box;\n  background-color: #f8f5ec;\n}\n\n.seal {\n  visibility: visible;\n  padding: 2px 6px;\n  background-color: #b45309;\n  color: #ffffff;\n}\n\n.next {\n  margin: 0;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El aviso usa visibility: hidden",
+            "en": "The notice uses visibility: hidden"
+          },
+          "why": {
+            "es": "Así se conserva el espacio y se retira del árbol accesible.",
+            "en": "This keeps the space and removes it from the accessibility tree."
+          },
+          "hint": {
+            "es": "Sustituye display: none por visibility: hidden en .notice.",
+            "en": "Replace display: none with visibility: hidden on .notice."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".notice",
+            "property": "visibility",
+            "equals": "hidden"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El sello vuelve a ser visible",
+            "en": "The seal becomes visible again"
+          },
+          "why": {
+            "es": "visibility se hereda, pero un descendiente puede revertirla.",
+            "en": "visibility inherits, but a descendant can revert it."
+          },
+          "hint": {
+            "es": "Añade visibility: visible a .seal.",
+            "en": "Add visibility: visible to .seal."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".seal",
+            "property": "visibility",
+            "equals": "visible"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El aviso conserva 64 px",
+            "en": "The notice keeps 64 px"
+          },
+          "why": {
+            "es": "display: none colapsa la caja a cero.",
+            "en": "display: none collapses the box to zero."
+          },
+          "hint": {
+            "es": "Comprueba height: 64px y box-sizing: border-box.",
+            "en": "Check height: 64px and box-sizing: border-box."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".notice",
+            "metric": "height",
+            "px": 64,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El aviso sigue siendo un bloque",
+            "en": "The notice remains a block"
+          },
+          "why": {
+            "es": "Ocultar no debe cambiar el papel externo de la caja.",
+            "en": "Hiding must not change the box's outer role."
+          },
+          "hint": {
+            "es": "Declara display: block en .notice.",
+            "en": "Declare display: block on .notice."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".notice",
+            "property": "display",
+            "equals": "block"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "visibility: hidden reserva la caja; display: none la elimina.",
+          "en": "visibility: hidden reserves the box; display: none deletes it."
+        },
+        {
+          "es": "Un hijo con visibility: visible reaparece dentro de un padre oculto.",
+          "en": "A child with visibility: visible reappears inside a hidden parent."
+        }
+      ],
+      "solution": {
+        "css": ".notice {\n  visibility: hidden;\n  display: block;\n  height: 64px;\n  padding: 8px;\n  box-sizing: border-box;\n  background-color: #f8f5ec;\n}\n\n.seal {\n  visibility: visible;\n  padding: 2px 6px;\n  background-color: #b45309;\n  color: #ffffff;\n}\n\n.next {\n  margin: 0;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "visibility",
+        "accesibilidad",
+        "herencia"
+      ],
+      "concepts": [
+        "visibilidad",
+        "herencia-visual"
+      ],
+      "moduleId": "m11",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m11-l02-03",
+      "lessonId": "m11-l02",
+      "family": "a11y",
+      "title": {
+        "es": "Submenú fuera del orden de tabulación",
+        "en": "Submenu out of the tab order"
+      },
+      "prompt": {
+        "es": "El submenú debe dejar de recibir clics y foco, pero sus dos enlaces deben seguir en el documento. Ahora solo está transparente y sigue siendo interactivo.",
+        "en": "The submenu must stop receiving clicks and focus, but its two links must stay in the document. Right now it is only transparent and remains interactive."
+      },
+      "instructions": {
+        "es": [
+          "El submenú .submenu debe usar display: none.",
+          "Su altura en el layout debe ser 0 px.",
+          "La opacidad debe volver a 1 para no dejar una capa transparente.",
+          "Los dos enlaces deben seguir dentro del submenú."
+        ],
+        "en": [
+          "The .submenu must use display: none.",
+          "Its layout height must be 0 px.",
+          "Opacity must return to 1 so no transparent layer remains.",
+          "Both links must remain inside the submenu."
+        ]
+      },
+      "html": "<nav class=\"menu\">\n  <span class=\"trigger\">Cuenta</span>\n  <div class=\"submenu\">\n    <a href=\"#perfil\">Perfil</a>\n    <a href=\"#salir\">Salir</a>\n  </div>\n</nav>",
+      "css": ".menu {\n  width: 220px;\n  background-color: #f8f5ec;\n}\n\n.trigger {\n  display: block;\n  padding: 8px 12px;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n\n.submenu {\n  display: block;\n  opacity: 0;\n  height: 72px;\n  background-color: #f0fdfa;\n}\n\n.submenu a {\n  display: block;\n  padding: 4px 12px;\n  color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El submenú usa display: none",
+            "en": "The submenu uses display: none"
+          },
+          "why": {
+            "es": "Es la forma de sacarlo del orden de tabulación y del árbol accesible.",
+            "en": "This removes it from the tab order and the accessibility tree."
+          },
+          "hint": {
+            "es": "Sustituye opacity: 0 por display: none en .submenu.",
+            "en": "Replace opacity: 0 with display: none on .submenu."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".submenu",
+            "property": "display",
+            "equals": "none"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El submenú no ocupa altura",
+            "en": "The submenu takes no height"
+          },
+          "why": {
+            "es": "display: none no genera caja en el layout.",
+            "en": "display: none generates no layout box."
+          },
+          "hint": {
+            "es": "Comprueba que display: none deja el rectángulo en 0.",
+            "en": "Check that display: none leaves a zero rectangle."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".submenu",
+            "metric": "height",
+            "px": 0,
+            "tolerance": 0.5
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "No queda una capa transparente",
+            "en": "No transparent layer remains"
+          },
+          "why": {
+            "es": "Si vuelve a mostrarse, opacity: 0 lo haría invisible otra vez.",
+            "en": "If shown again, opacity: 0 would make it invisible."
+          },
+          "hint": {
+            "es": "Devuelve opacity a 1 en .submenu.",
+            "en": "Return opacity to 1 on .submenu."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".submenu",
+            "property": "opacity",
+            "equals": "1"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Los dos enlaces siguen en el DOM",
+            "en": "Both links remain in the DOM"
+          },
+          "why": {
+            "es": "Ocultar no debe borrar el contenido del documento.",
+            "en": "Hiding must not delete the document content."
+          },
+          "hint": {
+            "es": "No elimines los enlaces del HTML.",
+            "en": "Do not remove the links from the HTML."
+          },
+          "check": {
+            "type": "dom",
+            "selector": ".submenu a",
+            "count": 2
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "opacity: 0 no impide clics ni foco; display: none sí los retira.",
+          "en": "opacity: 0 does not block clicks or focus; display: none does."
+        },
+        {
+          "es": "El contenido sigue en el DOM aunque su caja no se genere.",
+          "en": "Content stays in the DOM even when its box is not generated."
+        }
+      ],
+      "solution": {
+        "css": ".menu {\n  width: 220px;\n  background-color: #f8f5ec;\n}\n\n.trigger {\n  display: block;\n  padding: 8px 12px;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n\n.submenu {\n  display: none;\n  opacity: 1;\n  height: 72px;\n  background-color: #f0fdfa;\n}\n\n.submenu a {\n  display: block;\n  padding: 4px 12px;\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "display",
+        "opacity",
+        "focus",
+        "accesibilidad"
+      ],
+      "concepts": [
+        "visibilidad",
+        "orden-de-tabulacion"
+      ],
+      "moduleId": "m11",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m11-l03-02",
+      "lessonId": "m11-l03",
+      "family": "overflow",
+      "title": {
+        "es": "Recorte decorativo sin scroll",
+        "en": "Decorative clipping without scroll"
+      },
+      "prompt": {
+        "es": "La cinta decorativa mide 480 px y debe quedar recortada a 280×72 px. El recorte no debe crear un contenedor de scroll, porque la cinta no es contenido desplazable.",
+        "en": "The decorative ribbon is 480 px wide and must be clipped to 280×72 px. The clip must not create a scroll container, because the ribbon is not scrollable content."
+      },
+      "instructions": {
+        "es": [
+          "El contenedor .crop debe recortar en ambos ejes con overflow: clip.",
+          "El ancho visible de .crop debe ser 280 px.",
+          "La altura visible de .crop debe ser 72 px.",
+          "La cinta .strip debe conservar sus 480 px de ancho."
+        ],
+        "en": [
+          "The .crop container must clip both axes with overflow: clip.",
+          "The visible width of .crop must be 280 px.",
+          "The visible height of .crop must be 72 px.",
+          "The .strip ribbon must keep its 480 px width."
+        ]
+      },
+      "html": "<div class=\"crop\">\n  <div class=\"strip\">Oferta de temporada · Envío incluido · Oferta de temporada</div>\n</div>",
+      "css": ".crop {\n  width: 280px;\n  height: 72px;\n  overflow: visible;\n  background-color: #f8f5ec;\n}\n\n.strip {\n  width: 480px;\n  height: 72px;\n  background-color: #0f766e;\n  color: #ffffff;\n  white-space: nowrap;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El eje horizontal recorta",
+            "en": "The horizontal axis clips"
+          },
+          "why": {
+            "es": "La cinta es más ancha que su marco.",
+            "en": "The ribbon is wider than its frame."
+          },
+          "hint": {
+            "es": "Usa overflow-x: clip o overflow: clip en .crop.",
+            "en": "Use overflow-x: clip or overflow: clip on .crop."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".crop",
+            "property": "overflow-x",
+            "equals": "clip"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El eje vertical también recorta",
+            "en": "The vertical axis also clips"
+          },
+          "why": {
+            "es": "Un eje no visible obliga al otro a recortar.",
+            "en": "One non-visible axis forces the other to clip."
+          },
+          "hint": {
+            "es": "Declara clip en ambos ejes.",
+            "en": "Declare clip on both axes."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".crop",
+            "property": "overflow-y",
+            "equals": "clip"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El marco mide 280 px de ancho",
+            "en": "The frame is 280 px wide"
+          },
+          "why": {
+            "es": "El tamaño visible lo decide el contenedor.",
+            "en": "The container decides the visible size."
+          },
+          "hint": {
+            "es": "Conserva width: 280px en .crop.",
+            "en": "Keep width: 280px on .crop."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".crop",
+            "metric": "width",
+            "px": 280,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El marco mide 72 px de alto",
+            "en": "The frame is 72 px tall"
+          },
+          "why": {
+            "es": "La altura debe coincidir con la cinta.",
+            "en": "The height must match the ribbon."
+          },
+          "hint": {
+            "es": "Conserva height: 72px en .crop.",
+            "en": "Keep height: 72px on .crop."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".crop",
+            "metric": "height",
+            "px": 72,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La cinta conserva 480 px",
+            "en": "The ribbon keeps 480 px"
+          },
+          "why": {
+            "es": "Recortar no debe redimensionar el contenido.",
+            "en": "Clipping must not resize the content."
+          },
+          "hint": {
+            "es": "No cambies width: 480px en .strip.",
+            "en": "Do not change width: 480px on .strip."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".strip",
+            "metric": "width",
+            "px": 480,
+            "tolerance": 1
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "overflow: hidden también recorta, pero crea un scroll container programable.",
+          "en": "overflow: hidden also clips, but it creates a programmatically scrollable container."
+        },
+        {
+          "es": "overflow: clip recorta sin habilitar scroll.",
+          "en": "overflow: clip clips without enabling scroll."
+        }
+      ],
+      "solution": {
+        "css": ".crop {\n  width: 280px;\n  height: 72px;\n  overflow: clip;\n  background-color: #f8f5ec;\n}\n\n.strip {\n  width: 480px;\n  height: 72px;\n  background-color: #0f766e;\n  color: #ffffff;\n  white-space: nowrap;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "overflow",
+        "clip",
+        "recorte"
+      ],
+      "concepts": [
+        "overflow",
+        "clip"
+      ],
+      "moduleId": "m11",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    }
+  ]
+}

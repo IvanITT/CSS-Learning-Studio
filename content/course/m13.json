@@ -1,0 +1,789 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m13",
+    "order": 13,
+    "slug": "flexbox",
+    "title": {
+      "es": "Flexbox",
+      "en": "Flexbox"
+    },
+    "summary": {
+      "es": "Distribución en un eje, alineación en el otro y tamaño flexible. El sistema para barras, filas y componentes que deben adaptarse al contenido.",
+      "en": "Distribution on one axis, alignment on the other, and flexible sizing. The system for bars, rows, and components that must adapt to their content."
+    },
+    "level": "intermediate",
+    "prerequisites": [
+      "m12"
+    ],
+    "estimatedMinutes": 60,
+    "plannedLessons": 3,
+    "tags": [
+      "flexbox",
+      "layout",
+      "alineacion"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m13-l01",
+      "moduleId": "m13",
+      "order": 1,
+      "title": {
+        "es": "Ejes y alineación",
+        "en": "Axes and alignment"
+      },
+      "dek": {
+        "es": "Flexbox reparte espacio en un eje principal y alinea en el transversal. Antes de tocar una propiedad, decides cuál es cuál con flex-direction.",
+        "en": "Flexbox distributes space along a main axis and aligns on the cross axis. Before touching a property, you decide which is which with flex-direction."
+      },
+      "objectives": [
+        {
+          "es": "Identificar el eje principal y el transversal.",
+          "en": "Identify the main and cross axes."
+        },
+        {
+          "es": "Elegir justify-content o align-items según el eje.",
+          "en": "Choose justify-content or align-items by axis."
+        },
+        {
+          "es": "Separar ítems con gap en lugar de márgenes.",
+          "en": "Separate items with gap instead of margins."
+        }
+      ],
+      "estimatedMinutes": 20,
+      "prerequisites": [
+        "m12-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "display: flex convierte los hijos directos en ítems flexibles y crea un contexto de formato flex. El eje principal lo marca flex-direction: row por defecto, así que los ítems se colocan en una fila horizontal. justify-content distribuye el espacio libre en ese eje; align-items alinea los ítems en el eje transversal.\n\nLos ítems flex se bloqueifican: un span o un enlace pasa a aceptar width y height como si fuera bloque, aunque su participación externa siga siendo la del contenedor. El contenedor, por su parte, sigue siendo block por fuera; si escribes inline-flex, se comporta como inline-block por fuera y como flex por dentro. gap separa ítems sin añadir márgenes que descuadren los bordes.",
+            "en": "display: flex turns direct children into flexible items and creates a flex formatting context. The main axis is set by flex-direction: row by default, so items are placed in a horizontal row. justify-content distributes free space on that axis; align-items aligns items on the cross axis.\n\nFlex items are blockified: a span or link starts accepting width and height as if it were a block, although its outer participation remains that of the container. The container itself is still block on the outside; if you write inline-flex, it behaves like inline-block outside and flex inside. gap separates items without adding margins that unbalance the edges."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Una barra de herramientas",
+            "en": "A toolbar"
+          },
+          "code": ".toolbar {\n  display: flex;\n  align-items: center;\n  justify-content: flex-start;\n  gap: 0.75rem;\n}\n\n.toolbar .spacer {\n  margin-left: auto;\n}\n\n.toolbar .icon {\n  flex: 0 0 auto;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Propiedades y ejes",
+            "en": "Properties and axes"
+          },
+          "headers": [
+            {
+              "es": "Propiedad",
+              "en": "Property"
+            },
+            {
+              "es": "Eje",
+              "en": "Axis"
+            },
+            {
+              "es": "Qué hace",
+              "en": "What it does"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "flex-direction",
+                "en": "flex-direction"
+              },
+              {
+                "es": "Define el principal",
+                "en": "Defines the main one"
+              },
+              {
+                "es": "row, column, row-reverse, column-reverse.",
+                "en": "row, column, row-reverse, column-reverse."
+              }
+            ],
+            [
+              {
+                "es": "justify-content",
+                "en": "justify-content"
+              },
+              {
+                "es": "Principal",
+                "en": "Main"
+              },
+              {
+                "es": "Reparte ítems y espacio libre: flex-start, center, space-between…",
+                "en": "Distributes items and free space: flex-start, center, space-between…"
+              }
+            ],
+            [
+              {
+                "es": "align-items",
+                "en": "align-items"
+              },
+              {
+                "es": "Transversal",
+                "en": "Cross"
+              },
+              {
+                "es": "Alinea cada ítem en la línea: stretch, center, baseline…",
+                "en": "Aligns each item in the line: stretch, center, baseline…"
+              }
+            ],
+            [
+              {
+                "es": "gap",
+                "en": "gap"
+              },
+              {
+                "es": "Ambos",
+                "en": "Both"
+              },
+              {
+                "es": "Espacio entre ítems y entre líneas, sin margen exterior.",
+                "en": "Space between items and lines, with no outer margin."
+              }
+            ],
+            [
+              {
+                "es": "flex-wrap",
+                "en": "flex-wrap"
+              },
+              {
+                "es": "Transversal",
+                "en": "Cross"
+              },
+              {
+                "es": "Permite varias líneas; cambia el papel de align-content.",
+                "en": "Allows multiple lines; changes the role of align-content."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "El eje se mueve contigo",
+            "en": "The axis moves with you"
+          },
+          "body": {
+            "es": "En flex-direction: column, justify-content alinea en vertical y align-items en horizontal. Si una propiedad «no hace lo esperado», comprueba primero la dirección.",
+            "en": "In flex-direction: column, justify-content aligns vertically and align-items horizontally. If a property “does not do what you expect”, check the direction first."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Usar justify-content para el eje transversal",
+                "en": "Using justify-content for the cross axis"
+              },
+              "body": {
+                "es": "justify-content siempre actúa sobre el eje principal. Para el transversal, usa align-items o align-self.",
+                "en": "justify-content always acts on the main axis. For the cross axis, use align-items or align-self."
+              }
+            },
+            {
+              "title": {
+                "es": "Sumar márgenes entre ítems",
+                "en": "Adding margins between items"
+              },
+              "body": {
+                "es": "Los márgenes se acumulan en los extremos y rompen la alineación con el contenedor. gap solo separa ítems.",
+                "en": "Margins accumulate at the edges and break alignment with the container. gap only separates items."
+              }
+            },
+            {
+              "title": {
+                "es": "Olvidar que los ítems se bloqueifican",
+                "en": "Forgetting that items are blockified"
+              },
+              "body": {
+                "es": "Un enlace dentro de flex acepta width y height aunque sea inline por naturaleza. Eso cambia cómo se mide su contenido.",
+                "en": "A link inside flex accepts width and height even though it is inline by nature. That changes how its content is measured."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué propiedad alinea los ítems en el eje transversal?",
+            "en": "Which property aligns items on the cross axis?"
+          },
+          "options": [
+            {
+              "es": "justify-content",
+              "en": "justify-content"
+            },
+            {
+              "es": "align-items",
+              "en": "align-items"
+            },
+            {
+              "es": "flex-grow",
+              "en": "flex-grow"
+            },
+            {
+              "es": "gap",
+              "en": "gap"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "align-items actúa sobre el eje transversal; justify-content lo hace sobre el principal. gap solo separa.",
+            "en": "align-items acts on the cross axis; justify-content acts on the main axis. gap only separates."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "flex-direction define el eje principal y, con él, el significado de las alineaciones.",
+              "en": "flex-direction defines the main axis and, with it, the meaning of alignment."
+            },
+            {
+              "es": "justify-content trabaja en el principal; align-items en el transversal.",
+              "en": "justify-content works on the main axis; align-items on the cross axis."
+            },
+            {
+              "es": "gap separa ítems sin márgenes exteriores.",
+              "en": "gap separates items without outer margins."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m13-l01-01",
+        "ex-m13-l01-02",
+        "ex-m13-l01-03"
+      ],
+      "relatedLessonIds": [
+        "m12-l03",
+        "m13-l02"
+      ],
+      "tags": [
+        "flexbox",
+        "ejes",
+        "justify-content",
+        "align-items"
+      ]
+    },
+    {
+      "id": "m13-l02",
+      "moduleId": "m13",
+      "order": 2,
+      "title": {
+        "es": "Crecer, encoger y repartir",
+        "en": "Growing, shrinking, and distributing"
+      },
+      "dek": {
+        "es": "flex-grow, flex-shrink y flex-basis deciden cuánto espacio recibe cada ítem. El atajo flex esconde tres valores y un mínimo automático que sorprende.",
+        "en": "flex-grow, flex-shrink, and flex-basis decide how much space each item gets. The flex shorthand hides three values and an automatic minimum that surprises people."
+      },
+      "objectives": [
+        {
+          "es": "Leer y escribir el atajo flex sin ambigüedad.",
+          "en": "Read and write the flex shorthand unambiguously."
+        },
+        {
+          "es": "Explicar el reparto de espacio libre y la contracción.",
+          "en": "Explain free-space distribution and shrinking."
+        },
+        {
+          "es": "Resolver desbordamientos con min-width: 0.",
+          "en": "Fix overflow with min-width: 0."
+        }
+      ],
+      "estimatedMinutes": 20,
+      "prerequisites": [
+        "m13-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "flex-basis es el tamaño inicial del ítem antes de repartir espacio; acepta longitudes, porcentajes, content y auto. flex-grow indica qué parte del espacio libre recibe; flex-shrink, cuánto puede encogerse cuando falta espacio. El reparto de grow es proporcional a los factores; el de shrink pondera el factor por el tamaño base, así que un ítem grande se encoge más que uno pequeño con el mismo factor.\n\nEl atajo flex tiene reglas: flex: 1 equivale a 1 1 0%; flex: auto a 1 1 auto; flex: none a 0 0 auto; flex: initial a 0 1 auto. Con base 0, el tamaño final depende solo del reparto, lo que produce columnas más predecibles. Además, todo ítem flex tiene min-width: auto, que impide encogerse por debajo del contenido mínimo; para permitir que el texto se parta o se recorte, declara min-width: 0.",
+            "en": "flex-basis is the item's initial size before space is distributed; it accepts lengths, percentages, content, and auto. flex-grow says what share of free space it receives; flex-shrink says how much it can shrink when space is short. Grow is distributed in proportion to the factors; shrink weights the factor by the base size, so a large item shrinks more than a small one with the same factor.\n\nThe flex shorthand has rules: flex: 1 equals 1 1 0%; flex: auto equals 1 1 auto; flex: none equals 0 0 auto; flex: initial equals 0 1 auto. With a zero basis, the final size depends only on distribution, which produces more predictable columns. Also, every flex item has min-width: auto, which prevents shrinking below its minimum content; to let text wrap or clip, declare min-width: 0."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Barra lateral fija y contenido flexible",
+            "en": "Fixed sidebar and flexible content"
+          },
+          "code": ".layout {\n  display: flex;\n  gap: 1rem;\n}\n\n.layout .sidebar {\n  flex: 0 0 240px;\n}\n\n.layout .main {\n  flex: 1 1 0;\n  min-width: 0;\n}\n\n.layout .badge {\n  flex: 0 0 auto;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Atajos de flex",
+            "en": "flex shorthands"
+          },
+          "headers": [
+            {
+              "es": "Atajo",
+              "en": "Shorthand"
+            },
+            {
+              "es": "Equivale a",
+              "en": "Equals"
+            },
+            {
+              "es": "Comportamiento",
+              "en": "Behavior"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "flex: 1",
+                "en": "flex: 1"
+              },
+              {
+                "es": "1 1 0%",
+                "en": "1 1 0%"
+              },
+              {
+                "es": "Crece y se encoge desde base cero; columnas iguales.",
+                "en": "Grows and shrinks from zero basis; equal columns."
+              }
+            ],
+            [
+              {
+                "es": "flex: auto",
+                "en": "flex: auto"
+              },
+              {
+                "es": "1 1 auto",
+                "en": "1 1 auto"
+              },
+              {
+                "es": "Parte del tamaño del contenido y reparte el resto.",
+                "en": "Starts from content size and shares the rest."
+              }
+            ],
+            [
+              {
+                "es": "flex: none",
+                "en": "flex: none"
+              },
+              {
+                "es": "0 0 auto",
+                "en": "0 0 auto"
+              },
+              {
+                "es": "Mantiene el tamaño del contenido; no crece ni se encoge.",
+                "en": "Keeps content size; neither grows nor shrinks."
+              }
+            ],
+            [
+              {
+                "es": "flex: initial",
+                "en": "flex: initial"
+              },
+              {
+                "es": "0 1 auto",
+                "en": "0 1 auto"
+              },
+              {
+                "es": "No crece, puede encogerse; es el valor inicial.",
+                "en": "Does not grow, can shrink; the initial value."
+              }
+            ],
+            [
+              {
+                "es": "flex: 2 1 120px",
+                "en": "flex: 2 1 120px"
+              },
+              {
+                "es": "2 1 120px",
+                "en": "2 1 120px"
+              },
+              {
+                "es": "Base 120px y doble participación en el espacio libre.",
+                "en": "120px basis and double share of free space."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "El mínimo automático no es un detalle",
+            "en": "The automatic minimum is not a detail"
+          },
+          "body": {
+            "es": "Si un ítem flex con flex: 1 desborda su contenedor, casi siempre es por min-width: auto. El contenido mínimo (una palabra larga, una imagen, un input) fija un suelo. min-width: 0 en el ítem permite que crezca la capacidad de encogerse.",
+            "en": "If a flex item with flex: 1 overflows its container, it is almost always min-width: auto. Minimum content (a long word, an image, an input) sets a floor. min-width: 0 on the item lets it shrink further."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Confundir flex-basis con width",
+                "en": "Confusing flex-basis with width"
+              },
+              "body": {
+                "es": "flex-basis participa en el reparto y puede ignorar width según el atajo. Si ambos existen, revisa qué está ganando.",
+                "en": "flex-basis participates in distribution and can override width depending on the shorthand. If both exist, check which one wins."
+              }
+            },
+            {
+              "title": {
+                "es": "Poner flex: 1 a todo",
+                "en": "Putting flex: 1 on everything"
+              },
+              "body": {
+                "es": "Los ítems con contenido mínimo grande desbordan. Añade min-width: 0 o usa flex: 0 0 auto para los que deben conservar su tamaño.",
+                "en": "Items with large minimum content overflow. Add min-width: 0 or use flex: 0 0 auto for those that must keep their size."
+              }
+            },
+            {
+              "title": {
+                "es": "Esperar que shrink sea proporcional al factor solo",
+                "en": "Expecting shrink to depend only on the factor"
+              },
+              "body": {
+                "es": "El factor se pondera por el tamaño base. Dos ítems con flex-shrink: 1 pero tamaños muy distintos no se encogen por igual.",
+                "en": "The factor is weighted by base size. Two items with flex-shrink: 1 but very different sizes do not shrink equally."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿A qué equivale flex: 1?",
+            "en": "What does flex: 1 equal?"
+          },
+          "options": [
+            {
+              "es": "0 0 auto",
+              "en": "0 0 auto"
+            },
+            {
+              "es": "1 1 auto",
+              "en": "1 1 auto"
+            },
+            {
+              "es": "1 1 0%",
+              "en": "1 1 0%"
+            },
+            {
+              "es": "1 0 100%",
+              "en": "1 0 100%"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "es": "El atajo interpreta un número como flex-grow y deja shrink en 1 y basis en 0%. Por eso las columnas parten de cero y se reparten el espacio.",
+            "en": "The shorthand reads a single number as flex-grow and leaves shrink at 1 and basis at 0%. That is why columns start from zero and share the space."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "flex-basis fija el punto de partida; grow y shrink reparten el cambio.",
+              "en": "flex-basis sets the starting point; grow and shrink distribute the change."
+            },
+            {
+              "es": "flex: 1 significa 1 1 0%; flex: none significa 0 0 auto.",
+              "en": "flex: 1 means 1 1 0%; flex: none means 0 0 auto."
+            },
+            {
+              "es": "min-width: 0 elimina el suelo del contenido mínimo.",
+              "en": "min-width: 0 removes the minimum-content floor."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m13-l02-01",
+        "ex-m13-l02-02",
+        "ex-m13-l02-03",
+        "ex-m13-l02-04"
+      ],
+      "relatedLessonIds": [
+        "m13-l01",
+        "m13-l03"
+      ],
+      "tags": [
+        "flex-grow",
+        "flex-shrink",
+        "flex-basis",
+        "min-width"
+      ]
+    },
+    {
+      "id": "m13-l03",
+      "moduleId": "m13",
+      "order": 3,
+      "title": {
+        "es": "Líneas, orden y alineación fina",
+        "en": "Lines, order, and fine alignment"
+      },
+      "dek": {
+        "es": "Con flex-wrap aparecen varias líneas y align-content entra en juego. align-self, order y los márgenes automáticos resuelven casos concretos sin duplicar contenedores.",
+        "en": "With flex-wrap, multiple lines appear and align-content enters the picture. align-self, order, and auto margins solve specific cases without duplicating containers."
+      },
+      "objectives": [
+        {
+          "es": "Controlar el salto de línea y el espacio entre líneas.",
+          "en": "Control line breaks and spacing between lines."
+        },
+        {
+          "es": "Alinear un ítem distinto con align-self.",
+          "en": "Align a single item differently with align-self."
+        },
+        {
+          "es": "Usar order con criterio y sin romper el orden de lectura.",
+          "en": "Use order deliberately without breaking reading order."
+        }
+      ],
+      "estimatedMinutes": 20,
+      "prerequisites": [
+        "m13-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "flex-wrap: wrap permite que los ítems pasen a una línea nueva cuando no caben. En ese momento align-content reparte el espacio entre las líneas; sin wrap, align-content no tiene efecto porque solo hay una línea. align-self sobrescribe align-items para un ítem concreto, y los márgenes automáticos absorben el espacio libre: margin-left: auto empuja un ítem al final de su línea.\n\norder cambia el orden visual de los ítems flex sin tocar el HTML. Es útil para ajustes pequeños, pero puede separar el orden visual del orden de lectura y del orden de tabulación. Si el cambio es estructural, cambia el HTML. Para layouts completos, Flexbox se queda corto: en dos dimensiones, Grid suele ser la herramienta correcta.",
+            "en": "flex-wrap: wrap lets items move to a new line when they do not fit. At that point align-content distributes space between lines; without wrap, align-content has no effect because there is only one line. align-self overrides align-items for a single item, and auto margins absorb free space: margin-left: auto pushes an item to the end of its line.\n\norder changes the visual order of flex items without touching the HTML. It is useful for small adjustments, but it can separate visual order from reading and tab order. If the change is structural, change the HTML. For full layouts, Flexbox falls short: in two dimensions, Grid is usually the right tool."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Chips que envuelven y se alinean",
+            "en": "Chips that wrap and align"
+          },
+          "code": ".chips {\n  display: flex;\n  flex-wrap: wrap;\n  align-content: flex-start;\n  gap: 0.5rem;\n  width: 300px;\n}\n\n.chips .chip {\n  flex: 0 0 140px;\n}\n\n.chips .chip:last-child {\n  align-self: flex-end;\n}\n\n.chips .pinned {\n  order: -1;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Alineación en una y varias líneas",
+            "en": "Alignment on one and multiple lines"
+          },
+          "headers": [
+            {
+              "es": "Propiedad",
+              "en": "Property"
+            },
+            {
+              "es": "Aplica a",
+              "en": "Applies to"
+            },
+            {
+              "es": "Con una línea",
+              "en": "With one line"
+            },
+            {
+              "es": "Con varias",
+              "en": "With several"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "align-items",
+                "en": "align-items"
+              },
+              {
+                "es": "Cada ítem",
+                "en": "Each item"
+              },
+              {
+                "es": "Alinea en el transversal.",
+                "en": "Aligns on the cross axis."
+              },
+              {
+                "es": "Alinea dentro de cada línea.",
+                "en": "Aligns within each line."
+              }
+            ],
+            [
+              {
+                "es": "align-content",
+                "en": "align-content"
+              },
+              {
+                "es": "Las líneas",
+                "en": "The lines"
+              },
+              {
+                "es": "Sin efecto.",
+                "en": "No effect."
+              },
+              {
+                "es": "Reparte el espacio entre líneas.",
+                "en": "Distributes space between lines."
+              }
+            ],
+            [
+              {
+                "es": "align-self",
+                "en": "align-self"
+              },
+              {
+                "es": "Un ítem",
+                "en": "One item"
+              },
+              {
+                "es": "Sobrescribe align-items.",
+                "en": "Overrides align-items."
+              },
+              {
+                "es": "Sobrescribe align-items en su línea.",
+                "en": "Overrides align-items on its line."
+              }
+            ],
+            [
+              {
+                "es": "order",
+                "en": "order"
+              },
+              {
+                "es": "Cada ítem",
+                "en": "Each item"
+              },
+              {
+                "es": "Reordena visualmente.",
+                "en": "Reorders visually."
+              },
+              {
+                "es": "Reordena dentro del contenedor.",
+                "en": "Reorders within the container."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "order no cambia el orden real",
+            "en": "order does not change the real order"
+          },
+          "body": {
+            "es": "El teclado y los lectores de pantalla siguen el orden del DOM. Si usas order para mover un botón crítico, el foco llegará antes o después de lo que ves. Mantén el orden visual y el de origen alineados cuando haya interacción.",
+            "en": "The keyboard and screen readers follow DOM order. If you use order to move a critical button, focus will arrive before or after what you see. Keep visual and source order aligned when interaction is involved."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Esperar que align-content haga algo sin wrap",
+                "en": "Expecting align-content to do something without wrap"
+              },
+              "body": {
+                "es": "Con una sola línea no hay espacio entre líneas que repartir. Añade flex-wrap o usa align-items.",
+                "en": "With a single line there is no space between lines to distribute. Add flex-wrap or use align-items."
+              }
+            },
+            {
+              "title": {
+                "es": "Usar order para cambiar la estructura",
+                "en": "Using order to change structure"
+              },
+              "body": {
+                "es": "Mover bloques completos con order complica el foco y el responsive. Cambia el HTML o usa Grid.",
+                "en": "Moving whole blocks with order complicates focus and responsiveness. Change the HTML or use Grid."
+              }
+            },
+            {
+              "title": {
+                "es": "Olvidar el ancho al probar wrap",
+                "en": "Forgetting width when testing wrap"
+              },
+              "body": {
+                "es": "Sin un ancho limitado, los ítems caben y nunca envuelven. Fija un ancho de contenedor o prueba en un viewport estrecho.",
+                "en": "Without a limited width, items fit and never wrap. Set a container width or test in a narrow viewport."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Cuándo tiene efecto align-content?",
+            "en": "When does align-content take effect?"
+          },
+          "options": [
+            {
+              "es": "Siempre que el contenedor sea flex.",
+              "en": "Whenever the container is flex."
+            },
+            {
+              "es": "Solo cuando hay varias líneas por flex-wrap.",
+              "en": "Only when flex-wrap creates multiple lines."
+            },
+            {
+              "es": "Solo en flex-direction: column.",
+              "en": "Only in flex-direction: column."
+            },
+            {
+              "es": "Solo si hay gap definido.",
+              "en": "Only if gap is defined."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "align-content reparte el espacio entre líneas. Con una sola línea no hay nada que repartir, así que no se aprecia.",
+            "en": "align-content distributes space between lines. With a single line there is nothing to distribute, so it has no visible effect."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "flex-wrap crea líneas; align-content reparte su espacio.",
+              "en": "flex-wrap creates lines; align-content distributes their space."
+            },
+            {
+              "es": "align-self ajusta un ítem sin cambiar el contenedor.",
+              "en": "align-self adjusts one item without changing the container."
+            },
+            {
+              "es": "order es visual: no altera el orden de foco ni de lectura.",
+              "en": "order is visual: it does not change focus or reading order."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m13-l03-01",
+        "ex-m13-l03-02",
+        "ex-m13-l03-03"
+      ],
+      "relatedLessonIds": [
+        "m13-l01",
+        "m13-l02"
+      ],
+      "tags": [
+        "flex-wrap",
+        "align-content",
+        "align-self",
+        "order"
+      ]
+    }
+  ]
+}

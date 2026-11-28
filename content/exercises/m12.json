@@ -1,0 +1,1775 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m12",
+  "exercises": [
+    {
+      "id": "ex-m12-l01-01",
+      "lessonId": "m12-l01",
+      "family": "positioning",
+      "title": {
+        "es": "Insignia en la esquina",
+        "en": "Badge in the corner"
+      },
+      "prompt": {
+        "es": "La insignia debe quedar anclada a la esquina superior derecha de la tarjeta, sin empujar el título ni el texto. La tarjeta debe ser su referencia.",
+        "en": "The badge must be anchored to the card's top-right corner without pushing the title or the copy. The card must be its reference."
+      },
+      "instructions": {
+        "es": [
+          "La tarjeta .card debe ser position: relative.",
+          "La insignia .badge debe ser position: absolute y quedar en top 0 y right 0.",
+          "La insignia debe conservar 64×24 px."
+        ],
+        "en": [
+          "The .card must be position: relative.",
+          "The .badge must be position: absolute at top 0 and right 0.",
+          "The badge must keep 64×24 px."
+        ]
+      },
+      "html": "<article class=\"card\">\n  <span class=\"badge\">Nuevo</span>\n  <h2 class=\"card-title\">Plan anual</h2>\n  <p class=\"card-copy\">Ahorra dos meses.</p>\n</article>",
+      "css": ".card {\n  position: static;\n  width: 320px;\n  height: 180px;\n  padding: 16px;\n  background-color: #f8f5ec;\n}\n\n.badge {\n  position: static;\n  width: 64px;\n  height: 24px;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La tarjeta crea el bloque contenedor",
+            "en": "The card creates the containing block"
+          },
+          "why": {
+            "es": "Un ancestro posicionado es la referencia del absoluto.",
+            "en": "A positioned ancestor is the absolute box's reference."
+          },
+          "hint": {
+            "es": "Añade position: relative a .card.",
+            "en": "Add position: relative to .card."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "position",
+            "equals": "relative"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La insignia sale del flujo",
+            "en": "The badge leaves the flow"
+          },
+          "why": {
+            "es": "No debe empujar el contenido de la tarjeta.",
+            "en": "It must not push the card's content."
+          },
+          "hint": {
+            "es": "Añade position: absolute a .badge.",
+            "en": "Add position: absolute to .badge."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".badge",
+            "property": "position",
+            "equals": "absolute"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La insignia se pega arriba",
+            "en": "The badge sticks to the top"
+          },
+          "why": {
+            "es": "El offset superior debe ser cero.",
+            "en": "The top offset must be zero."
+          },
+          "hint": {
+            "es": "Añade top: 0 a .badge.",
+            "en": "Add top: 0 to .badge."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".badge",
+            "property": "top",
+            "equals": {
+              "px": 0,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La insignia se pega a la derecha",
+            "en": "The badge sticks to the right"
+          },
+          "why": {
+            "es": "El offset derecho debe ser cero.",
+            "en": "The right offset must be zero."
+          },
+          "hint": {
+            "es": "Añade right: 0 a .badge.",
+            "en": "Add right: 0 to .badge."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".badge",
+            "property": "right",
+            "equals": {
+              "px": 0,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La insignia conserva su ancho",
+            "en": "The badge keeps its width"
+          },
+          "why": {
+            "es": "El tamaño no debe cambiar al salir del flujo.",
+            "en": "The size must not change when it leaves the flow."
+          },
+          "hint": {
+            "es": "Mantén width: 64px.",
+            "en": "Keep width: 64px."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".badge",
+            "metric": "width",
+            "px": 64,
+            "tolerance": 1
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "relative en el padre y absolute en el hijo es la pareja clásica.",
+          "en": "relative on the parent and absolute on the child is the classic pair."
+        },
+        {
+          "es": "top y right solo actúan si position no es static.",
+          "en": "top and right only act if position is not static."
+        }
+      ],
+      "solution": {
+        "css": ".card {\n  position: relative;\n  width: 320px;\n  height: 180px;\n  padding: 16px;\n  background-color: #f8f5ec;\n}\n\n.badge {\n  position: absolute;\n  top: 0;\n  right: 0;\n  width: 64px;\n  height: 24px;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "position-relative",
+        "position-absolute",
+        "inset"
+      ],
+      "concepts": [
+        "posicionamiento",
+        "bloque-contenedor"
+      ],
+      "moduleId": "m12",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Insignia en la esquina» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Badge in the corner” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m12-l02-01",
+      "lessonId": "m12-l02",
+      "family": "positioning",
+      "title": {
+        "es": "Barra fija sobre el contenido",
+        "en": "Fixed bar above the content"
+      },
+      "prompt": {
+        "es": "La barra superior debe quedarse fija en la parte alta del viewport mientras la página se desplaza, y el contenido no debe quedar debajo de ella.",
+        "en": "The top bar must stay fixed at the top of the viewport while the page scrolls, and the content must not sit underneath it."
+      },
+      "instructions": {
+        "es": [
+          "La barra debe usar position: fixed, con top y left en 0 y ancho completo.",
+          "La barra debe medir 56 px de alto.",
+          "El contenido debe reservar 72 px arriba para no quedar tapado."
+        ],
+        "en": [
+          "The bar must use position: fixed, with top and left at 0 and full width.",
+          "The bar must be 56 px tall.",
+          "The content must reserve 72 px at the top so it is not covered."
+        ]
+      },
+      "html": "<header class=\"topbar\">Curso de CSS</header>\n<main class=\"content\">\n  <h1>Lección de posición</h1>\n  <p>La barra debe quedarse arriba al desplazar.</p>\n</main>",
+      "css": ".topbar {\n  position: absolute;\n  top: 0;\n  left: 0;\n  height: 56px;\n  background-color: #10231f;\n  color: #ffffff;\n}\n\n.content {\n  padding-top: 16px;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La barra es fija respecto al viewport",
+            "en": "The bar is fixed to the viewport"
+          },
+          "why": {
+            "es": "absolute se desplaza con el documento.",
+            "en": "absolute scrolls with the document."
+          },
+          "hint": {
+            "es": "Cambia position a fixed en .topbar.",
+            "en": "Change position to fixed on .topbar."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".topbar",
+            "property": "position",
+            "equals": "fixed"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La barra empieza en el borde superior",
+            "en": "The bar starts at the top edge"
+          },
+          "why": {
+            "es": "Debe cubrir desde el borde del viewport.",
+            "en": "It must cover from the viewport edge."
+          },
+          "hint": {
+            "es": "Añade top: 0.",
+            "en": "Add top: 0."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".topbar",
+            "property": "top",
+            "value": {
+              "px": 0,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La barra mide 56 px",
+            "en": "The bar is 56 px tall"
+          },
+          "why": {
+            "es": "El alto debe coincidir con el espacio reservado.",
+            "en": "The height must match the reserved space."
+          },
+          "hint": {
+            "es": "Mantén height: 56px.",
+            "en": "Keep height: 56px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".topbar",
+            "property": "height",
+            "equals": {
+              "px": 56,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El contenido reserva 72 px",
+            "en": "The content reserves 72 px"
+          },
+          "why": {
+            "es": "La barra fija no ocupa espacio en el flujo.",
+            "en": "The fixed bar takes no space in the flow."
+          },
+          "hint": {
+            "es": "Añade padding-top: 72px a .content.",
+            "en": "Add padding-top: 72px to .content."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".content",
+            "property": "padding-top",
+            "equals": {
+              "px": 72,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La barra cubre el ancho",
+            "en": "The bar spans the width"
+          },
+          "why": {
+            "es": "Debe anclarse también a la izquierda.",
+            "en": "It must also anchor to the left."
+          },
+          "hint": {
+            "es": "Añade left: 0 y right: 0.",
+            "en": "Add left: 0 and right: 0."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".topbar",
+            "property": "left",
+            "equals": {
+              "px": 0,
+              "tolerance": 0.5
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "fixed se mide contra el viewport, no contra el documento.",
+          "en": "fixed is measured against the viewport, not the document."
+        },
+        {
+          "es": "Al salir del flujo, la barra necesita que el contenido compense su altura.",
+          "en": "Once out of flow, the bar needs the content to compensate for its height."
+        }
+      ],
+      "solution": {
+        "css": ".topbar {\n  position: fixed;\n  top: 0;\n  left: 0;\n  right: 0;\n  height: 56px;\n  background-color: #10231f;\n  color: #ffffff;\n}\n\n.content {\n  padding-top: 72px;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "position-fixed",
+        "viewport",
+        "padding"
+      ],
+      "concepts": [
+        "posicionamiento-fijo",
+        "flujo"
+      ],
+      "moduleId": "m12",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Barra fija sobre el contenido» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Fixed bar above the content” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m12-l03-01",
+      "lessonId": "m12-l03",
+      "family": "stacking",
+      "title": {
+        "es": "Contexto aislado",
+        "en": "Isolated context"
+      },
+      "prompt": {
+        "es": "Las tres capas deben ordenarse dentro de un contexto propio del componente, sin competir con el resto de la página. Aísla el bloque y ordena sus capas.",
+        "en": "The three layers must be ordered inside the component's own context, without competing with the rest of the page. Isolate the block and order its layers."
+      },
+      "instructions": {
+        "es": [
+          "El contenedor .shell debe crear un contexto con isolation: isolate.",
+          "La capa .back debe tener z-index 1 y .front z-index 2.",
+          "La insignia .badge debe quedar por encima, con z-index 3."
+        ],
+        "en": [
+          "The .shell container must create a context with isolation: isolate.",
+          "The .back layer must have z-index 1 and .front z-index 2.",
+          "The .badge must sit above them with z-index 3."
+        ]
+      },
+      "html": "<div class=\"shell\">\n  <div class=\"back\">Fondo</div>\n  <div class=\"front\">Frente <span class=\"badge\">3</span></div>\n</div>",
+      "css": ".shell {\n  position: relative;\n  width: 240px;\n  height: 120px;\n}\n\n.back {\n  position: relative;\n  z-index: 4;\n  width: 200px;\n  height: 80px;\n  background-color: #f0fdfa;\n}\n\n.front {\n  position: relative;\n  z-index: 1;\n  width: 200px;\n  height: 80px;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n\n.badge {\n  position: absolute;\n  z-index: 2;\n  width: 24px;\n  height: 24px;\n  background-color: #b45309;\n  color: #ffffff;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El componente crea su propio contexto",
+            "en": "The component creates its own context"
+          },
+          "why": {
+            "es": "Así sus capas no compiten con el exterior.",
+            "en": "That way its layers do not compete with the outside."
+          },
+          "hint": {
+            "es": "Añade isolation: isolate a .shell.",
+            "en": "Add isolation: isolate to .shell."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".shell",
+            "property": "isolation",
+            "equals": "isolate"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La capa de fondo vale 1",
+            "en": "The back layer is 1"
+          },
+          "why": {
+            "es": "El orden empieza en el fondo.",
+            "en": "The order starts at the back."
+          },
+          "hint": {
+            "es": "Cambia z-index de .back a 1.",
+            "en": "Change .back z-index to 1."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".back",
+            "property": "z-index",
+            "equals": 1
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La capa frontal vale 2",
+            "en": "The front layer is 2"
+          },
+          "why": {
+            "es": "Debe quedar por encima del fondo.",
+            "en": "It must sit above the back layer."
+          },
+          "hint": {
+            "es": "Cambia z-index de .front a 2.",
+            "en": "Change .front z-index to 2."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".front",
+            "property": "z-index",
+            "equals": 2
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La insignia queda por encima",
+            "en": "The badge sits above"
+          },
+          "why": {
+            "es": "Necesita el mayor valor del contexto.",
+            "en": "It needs the highest value in the context."
+          },
+          "hint": {
+            "es": "Cambia z-index de .badge a 3.",
+            "en": "Change .badge z-index to 3."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".badge",
+            "property": "z-index",
+            "equals": 3
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "Existe la declaración de aislamiento",
+            "en": "The isolation declaration exists"
+          },
+          "why": {
+            "es": "El contexto debe estar en la fuente, no solo en el resultado.",
+            "en": "The context must be in the source, not only the result."
+          },
+          "hint": {
+            "es": "Escribe .shell { isolation: isolate; }.",
+            "en": "Write .shell { isolation: isolate; }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".shell",
+            "property": "isolation",
+            "value": "isolate"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "z-index solo ordena dentro del contexto más cercano.",
+          "en": "z-index only orders within the nearest context."
+        },
+        {
+          "es": "isolation: isolate no cambia la pintura del contenedor, solo lo encierra.",
+          "en": "isolation: isolate does not change the container's paint, only encloses it."
+        }
+      ],
+      "solution": {
+        "css": ".shell {\n  position: relative;\n  isolation: isolate;\n  width: 240px;\n  height: 120px;\n}\n\n.back {\n  position: relative;\n  z-index: 1;\n  width: 200px;\n  height: 80px;\n  background-color: #f0fdfa;\n}\n\n.front {\n  position: relative;\n  z-index: 2;\n  width: 200px;\n  height: 80px;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n\n.badge {\n  position: absolute;\n  z-index: 3;\n  width: 24px;\n  height: 24px;\n  background-color: #b45309;\n  color: #ffffff;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "z-index",
+        "isolation",
+        "apilamiento"
+      ],
+      "concepts": [
+        "contexto-de-apilamiento",
+        "z-index"
+      ],
+      "moduleId": "m12",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Contexto aislado» aplicando el concepto con un resultado comprobable.",
+          "en": "You solved “Isolated context” by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m12-l01-02",
+      "lessonId": "m12-l01",
+      "family": "positioning",
+      "title": {
+        "es": "Sello desplazado sin mover el flujo",
+        "en": "Shifted stamp without moving the flow"
+      },
+      "prompt": {
+        "es": "El sello «Revisado» debe desplazarse 16 px a la derecha y 4 px hacia arriba, pero su hueco original debe seguir reservado para que el contenido no se mueva.",
+        "en": "The “Reviewed” stamp must shift 16 px right and 4 px up, but its original slot must stay reserved so the content does not move."
+      },
+      "instructions": {
+        "es": [
+          "El sello .stamp debe usar position: relative.",
+          "Debe desplazarse 16 px a la derecha con left: 16px.",
+          "Debe subir 4 px con top: -4px.",
+          "Debe conservar 80 px de ancho y el panel 40 px de alto."
+        ],
+        "en": [
+          "The .stamp must use position: relative.",
+          "It must shift 16 px to the visual right with left: 16px.",
+          "It must move up 4 px with top: -4px.",
+          "It must keep 80 px width and the panel must stay 40 px tall."
+        ]
+      },
+      "html": "<section class=\"panel\">\n  <div class=\"stamp\">Revisado</div>\n  <p class=\"copy\">El sello se superpone sin mover este texto.</p>\n</section>",
+      "css": ".panel {\n  width: 320px;\n  height: 40px;\n  background-color: #f8f5ec;\n}\n\n.stamp {\n  position: static;\n  top: -4px;\n  left: 16px;\n  width: 80px;\n  height: 20px;\n  line-height: 20px;\n  text-align: center;\n  background-color: #b45309;\n  color: #ffffff;\n}\n\n.copy {\n  margin: 0;\n  line-height: 20px;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El sello usa position: relative",
+            "en": "The stamp uses position: relative"
+          },
+          "why": {
+            "es": "relative desplaza la caja sin sacarla del flujo.",
+            "en": "relative shifts the box without removing it from flow."
+          },
+          "hint": {
+            "es": "Cambia position: static por relative en .stamp.",
+            "en": "Change position: static to relative on .stamp."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".stamp",
+            "property": "position",
+            "equals": "relative"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El sello sube 4 px",
+            "en": "The stamp moves up 4 px"
+          },
+          "why": {
+            "es": "top negativo lo desplaza hacia arriba.",
+            "en": "A negative top shifts it upward."
+          },
+          "hint": {
+            "es": "Conserva top: -4px.",
+            "en": "Keep top: -4px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".stamp",
+            "property": "top",
+            "equals": {
+              "px": -4,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El sello se desplaza 16 px",
+            "en": "The stamp shifts 16 px"
+          },
+          "why": {
+            "es": "left positivo lo mueve a la derecha sin alterar su hueco.",
+            "en": "A positive left moves it right without changing its slot."
+          },
+          "hint": {
+            "es": "Conserva left: 16px.",
+            "en": "Keep left: 16px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".stamp",
+            "property": "left",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El sello mide 80 px",
+            "en": "The stamp is 80 px wide"
+          },
+          "why": {
+            "es": "El desplazamiento no debe cambiar el tamaño.",
+            "en": "The shift must not change the size."
+          },
+          "hint": {
+            "es": "No cambies width: 80px.",
+            "en": "Do not change width: 80px."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".stamp",
+            "metric": "width",
+            "px": 80,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El panel conserva 40 px",
+            "en": "The panel keeps 40 px"
+          },
+          "why": {
+            "es": "relative no colapsa la caja padre.",
+            "en": "relative does not collapse the parent box."
+          },
+          "hint": {
+            "es": "Mantén height: 40px en .panel.",
+            "en": "Keep height: 40px on .panel."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".panel",
+            "metric": "height",
+            "px": 40,
+            "tolerance": 1
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "relative conserva el hueco original y pinta la caja desplazada.",
+          "en": "relative keeps the original slot and paints the box shifted."
+        },
+        {
+          "es": "top y left solo actúan si position no es static.",
+          "en": "top and left only act when position is not static."
+        }
+      ],
+      "solution": {
+        "css": ".panel {\n  width: 320px;\n  height: 40px;\n  background-color: #f8f5ec;\n}\n\n.stamp {\n  position: relative;\n  top: -4px;\n  left: 16px;\n  width: 80px;\n  height: 20px;\n  line-height: 20px;\n  text-align: center;\n  background-color: #b45309;\n  color: #ffffff;\n}\n\n.copy {\n  margin: 0;\n  line-height: 20px;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "position-relative",
+        "inset",
+        "flujo"
+      ],
+      "concepts": [
+        "posicionamiento",
+        "flujo"
+      ],
+      "moduleId": "m12",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m12-l01-03",
+      "lessonId": "m12-l01",
+      "family": "positioning",
+      "title": {
+        "es": "Pestaña pegajosa dentro del panel",
+        "en": "Sticky tab inside the panel"
+      },
+      "prompt": {
+        "es": "La pestaña «Detalles» debe quedarse arriba cuando el panel se desplace, pero solo dentro de su panel. Hoy es relativa y el panel no tiene un contenedor de scroll.",
+        "en": "The “Details” tab must stay at the top while the panel scrolls, but only inside its panel. Today it is relative and the panel has no scroll container."
+      },
+      "instructions": {
+        "es": [
+          "La pestaña .tab debe usar position: sticky con top: 0.",
+          "El panel .panel debe tener max-height: 120px.",
+          "El panel debe desplazarse con overflow-y: auto.",
+          "La pestaña debe conservar 32 px de alto."
+        ],
+        "en": [
+          "The .tab must use position: sticky with top: 0.",
+          "The .panel must have max-height: 120px.",
+          "The panel must scroll with overflow-y: auto.",
+          "The tab must keep a 32 px height."
+        ]
+      },
+      "html": "<div class=\"panel\">\n  <div class=\"tab\">Detalles</div>\n  <p>Contenido uno.</p>\n  <p>Contenido dos.</p>\n  <p>Contenido tres.</p>\n  <p>Contenido cuatro.</p>\n  <p>Contenido cinco.</p>\n  <p>Contenido seis.</p>\n</div>",
+      "css": ".panel {\n  width: 320px;\n  max-height: 120px;\n  overflow-y: visible;\n  background-color: #f8f5ec;\n}\n\n.tab {\n  position: relative;\n  top: 0;\n  height: 32px;\n  line-height: 32px;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n\n.panel p {\n  margin: 0;\n  line-height: 28px;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La pestaña es sticky",
+            "en": "The tab is sticky"
+          },
+          "why": {
+            "es": "sticky mantiene la caja en flujo hasta cruzar el umbral.",
+            "en": "sticky keeps the box in flow until it crosses the threshold."
+          },
+          "hint": {
+            "es": "Cambia position a sticky en .tab.",
+            "en": "Change position to sticky on .tab."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".tab",
+            "property": "position",
+            "equals": "sticky"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El umbral superior es 0",
+            "en": "The top threshold is 0"
+          },
+          "why": {
+            "es": "Sin top, bottom, left o right, sticky no sabe cuándo pegarse.",
+            "en": "Without top, bottom, left, or right, sticky does not know when to stick."
+          },
+          "hint": {
+            "es": "Añade top: 0 a .tab.",
+            "en": "Add top: 0 to .tab."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".tab",
+            "property": "top",
+            "equals": {
+              "px": 0,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El panel tiene scroll vertical",
+            "en": "The panel scrolls vertically"
+          },
+          "why": {
+            "es": "sticky necesita un ancestro con scroll para quedarse dentro.",
+            "en": "sticky needs a scrolling ancestor to stay inside."
+          },
+          "hint": {
+            "es": "Usa overflow-y: auto en .panel.",
+            "en": "Use overflow-y: auto on .panel."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "overflow-y",
+            "equals": "auto"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El panel limita su altura",
+            "en": "The panel limits its height"
+          },
+          "why": {
+            "es": "Sin límite, el contenido estira el panel y no hay scroll.",
+            "en": "Without a limit, content stretches the panel and nothing scrolls."
+          },
+          "hint": {
+            "es": "Conserva max-height: 120px en .panel.",
+            "en": "Keep max-height: 120px on .panel."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "max-height",
+            "equals": {
+              "px": 120,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La pestaña mide 32 px",
+            "en": "The tab is 32 px tall"
+          },
+          "why": {
+            "es": "La altura visible debe seguir siendo compacta.",
+            "en": "The visible height must stay compact."
+          },
+          "hint": {
+            "es": "Conserva height: 32px en .tab.",
+            "en": "Keep height: 32px on .tab."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".tab",
+            "metric": "height",
+            "px": 32,
+            "tolerance": 1
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "sticky es un híbrido: sigue en el flujo y se pega al cruzar el umbral.",
+          "en": "sticky is a hybrid: it stays in flow and sticks after crossing the threshold."
+        },
+        {
+          "es": "Sin un ancestro que desplace, la pestaña no tiene dónde quedarse.",
+          "en": "Without a scrolling ancestor, the tab has nowhere to stay."
+        }
+      ],
+      "solution": {
+        "css": ".panel {\n  width: 320px;\n  max-height: 120px;\n  overflow-y: auto;\n  background-color: #f8f5ec;\n}\n\n.tab {\n  position: sticky;\n  top: 0;\n  height: 32px;\n  line-height: 32px;\n  background-color: #0f766e;\n  color: #ffffff;\n}\n\n.panel p {\n  margin: 0;\n  line-height: 28px;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "position-sticky",
+        "scroll",
+        "overflow"
+      ],
+      "concepts": [
+        "posicionamiento",
+        "sticky"
+      ],
+      "moduleId": "m12",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m12-l02-02",
+      "lessonId": "m12-l02",
+      "family": "positioning",
+      "title": {
+        "es": "Capa que cubre el marco",
+        "en": "Layer that covers the frame"
+      },
+      "prompt": {
+        "es": "La capa «Cargando» debe cubrir exactamente el marco de 320×180 px, incluido su padding. Ahora se mide contra el viewport porque el marco es estático.",
+        "en": "The “Loading” layer must cover exactly the 320×180 px frame, including its padding. Right now it measures against the viewport because the frame is static."
+      },
+      "instructions": {
+        "es": [
+          "El marco .frame debe convertirse en el bloque contenedor con position: relative.",
+          "La capa .overlay debe ser position: absolute.",
+          "La capa debe medir 320 px de ancho.",
+          "La capa debe medir 180 px de alto."
+        ],
+        "en": [
+          "The .frame must become the containing block with position: relative.",
+          "The .overlay must be position: absolute.",
+          "The layer must measure 320 px wide.",
+          "The layer must measure 180 px tall."
+        ]
+      },
+      "html": "<div class=\"frame\">\n  <p class=\"label\">Vista previa</p>\n  <div class=\"overlay\">Cargando…</div>\n</div>",
+      "css": ".frame {\n  position: static;\n  width: 320px;\n  height: 180px;\n  padding: 16px;\n  box-sizing: border-box;\n  background-color: #f8f5ec;\n}\n\n.label {\n  margin: 0;\n  color: #6d6759;\n}\n\n.overlay {\n  position: absolute;\n  top: 0;\n  right: 0;\n  bottom: 0;\n  left: 0;\n  background-color: rgba(15, 118, 110, 0.85);\n  color: #ffffff;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El marco es el bloque contenedor",
+            "en": "The frame is the containing block"
+          },
+          "why": {
+            "es": "absolute se mide contra el padding box del ancestro posicionado más cercano.",
+            "en": "absolute measures against the padding box of the nearest positioned ancestor."
+          },
+          "hint": {
+            "es": "Añade position: relative a .frame.",
+            "en": "Add position: relative to .frame."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".frame",
+            "property": "position",
+            "equals": "relative"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La capa está en absoluto",
+            "en": "The layer is absolute"
+          },
+          "why": {
+            "es": "absolute sale del flujo y acepta inset.",
+            "en": "absolute leaves flow and accepts inset."
+          },
+          "hint": {
+            "es": "Mantén position: absolute en .overlay.",
+            "en": "Keep position: absolute on .overlay."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".overlay",
+            "property": "position",
+            "equals": "absolute"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La capa cubre 320 px de ancho",
+            "en": "The layer covers 320 px"
+          },
+          "why": {
+            "es": "inset: 0 debe resolver contra el padding box del marco.",
+            "en": "inset: 0 must resolve against the frame's padding box."
+          },
+          "hint": {
+            "es": "Comprueba que .frame sea relative y .overlay use inset 0.",
+            "en": "Check that .frame is relative and .overlay uses inset 0."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".overlay",
+            "metric": "width",
+            "px": 320,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La capa cubre 180 px de alto",
+            "en": "The layer covers 180 px"
+          },
+          "why": {
+            "es": "El alto debe ser el del marco, no el del viewport.",
+            "en": "The height must be the frame's, not the viewport's."
+          },
+          "hint": {
+            "es": "Mantén top: 0 y bottom: 0 dentro del marco relativo.",
+            "en": "Keep top: 0 and bottom: 0 inside the relative frame."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".overlay",
+            "metric": "height",
+            "px": 180,
+            "tolerance": 1
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Para absolute, el bloque contenedor es el padding box del ancestro con position distinta de static.",
+          "en": "For absolute, the containing block is the padding box of the nearest ancestor whose position is not static."
+        },
+        {
+          "es": "inset: 0 estira la capa hasta los cuatro bordes del bloque contenedor.",
+          "en": "inset: 0 stretches the layer to all four edges of the containing block."
+        }
+      ],
+      "solution": {
+        "css": ".frame {\n  position: relative;\n  width: 320px;\n  height: 180px;\n  padding: 16px;\n  box-sizing: border-box;\n  background-color: #f8f5ec;\n}\n\n.label {\n  margin: 0;\n  color: #6d6759;\n}\n\n.overlay {\n  position: absolute;\n  top: 0;\n  right: 0;\n  bottom: 0;\n  left: 0;\n  background-color: rgba(15, 118, 110, 0.85);\n  color: #ffffff;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "position-absolute",
+        "bloque-contenedor",
+        "inset"
+      ],
+      "concepts": [
+        "bloque-contenedor",
+        "posicionamiento-absoluto"
+      ],
+      "moduleId": "m12",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m12-l02-03",
+      "lessonId": "m12-l02",
+      "family": "positioning",
+      "title": {
+        "es": "Modal liberado del transform",
+        "en": "Modal freed from the transform"
+      },
+      "prompt": {
+        "es": "El modal debe cubrir todo el viewport, pero un transform en su ancestro lo está atrapando dentro de la tarjeta de 320×180 px. Elimina esa trampa sin cambiar el tamaño de la tarjeta.",
+        "en": "The modal must cover the whole viewport, but a transform on its ancestor is trapping it inside the 320×180 px card. Remove that trap without resizing the card."
+      },
+      "instructions": {
+        "es": [
+          "El modal .modal debe ser position: fixed.",
+          "El ancestro .shell no debe crear un bloque contenedor para fixed: transform debe ser none.",
+          "El modal debe medir 1024 px de ancho en el viewport de evaluación.",
+          "El modal debe medir 768 px de alto."
+        ],
+        "en": [
+          "The .modal must be position: fixed.",
+          "The .shell ancestor must not create a containing block for fixed: transform must be none.",
+          "The modal must be 1024 px wide in the evaluation viewport.",
+          "The modal must be 768 px tall."
+        ]
+      },
+      "html": "<div class=\"shell\">\n  <div class=\"modal\">Confirmar pedido</div>\n</div>",
+      "css": ".shell {\n  width: 320px;\n  height: 180px;\n  transform: translateZ(0);\n  background-color: #f8f5ec;\n}\n\n.modal {\n  position: fixed;\n  top: 0;\n  right: 0;\n  bottom: 0;\n  left: 0;\n  padding: 16px;\n  box-sizing: border-box;\n  background-color: rgba(15, 118, 110, 0.9);\n  color: #ffffff;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El modal es fixed",
+            "en": "The modal is fixed"
+          },
+          "why": {
+            "es": "fixed se ancla al viewport si ningún ancestro lo atrapa.",
+            "en": "fixed anchors to the viewport unless an ancestor traps it."
+          },
+          "hint": {
+            "es": "Mantén position: fixed en .modal.",
+            "en": "Keep position: fixed on .modal."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".modal",
+            "property": "position",
+            "equals": "fixed"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La tarjeta no transforma",
+            "en": "The card does not transform"
+          },
+          "why": {
+            "es": "transform crea un bloque contenedor para fixed.",
+            "en": "transform creates a containing block for fixed."
+          },
+          "hint": {
+            "es": "Cambia transform: translateZ(0) por none en .shell.",
+            "en": "Change transform: translateZ(0) to none on .shell."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".shell",
+            "property": "transform",
+            "equals": "none"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El modal cubre el ancho del viewport",
+            "en": "The modal covers the viewport width"
+          },
+          "why": {
+            "es": "Atrapado, mediría solo los 320 px de la tarjeta.",
+            "en": "Trapped, it would measure only the card's 320 px."
+          },
+          "hint": {
+            "es": "Comprueba que transform sea none y el inset llegue a 0.",
+            "en": "Check that transform is none and the inset reaches 0."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".modal",
+            "metric": "width",
+            "px": 1024,
+            "tolerance": 2
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El modal cubre el alto del viewport",
+            "en": "The modal covers the viewport height"
+          },
+          "why": {
+            "es": "El alto debe ser el del viewport de evaluación, no el de la tarjeta.",
+            "en": "The height must be the evaluation viewport's, not the card's."
+          },
+          "hint": {
+            "es": "Mantén top: 0 y bottom: 0 en .modal.",
+            "en": "Keep top: 0 and bottom: 0 on .modal."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".modal",
+            "metric": "height",
+            "px": 768,
+            "tolerance": 2
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "transform, filter, perspective, contain y will-change pueden atrapar fixed.",
+          "en": "transform, filter, perspective, contain, and will-change can trap fixed."
+        },
+        {
+          "es": "Quitar el transform devuelve al viewport como bloque contenedor.",
+          "en": "Removing the transform restores the viewport as the containing block."
+        }
+      ],
+      "solution": {
+        "css": ".shell {\n  width: 320px;\n  height: 180px;\n  transform: none;\n  background-color: #f8f5ec;\n}\n\n.modal {\n  position: fixed;\n  top: 0;\n  right: 0;\n  bottom: 0;\n  left: 0;\n  padding: 16px;\n  box-sizing: border-box;\n  background-color: rgba(15, 118, 110, 0.9);\n  color: #ffffff;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "position-fixed",
+        "transform",
+        "viewport"
+      ],
+      "concepts": [
+        "posicionamiento-fijo",
+        "bloque-contenedor"
+      ],
+      "moduleId": "m12",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m12-l03-02",
+      "lessonId": "m12-l03",
+      "family": "stacking",
+      "title": {
+        "es": "Capas en una barra flex",
+        "en": "Layers in a flex bar"
+      },
+      "prompt": {
+        "es": "Las dos tarjetas se solapan dentro de una barra flex. La tarjeta naranja debe quedar encima de la verde sin usar position, porque los ítems flex ya aceptan z-index.",
+        "en": "The two cards overlap inside a flex bar. The orange card must sit above the green one without position, because flex items already accept z-index."
+      },
+      "instructions": {
+        "es": [
+          "La barra .bar debe ser display: flex.",
+          "La tarjeta .back debe tener z-index: 1.",
+          "La tarjeta .front debe tener z-index: 2.",
+          "Ninguna de las dos tarjetas debe usar position distinta de static."
+        ],
+        "en": [
+          "The .bar must be display: flex.",
+          "The .back card must have z-index: 1.",
+          "The .front card must have z-index: 2.",
+          "Neither card may use a position other than static."
+        ]
+      },
+      "html": "<div class=\"bar\">\n  <span class=\"item back\">Fondo</span>\n  <span class=\"item front\">Frente</span>\n</div>",
+      "css": ".bar {\n  display: flex;\n  width: 240px;\n  height: 80px;\n}\n\n.item {\n  width: 160px;\n  height: 48px;\n  color: #ffffff;\n}\n\n.back {\n  z-index: 0;\n  background-color: #0f766e;\n}\n\n.front {\n  position: static;\n  z-index: 0;\n  margin-left: -80px;\n  background-color: #b45309;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La barra es flex",
+            "en": "The bar is flex"
+          },
+          "why": {
+            "es": "Los ítems flex aceptan z-index sin position.",
+            "en": "Flex items accept z-index without position."
+          },
+          "hint": {
+            "es": "Mantén display: flex en .bar.",
+            "en": "Keep display: flex on .bar."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".bar",
+            "property": "display",
+            "equals": "flex"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El fondo queda en la capa 1",
+            "en": "The background sits on layer 1"
+          },
+          "why": {
+            "es": "El primer ítem necesita una capa base.",
+            "en": "The first item needs a base layer."
+          },
+          "hint": {
+            "es": "Asigna z-index: 1 a .back.",
+            "en": "Assign z-index: 1 to .back."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".back",
+            "property": "z-index",
+            "equals": "1"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El frente queda en la capa 2",
+            "en": "The front sits on layer 2"
+          },
+          "why": {
+            "es": "Un z-index mayor lo pinta después.",
+            "en": "A higher z-index paints it later."
+          },
+          "hint": {
+            "es": "Asigna z-index: 2 a .front.",
+            "en": "Assign z-index: 2 to .front."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".front",
+            "property": "z-index",
+            "equals": "2"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El frente no necesita position",
+            "en": "The front needs no position"
+          },
+          "why": {
+            "es": "En flex, z-index funciona sobre ítems estáticos.",
+            "en": "In flex, z-index works on static items."
+          },
+          "hint": {
+            "es": "Deja position: static en .front.",
+            "en": "Leave position: static on .front."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".front",
+            "property": "position",
+            "equals": "static"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El fondo tampoco se posiciona",
+            "en": "The background is not positioned either"
+          },
+          "why": {
+            "es": "El ejercicio demuestra que no hace falta position.",
+            "en": "The exercise proves position is not required."
+          },
+          "hint": {
+            "es": "No añadas position a .back.",
+            "en": "Do not add position to .back."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".back",
+            "property": "position",
+            "equals": "static"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Un ítem flex o grid se comporta como si tuviera position: relative para z-index.",
+          "en": "A flex or grid item behaves as if it had position: relative for z-index."
+        },
+        {
+          "es": "El orden de pintado dentro del mismo contexto sube con z-index.",
+          "en": "Paint order within the same context rises with z-index."
+        }
+      ],
+      "solution": {
+        "css": ".bar {\n  display: flex;\n  width: 240px;\n  height: 80px;\n}\n\n.item {\n  width: 160px;\n  height: 48px;\n  color: #ffffff;\n}\n\n.back {\n  z-index: 1;\n  background-color: #0f766e;\n}\n\n.front {\n  position: static;\n  z-index: 2;\n  margin-left: -80px;\n  background-color: #b45309;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "z-index",
+        "flexbox",
+        "apilamiento"
+      ],
+      "concepts": [
+        "contexto-de-apilamiento",
+        "z-index"
+      ],
+      "moduleId": "m12",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m12-l03-03",
+      "lessonId": "m12-l03",
+      "family": "stacking",
+      "title": {
+        "es": "Aislar un widget con contain: paint",
+        "en": "Isolate a widget with contain: paint"
+      },
+      "prompt": {
+        "es": "El brillo del widget tiene z-index: 5 y tapa el aviso externo. El widget debe crear su propio contexto de apilamiento con contain: paint para que su brillo no compita fuera.",
+        "en": "The widget's glow has z-index: 5 and covers the outside notice. The widget must create its own stacking context with contain: paint so its glow does not compete outside."
+      },
+      "instructions": {
+        "es": [
+          "El widget .widget debe declarar contain: paint.",
+          "El brillo .glow debe quedar en z-index: 4 dentro del widget.",
+          "El aviso .notice debe quedar en z-index: 3 fuera del widget.",
+          "El widget debe conservar 200 px de ancho."
+        ],
+        "en": [
+          "The .widget must declare contain: paint.",
+          "The .glow must sit at z-index: 4 inside the widget.",
+          "The .notice must sit at z-index: 3 outside the widget.",
+          "The widget must keep its 200 px width."
+        ]
+      },
+      "html": "<div class=\"stage\">\n  <div class=\"widget\">\n    <div class=\"glow\">Brillo</div>\n  </div>\n  <div class=\"notice\">Aviso</div>\n</div>",
+      "css": ".stage {\n  position: relative;\n  width: 320px;\n  height: 160px;\n}\n\n.widget {\n  position: relative;\n  contain: none;\n  width: 200px;\n  height: 100px;\n  background-color: #f8f5ec;\n}\n\n.glow {\n  position: absolute;\n  z-index: 5;\n  width: 220px;\n  height: 80px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n\n.notice {\n  position: absolute;\n  top: 40px;\n  left: 120px;\n  z-index: 2;\n  width: 160px;\n  height: 60px;\n  background-color: #b45309;\n  color: #ffffff;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El widget contiene su pintado",
+            "en": "The widget contains its paint"
+          },
+          "why": {
+            "es": "contain: paint crea un contexto de apilamiento y recorta el desbordamiento.",
+            "en": "contain: paint creates a stacking context and clips overflow."
+          },
+          "hint": {
+            "es": "Cambia contain: none por contain: paint en .widget.",
+            "en": "Change contain: none to contain: paint on .widget."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".widget",
+            "property": "contain",
+            "equals": "paint"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El brillo queda en la capa 4",
+            "en": "The glow sits on layer 4"
+          },
+          "why": {
+            "es": "Su z-index solo compite dentro del widget.",
+            "en": "Its z-index only competes inside the widget."
+          },
+          "hint": {
+            "es": "Asigna z-index: 4 a .glow.",
+            "en": "Assign z-index: 4 to .glow."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".glow",
+            "property": "z-index",
+            "equals": "4"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El aviso queda en la capa 3",
+            "en": "The notice sits on layer 3"
+          },
+          "why": {
+            "es": "El contexto externo ordena el widget y el aviso entre sí.",
+            "en": "The outer context orders the widget and notice against each other."
+          },
+          "hint": {
+            "es": "Asigna z-index: 3 a .notice.",
+            "en": "Assign z-index: 3 to .notice."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".notice",
+            "property": "z-index",
+            "equals": "3"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El widget conserva su ancho",
+            "en": "The widget keeps its width"
+          },
+          "why": {
+            "es": "contain no debe cambiar el tamaño de la caja.",
+            "en": "contain must not change the box size."
+          },
+          "hint": {
+            "es": "Mantén width: 200px en .widget.",
+            "en": "Keep width: 200px on .widget."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".widget",
+            "metric": "width",
+            "px": 200,
+            "tolerance": 1
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "contain: paint encierra a los descendientes en un contexto de apilamiento propio.",
+          "en": "contain: paint encloses descendants in their own stacking context."
+        },
+        {
+          "es": "Un z-index alto dentro del widget no puede superar al aviso externo.",
+          "en": "A high z-index inside the widget cannot beat the outside notice."
+        }
+      ],
+      "solution": {
+        "css": ".stage {\n  position: relative;\n  width: 320px;\n  height: 160px;\n}\n\n.widget {\n  position: relative;\n  contain: paint;\n  width: 200px;\n  height: 100px;\n  background-color: #f8f5ec;\n}\n\n.glow {\n  position: absolute;\n  z-index: 4;\n  width: 220px;\n  height: 80px;\n  background-color: #f0fdfa;\n  color: #0f766e;\n}\n\n.notice {\n  position: absolute;\n  top: 40px;\n  left: 120px;\n  z-index: 3;\n  width: 160px;\n  height: 60px;\n  background-color: #b45309;\n  color: #ffffff;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "contain",
+        "z-index",
+        "aislamiento"
+      ],
+      "concepts": [
+        "contexto-de-apilamiento",
+        "contain"
+      ],
+      "moduleId": "m12",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m12-l03-04",
+      "lessonId": "m12-l03",
+      "family": "stacking",
+      "title": {
+        "es": "Fondo negativo dentro de la tarjeta",
+        "en": "Negative background inside the card"
+      },
+      "prompt": {
+        "es": "El lavado de color debe pintarse por encima del fondo de la tarjeta pero por debajo del texto. Con z-index: -1 se está escapando detrás de la tarjeta porque no hay contexto propio.",
+        "en": "The color wash must paint above the card background but below the text. With z-index: -1 it is escaping behind the card because there is no local context."
+      },
+      "instructions": {
+        "es": [
+          "La tarjeta .card debe crear un contexto con isolation: isolate.",
+          "El lavado .wash debe quedar en z-index: -1.",
+          "El cuerpo .body debe posicionarse con position: relative.",
+          "El cuerpo debe quedar en z-index: 1."
+        ],
+        "en": [
+          "The .card must create a context with isolation: isolate.",
+          "The .wash must sit at z-index: -1.",
+          "The .body must be positioned with position: relative.",
+          "The body must sit at z-index: 1."
+        ]
+      },
+      "html": "<article class=\"card\">\n  <div class=\"wash\"></div>\n  <div class=\"body\">Texto de la tarjeta</div>\n</article>",
+      "css": ".card {\n  position: relative;\n  width: 320px;\n  height: 180px;\n  background-color: #ffffff;\n}\n\n.wash {\n  position: absolute;\n  z-index: -1;\n  width: 320px;\n  height: 180px;\n  background-color: #f0fdfa;\n}\n\n.body {\n  position: static;\n  padding: 16px;\n  color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La tarjeta aísla sus capas",
+            "en": "The card isolates its layers"
+          },
+          "why": {
+            "es": "isolation: isolate crea un contexto sin posicionar ni ocultar nada.",
+            "en": "isolation: isolate creates a context without positioning or hiding anything."
+          },
+          "hint": {
+            "es": "Añade isolation: isolate a .card.",
+            "en": "Add isolation: isolate to .card."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "isolation",
+            "equals": "isolate"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El lavado usa z-index negativo",
+            "en": "The wash uses a negative z-index"
+          },
+          "why": {
+            "es": "Dentro del contexto, el negativo queda sobre el fondo de la tarjeta.",
+            "en": "Inside the context, the negative layer sits above the card background."
+          },
+          "hint": {
+            "es": "Mantén z-index: -1 en .wash.",
+            "en": "Keep z-index: -1 on .wash."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".wash",
+            "property": "z-index",
+            "equals": "-1"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El cuerpo está posicionado",
+            "en": "The body is positioned"
+          },
+          "why": {
+            "es": "z-index solo actúa en elementos posicionados fuera de flex y grid.",
+            "en": "z-index only acts on positioned elements outside flex and grid."
+          },
+          "hint": {
+            "es": "Añade position: relative a .body.",
+            "en": "Add position: relative to .body."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".body",
+            "property": "position",
+            "equals": "relative"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El cuerpo queda por encima",
+            "en": "The body sits above"
+          },
+          "why": {
+            "es": "El texto debe pintarse después del lavado.",
+            "en": "The text must paint after the wash."
+          },
+          "hint": {
+            "es": "Añade z-index: 1 a .body.",
+            "en": "Add z-index: 1 to .body."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".body",
+            "property": "z-index",
+            "equals": "1"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Un z-index negativo sin contexto local pinta detrás del fondo del ancestro.",
+          "en": "A negative z-index without a local context paints behind the ancestor's background."
+        },
+        {
+          "es": "isolation: isolate es la forma mínima de abrir un contexto de apilamiento.",
+          "en": "isolation: isolate is the minimal way to open a stacking context."
+        }
+      ],
+      "solution": {
+        "css": ".card {\n  position: relative;\n  isolation: isolate;\n  width: 320px;\n  height: 180px;\n  background-color: #ffffff;\n}\n\n.wash {\n  position: absolute;\n  z-index: -1;\n  width: 320px;\n  height: 180px;\n  background-color: #f0fdfa;\n}\n\n.body {\n  position: relative;\n  z-index: 1;\n  padding: 16px;\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "isolation",
+        "z-index",
+        "apilamiento"
+      ],
+      "concepts": [
+        "contexto-de-apilamiento",
+        "z-index-negativo"
+      ],
+      "moduleId": "m12",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto el reto aplicando el concepto con un resultado comprobable.",
+          "en": "You solved the challenge by applying the concept with a verifiable result."
+        },
+        "fail": {
+          "es": "Revisa cada requisito y comprueba el resultado en la vista previa. Los detalles de la propiedad importan tanto como el selector.",
+          "en": "Review each requirement and check the result in the preview. Property details matter as much as the selector."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Learning Studio — Auditoría de interfaz</title>
+  <style>
+    body { margin: 0; padding: 2rem; font: 14px/1.5 system-ui, sans-serif; color: #1c1b17; background: #f6f2e9; }
+    h1 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; background: #fffdf8; }
+    th, td { padding: .55rem .65rem; border: 1px solid #d6c9a8; text-align: left; vertical-align: top; }
+    th { background: #ece5d8; }
+    .pass { color: #0f766e; font-weight: 700; }
+    .fail { color: #b42318; font-weight: 700; }
+    .warn { color: #8a5a00; }
+    #summary { margin: 1rem 0; font-size: 1.1rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>Auditoría de interfaz</h1>
+  <p>Comprueba estructura accesible y desbordamiento horizontal en rutas reales.</p>
+  <p id="summary" role="status">Ejecutando…</p>
+  <table>
+    <thead><tr><th>Ruta</th><th>Ancho</th><th>Estado</th><th>Errores</th><th>Avisos</th></tr></thead>
+    <tbody id="results"></tbody>
+  </table>
+  <script type="module" src="audit.js"></script>
+</body>
+</html>

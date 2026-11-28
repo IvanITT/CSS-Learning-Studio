@@ -1,0 +1,1508 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m08",
+  "exercises": [
+    {
+      "id": "ex-m08-l01-01",
+      "lessonId": "m08-l01",
+      "family": "color",
+      "title": {
+        "es": "Etiqueta en color de marca",
+        "en": "A tag in the brand color"
+      },
+      "prompt": {
+        "es": "La etiqueta usa un color antiguo. Cámbialo al verde de marca #0f766e y mantén el texto blanco con buen contraste.",
+        "en": "The tag uses an old color. Change it to the brand green #0f766e and keep the text white with good contrast."
+      },
+      "instructions": {
+        "es": [
+          "El fondo de .tag debe ser #0f766e.",
+          "El texto debe ser #ffffff.",
+          "El contraste debe ser al menos 4.5:1.",
+          "No cambies el padding."
+        ],
+        "en": [
+          "The .tag background must be #0f766e.",
+          "The text must be #ffffff.",
+          "Contrast must be at least 4.5:1.",
+          "Do not change the padding."
+        ]
+      },
+      "html": "<span class=\"tag\">Estable</span>",
+      "css": ".tag {\n  background-color: rgb(180, 83, 9);\n  color: #ffffff;\n  padding: 0.25rem 0.5rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El fondo declarado es #0f766e",
+            "en": "The declared background is #0f766e"
+          },
+          "why": {
+            "es": "El color debe estar en la fuente con el valor de marca.",
+            "en": "The color must be in the source with the brand value."
+          },
+          "hint": {
+            "es": "Cambia rgb(180, 83, 9) por #0f766e.",
+            "en": "Change rgb(180, 83, 9) to #0f766e."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".tag",
+            "property": "background-color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El fondo calculado es #0f766e",
+            "en": "The computed background is #0f766e"
+          },
+          "why": {
+            "es": "El formato puede ser hex o rgb; el color debe coincidir.",
+            "en": "The format can be hex or rgb; the color must match."
+          },
+          "hint": {
+            "es": "Comprueba el color de fondo real.",
+            "en": "Check the actual background color."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".tag",
+            "property": "background-color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El texto sigue blanco",
+            "en": "The text stays white"
+          },
+          "why": {
+            "es": "El contraste depende de ambos colores.",
+            "en": "Contrast depends on both colors."
+          },
+          "hint": {
+            "es": "Conserva color: #ffffff.",
+            "en": "Keep color: #ffffff."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".tag",
+            "property": "color",
+            "equals": "#ffffff"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El contraste llega a 4.5:1",
+            "en": "Contrast reaches 4.5:1"
+          },
+          "why": {
+            "es": "El texto debe ser legible sobre el fondo de marca.",
+            "en": "The text must be readable on the brand background."
+          },
+          "hint": {
+            "es": "Verifica la relación entre #ffffff y #0f766e.",
+            "en": "Verify the ratio between #ffffff and #0f766e."
+          },
+          "check": {
+            "type": "contrast",
+            "selector": ".tag",
+            "min": 4.5
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El formato rgb() y el hex pueden representar el mismo color.",
+          "en": "The rgb() format and hex can represent the same color."
+        },
+        {
+          "es": "El blanco sobre #0f766e supera 4.5:1; el problema es el fondo antiguo.",
+          "en": "White on #0f766e exceeds 4.5:1; the old background is the problem."
+        }
+      ],
+      "solution": {
+        "css": ".tag {\n  background-color: #0f766e;\n  color: #ffffff;\n  padding: 0.25rem 0.5rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "color",
+        "contraste"
+      ],
+      "concepts": [
+        "modelos-color",
+        "contraste"
+      ],
+      "moduleId": "m08",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Etiqueta en color de marca» con los valores y relaciones correctos.",
+          "en": "You solved “A tag in the brand color” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m08-l01-02",
+      "lessonId": "m08-l01",
+      "family": "color",
+      "title": {
+        "es": "Insignia translúcida",
+        "en": "Translucent badge"
+      },
+      "prompt": {
+        "es": "La insignia debe tener el fondo verde al 50% de opacidad, pero su texto debe seguir completamente nítido. Usa un color con alfa, no opacity.",
+        "en": "The badge must have a 50% green background, but its text must stay fully crisp. Use a color with alpha, not opacity."
+      },
+      "instructions": {
+        "es": [
+          "La regla .badge debe usar rgba(15, 118, 110, 0.5).",
+          "El fondo calculado debe conservar ese alfa.",
+          "El texto debe seguir #1b1a16.",
+          "No uses la propiedad opacity."
+        ],
+        "en": [
+          "The .badge rule must use rgba(15, 118, 110, 0.5).",
+          "The computed background must keep that alpha.",
+          "The text must stay #1b1a16.",
+          "Do not use the opacity property."
+        ]
+      },
+      "html": "<span class=\"badge\">Borrador</span>",
+      "css": ".badge {\n  background-color: rgb(15 118 110);\n  color: #1b1a16;\n  padding: 0.25rem 0.5rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La regla declara el alfa 0.5",
+            "en": "The rule declares alpha 0.5"
+          },
+          "why": {
+            "es": "El color debe incluir transparencia en su valor.",
+            "en": "The color must include transparency in its value."
+          },
+          "hint": {
+            "es": "Escribe rgba(15, 118, 110, 0.5).",
+            "en": "Write rgba(15, 118, 110, 0.5)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".badge",
+            "property": "background-color",
+            "value": "rgba(15, 118, 110, 0.5)"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El fondo calculado conserva el alfa",
+            "en": "The computed background keeps the alpha"
+          },
+          "why": {
+            "es": "El navegador resuelve el color con canal alfa.",
+            "en": "The browser resolves the color with an alpha channel."
+          },
+          "hint": {
+            "es": "Comprueba backgroundColor en el navegador.",
+            "en": "Check backgroundColor in the browser."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".badge",
+            "property": "background-color",
+            "equals": "rgba(15, 118, 110, 0.5)"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El texto sigue #1b1a16",
+            "en": "The text stays #1b1a16"
+          },
+          "why": {
+            "es": "La transparencia no debe aplicarse al texto.",
+            "en": "Transparency must not apply to the text."
+          },
+          "hint": {
+            "es": "No uses opacity en el contenedor.",
+            "en": "Do not use opacity on the container."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".badge",
+            "property": "color",
+            "equals": "#1b1a16"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "No se usa opacity",
+            "en": "opacity is not used"
+          },
+          "why": {
+            "es": "opacity desvanecería también el texto.",
+            "en": "opacity would fade the text too."
+          },
+          "hint": {
+            "es": "Elimina cualquier opacity.",
+            "en": "Remove any opacity."
+          },
+          "check": {
+            "type": "prohibited",
+            "property": "opacity"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El cuarto valor de rgba() es el alfa, entre 0 y 1.",
+          "en": "The fourth rgba() value is alpha, between 0 and 1."
+        },
+        {
+          "es": "El alfa afecta solo al color, no a los hijos.",
+          "en": "Alpha affects only the color, not the children."
+        }
+      ],
+      "solution": {
+        "css": ".badge {\n  background-color: rgba(15, 118, 110, 0.5);\n  color: #1b1a16;\n  padding: 0.25rem 0.5rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "alfa",
+        "rgba"
+      ],
+      "concepts": [
+        "color-alfa"
+      ],
+      "moduleId": "m08",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Insignia translúcida» con los valores y relaciones correctos.",
+          "en": "You solved “Translucent badge” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m08-l01-03",
+      "lessonId": "m08-l01",
+      "family": "color",
+      "title": {
+        "es": "Nota legible",
+        "en": "A readable note"
+      },
+      "prompt": {
+        "es": "El texto de la nota casi no se ve sobre su fondo claro. Elige un color de texto que alcance 4.5:1 sin cambiar el fondo.",
+        "en": "The note text is barely visible on its light background. Choose a text color that reaches 4.5:1 without changing the background."
+      },
+      "instructions": {
+        "es": [
+          "El fondo debe conservar #f0fdfa.",
+          "El texto debe ser #0f766e.",
+          "El contraste debe ser al menos 4.5:1.",
+          "No uses opacity."
+        ],
+        "en": [
+          "The background must keep #f0fdfa.",
+          "The text must be #0f766e.",
+          "Contrast must be at least 4.5:1.",
+          "Do not use opacity."
+        ]
+      },
+      "html": "<p class=\"note\">Una nota debe poder leerse sin esfuerzo.</p>",
+      "css": ".note {\n  background-color: #f0fdfa;\n  color: #d9d4c7;\n  padding: 1rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El texto es #0f766e",
+            "en": "The text is #0f766e"
+          },
+          "why": {
+            "es": "El verde de marca tiene suficiente contraste sobre el fondo claro.",
+            "en": "The brand green has enough contrast on the light background."
+          },
+          "hint": {
+            "es": "Cambia #d9d4c7 por #0f766e.",
+            "en": "Change #d9d4c7 to #0f766e."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".note",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El fondo sigue #f0fdfa",
+            "en": "The background stays #f0fdfa"
+          },
+          "why": {
+            "es": "El ejercicio pide ajustar el texto, no el fondo.",
+            "en": "The exercise asks you to adjust the text, not the background."
+          },
+          "hint": {
+            "es": "Conserva background-color.",
+            "en": "Keep background-color."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".note",
+            "property": "background-color",
+            "equals": "#f0fdfa"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El contraste llega a 4.5:1",
+            "en": "Contrast reaches 4.5:1"
+          },
+          "why": {
+            "es": "La relación entre texto y fondo debe ser suficiente.",
+            "en": "The ratio between text and background must be sufficient."
+          },
+          "hint": {
+            "es": "Comprueba el contraste con el nuevo color.",
+            "en": "Check contrast with the new color."
+          },
+          "check": {
+            "type": "contrast",
+            "selector": ".note",
+            "min": 4.5
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La regla declara #0f766e",
+            "en": "The rule declares #0f766e"
+          },
+          "why": {
+            "es": "El color debe estar en la fuente, no solo en el resultado.",
+            "en": "The color must be in the source, not only in the result."
+          },
+          "hint": {
+            "es": "Escribe color: #0f766e.",
+            "en": "Write color: #0f766e."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".note",
+            "property": "color",
+            "value": "#0f766e"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Un gris muy claro sobre un fondo casi blanco tiene poco contraste.",
+          "en": "A very light gray on a nearly white background has little contrast."
+        },
+        {
+          "es": "El verde #0f766e sobre #f0fdfa supera 5:1.",
+          "en": "The green #0f766e on #f0fdfa exceeds 5:1."
+        }
+      ],
+      "solution": {
+        "css": ".note {\n  background-color: #f0fdfa;\n  color: #0f766e;\n  padding: 1rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "contraste",
+        "accesibilidad"
+      ],
+      "concepts": [
+        "contraste-texto"
+      ],
+      "moduleId": "m08",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Nota legible» con los valores y relaciones correctos.",
+          "en": "You solved “A readable note” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m08-l02-01",
+      "lessonId": "m08-l02",
+      "family": "backgrounds",
+      "title": {
+        "es": "Color de marca con variable",
+        "en": "Brand color with a variable"
+      },
+      "prompt": {
+        "es": "Define una variable local --brand y úsala en el fondo del panel con background-color. No uses la abreviatura background.",
+        "en": "Define a local --brand variable and use it for the panel background with background-color. Do not use the background shorthand."
+      },
+      "instructions": {
+        "es": [
+          "Declara --brand: #0f766e en :root.",
+          "La regla .panel debe usar background-color: var(--brand).",
+          "El fondo calculado debe ser #0f766e.",
+          "El texto debe ser #ffffff."
+        ],
+        "en": [
+          "Declare --brand: #0f766e on :root.",
+          "The .panel rule must use background-color: var(--brand).",
+          "The computed background must be #0f766e.",
+          "The text must be #ffffff."
+        ]
+      },
+      "html": "<section class=\"panel\">Panel de marca</section>",
+      "css": ":root {\n  --brand: #0f766e;\n}\n\n.panel {\n  background: #f0fdfa;\n  color: #ffffff;\n  padding: 1rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La variable --brand vale #0f766e",
+            "en": "The --brand variable is #0f766e"
+          },
+          "why": {
+            "es": "La variable concentra el color de marca.",
+            "en": "The variable centralizes the brand color."
+          },
+          "hint": {
+            "es": "Declara --brand: #0f766e en :root.",
+            "en": "Declare --brand: #0f766e on :root."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--brand",
+            "value": "#0f766e",
+            "usedBy": ".panel"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El fondo calculado es #0f766e",
+            "en": "The computed background is #0f766e"
+          },
+          "why": {
+            "es": "La variable debe resolverse en el panel.",
+            "en": "The variable must resolve on the panel."
+          },
+          "hint": {
+            "es": "Usa var(--brand) en background-color.",
+            "en": "Use var(--brand) in background-color."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "background-color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La regla usa var(--brand)",
+            "en": "The rule uses var(--brand)"
+          },
+          "why": {
+            "es": "La fuente debe mostrar la relación con la variable.",
+            "en": "The source must show the relation to the variable."
+          },
+          "hint": {
+            "es": "Escribe background-color: var(--brand).",
+            "en": "Write background-color: var(--brand)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel",
+            "property": "background-color",
+            "value": {
+              "kind": "contains",
+              "value": "var(--brand)"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El texto es blanco",
+            "en": "The text is white"
+          },
+          "why": {
+            "es": "El contraste debe mantenerse.",
+            "en": "Contrast must be preserved."
+          },
+          "hint": {
+            "es": "Conserva color: #ffffff.",
+            "en": "Keep color: #ffffff."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "color",
+            "equals": "#ffffff"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Una propiedad personalizada empieza por -- y se usa con var().",
+          "en": "A custom property starts with -- and is used with var()."
+        },
+        {
+          "es": "background-color no restablece otras partes del fondo.",
+          "en": "background-color does not reset the other background parts."
+        }
+      ],
+      "solution": {
+        "css": ":root {\n  --brand: #0f766e;\n}\n\n.panel {\n  background-color: var(--brand);\n  color: #ffffff;\n  padding: 1rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "background-color",
+        "variables"
+      ],
+      "concepts": [
+        "propiedad-personalizada"
+      ],
+      "moduleId": "m08",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Color de marca con variable» con los valores y relaciones correctos.",
+          "en": "You solved “Brand color with a variable” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m08-l02-02",
+      "lessonId": "m08-l02",
+      "family": "backgrounds",
+      "title": {
+        "es": "Rayas repetidas",
+        "en": "Repeating stripes"
+      },
+      "prompt": {
+        "es": "Crea un patrón de rayas con un degradado lineal repetido. El degradado debe medir 20px y repetirse en ambas direcciones.",
+        "en": "Create a stripe pattern with a repeated linear gradient. The gradient must be 20px and repeat in both directions."
+      },
+      "instructions": {
+        "es": [
+          "Declara un background-image con linear-gradient.",
+          "El tamaño del fondo debe ser 20px 20px.",
+          "El fondo debe repetirse.",
+          "Mantén un background-color #f0fdfa de respaldo."
+        ],
+        "en": [
+          "Declare a background-image with linear-gradient.",
+          "The background size must be 20px 20px.",
+          "The background must repeat.",
+          "Keep a #f0fdfa background-color fallback."
+        ]
+      },
+      "html": "<div class=\"stripes\">Patrón de rayas</div>",
+      "css": ".stripes {\n  background: #f0fdfa;\n  height: 80px;\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Existe un degradado lineal",
+            "en": "A linear gradient exists"
+          },
+          "why": {
+            "es": "El patrón se genera con una imagen, no con un color.",
+            "en": "The pattern is generated with an image, not a color."
+          },
+          "hint": {
+            "es": "Añade background-image: linear-gradient(...).",
+            "en": "Add background-image: linear-gradient(...)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".stripes",
+            "property": "background-image",
+            "value": {
+              "kind": "contains",
+              "value": "linear-gradient"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El navegador calcula un linear-gradient",
+            "en": "The browser computes a linear-gradient"
+          },
+          "why": {
+            "es": "La imagen debe aplicarse de verdad.",
+            "en": "The image must actually apply."
+          },
+          "hint": {
+            "es": "Comprueba background-image.",
+            "en": "Check background-image."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".stripes",
+            "property": "background-image",
+            "equals": {
+              "kind": "function",
+              "name": "linear-gradient"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El tamaño del fondo es 20px 20px",
+            "en": "The background size is 20px 20px"
+          },
+          "why": {
+            "es": "Sin tamaño, el patrón se estira con la caja.",
+            "en": "Without a size, the pattern stretches with the box."
+          },
+          "hint": {
+            "es": "Añade background-size: 20px 20px.",
+            "en": "Add background-size: 20px 20px."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".stripes",
+            "property": "background-size",
+            "value": "20px 20px"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El tamaño calculado es 20px 20px",
+            "en": "The computed size is 20px 20px"
+          },
+          "why": {
+            "es": "El tamaño debe llegar al navegador.",
+            "en": "The size must reach the browser."
+          },
+          "hint": {
+            "es": "Comprueba background-size.",
+            "en": "Check background-size."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".stripes",
+            "property": "background-size",
+            "equals": "20px 20px"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El fondo se repite",
+            "en": "The background repeats"
+          },
+          "why": {
+            "es": "El patrón necesita repetición para cubrir la caja.",
+            "en": "The pattern needs repetition to cover the box."
+          },
+          "hint": {
+            "es": "Usa background-repeat: repeat.",
+            "en": "Use background-repeat: repeat."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".stripes",
+            "property": "background-repeat",
+            "equals": "repeat"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Un degradado con paradas dobles produce franjas sólidas.",
+          "en": "A gradient with double stops produces solid bands."
+        },
+        {
+          "es": "background-size controla el tamaño de cada repetición.",
+          "en": "background-size controls the size of each repetition."
+        }
+      ],
+      "solution": {
+        "css": ".stripes {\n  background-color: #f0fdfa;\n  background-image: linear-gradient(90deg, #0f766e 0 10px, #f0fdfa 10px 20px);\n  background-size: 20px 20px;\n  background-repeat: repeat;\n  height: 80px;\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "gradientes",
+        "patrones"
+      ],
+      "concepts": [
+        "background-size",
+        "degradado-repetido"
+      ],
+      "moduleId": "m08",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Rayas repetidas» con los valores y relaciones correctos.",
+          "en": "You solved “Repeating stripes” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m08-l02-03",
+      "lessonId": "m08-l02",
+      "family": "backgrounds",
+      "title": {
+        "es": "Dos capas de fondo",
+        "en": "Two background layers"
+      },
+      "prompt": {
+        "es": "El héroe debe combinar un degradado lineal y un foco radial sobre un color sólido. Mantén las capas separadas y sin repetición.",
+        "en": "The hero must combine a linear gradient and a radial spotlight over a solid color. Keep the layers separate and unrepeated."
+      },
+      "instructions": {
+        "es": [
+          "Declara background-color: #0f766e.",
+          "background-image debe incluir linear-gradient y radial-gradient.",
+          "El fondo no debe repetirse.",
+          "La posición debe ser center."
+        ],
+        "en": [
+          "Declare background-color: #0f766e.",
+          "background-image must include linear-gradient and radial-gradient.",
+          "The background must not repeat.",
+          "The position must be center."
+        ]
+      },
+      "html": "<section class=\"hero\">\n  <h1>Portada con profundidad</h1>\n</section>",
+      "css": ".hero {\n  background-color: #0f766e;\n  color: #ffffff;\n  padding: 2rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El color base es #0f766e",
+            "en": "The base color is #0f766e"
+          },
+          "why": {
+            "es": "El color sólido queda detrás de las capas.",
+            "en": "The solid color sits behind the layers."
+          },
+          "hint": {
+            "es": "Mantén background-color: #0f766e.",
+            "en": "Keep background-color: #0f766e."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".hero",
+            "property": "background-color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La imagen incluye un degradado lineal",
+            "en": "The image includes a linear gradient"
+          },
+          "why": {
+            "es": "La primera capa aporta dirección y contraste.",
+            "en": "The first layer adds direction and contrast."
+          },
+          "hint": {
+            "es": "Añade linear-gradient(...) a background-image.",
+            "en": "Add linear-gradient(...) to background-image."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".hero",
+            "property": "background-image",
+            "value": {
+              "kind": "contains",
+              "value": "linear-gradient"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La imagen incluye un degradado radial",
+            "en": "The image includes a radial gradient"
+          },
+          "why": {
+            "es": "La segunda capa crea un foco.",
+            "en": "The second layer creates a spotlight."
+          },
+          "hint": {
+            "es": "Añade radial-gradient(...) a la misma lista.",
+            "en": "Add radial-gradient(...) to the same list."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".hero",
+            "property": "background-image",
+            "value": {
+              "kind": "contains",
+              "value": "radial-gradient"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El navegador calcula el radial",
+            "en": "The browser computes the radial gradient"
+          },
+          "why": {
+            "es": "La lista de capas debe ser válida.",
+            "en": "The layer list must be valid."
+          },
+          "hint": {
+            "es": "Comprueba background-image.",
+            "en": "Check background-image."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".hero",
+            "property": "background-image",
+            "equals": {
+              "kind": "contains",
+              "value": "radial-gradient"
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El fondo no se repite",
+            "en": "The background does not repeat"
+          },
+          "why": {
+            "es": "Las capas deben cubrir la caja una sola vez.",
+            "en": "The layers must cover the box once."
+          },
+          "hint": {
+            "es": "Añade background-repeat: no-repeat.",
+            "en": "Add background-repeat: no-repeat."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".hero",
+            "property": "background-repeat",
+            "value": "no-repeat"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Puedes separar varias capas con comas dentro de background-image.",
+          "en": "You can separate several layers with commas inside background-image."
+        },
+        {
+          "es": "La primera capa de la lista queda delante de las siguientes.",
+          "en": "The first layer in the list sits in front of the following ones."
+        }
+      ],
+      "solution": {
+        "css": ".hero {\n  background-color: #0f766e;\n  background-image:\n    linear-gradient(120deg, rgba(15, 118, 110, 0.9), rgba(240, 253, 250, 0.35)),\n    radial-gradient(circle at 80% 20%, #f8edcf, transparent 60%);\n  background-repeat: no-repeat;\n  background-position: center;\n  color: #ffffff;\n  padding: 2rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "background-image",
+        "capas"
+      ],
+      "concepts": [
+        "capas-fondo"
+      ],
+      "moduleId": "m08",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Dos capas de fondo» con los valores y relaciones correctos.",
+          "en": "You solved “Two background layers” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m08-l03-01",
+      "lessonId": "m08-l03",
+      "family": "gradients",
+      "title": {
+        "es": "Diagonal a 45 grados",
+        "en": "A 45 degree diagonal"
+      },
+      "prompt": {
+        "es": "El banner ya tiene un degradado lineal, pero la transición es vertical. Haz que avance en diagonal a 45 grados.",
+        "en": "The banner already has a linear gradient, but the transition is vertical. Make it move diagonally at 45 degrees."
+      },
+      "instructions": {
+        "es": [
+          "El background-image debe incluir 45deg.",
+          "Debe seguir siendo un linear-gradient.",
+          "El color de respaldo debe ser #0f766e.",
+          "El texto debe seguir blanco."
+        ],
+        "en": [
+          "The background-image must include 45deg.",
+          "It must remain a linear-gradient.",
+          "The fallback color must be #0f766e.",
+          "The text must stay white."
+        ]
+      },
+      "html": "<section class=\"banner\">Aprende CSS en diagonal</section>",
+      "css": ".banner {\n  background-color: #0f766e;\n  background-image: linear-gradient(#f0fdfa, #0f766e);\n  color: #ffffff;\n  padding: 2rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El degradado usa 45deg",
+            "en": "The gradient uses 45deg"
+          },
+          "why": {
+            "es": "La dirección se declara como primer argumento.",
+            "en": "The direction is declared as the first argument."
+          },
+          "hint": {
+            "es": "Escribe linear-gradient(45deg, ...).",
+            "en": "Write linear-gradient(45deg, ...)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".banner",
+            "property": "background-image",
+            "value": {
+              "kind": "contains",
+              "value": "45deg"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Sigue siendo un degradado lineal",
+            "en": "It is still a linear gradient"
+          },
+          "why": {
+            "es": "El tipo de función no debe cambiar.",
+            "en": "The function type must not change."
+          },
+          "hint": {
+            "es": "Conserva linear-gradient.",
+            "en": "Keep linear-gradient."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".banner",
+            "property": "background-image",
+            "equals": {
+              "kind": "function",
+              "name": "linear-gradient"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El color de respaldo es #0f766e",
+            "en": "The fallback color is #0f766e"
+          },
+          "why": {
+            "es": "El color sólido cubre si el degradado falla.",
+            "en": "The solid color covers if the gradient fails."
+          },
+          "hint": {
+            "es": "Mantén background-color: #0f766e.",
+            "en": "Keep background-color: #0f766e."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".banner",
+            "property": "background-color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El texto es blanco",
+            "en": "The text is white"
+          },
+          "why": {
+            "es": "El contraste debe mantenerse en los extremos.",
+            "en": "Contrast must hold at the extremes."
+          },
+          "hint": {
+            "es": "Conserva color: #ffffff.",
+            "en": "Keep color: #ffffff."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".banner",
+            "property": "color",
+            "equals": "#ffffff"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "45deg es una dirección diagonal hacia la esquina superior derecha.",
+          "en": "45deg is a diagonal direction toward the top-right corner."
+        },
+        {
+          "es": "No cambies los colores; solo añade la dirección.",
+          "en": "Do not change the colors; only add the direction."
+        }
+      ],
+      "solution": {
+        "css": ".banner {\n  background-color: #0f766e;\n  background-image: linear-gradient(45deg, #f0fdfa, #0f766e);\n  color: #ffffff;\n  padding: 2rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "linear-gradient",
+        "direccion"
+      ],
+      "concepts": [
+        "degradado-lineal"
+      ],
+      "moduleId": "m08",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Diagonal a 45 grados» con los valores y relaciones correctos.",
+          "en": "You solved “A 45 degree diagonal” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m08-l03-02",
+      "lessonId": "m08-l03",
+      "family": "gradients",
+      "title": {
+        "es": "Foco radial",
+        "en": "Radial spotlight"
+      },
+      "prompt": {
+        "es": "La sección necesita un foco circular desde el centro, no una transición lineal. Cambia el degradado sin perder el color de respaldo.",
+        "en": "The section needs a circular spotlight from the center, not a linear transition. Change the gradient without losing the fallback color."
+      },
+      "instructions": {
+        "es": [
+          "Usa radial-gradient con circle at center.",
+          "El fondo debe conservar #0f766e como respaldo.",
+          "El degradado debe ir de #f8edcf a #0f766e.",
+          "No cambies el padding."
+        ],
+        "en": [
+          "Use radial-gradient with circle at center.",
+          "The background must keep #0f766e as a fallback.",
+          "The gradient must go from #f8edcf to #0f766e.",
+          "Do not change the padding."
+        ]
+      },
+      "html": "<section class=\"spotlight\">\n  <h2>Un punto de luz</h2>\n</section>",
+      "css": ".spotlight {\n  background-color: #0f766e;\n  background-image: linear-gradient(#f8edcf, #0f766e);\n  color: #ffffff;\n  padding: 2rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El degradado es radial",
+            "en": "The gradient is radial"
+          },
+          "why": {
+            "es": "La forma cambia el tipo de función.",
+            "en": "The shape changes the function type."
+          },
+          "hint": {
+            "es": "Cambia linear-gradient por radial-gradient.",
+            "en": "Change linear-gradient to radial-gradient."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".spotlight",
+            "property": "background-image",
+            "value": {
+              "kind": "contains",
+              "value": "radial-gradient"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El centro es un círculo",
+            "en": "The center is a circle"
+          },
+          "why": {
+            "es": "circle at center define forma y origen.",
+            "en": "circle at center sets shape and origin."
+          },
+          "hint": {
+            "es": "Incluye circle at center en la función.",
+            "en": "Include circle at center in the function."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".spotlight",
+            "property": "background-image",
+            "value": {
+              "kind": "contains",
+              "value": "circle"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El navegador calcula un radial-gradient",
+            "en": "The browser computes a radial-gradient"
+          },
+          "why": {
+            "es": "La función debe aplicarse.",
+            "en": "The function must apply."
+          },
+          "hint": {
+            "es": "Comprueba background-image.",
+            "en": "Check background-image."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".spotlight",
+            "property": "background-image",
+            "equals": {
+              "kind": "function",
+              "name": "radial-gradient"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El color de respaldo es #0f766e",
+            "en": "The fallback color is #0f766e"
+          },
+          "why": {
+            "es": "El fondo sólido sigue siendo necesario.",
+            "en": "The solid background is still necessary."
+          },
+          "hint": {
+            "es": "Conserva background-color.",
+            "en": "Keep background-color."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".spotlight",
+            "property": "background-color",
+            "equals": "#0f766e"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "La sintaxis básica es radial-gradient(circle at center, color1, color2).",
+          "en": "The basic syntax is radial-gradient(circle at center, color1, color2)."
+        },
+        {
+          "es": "El color de respaldo va en background-color, no en la función.",
+          "en": "The fallback color goes in background-color, not in the function."
+        }
+      ],
+      "solution": {
+        "css": ".spotlight {\n  background-color: #0f766e;\n  background-image: radial-gradient(circle at center, #f8edcf, #0f766e);\n  color: #ffffff;\n  padding: 2rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "radial-gradient",
+        "fondos"
+      ],
+      "concepts": [
+        "degradado-radial"
+      ],
+      "moduleId": "m08",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Foco radial» con los valores y relaciones correctos.",
+          "en": "You solved “Radial spotlight” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m08-l03-03",
+      "lessonId": "m08-l03",
+      "family": "gradients",
+      "title": {
+        "es": "Fondo translúcido, texto nítido",
+        "en": "Translucent background, crisp text"
+      },
+      "prompt": {
+        "es": "La tarjeta usa opacity y desvanece también su contenido. Sustituye esa opacidad por un fondo con alfa para que el texto siga nítido.",
+        "en": "The card uses opacity and fades its content too. Replace that opacity with an alpha background so the text stays crisp."
+      },
+      "instructions": {
+        "es": [
+          "Elimina la propiedad opacity.",
+          "El fondo debe ser rgba(15, 118, 110, 0.6).",
+          "El título y el texto deben conservar #1b1a16.",
+          "La opacidad calculada de .card debe ser 1."
+        ],
+        "en": [
+          "Remove the opacity property.",
+          "The background must be rgba(15, 118, 110, 0.6).",
+          "The title and text must keep #1b1a16.",
+          "The computed opacity of .card must be 1."
+        ]
+      },
+      "html": "<article class=\"card\">\n  <h2 class=\"label\">Título nítido</h2>\n  <p class=\"copy\">El fondo puede ser translúcido sin arrastrar al texto.</p>\n</article>",
+      "css": ".card {\n  opacity: 0.6;\n  background-color: #0f766e;\n  color: #1b1a16;\n  padding: 1rem;\n}\n\n.label,\n.copy {\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "No se usa opacity",
+            "en": "opacity is not used"
+          },
+          "why": {
+            "es": "opacity desvanece todo el elemento.",
+            "en": "opacity fades the whole element."
+          },
+          "hint": {
+            "es": "Elimina opacity: 0.6.",
+            "en": "Remove opacity: 0.6."
+          },
+          "check": {
+            "type": "prohibited",
+            "property": "opacity"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El fondo usa alfa 0.6",
+            "en": "The background uses alpha 0.6"
+          },
+          "why": {
+            "es": "El alfa debe estar en el color de fondo.",
+            "en": "Alpha must be in the background color."
+          },
+          "hint": {
+            "es": "Usa rgba(15, 118, 110, 0.6).",
+            "en": "Use rgba(15, 118, 110, 0.6)."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "background-color",
+            "equals": "rgba(15, 118, 110, 0.6)"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El título conserva #1b1a16",
+            "en": "The title keeps #1b1a16"
+          },
+          "why": {
+            "es": "El texto no debe mezclarse con el fondo.",
+            "en": "The text must not blend with the background."
+          },
+          "hint": {
+            "es": "No apliques opacity al contenedor.",
+            "en": "Do not apply opacity to the container."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".label",
+            "property": "color",
+            "equals": "#1b1a16"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La opacidad de .card es 1",
+            "en": "The opacity of .card is 1"
+          },
+          "why": {
+            "es": "La caja debe volver a ser completamente opaca.",
+            "en": "The box must be fully opaque again."
+          },
+          "hint": {
+            "es": "Quita la declaración opacity.",
+            "en": "Remove the opacity declaration."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "opacity",
+            "equals": "1"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "opacity se aplica al elemento completo, no solo al fondo.",
+          "en": "opacity applies to the whole element, not only the background."
+        },
+        {
+          "es": "Un color rgba() cambia solo el canal alfa de ese color.",
+          "en": "An rgba() color changes only that color's alpha channel."
+        }
+      ],
+      "solution": {
+        "css": ".card {\n  background-color: rgba(15, 118, 110, 0.6);\n  color: #1b1a16;\n  padding: 1rem;\n}\n\n.label,\n.copy {\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "opacity",
+        "alfa"
+      ],
+      "concepts": [
+        "opacidad-vs-alfa"
+      ],
+      "moduleId": "m08",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Fondo translúcido, texto nítido» con los valores y relaciones correctos.",
+          "en": "You solved “Translucent background, crisp text” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,792 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m07",
+    "order": 7,
+    "slug": "valores-unidades-funciones",
+    "title": {
+      "es": "Valores, unidades y funciones",
+      "en": "Values, units, and functions"
+    },
+    "summary": {
+      "es": "Un número sin unidad no significa lo mismo que un número con unidad, y un porcentaje depende del contexto. Aprende a elegir la unidad correcta y a calcular con calc(), min(), max() y clamp().",
+      "en": "A number without a unit does not mean the same as a number with one, and a percentage depends on context. Learn to choose the right unit and calculate with calc(), min(), max(), and clamp()."
+    },
+    "level": "intermediate",
+    "prerequisites": [
+      "m03"
+    ],
+    "estimatedMinutes": 65,
+    "plannedLessons": 3,
+    "tags": [
+      "unidades",
+      "porcentajes",
+      "funciones"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m07-l01",
+      "moduleId": "m07",
+      "order": 1,
+      "title": {
+        "es": "Números, longitudes y unidades",
+        "en": "Numbers, lengths, and units"
+      },
+      "dek": {
+        "es": "px es absoluto; rem depende de la raíz; em depende del elemento; los números sin unidad tienen usos propios. Elegir bien evita saltos inesperados al cambiar el tamaño de texto.",
+        "en": "px is absolute; rem depends on the root; em depends on the element; unitless numbers have their own uses. Choosing well prevents unexpected jumps when text size changes."
+      },
+      "objectives": [
+        {
+          "es": "Elegir entre px, rem y em según el contexto.",
+          "en": "Choose between px, rem, and em depending on context."
+        },
+        {
+          "es": "Explicar cómo se calcula un valor en em.",
+          "en": "Explain how an em value is calculated."
+        },
+        {
+          "es": "Usar line-height sin unidad para que escale con el texto.",
+          "en": "Use unitless line-height so it scales with text."
+        }
+      ],
+      "estimatedMinutes": 22,
+      "prerequisites": [
+        "m06-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Una longitud en CSS necesita una unidad, salvo el cero. `px` es una unidad absoluta pensada para la pantalla; no cambia cuando la persona ajusta el tamaño de texto del navegador. `rem` se calcula con el tamaño de fuente del elemento raíz, normalmente 16px si no se ha cambiado. `em` se calcula con el tamaño de fuente del propio elemento, que a su vez puede venir del padre. Por eso `em` es relativo y puede componerse en cascada.\n\nLos números sin unidad son obligatorios en algunas propiedades: `line-height: 1.6`, `opacity: 0.6`, `z-index: 10`, `flex: 1`. En `line-height`, el número se multiplica por el tamaño de fuente del elemento y se recalcula si el texto cambia de tamaño. Escribir `1.6rem` produce una altura fija de línea, que no acompaña a un `font-size` mayor.",
+            "en": "A CSS length needs a unit, except zero. `px` is an absolute unit for screens; it does not change when the person adjusts the browser text size. `rem` resolves against the root element's font size, usually 16px unless changed. `em` resolves against the element's own font size, which may come from its parent. That makes `em` relative and able to compound through the tree.\n\nUnitless numbers are required in some properties: `line-height: 1.6`, `opacity: 0.6`, `z-index: 10`, `flex: 1`. In `line-height`, the number multiplies the element's font size and recalculates if the text size changes. Writing `1.6rem` produces a fixed line height that does not follow a larger `font-size`."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "La misma medida, tres referencias",
+            "en": "The same measure, three references"
+          },
+          "code": "html {\n  font-size: 20px;\n}\n\nh1 {\n  font-size: 2rem;      /* 40px: 2 × raíz */\n}\n\n.card {\n  font-size: 18px;\n}\n\n.card .title {\n  font-size: 1.5em;     /* 27px: 1.5 × 18px */\n}\n\n.copy {\n  font-size: 1rem;\n  line-height: 1.6;     /* sin unidad: escala con el texto */\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Qué referencia usa cada unidad",
+            "en": "What each unit references"
+          },
+          "headers": [
+            {
+              "es": "Unidad",
+              "en": "Unit"
+            },
+            {
+              "es": "Referencia",
+              "en": "Reference"
+            },
+            {
+              "es": "Cuándo conviene",
+              "en": "When it helps"
+            }
+          ],
+          "rows": [
+            [
+              "px",
+              {
+                "es": "Valor absoluto en pantalla",
+                "en": "Absolute screen value"
+              },
+              {
+                "es": "Bordes finos, sombras, detalles que no deben escalar",
+                "en": "Thin borders, shadows, details that should not scale"
+              }
+            ],
+            [
+              "rem",
+              {
+                "es": "font-size del elemento raíz",
+                "en": "Root element font-size"
+              },
+              {
+                "es": "Tipografía, espaciado y medidas globales",
+                "en": "Typography, spacing, and global measures"
+              }
+            ],
+            [
+              "em",
+              {
+                "es": "font-size del propio elemento",
+                "en": "The element's own font-size"
+              },
+              {
+                "es": "Componentes que escalan con su texto",
+                "en": "Components that scale with their text"
+              }
+            ],
+            [
+              {
+                "es": "sin unidad",
+                "en": "unitless"
+              },
+              {
+                "es": "Depende de la propiedad",
+                "en": "Depends on the property"
+              },
+              {
+                "es": "line-height, opacity, flex, z-index",
+                "en": "line-height, opacity, flex, z-index"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "comparison",
+          "title": {
+            "es": "Texto que no responde al tamaño del usuario",
+            "en": "Text that ignores the user's text size"
+          },
+          "bad": {
+            "label": {
+              "es": "Todo en px",
+              "en": "Everything in px"
+            },
+            "code": "h1 { font-size: 32px; }\np  { font-size: 16px; line-height: 24px; }",
+            "note": {
+              "es": "Si la persona aumenta el tamaño de texto base, estos valores no acompañan y la jerarquía puede quedar desproporcionada.",
+              "en": "If the person increases the base text size, these values do not follow and the hierarchy can become disproportionate."
+            }
+          },
+          "good": {
+            "label": {
+              "es": "rem para texto, px para detalles",
+              "en": "rem for text, px for details"
+            },
+            "code": "h1 { font-size: 2rem; }\np  { font-size: 1rem; line-height: 1.6; }\nhr { border-width: 1px; }",
+            "note": {
+              "es": "La tipografía escala con la raíz; los detalles finos conservan su precisión.",
+              "en": "Typography scales with the root; fine details keep their precision."
+            }
+          }
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "em se compone",
+            "en": "em compounds"
+          },
+          "body": {
+            "es": "Si un contenedor tiene `font-size: 1.25em` y su hijo otro `1.25em`, el hijo termina en 1.5625 veces el tamaño original. Es útil para componentes proporcionales, pero puede producir tamaños difíciles de predecir. Para una escala global, `rem` suele ser más estable.",
+            "en": "If a container has `font-size: 1.25em` and its child another `1.25em`, the child ends at 1.5625 times the original size. That is useful for proportional components, but it can produce hard-to-predict sizes. For a global scale, `rem` is usually more stable."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Escribir una longitud sin unidad",
+                "en": "Writing a length without a unit"
+              },
+              "body": {
+                "es": "`font-size: 16` no es válido; el navegador ignora la declaración. Solo el cero puede ir sin unidad en una longitud.",
+                "en": "`font-size: 16` is invalid; the browser ignores the declaration. Only zero may appear without a unit in a length."
+              }
+            },
+            {
+              "title": {
+                "es": "Usar em para toda la escala tipográfica",
+                "en": "Using em for the whole type scale"
+              },
+              "body": {
+                "es": "Los tamaños se multiplican por los ancestros y el resultado deja de ser predecible. Prefiere rem para la escala global.",
+                "en": "Sizes multiply through ancestors and the result stops being predictable. Prefer rem for the global scale."
+              }
+            },
+            {
+              "title": {
+                "es": "Poner unidad a line-height",
+                "en": "Adding a unit to line-height"
+              },
+              "body": {
+                "es": "`line-height: 1.6rem` fija la línea y no crece con el texto. `line-height: 1.6` sí escala.",
+                "en": "`line-height: 1.6rem` fixes the line and does not grow with the text. `line-height: 1.6` does scale."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "Un elemento tiene font-size: 20px. ¿Cuánto mide 1.5em?",
+            "en": "An element has font-size: 20px. How large is 1.5em?"
+          },
+          "options": [
+            {
+              "es": "15px",
+              "en": "15px"
+            },
+            {
+              "es": "30px",
+              "en": "30px"
+            },
+            {
+              "es": "24px",
+              "en": "24px"
+            },
+            {
+              "es": "Depende de la raíz, no del elemento.",
+              "en": "It depends on the root, not the element."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "em se calcula con el font-size del propio elemento: 1.5 × 20px = 30px. rem usaría la raíz.",
+            "en": "em resolves against the element's own font-size: 1.5 × 20px = 30px. rem would use the root."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "px es absoluto; rem depende de la raíz; em depende del elemento.",
+              "en": "px is absolute; rem depends on the root; em depends on the element."
+            },
+            {
+              "es": "La tipografía escala mejor con rem y line-height sin unidad.",
+              "en": "Typography scales better with rem and unitless line-height."
+            },
+            {
+              "es": "Los números sin unidad son correctos en propiedades como opacity o flex.",
+              "en": "Unitless numbers are correct in properties such as opacity or flex."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m07-l01-01",
+        "ex-m07-l01-02",
+        "ex-m07-l01-03"
+      ],
+      "relatedLessonIds": [
+        "m07-l02",
+        "m07-l03"
+      ],
+      "tags": [
+        "unidades",
+        "rem",
+        "em"
+      ]
+    },
+    {
+      "id": "m07-l02",
+      "moduleId": "m07",
+      "order": 2,
+      "title": {
+        "es": "Porcentajes y su referencia",
+        "en": "Percentages and their reference"
+      },
+      "dek": {
+        "es": "Un porcentaje no es una medida universal: siempre se calcula contra algo. Ese algo cambia según la propiedad y puede sorprender en padding, height o font-size.",
+        "en": "A percentage is not a universal measure: it is always calculated against something. That something changes by property and can surprise you in padding, height, or font-size."
+      },
+      "objectives": [
+        {
+          "es": "Identificar la base de un porcentaje en width, padding y font-size.",
+          "en": "Identify the percentage basis in width, padding, and font-size."
+        },
+        {
+          "es": "Calcular el tamaño usado de un elemento porcentual.",
+          "en": "Calculate the used size of a percentage element."
+        },
+        {
+          "es": "Evitar porcentajes en contextos donde la base no está definida.",
+          "en": "Avoid percentages where the basis is undefined."
+        }
+      ],
+      "estimatedMinutes": 21,
+      "prerequisites": [
+        "m07-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "El porcentaje significa “una parte de una referencia”. En `width`, la referencia es el ancho del bloque contenedor. En `font-size`, es el tamaño de fuente heredado del padre. En `padding` y `margin`, incluso en los lados verticales, la referencia es el ancho del bloque contenedor. En `height`, suele ser la altura del contenedor, pero si esa altura es `auto` el porcentaje puede no resolverse como esperas.\n\nPor eso “50%” no describe un tamaño hasta que conoces el contexto. Un panel al 50% dentro de un contenedor de 800px mide 400px; el mismo 50% dentro de 300px mide 150px. Antes de depurar, pregunta qué caja o qué fuente sirve de base. Si la base depende del contenido, el porcentaje puede volverse circular.",
+            "en": "Percentage means “a part of a reference”. In `width`, the reference is the containing block's width. In `font-size`, it is the inherited parent font size. In `padding` and `margin`, even on vertical sides, the reference is the containing block's width. In `height`, it is usually the container's height, but if that height is `auto`, the percentage may not resolve as you expect.\n\nSo “50%” does not describe a size until you know the context. A panel at 50% inside an 800px container is 400px; the same 50% inside 300px is 150px. Before debugging, ask which box or font is the basis. If the basis depends on the content, the percentage can become circular."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "La misma cifra, bases distintas",
+            "en": "The same number, different bases"
+          },
+          "code": ".stage {\n  width: 800px;\n}\n\n.panel {\n  width: 50%;          /* 400px: mitad del contenedor */\n}\n\n.parent {\n  font-size: 16px;\n}\n\n.child {\n  font-size: 125%;     /* 20px: 125% del padre */\n}\n\n.card {\n  width: 600px;\n  padding-top: 10%;    /* 60px: 10% del ancho, no de la altura */\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Base de cada porcentaje",
+            "en": "Percentage basis by property"
+          },
+          "headers": [
+            {
+              "es": "Propiedad",
+              "en": "Property"
+            },
+            {
+              "es": "Se calcula contra",
+              "en": "Resolves against"
+            }
+          ],
+          "rows": [
+            [
+              "width",
+              {
+                "es": "Ancho del bloque contenedor",
+                "en": "Containing block width"
+              }
+            ],
+            [
+              "height",
+              {
+                "es": "Altura del contenedor si está definida",
+                "en": "Container height when defined"
+              }
+            ],
+            [
+              "padding / margin",
+              {
+                "es": "Ancho del bloque contenedor, también en vertical",
+                "en": "Containing block width, vertical sides included"
+              }
+            ],
+            [
+              "font-size",
+              {
+                "es": "Tamaño de fuente heredado",
+                "en": "Inherited font size"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "steps",
+          "title": {
+            "es": "Resolver un porcentaje paso a paso",
+            "en": "Resolve a percentage step by step"
+          },
+          "items": [
+            {
+              "title": {
+                "es": "Encuentra la referencia",
+                "en": "Find the reference"
+              },
+              "body": {
+                "es": "Localiza el bloque contenedor o el tamaño de fuente del que depende la propiedad.",
+                "en": "Locate the containing block or the font size the property depends on."
+              }
+            },
+            {
+              "title": {
+                "es": "Comprueba que la referencia tenga tamaño",
+                "en": "Check that the reference has a size"
+              },
+              "body": {
+                "es": "Si la altura del contenedor es auto, un height porcentual puede quedar sin resolver. Fija una altura o usa otra estrategia.",
+                "en": "If the container height is auto, a percentage height may remain unresolved. Set a height or use another strategy."
+              }
+            },
+            {
+              "title": {
+                "es": "Calcula el valor usado",
+                "en": "Calculate the used value"
+              },
+              "body": {
+                "es": "Multiplica la referencia por el porcentaje. En padding vertical, usa el ancho, no la altura.",
+                "en": "Multiply the reference by the percentage. For vertical padding, use the width, not the height."
+              }
+            },
+            {
+              "title": {
+                "es": "Verifica con el tamaño real",
+                "en": "Verify with the actual size"
+              },
+              "body": {
+                "es": "Mide la caja en el navegador. Si no coincide, revisa box-sizing y el tamaño del contenedor.",
+                "en": "Measure the box in the browser. If it does not match, check box-sizing and the container size."
+              }
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "El padding vertical también usa el ancho",
+            "en": "Vertical padding also uses the width"
+          },
+          "body": {
+            "es": "`padding-top: 10%` no toma el 10% de la altura: toma el 10% del ancho del contenedor. Es una regla de CSS que sorprende, y explica por qué las cajas con padding porcentual pueden crecer mucho en diseños estrechos.",
+            "en": "`padding-top: 10%` does not take 10% of the height: it takes 10% of the container width. This CSS rule is surprising and explains why boxes with percentage padding can grow a lot in narrow layouts."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Asumir que el porcentaje de height siempre funciona",
+                "en": "Assuming percentage height always works"
+              },
+              "body": {
+                "es": "Con un padre de altura auto, el porcentaje no tiene base y puede ignorarse. Define la altura del contenedor o usa min-height.",
+                "en": "With an auto-height parent, the percentage has no basis and may be ignored. Define the container height or use min-height."
+              }
+            },
+            {
+              "title": {
+                "es": "Calcular padding vertical sobre la altura",
+                "en": "Calculating vertical padding from the height"
+              },
+              "body": {
+                "es": "La base es el ancho del contenedor. Un padding-top del 10% en 600px de ancho son 60px, aunque la caja mida 200px de alto.",
+                "en": "The basis is the container width. A 10% padding-top in a 600px-wide box is 60px, even if the box is 200px tall."
+              }
+            },
+            {
+              "title": {
+                "es": "Usar porcentajes sin un contenedor estable",
+                "en": "Using percentages without a stable container"
+              },
+              "body": {
+                "es": "Si el contenedor cambia de tamaño por el contenido, el porcentaje también. A veces una medida en rem o un grid es más predecible.",
+                "en": "If the container changes size because of its content, the percentage does too. Sometimes a rem measure or a grid is more predictable."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "Un contenedor mide 600px de ancho y 300px de alto. ¿Cuánto mide padding-top: 10%?",
+            "en": "A container is 600px wide and 300px tall. How large is padding-top: 10%?"
+          },
+          "options": [
+            {
+              "es": "30px",
+              "en": "30px"
+            },
+            {
+              "es": "60px",
+              "en": "60px"
+            },
+            {
+              "es": "10px",
+              "en": "10px"
+            },
+            {
+              "es": "Depende del alto del texto.",
+              "en": "It depends on the text height."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "El padding porcentual, incluido el vertical, se calcula contra el ancho del bloque contenedor: 10% de 600px = 60px.",
+            "en": "Percentage padding, including vertical padding, resolves against the containing block width: 10% of 600px = 60px."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Un porcentaje siempre necesita una referencia.",
+              "en": "A percentage always needs a reference."
+            },
+            {
+              "es": "width y padding usan el ancho del contenedor; font-size usa el tamaño heredado.",
+              "en": "width and padding use the container width; font-size uses the inherited size."
+            },
+            {
+              "es": "height porcentual necesita un contenedor con altura definida para resolver de forma fiable.",
+              "en": "Percentage height needs a container with a defined height to resolve reliably."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m07-l02-01",
+        "ex-m07-l02-02",
+        "ex-m07-l02-03"
+      ],
+      "relatedLessonIds": [
+        "m07-l01",
+        "m07-l03"
+      ],
+      "tags": [
+        "porcentajes",
+        "layout",
+        "padding"
+      ]
+    },
+    {
+      "id": "m07-l03",
+      "moduleId": "m07",
+      "order": 3,
+      "title": {
+        "es": "Calcular con funciones",
+        "en": "Calculating with functions"
+      },
+      "dek": {
+        "es": "calc() mezcla unidades; min() y max() eligen un límite; clamp() fija un rango. Son funciones de valor, no de selección, y permiten diseños fluidos sin JavaScript.",
+        "en": "calc() mixes units; min() and max() choose a limit; clamp() sets a range. They are value functions, not selectors, and they enable fluid layouts without JavaScript."
+      },
+      "objectives": [
+        {
+          "es": "Escribir expresiones válidas con calc().",
+          "en": "Write valid expressions with calc()."
+        },
+        {
+          "es": "Elegir entre min(), max() y clamp() según el límite deseado.",
+          "en": "Choose between min(), max(), and clamp() based on the limit you want."
+        },
+        {
+          "es": "Usar variables locales con var() dentro de una función.",
+          "en": "Use local variables with var() inside a function."
+        }
+      ],
+      "estimatedMinutes": 22,
+      "prerequisites": [
+        "m07-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "`calc()` permite combinar unidades que no se pueden sumar a simple vista: `calc(100% - 2rem)` resta un espacio fijo a un ancho relativo. Los operadores `+` y `-` necesitan espacios alrededor; `*` y `/` no. El resultado conserva el tipo de la operación, así que puedes usar `calc()` en cualquier propiedad que acepte una longitud o un número compatible.\n\n`min()` devuelve el menor de sus argumentos, `max()` el mayor y `clamp(mínimo, preferido, máximo)` mantiene el valor preferido dentro de un rango. Son útiles para tipografía fluida y contenedores que no deben superar un ancho legible. `var()` inserta el valor de una propiedad personalizada y puede combinarse con las anteriores: `clamp(1rem, 2.5vw, 1.5rem)`.",
+            "en": "`calc()` combines units that cannot simply be added: `calc(100% - 2rem)` subtracts fixed space from a relative width. The `+` and `-` operators need spaces around them; `*` and `/` do not. The result keeps the operation's type, so you can use `calc()` in any property that accepts a compatible length or number.\n\n`min()` returns the smallest argument, `max()` the largest, and `clamp(minimum, preferred, maximum)` keeps the preferred value inside a range. They are useful for fluid typography and containers that must not exceed a readable width. `var()` inserts a custom property value and can combine with the others: `clamp(1rem, 2.5vw, 1.5rem)`."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Cuatro funciones, un sistema",
+            "en": "Four functions, one system"
+          },
+          "code": ":root {\n  --gap: 1.5rem;\n}\n\n.panel {\n  width: calc(100% - 2 * var(--gap));\n}\n\n.card {\n  width: min(100%, 30rem);\n}\n\n.title {\n  font-size: clamp(1rem, 2.5vw, 1.5rem);\n}\n\n.note {\n  max-width: max(20rem, 50%);\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Qué elige cada función",
+            "en": "What each function chooses"
+          },
+          "headers": [
+            {
+              "es": "Función",
+              "en": "Function"
+            },
+            {
+              "es": "Resultado",
+              "en": "Result"
+            },
+            {
+              "es": "Uso típico",
+              "en": "Typical use"
+            }
+          ],
+          "rows": [
+            [
+              "calc()",
+              {
+                "es": "Una operación aritmética",
+                "en": "An arithmetic result"
+              },
+              {
+                "es": "Restar un margen fijo a un ancho relativo",
+                "en": "Subtract fixed space from a relative width"
+              }
+            ],
+            [
+              "min()",
+              {
+                "es": "El argumento menor",
+                "en": "The smaller argument"
+              },
+              {
+                "es": "Un ancho que no supere el contenedor",
+                "en": "A width that never exceeds the container"
+              }
+            ],
+            [
+              "max()",
+              {
+                "es": "El argumento mayor",
+                "en": "The larger argument"
+              },
+              {
+                "es": "Un tamaño mínimo garantizado",
+                "en": "A guaranteed minimum size"
+              }
+            ],
+            [
+              "clamp()",
+              {
+                "es": "El preferido dentro de un rango",
+                "en": "The preferred value inside a range"
+              },
+              {
+                "es": "Tipografía fluida con límites",
+                "en": "Fluid typography with limits"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "comparison",
+          "title": {
+            "es": "Escala fluida sin y con clamp()",
+            "en": "Fluid scale without and with clamp()"
+          },
+          "bad": {
+            "label": {
+              "es": "Saltos con media queries",
+              "en": "Jumps with media queries"
+            },
+            "code": ".title { font-size: 1rem; }\n\n@media (min-width: 48rem) {\n  .title { font-size: 1.5rem; }\n}",
+            "note": {
+              "es": "El tamaño cambia de golpe al cruzar el punto de ruptura y hay que mantener varios valores.",
+              "en": "The size jumps at the breakpoint and several values must be maintained."
+            }
+          },
+          "good": {
+            "label": {
+              "es": "Un rango con clamp()",
+              "en": "A range with clamp()"
+            },
+            "code": ".title {\n  font-size: clamp(1rem, 2.5vw, 1.5rem);\n}",
+            "note": {
+              "es": "Crece con el viewport, pero nunca baja de 1rem ni supera 1.5rem.",
+              "en": "It grows with the viewport but never goes below 1rem or above 1.5rem."
+            }
+          }
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "Los espacios en calc() no son decorativos",
+            "en": "Spaces in calc() are not decorative"
+          },
+          "body": {
+            "es": "`calc(100%-2rem)` es inválido porque el navegador no puede distinguir el signo menos de parte de un identificador. Escribe `calc(100% - 2rem)`. Si una función no parece aplicarse, revisa primero los espacios y los paréntesis.",
+            "en": "`calc(100%-2rem)` is invalid because the browser cannot tell the minus sign from part of an identifier. Write `calc(100% - 2rem)`. If a function does not seem to apply, check spaces and parentheses first."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Olvidar los espacios alrededor de + y -",
+                "en": "Forgetting spaces around + and -"
+              },
+              "body": {
+                "es": "La expresión se invalida y la propiedad cae a su valor anterior. Usa siempre `calc(a + b)` y `calc(a - b)`.",
+                "en": "The expression becomes invalid and the property falls back to its previous value. Always use `calc(a + b)` and `calc(a - b)`."
+              }
+            },
+            {
+              "title": {
+                "es": "Usar clamp() con argumentos desordenados",
+                "en": "Using clamp() with arguments out of order"
+              },
+              "body": {
+                "es": "El mínimo debe ser menor que el máximo. Si se invierten, el navegador puede producir un resultado inesperado o inválido.",
+                "en": "The minimum must be lower than the maximum. If reversed, the browser may produce an unexpected or invalid result."
+              }
+            },
+            {
+              "title": {
+                "es": "Poner unidades incompatibles dentro de min()",
+                "en": "Putting incompatible units inside min()"
+              },
+              "body": {
+                "es": "`min(10px, 2s)` no tiene sentido. Los argumentos deben ser del mismo tipo o convertibles.",
+                "en": "`min(10px, 2s)` makes no sense. Arguments must share a type or be convertible."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué valor produce clamp(1rem, 2.5vw, 1.5rem) en un viewport de 1024px?",
+            "en": "What value does clamp(1rem, 2.5vw, 1.5rem) produce in a 1024px viewport?"
+          },
+          "options": [
+            {
+              "es": "16px, porque gana el mínimo.",
+              "en": "16px, because the minimum wins."
+            },
+            {
+              "es": "25.6px, porque 2.5vw supera el máximo.",
+              "en": "25.6px, because 2.5vw exceeds the maximum."
+            },
+            {
+              "es": "24px, porque el máximo limita el valor preferido.",
+              "en": "24px, because the maximum limits the preferred value."
+            },
+            {
+              "es": "Nada; clamp no acepta vw.",
+              "en": "Nothing; clamp does not accept vw."
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "es": "2.5vw de 1024px son 25.6px. Como supera el máximo de 1.5rem (24px), clamp devuelve 24px.",
+            "en": "2.5vw of 1024px is 25.6px. Since it exceeds the 1.5rem (24px) maximum, clamp returns 24px."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "calc() mezcla unidades y exige espacios alrededor de + y -.",
+              "en": "calc() mixes units and requires spaces around + and -."
+            },
+            {
+              "es": "min() y max() eligen un límite; clamp() mantiene un valor dentro de un rango.",
+              "en": "min() and max() choose a limit; clamp() keeps a value inside a range."
+            },
+            {
+              "es": "Las funciones de valor permiten diseños fluidos sin JavaScript.",
+              "en": "Value functions enable fluid layouts without JavaScript."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m07-l03-01",
+        "ex-m07-l03-02",
+        "ex-m07-l03-03"
+      ],
+      "relatedLessonIds": [
+        "m07-l01",
+        "m07-l02"
+      ],
+      "tags": [
+        "calc",
+        "clamp",
+        "min",
+        "max"
+      ]
+    }
+  ]
+}

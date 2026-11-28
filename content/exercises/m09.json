@@ -1,0 +1,1550 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m09",
+  "exercises": [
+    {
+      "id": "ex-m09-l01-01",
+      "lessonId": "m09-l01",
+      "family": "fonts",
+      "title": {
+        "es": "Pila con respaldo",
+        "en": "A stack with fallback"
+      },
+      "prompt": {
+        "es": "El artículo necesita una pila serif y el código una pila monoespaciada. Ambas deben terminar en una familia genérica.",
+        "en": "The article needs a serif stack and the code a monospaced stack. Both must end in a generic family."
+      },
+      "instructions": {
+        "es": [
+          "La regla .article debe usar Georgia y terminar en serif.",
+          "El texto .code debe usar una pila monoespaciada.",
+          "Ambas familias deben calcularse en el navegador.",
+          "No uses fuentes remotas."
+        ],
+        "en": [
+          "The .article rule must use Georgia and end in serif.",
+          "The .code text must use a monospaced stack.",
+          "Both families must compute in the browser.",
+          "Do not use remote fonts."
+        ]
+      },
+      "html": "<article class=\"article\">\n  <h1>Lectura con carácter</h1>\n  <p class=\"lead\">Una pila de fuentes protege el diseño.</p>\n  <code class=\"code\">const stack = \"local\";</code>\n</article>",
+      "css": ".article {\n  font-family: sans-serif;\n}\n\n.lead {\n  font-size: 18px;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La pila del artículo incluye Georgia",
+            "en": "The article stack includes Georgia"
+          },
+          "why": {
+            "es": "La primera opción define el carácter.",
+            "en": "The first option sets the character."
+          },
+          "hint": {
+            "es": "Añade Georgia al principio de font-family.",
+            "en": "Add Georgia at the start of font-family."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".article",
+            "property": "font-family",
+            "value": {
+              "kind": "contains",
+              "value": "Georgia"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La pila termina en serif",
+            "en": "The stack ends in serif"
+          },
+          "why": {
+            "es": "La familia genérica es el respaldo final.",
+            "en": "The generic family is the final fallback."
+          },
+          "hint": {
+            "es": "Termina la lista con serif.",
+            "en": "End the list with serif."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".article",
+            "property": "font-family",
+            "value": {
+              "kind": "contains",
+              "value": "serif"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El navegador calcula Georgia",
+            "en": "The browser computes Georgia"
+          },
+          "why": {
+            "es": "La fuente debe estar disponible en la pila aplicada.",
+            "en": "The font must be available in the applied stack."
+          },
+          "hint": {
+            "es": "Comprueba font-family en el artículo.",
+            "en": "Check font-family on the article."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".article",
+            "property": "font-family",
+            "equals": {
+              "kind": "contains",
+              "value": "georgia"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El código usa una pila monoespaciada",
+            "en": "The code uses a monospaced stack"
+          },
+          "why": {
+            "es": "El código necesita alineación de caracteres.",
+            "en": "Code needs character alignment."
+          },
+          "hint": {
+            "es": "Añade .code { font-family: ui-monospace, monospace; }.",
+            "en": "Add .code { font-family: ui-monospace, monospace; }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".code",
+            "property": "font-family",
+            "value": {
+              "kind": "contains",
+              "value": "monospace"
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El código calcula una monoespaciada",
+            "en": "The code computes a monospaced family"
+          },
+          "why": {
+            "es": "La pila debe aplicarse al elemento.",
+            "en": "The stack must apply to the element."
+          },
+          "hint": {
+            "es": "Comprueba .code.",
+            "en": "Check .code."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".code",
+            "property": "font-family",
+            "equals": {
+              "kind": "contains",
+              "value": "monospace"
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Separa las familias con comas y deja la genérica al final.",
+          "en": "Separate families with commas and put the generic family last."
+        },
+        {
+          "es": "Los nombres con espacios necesitan comillas, como \"Times New Roman\".",
+          "en": "Names with spaces need quotes, such as \"Times New Roman\"."
+        }
+      ],
+      "solution": {
+        "css": ".article {\n  font-family: Georgia, \"Times New Roman\", serif;\n}\n\n.lead {\n  font-size: 18px;\n}\n\n.code {\n  font-family: ui-monospace, \"Cascadia Code\", monospace;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "font-family",
+        "pilas"
+      ],
+      "concepts": [
+        "pila-fuentes"
+      ],
+      "moduleId": "m09",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Pila con respaldo» con los valores y relaciones correctos.",
+          "en": "You solved “A stack with fallback” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m09-l01-02",
+      "lessonId": "m09-l01",
+      "family": "fonts",
+      "title": {
+        "es": "Cita con peso y cursiva",
+        "en": "A quote with weight and italic"
+      },
+      "prompt": {
+        "es": "La cita debe destacar con peso 700 y cursiva, sin cambiar el tamaño ni el color.",
+        "en": "The quote must stand out with weight 700 and italic, without changing size or color."
+      },
+      "instructions": {
+        "es": [
+          "La regla .quote debe usar font-weight: 700.",
+          "El estilo debe ser italic.",
+          "El navegador debe calcular 700 e italic.",
+          "Conserva el color #1b1a16."
+        ],
+        "en": [
+          "The .quote rule must use font-weight: 700.",
+          "The style must be italic.",
+          "The browser must compute 700 and italic.",
+          "Keep the #1b1a16 color."
+        ]
+      },
+      "html": "<blockquote class=\"quote\">La tipografía también es una forma de jerarquía.</blockquote>",
+      "css": ".quote {\n  color: #1b1a16;\n  font-size: 20px;\n  font-style: normal;\n  font-weight: 400;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La regla usa font-weight: 700",
+            "en": "The rule uses font-weight: 700"
+          },
+          "why": {
+            "es": "El peso debe ser explícito.",
+            "en": "The weight must be explicit."
+          },
+          "hint": {
+            "es": "Cambia 400 por 700.",
+            "en": "Change 400 to 700."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".quote",
+            "property": "font-weight",
+            "value": {
+              "number": 700,
+              "tolerance": 1
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El navegador calcula peso 700",
+            "en": "The browser computes weight 700"
+          },
+          "why": {
+            "es": "La variante debe aplicarse.",
+            "en": "The variant must apply."
+          },
+          "hint": {
+            "es": "Comprueba font-weight.",
+            "en": "Check font-weight."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".quote",
+            "property": "font-weight",
+            "equals": {
+              "number": 700,
+              "tolerance": 1
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La regla usa font-style: italic",
+            "en": "The rule uses font-style: italic"
+          },
+          "why": {
+            "es": "La cursiva debe declararse.",
+            "en": "Italic must be declared."
+          },
+          "hint": {
+            "es": "Cambia normal por italic.",
+            "en": "Change normal to italic."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".quote",
+            "property": "font-style",
+            "value": "italic"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El navegador calcula italic",
+            "en": "The browser computes italic"
+          },
+          "why": {
+            "es": "El estilo debe aplicarse de verdad.",
+            "en": "The style must actually apply."
+          },
+          "hint": {
+            "es": "Comprueba font-style.",
+            "en": "Check font-style."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".quote",
+            "property": "font-style",
+            "equals": "italic"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "font-weight acepta números como 400, 600 o 700.",
+          "en": "font-weight accepts numbers such as 400, 600, or 700."
+        },
+        {
+          "es": "font-style: italic es distinto de inclinar el texto con una transformación.",
+          "en": "font-style: italic is different from slanting text with a transform."
+        }
+      ],
+      "solution": {
+        "css": ".quote {\n  color: #1b1a16;\n  font-size: 20px;\n  font-style: italic;\n  font-weight: 700;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "font-weight",
+        "font-style"
+      ],
+      "concepts": [
+        "peso-tipografico"
+      ],
+      "moduleId": "m09",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Cita con peso y cursiva» con los valores y relaciones correctos.",
+          "en": "You solved “A quote with weight and italic” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m09-l01-03",
+      "lessonId": "m09-l01",
+      "family": "fonts",
+      "title": {
+        "es": "Cifras alineadas",
+        "en": "Aligned figures"
+      },
+      "prompt": {
+        "es": "La columna de importes debe usar cifras tabulares y alinearse a la derecha para que los números se comparen de un vistazo.",
+        "en": "The amount column must use tabular figures and align right so numbers can be compared at a glance."
+      },
+      "instructions": {
+        "es": [
+          "La regla .cell debe usar font-variant-numeric: tabular-nums.",
+          "El texto debe alinearse a la derecha.",
+          "El navegador debe calcular tabular-nums.",
+          "No cambies el tamaño de fuente."
+        ],
+        "en": [
+          "The .cell rule must use font-variant-numeric: tabular-nums.",
+          "The text must align right.",
+          "The browser must compute tabular-nums.",
+          "Do not change the font size."
+        ]
+      },
+      "html": "<table class=\"table\">\n  <tr><td class=\"cell\">1 234,50</td></tr>\n  <tr><td class=\"cell\">98,00</td></tr>\n  <tr><td class=\"cell\">12 007,75</td></tr>\n</table>",
+      "css": ".table {\n  border-collapse: collapse;\n}\n\n.cell {\n  font-size: 18px;\n  font-variant-numeric: normal;\n  text-align: left;\n  padding: 0.25rem 0.5rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La regla usa tabular-nums",
+            "en": "The rule uses tabular-nums"
+          },
+          "why": {
+            "es": "Las cifras tabulares ocupan el mismo ancho.",
+            "en": "Tabular figures take the same width."
+          },
+          "hint": {
+            "es": "Añade font-variant-numeric: tabular-nums.",
+            "en": "Add font-variant-numeric: tabular-nums."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".cell",
+            "property": "font-variant-numeric",
+            "value": "tabular-nums"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El navegador calcula tabular-nums",
+            "en": "The browser computes tabular-nums"
+          },
+          "why": {
+            "es": "La variante debe aplicarse.",
+            "en": "The variant must apply."
+          },
+          "hint": {
+            "es": "Comprueba font-variant-numeric.",
+            "en": "Check font-variant-numeric."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".cell",
+            "property": "font-variant-numeric",
+            "equals": "tabular-nums"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La regla alinea a la derecha",
+            "en": "The rule aligns right"
+          },
+          "why": {
+            "es": "Los importes se comparan mejor a la derecha.",
+            "en": "Amounts compare better on the right."
+          },
+          "hint": {
+            "es": "Añade text-align: right.",
+            "en": "Add text-align: right."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".cell",
+            "property": "text-align",
+            "value": "right"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El texto calcula text-align: right",
+            "en": "The text computes text-align: right"
+          },
+          "why": {
+            "es": "La alineación debe llegar a la celda.",
+            "en": "The alignment must reach the cell."
+          },
+          "hint": {
+            "es": "Comprueba text-align.",
+            "en": "Check text-align."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".cell",
+            "property": "text-align",
+            "equals": "right"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "tabular-nums es un valor de font-variant-numeric.",
+          "en": "tabular-nums is a font-variant-numeric value."
+        },
+        {
+          "es": "text-align: right mueve el contenido al borde derecho de la celda.",
+          "en": "text-align: right moves content to the cell's right edge."
+        }
+      ],
+      "solution": {
+        "css": ".table {\n  border-collapse: collapse;\n}\n\n.cell {\n  font-size: 18px;\n  font-variant-numeric: tabular-nums;\n  text-align: right;\n  padding: 0.25rem 0.5rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "tabular-nums",
+        "tablas"
+      ],
+      "concepts": [
+        "variantes-numericas"
+      ],
+      "moduleId": "m09",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Cifras alineadas» con los valores y relaciones correctos.",
+          "en": "You solved “Aligned figures” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m09-l02-01",
+      "lessonId": "m09-l02",
+      "family": "typography",
+      "title": {
+        "es": "Párrafo con aire",
+        "en": "A paragraph with air"
+      },
+      "prompt": {
+        "es": "El párrafo debe usar 1.25rem y una altura de línea de 1.6. El texto debe escalar y la línea debe acompañarlo.",
+        "en": "The paragraph must use 1.25rem and a line height of 1.6. The text must scale and the line must follow."
+      },
+      "instructions": {
+        "es": [
+          "La regla .copy debe usar font-size: 1.25rem.",
+          "El tamaño calculado debe ser 20px.",
+          "La regla debe usar line-height: 1.6.",
+          "La línea calculada debe ser 32px."
+        ],
+        "en": [
+          "The .copy rule must use font-size: 1.25rem.",
+          "The computed size must be 20px.",
+          "The rule must use line-height: 1.6.",
+          "The computed line must be 32px."
+        ]
+      },
+      "html": "<p class=\"copy\">Un párrafo cómodo necesita proporción entre el tamaño del texto y la altura de sus líneas.</p>",
+      "css": ".copy {\n  color: #1b1a16;\n  font-size: 16px;\n  line-height: 1.2;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La regla usa 1.25rem",
+            "en": "The rule uses 1.25rem"
+          },
+          "why": {
+            "es": "rem mantiene la relación con la raíz.",
+            "en": "rem keeps the relation to the root."
+          },
+          "hint": {
+            "es": "Cambia 16px por 1.25rem.",
+            "en": "Change 16px to 1.25rem."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".copy",
+            "property": "font-size",
+            "value": "1.25rem"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El texto mide 20px",
+            "en": "The text is 20px"
+          },
+          "why": {
+            "es": "1.25 × 16px = 20px.",
+            "en": "1.25 × 16px = 20px."
+          },
+          "hint": {
+            "es": "Comprueba el tamaño calculado.",
+            "en": "Check the computed size."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".copy",
+            "property": "font-size",
+            "equals": {
+              "px": 20,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La regla usa line-height: 1.6",
+            "en": "The rule uses line-height: 1.6"
+          },
+          "why": {
+            "es": "El número sin unidad escala con el texto.",
+            "en": "The unitless number scales with the text."
+          },
+          "hint": {
+            "es": "Cambia 1.2 por 1.6.",
+            "en": "Change 1.2 to 1.6."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".copy",
+            "property": "line-height",
+            "value": {
+              "number": 1.6,
+              "tolerance": 0.01
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La línea mide 32px",
+            "en": "The line is 32px"
+          },
+          "why": {
+            "es": "1.6 × 20px = 32px.",
+            "en": "1.6 × 20px = 32px."
+          },
+          "hint": {
+            "es": "Comprueba line-height.",
+            "en": "Check line-height."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".copy",
+            "property": "line-height",
+            "equals": {
+              "px": 32,
+              "tolerance": 0.6
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "1.25rem con raíz de 16px son 20px.",
+          "en": "1.25rem with a 16px root is 20px."
+        },
+        {
+          "es": "line-height: 1.6 se multiplica por 20px y produce 32px.",
+          "en": "line-height: 1.6 multiplies 20px and produces 32px."
+        }
+      ],
+      "solution": {
+        "css": ".copy {\n  color: #1b1a16;\n  font-size: 1.25rem;\n  line-height: 1.6;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "font-size",
+        "line-height"
+      ],
+      "concepts": [
+        "ritmo-vertical"
+      ],
+      "moduleId": "m09",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Párrafo con aire» con los valores y relaciones correctos.",
+          "en": "You solved “A paragraph with air” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m09-l02-02",
+      "lessonId": "m09-l02",
+      "family": "typography",
+      "title": {
+        "es": "Etiqueta espaciada",
+        "en": "A spaced label"
+      },
+      "prompt": {
+        "es": "La etiqueta superior necesita 0.1em de espacio entre letras y debe quedar centrada. El tamaño se mantiene en 16px.",
+        "en": "The top label needs 0.1em letter spacing and must be centered. The size stays at 16px."
+      },
+      "instructions": {
+        "es": [
+          "La regla debe usar letter-spacing: 0.1em.",
+          "El espaciado calculado debe ser 1.6px.",
+          "El texto debe alinearse al centro.",
+          "No cambies el color #0f766e."
+        ],
+        "en": [
+          "The rule must use letter-spacing: 0.1em.",
+          "The computed spacing must be 1.6px.",
+          "The text must align center.",
+          "Do not change the #0f766e color."
+        ]
+      },
+      "html": "<p class=\"eyebrow\">Nueva colección</p>",
+      "css": ".eyebrow {\n  color: #0f766e;\n  font-size: 16px;\n  letter-spacing: normal;\n  text-align: left;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La regla usa 0.1em",
+            "en": "The rule uses 0.1em"
+          },
+          "why": {
+            "es": "em relaciona el espaciado con el tamaño del texto.",
+            "en": "em relates spacing to the text size."
+          },
+          "hint": {
+            "es": "Añade letter-spacing: 0.1em.",
+            "en": "Add letter-spacing: 0.1em."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".eyebrow",
+            "property": "letter-spacing",
+            "value": "0.1em"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El espaciado calculado es 1.6px",
+            "en": "The computed spacing is 1.6px"
+          },
+          "why": {
+            "es": "0.1 × 16px = 1.6px.",
+            "en": "0.1 × 16px = 1.6px."
+          },
+          "hint": {
+            "es": "Comprueba letter-spacing.",
+            "en": "Check letter-spacing."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".eyebrow",
+            "property": "letter-spacing",
+            "equals": {
+              "px": 1.6,
+              "tolerance": 0.1
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La regla centra el texto",
+            "en": "The rule centers the text"
+          },
+          "why": {
+            "es": "La alineación debe estar en la fuente.",
+            "en": "The alignment must be in the source."
+          },
+          "hint": {
+            "es": "Añade text-align: center.",
+            "en": "Add text-align: center."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".eyebrow",
+            "property": "text-align",
+            "value": "center"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El texto calcula center",
+            "en": "The text computes center"
+          },
+          "why": {
+            "es": "La alineación debe aplicarse.",
+            "en": "The alignment must apply."
+          },
+          "hint": {
+            "es": "Comprueba text-align.",
+            "en": "Check text-align."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".eyebrow",
+            "property": "text-align",
+            "equals": "center"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "letter-spacing en em se calcula con el font-size del elemento.",
+          "en": "letter-spacing in em resolves against the element's font-size."
+        },
+        {
+          "es": "text-align: center centra el contenido dentro del bloque.",
+          "en": "text-align: center centers content inside the block."
+        }
+      ],
+      "solution": {
+        "css": ".eyebrow {\n  color: #0f766e;\n  font-size: 16px;\n  letter-spacing: 0.1em;\n  text-align: center;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "letter-spacing",
+        "text-align"
+      ],
+      "concepts": [
+        "espaciado-letras"
+      ],
+      "moduleId": "m09",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Etiqueta espaciada» con los valores y relaciones correctos.",
+          "en": "You solved “A spaced label” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m09-l02-03",
+      "lessonId": "m09-l02",
+      "family": "typography",
+      "title": {
+        "es": "Medida de lectura",
+        "en": "Reading measure"
+      },
+      "prompt": {
+        "es": "El texto de lectura debe limitarse a 60 caracteres de ancho y usar 1.125rem con línea 1.6. Ajusta la medida sin fijar un ancho en píxeles.",
+        "en": "The reading text must be limited to 60 characters wide and use 1.125rem with a 1.6 line. Adjust the measure without fixing a pixel width."
+      },
+      "instructions": {
+        "es": [
+          "La regla .prose debe usar max-width: 60ch.",
+          "La unidad ch debe aparecer en .prose.",
+          "El texto debe medir 18px y la línea 28.8px.",
+          "No cambies el color #1b1a16."
+        ],
+        "en": [
+          "The .prose rule must use max-width: 60ch.",
+          "The ch unit must appear on .prose.",
+          "The text must be 18px and the line 28.8px.",
+          "Do not change the #1b1a16 color."
+        ]
+      },
+      "html": "<article class=\"prose\">\n  <p>Una línea demasiado larga cansa la vista. Una medida de sesenta caracteres mantiene el texto cómodo y predecible en distintas pantallas.</p>\n</article>",
+      "css": ".prose {\n  color: #1b1a16;\n  font-size: 16px;\n  line-height: 1.2;\n  max-width: 100%;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La regla usa max-width: 60ch",
+            "en": "The rule uses max-width: 60ch"
+          },
+          "why": {
+            "es": "ch mide el ancho del carácter cero de la fuente.",
+            "en": "ch measures the width of the font's zero character."
+          },
+          "hint": {
+            "es": "Cambia 100% por 60ch.",
+            "en": "Change 100% to 60ch."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".prose",
+            "property": "max-width",
+            "value": "60ch"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La regla .prose usa la unidad ch",
+            "en": "The .prose rule uses the ch unit"
+          },
+          "why": {
+            "es": "La medida debe seguir a la tipografía.",
+            "en": "The measure must follow the typeface."
+          },
+          "hint": {
+            "es": "Escribe 60ch.",
+            "en": "Write 60ch."
+          },
+          "check": {
+            "type": "unit-usage",
+            "unit": "ch",
+            "selector": ".prose"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El texto mide 18px",
+            "en": "The text is 18px"
+          },
+          "why": {
+            "es": "1.125rem con raíz de 16px son 18px.",
+            "en": "1.125rem with a 16px root is 18px."
+          },
+          "hint": {
+            "es": "Cambia 16px por 1.125rem.",
+            "en": "Change 16px to 1.125rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".prose",
+            "property": "font-size",
+            "equals": {
+              "px": 18,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La línea mide 28.8px",
+            "en": "The line is 28.8px"
+          },
+          "why": {
+            "es": "1.6 × 18px = 28.8px.",
+            "en": "1.6 × 18px = 28.8px."
+          },
+          "hint": {
+            "es": "Cambia 1.2 por 1.6.",
+            "en": "Change 1.2 to 1.6."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".prose",
+            "property": "line-height",
+            "equals": {
+              "px": 28.8,
+              "tolerance": 0.6
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "60ch no es un ancho fijo: depende de la fuente y del tamaño.",
+          "en": "60ch is not a fixed width: it depends on the font and size."
+        },
+        {
+          "es": "El párrafo hereda font-size y line-height del contenedor .prose.",
+          "en": "The paragraph inherits font-size and line-height from .prose."
+        }
+      ],
+      "solution": {
+        "css": ".prose {\n  color: #1b1a16;\n  font-size: 1.125rem;\n  line-height: 1.6;\n  max-width: 60ch;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "ch",
+        "medida"
+      ],
+      "concepts": [
+        "medida-lectura"
+      ],
+      "moduleId": "m09",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Medida de lectura» con los valores y relaciones correctos.",
+          "en": "You solved “Reading measure” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m09-l03-01",
+      "lessonId": "m09-l03",
+      "family": "text",
+      "title": {
+        "es": "Etiqueta en mayúsculas",
+        "en": "An uppercase label"
+      },
+      "prompt": {
+        "es": "La etiqueta debe mostrarse en mayúsculas visuales con 0.1em de espacio entre letras, sin cambiar el HTML.",
+        "en": "The label must display in visual uppercase with 0.1em letter spacing, without changing the HTML."
+      },
+      "instructions": {
+        "es": [
+          "La regla .label debe usar text-transform: uppercase.",
+          "El navegador debe calcular uppercase.",
+          "La regla debe usar letter-spacing: 0.1em.",
+          "El espaciado calculado debe ser 1.6px."
+        ],
+        "en": [
+          "The .label rule must use text-transform: uppercase.",
+          "The browser must compute uppercase.",
+          "The rule must use letter-spacing: 0.1em.",
+          "The computed spacing must be 1.6px."
+        ]
+      },
+      "html": "<p class=\"label\">Edición limitada</p>",
+      "css": ".label {\n  color: #0f766e;\n  font-size: 16px;\n  letter-spacing: 0;\n  text-transform: none;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La regla usa uppercase",
+            "en": "The rule uses uppercase"
+          },
+          "why": {
+            "es": "La presentación cambia sin tocar el HTML.",
+            "en": "Presentation changes without touching HTML."
+          },
+          "hint": {
+            "es": "Añade text-transform: uppercase.",
+            "en": "Add text-transform: uppercase."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".label",
+            "property": "text-transform",
+            "value": "uppercase"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El navegador calcula uppercase",
+            "en": "The browser computes uppercase"
+          },
+          "why": {
+            "es": "El valor debe aplicarse.",
+            "en": "The value must apply."
+          },
+          "hint": {
+            "es": "Comprueba text-transform.",
+            "en": "Check text-transform."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".label",
+            "property": "text-transform",
+            "equals": "uppercase"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La regla usa 0.1em",
+            "en": "The rule uses 0.1em"
+          },
+          "why": {
+            "es": "El espaciado refuerza las mayúsculas.",
+            "en": "Spacing reinforces uppercase."
+          },
+          "hint": {
+            "es": "Añade letter-spacing: 0.1em.",
+            "en": "Add letter-spacing: 0.1em."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".label",
+            "property": "letter-spacing",
+            "value": "0.1em"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El espaciado calculado es 1.6px",
+            "en": "The computed spacing is 1.6px"
+          },
+          "why": {
+            "es": "0.1 × 16px = 1.6px.",
+            "en": "0.1 × 16px = 1.6px."
+          },
+          "hint": {
+            "es": "Comprueba letter-spacing.",
+            "en": "Check letter-spacing."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".label",
+            "property": "letter-spacing",
+            "equals": {
+              "px": 1.6,
+              "tolerance": 0.1
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "text-transform cambia cómo se muestra el texto, no el contenido.",
+          "en": "text-transform changes how text is displayed, not its content."
+        },
+        {
+          "es": "El espaciado en em se calcula con el tamaño del elemento.",
+          "en": "Spacing in em resolves against the element's size."
+        }
+      ],
+      "solution": {
+        "css": ".label {\n  color: #0f766e;\n  font-size: 16px;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "text-transform",
+        "etiquetas"
+      ],
+      "concepts": [
+        "mayusculas-visuales"
+      ],
+      "moduleId": "m09",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Etiqueta en mayúsculas» con los valores y relaciones correctos.",
+          "en": "You solved “An uppercase label” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m09-l03-02",
+      "lessonId": "m09-l03",
+      "family": "text",
+      "title": {
+        "es": "Enlace subrayado con intención",
+        "en": "A deliberately underlined link"
+      },
+      "prompt": {
+        "es": "El enlace perdió su subrayado. Recupéralo con el color de marca, 2px de grosor y 3px de separación, usando propiedades largas.",
+        "en": "The link lost its underline. Restore it with the brand color, 2px thickness, and 3px offset, using longhand properties."
+      },
+      "instructions": {
+        "es": [
+          "La línea debe ser underline.",
+          "El color de la decoración debe ser #0f766e.",
+          "El grosor debe ser 2px y la separación 3px.",
+          "No cambies el color del texto."
+        ],
+        "en": [
+          "The line must be underline.",
+          "The decoration color must be #0f766e.",
+          "Thickness must be 2px and offset 3px.",
+          "Do not change the text color."
+        ]
+      },
+      "html": "<p>Consulta la <a class=\"link\" href=\"#\">guía de estilo</a> para continuar.</p>",
+      "css": ".link {\n  color: #0f766e;\n  text-decoration: none;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La línea calculada es underline",
+            "en": "The computed line is underline"
+          },
+          "why": {
+            "es": "La decoración debe aplicarse.",
+            "en": "The decoration must apply."
+          },
+          "hint": {
+            "es": "Usa text-decoration-line: underline.",
+            "en": "Use text-decoration-line: underline."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".link",
+            "property": "text-decoration-line",
+            "equals": "underline"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El color de la línea es #0f766e",
+            "en": "The line color is #0f766e"
+          },
+          "why": {
+            "es": "La línea debe integrarse con la marca.",
+            "en": "The line must fit the brand."
+          },
+          "hint": {
+            "es": "Declara text-decoration-color: #0f766e.",
+            "en": "Declare text-decoration-color: #0f766e."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".link",
+            "property": "text-decoration-color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El grosor declarado es 2px",
+            "en": "The declared thickness is 2px"
+          },
+          "why": {
+            "es": "La fuente debe mostrar el grosor.",
+            "en": "The source must show the thickness."
+          },
+          "hint": {
+            "es": "Añade text-decoration-thickness: 2px.",
+            "en": "Add text-decoration-thickness: 2px."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".link",
+            "property": "text-decoration-thickness",
+            "value": {
+              "px": 2,
+              "tolerance": 0.2
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El grosor calculado es 2px",
+            "en": "The computed thickness is 2px"
+          },
+          "why": {
+            "es": "El navegador debe aplicar el grosor.",
+            "en": "The browser must apply the thickness."
+          },
+          "hint": {
+            "es": "Comprueba text-decoration-thickness.",
+            "en": "Check text-decoration-thickness."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".link",
+            "property": "text-decoration-thickness",
+            "equals": {
+              "px": 2,
+              "tolerance": 0.2
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La separación es 3px",
+            "en": "The offset is 3px"
+          },
+          "why": {
+            "es": "La línea no debe tocar las letras.",
+            "en": "The line must not touch the letters."
+          },
+          "hint": {
+            "es": "Añade text-underline-offset: 3px.",
+            "en": "Add text-underline-offset: 3px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".link",
+            "property": "text-underline-offset",
+            "equals": {
+              "px": 3,
+              "tolerance": 0.2
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "text-decoration: none borra la línea; usa las propiedades largas para reconstruirla.",
+          "en": "text-decoration: none removes the line; use longhands to rebuild it."
+        },
+        {
+          "es": "text-underline-offset separa la línea de la línea base del texto.",
+          "en": "text-underline-offset separates the line from the text baseline."
+        }
+      ],
+      "solution": {
+        "css": ".link {\n  color: #0f766e;\n  text-decoration-line: underline;\n  text-decoration-color: #0f766e;\n  text-decoration-thickness: 2px;\n  text-underline-offset: 3px;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "text-decoration",
+        "enlaces"
+      ],
+      "concepts": [
+        "decoracion-texto"
+      ],
+      "moduleId": "m09",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Enlace subrayado con intención» con los valores y relaciones correctos.",
+          "en": "You solved “A deliberately underlined link” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m09-l03-03",
+      "lessonId": "m09-l03",
+      "family": "text",
+      "title": {
+        "es": "Cadena larga sin desbordar",
+        "en": "A long string that must not overflow"
+      },
+      "prompt": {
+        "es": "El identificador no tiene espacios y la caja mide 200px. Permite que se parta para caber y evita el nowrap.",
+        "en": "The identifier has no spaces and the box is 200px. Allow it to break to fit and avoid nowrap."
+      },
+      "instructions": {
+        "es": [
+          "Usa overflow-wrap: anywhere.",
+          "El espacio en blanco debe volver a normal.",
+          "Permite guiones con hyphens: auto.",
+          "No cambies el ancho de 200px."
+        ],
+        "en": [
+          "Use overflow-wrap: anywhere.",
+          "White space must return to normal.",
+          "Allow hyphenation with hyphens: auto.",
+          "Do not change the 200px width."
+        ]
+      },
+      "html": "<div class=\"box\">\n  <p class=\"token\">un-token-extraordinariamente-largo-sin-espacios</p>\n</div>",
+      "css": ".box {\n  width: 200px;\n  border: 1px solid #d9d4c7;\n}\n\n.token {\n  white-space: nowrap;\n  overflow-wrap: normal;\n  hyphens: none;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La regla usa overflow-wrap: anywhere",
+            "en": "The rule uses overflow-wrap: anywhere"
+          },
+          "why": {
+            "es": "La cadena puede partirse cuando no cabe.",
+            "en": "The string can break when it does not fit."
+          },
+          "hint": {
+            "es": "Añade overflow-wrap: anywhere.",
+            "en": "Add overflow-wrap: anywhere."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".token",
+            "property": "overflow-wrap",
+            "value": "anywhere"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El navegador calcula anywhere",
+            "en": "The browser computes anywhere"
+          },
+          "why": {
+            "es": "La ruptura debe aplicarse.",
+            "en": "The break must apply."
+          },
+          "hint": {
+            "es": "Comprueba overflow-wrap.",
+            "en": "Check overflow-wrap."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".token",
+            "property": "overflow-wrap",
+            "equals": "anywhere"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El espacio en blanco es normal",
+            "en": "White space is normal"
+          },
+          "why": {
+            "es": "nowrap impide que la línea se parta.",
+            "en": "nowrap prevents the line from breaking."
+          },
+          "hint": {
+            "es": "Cambia nowrap por normal.",
+            "en": "Change nowrap to normal."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".token",
+            "property": "white-space",
+            "equals": "normal"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La regla permite hyphenation",
+            "en": "The rule allows hyphenation"
+          },
+          "why": {
+            "es": "Los guiones ayudan en palabras largas.",
+            "en": "Hyphens help with long words."
+          },
+          "hint": {
+            "es": "Añade hyphens: auto.",
+            "en": "Add hyphens: auto."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".token",
+            "property": "hyphens",
+            "value": "auto"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El navegador calcula hyphens: auto",
+            "en": "The browser computes hyphens: auto"
+          },
+          "why": {
+            "es": "La propiedad debe aplicarse.",
+            "en": "The property must apply."
+          },
+          "hint": {
+            "es": "Comprueba hyphens.",
+            "en": "Check hyphens."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".token",
+            "property": "hyphens",
+            "equals": "auto"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "white-space: nowrap es la causa del desbordamiento.",
+          "en": "white-space: nowrap is the cause of the overflow."
+        },
+        {
+          "es": "overflow-wrap: anywhere permite romper una palabra que no cabe.",
+          "en": "overflow-wrap: anywhere lets a word break when it does not fit."
+        }
+      ],
+      "solution": {
+        "css": ".box {\n  width: 200px;\n  border: 1px solid #d9d4c7;\n}\n\n.token {\n  white-space: normal;\n  overflow-wrap: anywhere;\n  hyphens: auto;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "overflow-wrap",
+        "white-space"
+      ],
+      "concepts": [
+        "ruptura-texto"
+      ],
+      "moduleId": "m09",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Cadena larga sin desbordar» con los valores y relaciones correctos.",
+          "en": "You solved “A long string that must not overflow” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1084 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m25",
+  "exercises": [
+    {
+      "id": "ex-m25-l01-01",
+      "lessonId": "m25-l01",
+      "family": "debugging",
+      "title": {
+        "es": "Resolver el botón anulado",
+        "en": "Resolve the overridden button"
+      },
+      "prompt": {
+        "es": "El botón CTA aparece naranja por un !important. Encuentra el conflicto, elimina el atajo y haz que el estado CTA use el color de marca sin escalar la especificidad.",
+        "en": "The CTA button appears orange because of an !important. Find the conflict, remove the shortcut, and make the CTA state use the brand color without escalating specificity."
+      },
+      "instructions": {
+        "es": [
+          "El botón base debe conservar el fondo #0f766e.",
+          "La regla .btn.cta debe declarar fondo #0f766e.",
+          "El fondo computado del CTA debe ser #0f766e.",
+          "No debe quedar ningún !important."
+        ],
+        "en": [
+          "The base button must keep the #0f766e background.",
+          "The .btn.cta rule must declare a #0f766e background.",
+          "The computed CTA background must be #0f766e.",
+          "No !important may remain."
+        ]
+      },
+      "html": "<a class=\"btn cta\" href=\"#\">Descargar guía</a>",
+      "css": ".btn {\n  background-color: #0f766e;\n  color: #ffffff;\n  padding: 0.75rem 1.25rem;\n  text-decoration: none;\n}\n\n.cta {\n  background-color: #b45309 !important;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La base conserva el color de marca",
+            "en": "The base keeps the brand color"
+          },
+          "why": {
+            "es": "El punto de partida debe seguir siendo válido.",
+            "en": "The starting point must remain valid."
+          },
+          "hint": {
+            "es": "Mantén background-color: #0f766e en .btn.",
+            "en": "Keep background-color: #0f766e on .btn."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".btn",
+            "property": "background-color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Existe una regla específica .btn.cta",
+            "en": "A specific .btn.cta rule exists"
+          },
+          "why": {
+            "es": "La variante debe declararse sin !important.",
+            "en": "The variant must be declared without !important."
+          },
+          "hint": {
+            "es": "Escribe .btn.cta { background-color: #0f766e; }.",
+            "en": "Write .btn.cta { background-color: #0f766e; }."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".btn.cta",
+            "property": "background-color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El CTA se calcula en verde azulado",
+            "en": "The CTA computes to teal"
+          },
+          "why": {
+            "es": "El resultado final es lo que ve el usuario.",
+            "en": "The final result is what the user sees."
+          },
+          "hint": {
+            "es": "Comprueba el fondo del elemento con ambas clases.",
+            "en": "Check the background of the element with both classes."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".btn.cta",
+            "property": "background-color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El texto sigue blanco",
+            "en": "The text remains white"
+          },
+          "why": {
+            "es": "El contraste no debe perderse al corregir la cascada.",
+            "en": "Contrast must not be lost while fixing the cascade."
+          },
+          "hint": {
+            "es": "No cambies el color del texto.",
+            "en": "Do not change the text color."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".btn.cta",
+            "property": "color",
+            "equals": "#ffffff"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "No queda !important",
+            "en": "No !important remains"
+          },
+          "why": {
+            "es": "El conflicto debe resolverse con especificidad y orden.",
+            "en": "The conflict must be resolved with specificity and order."
+          },
+          "hint": {
+            "es": "Elimina el !important de .cta.",
+            "en": "Remove the !important from .cta."
+          },
+          "check": {
+            "type": "prohibited",
+            "important": true
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Una clase extra en el selector (.btn.cta) gana a .btn sin !important.",
+          "en": "One extra class in the selector (.btn.cta) beats .btn without !important."
+        },
+        {
+          "es": "Desactiva la declaración en DevTools para confirmar que es la culpable.",
+          "en": "Disable the declaration in DevTools to confirm it is the culprit."
+        }
+      ],
+      "solution": {
+        "css": ".btn {\n  background-color: #0f766e;\n  color: #ffffff;\n  padding: 0.75rem 1.25rem;\n  text-decoration: none;\n}\n\n.btn.cta {\n  background-color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "cascada",
+        "especificidad",
+        "important"
+      ],
+      "concepts": [
+        "depuracion-de-cascada",
+        "conflicto-de-reglas"
+      ],
+      "moduleId": "m25",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Resolver el botón anulado» con una regla específica y sin !important.",
+          "en": "You solved “Resolve the overridden button” with a specific rule and no !important."
+        },
+        "fail": {
+          "es": "Revisa qué regla gana en Styles. La variante necesita una regla .btn.cta; el !important debe desaparecer.",
+          "en": "Review which rule wins in Styles. The variant needs a .btn.cta rule; the !important must go."
+        }
+      }
+    },
+    {
+      "id": "ex-m25-l03-01",
+      "lessonId": "m25-l03",
+      "family": "layout",
+      "title": {
+        "es": "Encontrar el desbordamiento",
+        "en": "Find the overflow"
+      },
+      "prompt": {
+        "es": "La fila crea scroll horizontal por un identificador sin espacios. Corrige la causa en el hijo flexible y retira el overflow-x que oculta el síntoma.",
+        "en": "The row creates horizontal scroll because of an identifier without spaces. Fix the cause on the flexible child and remove the overflow-x that hides the symptom."
+      },
+      "instructions": {
+        "es": [
+          "El panel debe poder encogerse con min-width: 0.",
+          "El texto largo debe poder partirse con overflow-wrap: anywhere.",
+          "El navegador debe calcular ambos valores.",
+          "No debe quedar overflow-x en la fila."
+        ],
+        "en": [
+          "The panel must be able to shrink with min-width: 0.",
+          "Long text must be able to break with overflow-wrap: anywhere.",
+          "The browser must compute both values.",
+          "No overflow-x may remain on the row."
+        ]
+      },
+      "html": "<div class=\"row\">\n  <section class=\"panel\">\n    <h2>Informe</h2>\n    <p>Identificador: InformeTrimestralSinEspaciosNiGuiones2026</p>\n  </section>\n  <aside class=\"aside\">Ayuda</aside>\n</div>",
+      "css": ".row {\n  display: flex;\n  gap: 1rem;\n  overflow-x: hidden;\n}\n\n.panel {\n  flex: 1;\n  background-color: #ffffff;\n  padding: 1rem;\n}\n\n.aside {\n  flex: 0 0 200px;\n  background-color: #f0fdfa;\n  padding: 1rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El panel declara min-width: 0",
+            "en": "The panel declares min-width: 0"
+          },
+          "why": {
+            "es": "Sin ello, el tamaño mínimo del contenido impide encoger.",
+            "en": "Without it, the minimum content size prevents shrinking."
+          },
+          "hint": {
+            "es": "Añade min-width: 0 a .panel.",
+            "en": "Add min-width: 0 to .panel."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel",
+            "property": "min-width",
+            "value": "0"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El texto puede partirse",
+            "en": "The text can break"
+          },
+          "why": {
+            "es": "Un identificador sin espacios necesita una regla de corte.",
+            "en": "An identifier without spaces needs a breaking rule."
+          },
+          "hint": {
+            "es": "Añade overflow-wrap: anywhere a .panel.",
+            "en": "Add overflow-wrap: anywhere to .panel."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel",
+            "property": "overflow-wrap",
+            "value": "anywhere"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El navegador calcula min-width: 0",
+            "en": "The browser computes min-width: 0"
+          },
+          "why": {
+            "es": "La regla debe aplicarse al elemento real, no solo existir.",
+            "en": "The rule must apply to the real element, not just exist."
+          },
+          "hint": {
+            "es": "Comprueba el valor computado de min-width.",
+            "en": "Check the computed min-width value."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "min-width",
+            "equals": {
+              "px": 0,
+              "tolerance": 0.2
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El navegador calcula el corte de texto",
+            "en": "The browser computes text breaking"
+          },
+          "why": {
+            "es": "El identificador debe envolver dentro del panel.",
+            "en": "The identifier must wrap inside the panel."
+          },
+          "hint": {
+            "es": "Comprueba overflow-wrap en Computed.",
+            "en": "Check overflow-wrap in Computed."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".panel",
+            "property": "overflow-wrap",
+            "equals": "anywhere"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "No se oculta el desbordamiento",
+            "en": "Overflow is not hidden"
+          },
+          "why": {
+            "es": "Ocultar el síntoma no reduce el ancho del contenido.",
+            "en": "Hiding the symptom does not reduce content width."
+          },
+          "hint": {
+            "es": "Elimina overflow-x de .row.",
+            "en": "Remove overflow-x from .row."
+          },
+          "check": {
+            "type": "prohibited",
+            "property": "overflow-x"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El culpable no es el aside de 200px, sino el panel que no puede encoger.",
+          "en": "The culprit is not the 200px aside, but the panel that cannot shrink."
+        },
+        {
+          "es": "min-width: 0 y overflow-wrap: anywhere resuelven causas distintas: tamaño mínimo y puntos de corte.",
+          "en": "min-width: 0 and overflow-wrap: anywhere solve different causes: minimum size and break points."
+        }
+      ],
+      "solution": {
+        "css": ".row {\n  display: flex;\n  gap: 1rem;\n}\n\n.panel {\n  flex: 1 1 0;\n  min-width: 0;\n  overflow-wrap: anywhere;\n  background-color: #ffffff;\n  padding: 1rem;\n}\n\n.aside {\n  flex: 0 0 200px;\n  background-color: #f0fdfa;\n  padding: 1rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "overflow",
+        "min-width",
+        "flexbox"
+      ],
+      "concepts": [
+        "depuracion-de-layout",
+        "encogimiento-flex"
+      ],
+      "moduleId": "m25",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Encontrar el desbordamiento» corrigiendo la causa y no el síntoma.",
+          "en": "You solved “Find the overflow” by fixing the cause, not the symptom."
+        },
+        "fail": {
+          "es": "Revisa min-width y overflow-wrap en el panel, y elimina overflow-x de la fila.",
+          "en": "Review min-width and overflow-wrap on the panel, and remove overflow-x from the row."
+        }
+      }
+    },
+    {
+      "id": "ex-m25-l01-02",
+      "lessonId": "m25-l01",
+      "family": "debugging",
+      "title": {
+        "es": "Caja de 300px que desborda",
+        "en": "A 300px box that overflows"
+      },
+      "prompt": {
+        "es": "La ficha declara 300px de ancho, pero su caja total es mayor por el relleno y el borde. Inspecciona el modelo de caja y corrige el cálculo sin quitar el relleno.",
+        "en": "The card declares a 300px width, but its total box is larger because of padding and border. Inspect the box model and fix the calculation without removing the padding."
+      },
+      "instructions": {
+        "es": [
+          "La caja debe usar box-sizing: border-box.",
+          "El ancho total debe medir 300px.",
+          "El relleno superior debe seguir en 16px.",
+          "El fondo debe seguir siendo #ffffff.",
+          "La regla .box debe declarar el modelo de caja."
+        ],
+        "en": [
+          "The box must use box-sizing: border-box.",
+          "The total width must measure 300px.",
+          "The top padding must remain 16px.",
+          "The background must remain #ffffff.",
+          "The .box rule must declare the box model."
+        ]
+      },
+      "html": "<div class=\"box\">\n  <p class=\"label\">Ficha de proyecto</p>\n</div>",
+      "css": ".box {\n  width: 300px;\n  padding: 1rem;\n  border: 2px solid #0f766e;\n  background-color: #ffffff;\n}\n\n.label {\n  margin: 0;\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La caja usa border-box",
+            "en": "The box uses border-box"
+          },
+          "why": {
+            "es": "El ancho declarado debe incluir relleno y borde.",
+            "en": "The declared width must include padding and border."
+          },
+          "hint": {
+            "es": "Añade box-sizing: border-box a .box.",
+            "en": "Add box-sizing: border-box to .box."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".box",
+            "property": "box-sizing",
+            "value": "border-box"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El navegador calcula border-box",
+            "en": "The browser computes border-box"
+          },
+          "why": {
+            "es": "La regla debe aplicarse al elemento real.",
+            "en": "The rule must apply to the real element."
+          },
+          "hint": {
+            "es": "Comprueba box-sizing en la pestaña Computed.",
+            "en": "Check box-sizing in the Computed tab."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".box",
+            "property": "box-sizing",
+            "equals": "border-box"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El ancho total es 300px",
+            "en": "The total width is 300px"
+          },
+          "why": {
+            "es": "El desbordamiento desaparece cuando el ancho incluye el relleno.",
+            "en": "Overflow disappears when the width includes padding."
+          },
+          "hint": {
+            "es": "Mide la caja con el inspector después del cambio.",
+            "en": "Measure the box with the inspector after the change."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".box",
+            "metric": "width",
+            "px": 300,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El relleno superior sigue en 16px",
+            "en": "Top padding remains 16px"
+          },
+          "why": {
+            "es": "Corregir el modelo no debe eliminar el espacio interior.",
+            "en": "Fixing the model must not remove interior space."
+          },
+          "hint": {
+            "es": "No cambies padding: 1rem.",
+            "en": "Do not change padding: 1rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".box",
+            "property": "padding-top",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El fondo sigue blanco",
+            "en": "The background remains white"
+          },
+          "why": {
+            "es": "El punto de partida visual debe conservarse.",
+            "en": "The visual starting point must be preserved."
+          },
+          "hint": {
+            "es": "Mantén background-color: #ffffff en .box.",
+            "en": "Keep background-color: #ffffff on .box."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".box",
+            "property": "background-color",
+            "value": "#ffffff"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "En DevTools, el diagrama de caja separa contenido, relleno y borde.",
+          "en": "In DevTools, the box diagram separates content, padding, and border."
+        },
+        {
+          "es": "border-box incluye relleno y borde dentro del ancho declarado.",
+          "en": "border-box includes padding and border inside the declared width."
+        }
+      ],
+      "solution": {
+        "css": ".box {\n  box-sizing: border-box;\n  width: 300px;\n  padding: 1rem;\n  border: 2px solid #0f766e;\n  background-color: #ffffff;\n}\n\n.label {\n  margin: 0;\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "modelo-de-caja",
+        "box-sizing",
+        "devtools"
+      ],
+      "concepts": [
+        "diagnostico-de-caja",
+        "ancho-total"
+      ],
+      "moduleId": "m25",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Caja de 300px que desborda» midiendo la caja completa y no solo el contenido.",
+          "en": "You solved “A 300px box that overflows” by measuring the whole box, not just the content."
+        },
+        "fail": {
+          "es": "Revisa box-sizing y el ancho total en el inspector. El relleno y el borde deben caber dentro de 300px.",
+          "en": "Review box-sizing and the total width in the inspector. Padding and border must fit inside 300px."
+        }
+      }
+    },
+    {
+      "id": "ex-m25-l02-01",
+      "lessonId": "m25-l02",
+      "family": "cascade",
+      "title": {
+        "es": "Ganar la cascada sin atajos",
+        "en": "Win the cascade without shortcuts"
+      },
+      "prompt": {
+        "es": "El identificador #promo impone su color con !important. Elimina el atajo y deja que la clase .badge gobierne el color, sin subir la especificidad.",
+        "en": "The #promo identifier enforces its color with !important. Remove the shortcut and let the .badge class govern the color, without escalating specificity."
+      },
+      "instructions": {
+        "es": [
+          "No debe quedar ningún !important.",
+          "El CSS no debe usar el selector #promo.",
+          "El color computado del badge debe ser #0f766e.",
+          "La regla .badge debe declarar color: #0f766e.",
+          "El fondo del badge debe seguir en #f0fdfa."
+        ],
+        "en": [
+          "No !important may remain.",
+          "The CSS must not use the #promo selector.",
+          "The badge's computed color must be #0f766e.",
+          "The .badge rule must declare color: #0f766e.",
+          "The badge background must remain #f0fdfa."
+        ]
+      },
+      "html": "<p id=\"promo\" class=\"badge\">Oferta de temporada</p>",
+      "css": ".badge {\n  color: #0f766e;\n  background-color: #f0fdfa;\n  padding: 0.5rem 0.75rem;\n}\n\n#promo {\n  color: #b45309 !important;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "No queda !important",
+            "en": "No !important remains"
+          },
+          "why": {
+            "es": "El conflicto debe resolverse con la cascada, no con un atajo.",
+            "en": "The conflict must be resolved by the cascade, not a shortcut."
+          },
+          "hint": {
+            "es": "Elimina la declaración con !important.",
+            "en": "Remove the declaration with !important."
+          },
+          "check": {
+            "type": "prohibited",
+            "important": true
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El selector #promo desaparece",
+            "en": "The #promo selector is gone"
+          },
+          "why": {
+            "es": "Un ID innecesario gana la cascada y bloquea cambios futuros.",
+            "en": "An unnecessary ID wins the cascade and blocks future changes."
+          },
+          "hint": {
+            "es": "Borra la regla #promo completa.",
+            "en": "Delete the whole #promo rule."
+          },
+          "check": {
+            "type": "selector-usage",
+            "selector": "#promo",
+            "present": false
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El badge se calcula en verde azulado",
+            "en": "The badge computes to teal"
+          },
+          "why": {
+            "es": "El resultado final es lo que ve el usuario.",
+            "en": "The final result is what the user sees."
+          },
+          "hint": {
+            "es": "Comprueba color en Computed tras eliminar la regla del ID.",
+            "en": "Check color in Computed after removing the ID rule."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".badge",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La clase declara el color de marca",
+            "en": "The class declares the brand color"
+          },
+          "why": {
+            "es": "La regla ganadora debe ser la clase reutilizable.",
+            "en": "The winning rule must be the reusable class."
+          },
+          "hint": {
+            "es": "Mantén color: #0f766e en .badge.",
+            "en": "Keep color: #0f766e on .badge."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".badge",
+            "property": "color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El fondo no cambia",
+            "en": "The background does not change"
+          },
+          "why": {
+            "es": "La corrección de cascada no debe alterar la superficie.",
+            "en": "The cascade fix must not alter the surface."
+          },
+          "hint": {
+            "es": "Deja background-color: #f0fdfa en .badge.",
+            "en": "Leave background-color: #f0fdfa on .badge."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".badge",
+            "property": "background-color",
+            "equals": "#f0fdfa"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Desactiva la declaración tachada en Styles para confirmar qué regla gana.",
+          "en": "Disable the struck-through declaration in Styles to confirm which rule wins."
+        },
+        {
+          "es": "Si el CSS no menciona #promo, la clase vuelve a decidir.",
+          "en": "If the CSS does not mention #promo, the class decides again."
+        }
+      ],
+      "solution": {
+        "css": ".badge {\n  color: #0f766e;\n  background-color: #f0fdfa;\n  padding: 0.5rem 0.75rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "cascada",
+        "especificidad",
+        "important"
+      ],
+      "concepts": [
+        "conflicto-id-clase",
+        "cascada-sin-important"
+      ],
+      "moduleId": "m25",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Ganar la cascada sin atajos» dejando que la clase decida.",
+          "en": "You solved “Win the cascade without shortcuts” by letting the class decide."
+        },
+        "fail": {
+          "es": "Busca la regla que gana con !important y elimínala junto con el selector #promo.",
+          "en": "Find the rule winning with !important and remove it along with the #promo selector."
+        }
+      }
+    },
+    {
+      "id": "ex-m25-l02-02",
+      "lessonId": "m25-l02",
+      "family": "inheritance",
+      "title": {
+        "es": "Heredar el color del contenedor",
+        "en": "Inherit the container color"
+      },
+      "prompt": {
+        "es": "El cuerpo de la nota repite un color naranja y rompe la jerarquía. Haz que herede el color del artículo y conserva el contraste del texto.",
+        "en": "The note body repeats an orange color and breaks the hierarchy. Make it inherit the article color and keep the text contrast."
+      },
+      "instructions": {
+        "es": [
+          "La regla .note-body debe usar color: inherit.",
+          "El color computado del cuerpo debe ser #1b1a16.",
+          "El artículo debe conservar color: #1b1a16.",
+          "El texto debe mantener un contraste de al menos 7:1."
+        ],
+        "en": [
+          "The .note-body rule must use color: inherit.",
+          "The body's computed color must be #1b1a16.",
+          "The article must keep color: #1b1a16.",
+          "The text must keep at least 7:1 contrast."
+        ]
+      },
+      "html": "<article class=\"note\">\n  <h2 class=\"note-title\">Nota de sistema</h2>\n  <p class=\"note-body\">Los tokens viven en la capa base.</p>\n</article>",
+      "css": ".note {\n  color: #1b1a16;\n  background-color: #ffffff;\n  padding: 1rem;\n}\n\n.note-body {\n  color: #b45309;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El cuerpo usa inherit",
+            "en": "The body uses inherit"
+          },
+          "why": {
+            "es": "La herencia evita repetir una decisión del contenedor.",
+            "en": "Inheritance avoids repeating a container decision."
+          },
+          "hint": {
+            "es": "Sustituye el color naranja por color: inherit.",
+            "en": "Replace the orange color with color: inherit."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".note-body",
+            "property": "color",
+            "value": "inherit"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El cuerpo se calcula oscuro",
+            "en": "The body computes dark"
+          },
+          "why": {
+            "es": "inherit debe resolver al color del artículo.",
+            "en": "inherit must resolve to the article color."
+          },
+          "hint": {
+            "es": "Comprueba el color del párrafo en Computed.",
+            "en": "Check the paragraph color in Computed."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".note-body",
+            "property": "color",
+            "equals": "#1b1a16"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El artículo conserva su color",
+            "en": "The article keeps its color"
+          },
+          "why": {
+            "es": "La fuente de la herencia debe seguir siendo válida.",
+            "en": "The source of inheritance must remain valid."
+          },
+          "hint": {
+            "es": "No cambies color en .note.",
+            "en": "Do not change color on .note."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".note",
+            "property": "color",
+            "value": "#1b1a16"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El contraste es alto",
+            "en": "Contrast is high"
+          },
+          "why": {
+            "es": "El texto principal debe seguir siendo legible.",
+            "en": "Primary text must remain readable."
+          },
+          "hint": {
+            "es": "Comprueba el contraste sobre el fondo blanco.",
+            "en": "Check contrast against the white background."
+          },
+          "check": {
+            "type": "contrast",
+            "selector": ".note-body",
+            "min": 7
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "inherit toma el valor computado del padre, no el valor inicial.",
+          "en": "inherit takes the parent's computed value, not the initial value."
+        },
+        {
+          "es": "El contraste se mide con el color final, no con el que escribiste.",
+          "en": "Contrast is measured with the final color, not the one you typed."
+        }
+      ],
+      "solution": {
+        "css": ".note {\n  color: #1b1a16;\n  background-color: #ffffff;\n  padding: 1rem;\n}\n\n.note-body {\n  color: inherit;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "herencia",
+        "color",
+        "contraste"
+      ],
+      "concepts": [
+        "herencia-de-color",
+        "contraste-texto"
+      ],
+      "moduleId": "m25",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Heredar el color del contenedor» con una sola decisión de color.",
+          "en": "You solved “Inherit the container color” with a single color decision."
+        },
+        "fail": {
+          "es": "Revisa si el párrafo declara su propio color. Si lo elimina y usa inherit, el artículo decide.",
+          "en": "Check whether the paragraph declares its own color. If it uses inherit instead, the article decides."
+        }
+      }
+    },
+    {
+      "id": "ex-m25-l03-02",
+      "lessonId": "m25-l03",
+      "family": "overflow",
+      "title": {
+        "es": "Pista de grid que no encoge",
+        "en": "Grid track that will not shrink"
+      },
+      "prompt": {
+        "es": "El panel principal de la cuadrícula desborda por un identificador largo. Permite que la pista encoja y que el texto se parta; retira el overflow que oculta el síntoma.",
+        "en": "The grid's main panel overflows because of a long identifier. Let the track shrink and the text break; remove the overflow that hides the symptom."
+      },
+      "instructions": {
+        "es": [
+          "El panel debe declarar min-width: 0.",
+          "El texto debe poder partirse con overflow-wrap: anywhere.",
+          "El navegador debe calcular min-width: 0.",
+          "El lateral debe medir 240px.",
+          "No debe quedar overflow-x en la cuadrícula."
+        ],
+        "en": [
+          "The panel must declare min-width: 0.",
+          "The text must be able to break with overflow-wrap: anywhere.",
+          "The browser must compute min-width: 0.",
+          "The sidebar must measure 240px.",
+          "No overflow-x may remain on the grid."
+        ]
+      },
+      "html": "<div class=\"grid\">\n  <section class=\"cell\">\n    <h2>Registro</h2>\n    <p>Token: RegistroSinEspaciosNiGuiones2026</p>\n  </section>\n  <aside class=\"side\">Ayuda</aside>\n</div>",
+      "css": ".grid {\n  display: grid;\n  grid-template-columns: 1fr 240px;\n  gap: 1rem;\n  overflow-x: hidden;\n}\n\n.cell {\n  background-color: #ffffff;\n  padding: 1rem;\n}\n\n.side {\n  background-color: #f0fdfa;\n  padding: 1rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La celda puede encoger",
+            "en": "The cell can shrink"
+          },
+          "why": {
+            "es": "min-width: auto impide bajar del contenido mínimo.",
+            "en": "min-width: auto prevents going below minimum content."
+          },
+          "hint": {
+            "es": "Añade min-width: 0 a .cell.",
+            "en": "Add min-width: 0 to .cell."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".cell",
+            "property": "min-width",
+            "value": "0"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El texto puede partirse",
+            "en": "The text can break"
+          },
+          "why": {
+            "es": "Un identificador sin espacios necesita puntos de corte.",
+            "en": "An identifier without spaces needs break points."
+          },
+          "hint": {
+            "es": "Añade overflow-wrap: anywhere a .cell.",
+            "en": "Add overflow-wrap: anywhere to .cell."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".cell",
+            "property": "overflow-wrap",
+            "value": "anywhere"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El navegador calcula min-width: 0",
+            "en": "The browser computes min-width: 0"
+          },
+          "why": {
+            "es": "El límite debe desaparecer en el elemento real.",
+            "en": "The limit must disappear on the real element."
+          },
+          "hint": {
+            "es": "Comprueba min-width en Computed.",
+            "en": "Check min-width in Computed."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".cell",
+            "property": "min-width",
+            "equals": {
+              "px": 0,
+              "tolerance": 0.2
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El lateral mide 240px",
+            "en": "The sidebar is 240px"
+          },
+          "why": {
+            "es": "La corrección no debe alterar la columna fija.",
+            "en": "The fix must not alter the fixed column."
+          },
+          "hint": {
+            "es": "Mantén la columna de 240px en la cuadrícula.",
+            "en": "Keep the 240px column in the grid."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".side",
+            "metric": "width",
+            "px": 240,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "No se oculta el desbordamiento",
+            "en": "Overflow is not hidden"
+          },
+          "why": {
+            "es": "Ocultar el síntoma no reduce el ancho del contenido.",
+            "en": "Hiding the symptom does not reduce content width."
+          },
+          "hint": {
+            "es": "Elimina overflow-x de .grid.",
+            "en": "Remove overflow-x from .grid."
+          },
+          "check": {
+            "type": "prohibited",
+            "property": "overflow-x"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "En grid, min-width: auto también impide que la pista baje de su contenido mínimo.",
+          "en": "In grid, min-width: auto also prevents the track from going below its minimum content."
+        },
+        {
+          "es": "minmax(0, 1fr) y min-width: 0 atacan la misma causa desde el contenedor y el hijo.",
+          "en": "minmax(0, 1fr) and min-width: 0 address the same cause from the container and the child."
+        }
+      ],
+      "solution": {
+        "css": ".grid {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) 240px;\n  gap: 1rem;\n}\n\n.cell {\n  min-width: 0;\n  overflow-wrap: anywhere;\n  background-color: #ffffff;\n  padding: 1rem;\n}\n\n.side {\n  background-color: #f0fdfa;\n  padding: 1rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "overflow",
+        "grid",
+        "min-width"
+      ],
+      "concepts": [
+        "desbordamiento-grid",
+        "pista-flexible"
+      ],
+      "moduleId": "m25",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Pista de grid que no encoge» corrigiendo la pista y el corte del texto.",
+          "en": "You solved “Grid track that will not shrink” by fixing the track and the text breaking."
+        },
+        "fail": {
+          "es": "Revisa min-width en la celda y retira overflow-x. El lateral de 240px no es el culpable.",
+          "en": "Review min-width on the cell and remove overflow-x. The 240px sidebar is not the culprit."
+        }
+      }
+    }
+  ]
+}

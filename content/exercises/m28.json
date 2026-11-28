@@ -1,0 +1,824 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m28",
+  "exercises": [
+    {
+      "id": "ex-m28-l01-01",
+      "lessonId": "m28-l01",
+      "family": "architecture",
+      "title": {
+        "es": "Núcleo de tokens y capas",
+        "en": "Token and layer core"
+      },
+      "prompt": {
+        "es": "La tarjeta del proyecto usa valores literales y un !important. Convierte su color y su espacio en tokens, colócalos en una capa base y elimina el atajo.",
+        "en": "The project card uses literal values and an !important. Turn its color and spacing into tokens, place them in a base layer, and remove the shortcut."
+      },
+      "instructions": {
+        "es": [
+          "Debe existir una capa base declarada.",
+          "Define --color-surface y --space-4 y úsalos en la tarjeta.",
+          "El fondo computado debe ser blanco.",
+          "No debe quedar ningún !important."
+        ],
+        "en": [
+          "A base layer must be declared.",
+          "Define --color-surface and --space-4 and use them on the card.",
+          "The computed background must be white.",
+          "No !important may remain."
+        ]
+      },
+      "html": "<article class=\"card\">\n  <h2 class=\"card-title\">Sistema</h2>\n  <p class=\"card-text\">Tokens, capas y componentes.</p>\n</article>",
+      "css": ".card {\n  background-color: #ffffff;\n  padding: 16px;\n  border: 1px solid #d9d4c7;\n}\n\n.card-title {\n  color: #0f766e !important;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Existe una capa base",
+            "en": "A base layer exists"
+          },
+          "why": {
+            "es": "El sistema necesita un orden de capas explícito.",
+            "en": "The system needs an explicit layer order."
+          },
+          "hint": {
+            "es": "Escribe @layer base, components;.",
+            "en": "Write @layer base, components;."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "layer",
+            "condition": "base"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "--color-surface vale #ffffff",
+            "en": "--color-surface is #ffffff"
+          },
+          "why": {
+            "es": "La superficie debe ser una decisión del sistema.",
+            "en": "The surface must be a system decision."
+          },
+          "hint": {
+            "es": "Declara --color-surface: #ffffff y úsalo en .card.",
+            "en": "Declare --color-surface: #ffffff and use it on .card."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--color-surface",
+            "value": "#ffffff",
+            "usedBy": ".card"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "--space-4 vale 1rem",
+            "en": "--space-4 is 1rem"
+          },
+          "why": {
+            "es": "El relleno debe formar parte de la escala.",
+            "en": "Padding must belong to the scale."
+          },
+          "hint": {
+            "es": "Declara --space-4: 1rem y úsalo en .card.",
+            "en": "Declare --space-4: 1rem and use it on .card."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--space-4",
+            "value": "1rem",
+            "usedBy": ".card"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El fondo usa el token",
+            "en": "The background uses the token"
+          },
+          "why": {
+            "es": "El componente no debe repetir el color literal.",
+            "en": "The component must not repeat the literal color."
+          },
+          "hint": {
+            "es": "Usa background-color: var(--color-surface).",
+            "en": "Use background-color: var(--color-surface)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "background-color",
+            "value": {
+              "kind": "contains",
+              "value": "var(--color-surface)"
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El relleno usa el token",
+            "en": "Padding uses the token"
+          },
+          "why": {
+            "es": "La escala debe aplicarse, no solo existir.",
+            "en": "The scale must be applied, not just exist."
+          },
+          "hint": {
+            "es": "Usa padding: var(--space-4).",
+            "en": "Use padding: var(--space-4)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "padding",
+            "value": {
+              "kind": "contains",
+              "value": "var(--space-4)"
+            }
+          }
+        },
+        {
+          "id": "r6",
+          "label": {
+            "es": "No queda !important",
+            "en": "No !important remains"
+          },
+          "why": {
+            "es": "La cascada del sistema debe resolver el color.",
+            "en": "The system cascade must resolve the color."
+          },
+          "hint": {
+            "es": "Elimina el !important del título.",
+            "en": "Remove the !important from the title."
+          },
+          "check": {
+            "type": "prohibited",
+            "important": true
+          }
+        },
+        {
+          "id": "r7",
+          "label": {
+            "es": "La superficie computada es blanca",
+            "en": "The computed surface is white"
+          },
+          "why": {
+            "es": "El token debe resolver al valor esperado.",
+            "en": "The token must resolve to the expected value."
+          },
+          "hint": {
+            "es": "Comprueba background-color en Computed.",
+            "en": "Check background-color in Computed."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "background-color",
+            "equals": "#ffffff"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Los tokens pueden vivir en :root dentro de @layer base.",
+          "en": "Tokens can live on :root inside @layer base."
+        },
+        {
+          "es": "La capa ordena la cascada; los tokens guardan las decisiones.",
+          "en": "The layer orders the cascade; tokens store the decisions."
+        }
+      ],
+      "solution": {
+        "css": "@layer base, components;\n\n@layer base {\n  :root {\n    --color-surface: #ffffff;\n    --space-4: 1rem;\n  }\n}\n\n@layer components {\n  .card {\n    background-color: var(--color-surface);\n    padding: var(--space-4);\n    border: 1px solid #d9d4c7;\n  }\n\n  .card-title {\n    color: #0f766e;\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "tokens",
+        "layer",
+        "capstone"
+      ],
+      "concepts": [
+        "nucleo-de-tokens",
+        "orden-de-capas"
+      ],
+      "moduleId": "m28",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Núcleo de tokens y capas» con una base ordenada y componentes que consumen el sistema.",
+          "en": "You solved “Token and layer core” with an ordered base and components that consume the system."
+        },
+        "fail": {
+          "es": "Revisa la capa base, las dos custom properties y su uso en la tarjeta. El !important debe desaparecer.",
+          "en": "Review the base layer, the two custom properties, and their use on the card. The !important must go."
+        }
+      }
+    },
+    {
+      "id": "ex-m28-l03-01",
+      "lessonId": "m28-l03",
+      "family": "capstone",
+      "title": {
+        "es": "Hero listo para entregar",
+        "en": "Ship-ready hero"
+      },
+      "prompt": {
+        "es": "El hero es un bloque sin composición, el CTA no tiene foco y no hay respuesta al movimiento reducido. Completa la pieza para la entrega final.",
+        "en": "The hero is an uncomposed block, the CTA has no focus, and there is no reduced-motion response. Complete the piece for final delivery."
+      },
+      "instructions": {
+        "es": [
+          "El hero debe usar una cuadrícula de dos columnas.",
+          "La copia y el arte deben compartir fila en 1024px.",
+          "El CTA debe mostrar un anillo de foco de 2px.",
+          "Debe existir una respuesta a prefers-reduced-motion."
+        ],
+        "en": [
+          "The hero must use a two-column grid.",
+          "Copy and art must share a row at 1024px.",
+          "The CTA must show a 2px focus ring.",
+          "A prefers-reduced-motion response must exist."
+        ]
+      },
+      "html": "<section class=\"hero\">\n  <div class=\"hero-copy\">\n    <h1>Diseño que se sostiene</h1>\n    <p>Un sistema pequeño, probado y documentado.</p>\n    <a class=\"cta\" href=\"#\">Empezar</a>\n  </div>\n  <div class=\"hero-art\" aria-hidden=\"true\"></div>\n</section>",
+      "css": ".hero {\n  display: block;\n  padding: 2rem;\n  background-color: #f8edcf;\n}\n\n.cta {\n  display: inline-block;\n  background-color: #0f766e;\n  color: #ffffff;\n  padding: 0.75rem 1.25rem;\n  text-decoration: none;\n  outline: none;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El hero es una cuadrícula",
+            "en": "The hero is a grid"
+          },
+          "why": {
+            "es": "Las dos columnas necesitan una cuadrícula explícita.",
+            "en": "The two columns need an explicit grid."
+          },
+          "hint": {
+            "es": "Añade display: grid a .hero.",
+            "en": "Add display: grid to .hero."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".hero",
+            "property": "display",
+            "value": "grid"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "Copia y arte comparten fila",
+            "en": "Copy and art share a row"
+          },
+          "why": {
+            "es": "La composición de dos columnas debe ser real.",
+            "en": "The two-column composition must be real."
+          },
+          "hint": {
+            "es": "Declara dos columnas y evita apilar los hijos.",
+            "en": "Declare two columns and avoid stacking the children."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".hero > div",
+            "metric": "same-row",
+            "tolerance": 2
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El espacio es 32px",
+            "en": "The gap is 32px"
+          },
+          "why": {
+            "es": "La separación debe ser parte del sistema.",
+            "en": "Separation must be part of the system."
+          },
+          "hint": {
+            "es": "Usa gap: 2rem.",
+            "en": "Use gap: 2rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".hero",
+            "property": "gap",
+            "equals": {
+              "px": 32,
+              "tolerance": 1
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El CTA tiene foco visible",
+            "en": "The CTA has visible focus"
+          },
+          "why": {
+            "es": "La entrega no puede dejar el teclado sin señal.",
+            "en": "Delivery cannot leave the keyboard without a signal."
+          },
+          "hint": {
+            "es": "Elimina outline: none y define :focus-visible.",
+            "en": "Remove outline: none and define :focus-visible."
+          },
+          "check": {
+            "type": "a11y-focus",
+            "selector": ".cta"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "Existe respuesta al movimiento reducido",
+            "en": "A reduced-motion response exists"
+          },
+          "why": {
+            "es": "La pieza debe respetar la preferencia del sistema.",
+            "en": "The piece must respect the system preference."
+          },
+          "hint": {
+            "es": "Añade @media (prefers-reduced-motion: reduce).",
+            "en": "Add @media (prefers-reduced-motion: reduce)."
+          },
+          "check": {
+            "type": "at-rule",
+            "name": "media",
+            "condition": "prefers-reduced-motion: reduce"
+          }
+        },
+        {
+          "id": "r6",
+          "label": {
+            "es": "El anillo mide 2px",
+            "en": "The ring is 2px"
+          },
+          "why": {
+            "es": "El foco debe ser perceptible y consistente.",
+            "en": "Focus must be perceptible and consistent."
+          },
+          "hint": {
+            "es": "Declara outline-width: 2px en .cta:focus-visible.",
+            "en": "Declare outline-width: 2px on .cta:focus-visible."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".cta:focus-visible",
+            "property": "outline-width",
+            "value": {
+              "px": 2,
+              "tolerance": 0.2
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "La cuadrícula necesita columnas además de display: grid.",
+          "en": "The grid needs columns in addition to display: grid."
+        },
+        {
+          "es": "El anillo y la media query son requisitos separados: no basta con uno.",
+          "en": "The ring and the media query are separate requirements: one is not enough."
+        }
+      ],
+      "solution": {
+        "css": ".hero {\n  display: grid;\n  grid-template-columns: 1.2fr 1fr;\n  gap: 2rem;\n  padding: 2rem;\n  background-color: #f8edcf;\n}\n\n.hero-copy h1 {\n  margin-block: 0 0.5rem;\n}\n\n.hero-art {\n  min-block-size: 180px;\n  background: linear-gradient(135deg, #0f766e, #f8edcf);\n  border-radius: 0.75rem;\n}\n\n.cta {\n  display: inline-block;\n  background-color: #0f766e;\n  color: #ffffff;\n  padding: 0.75rem 1.25rem;\n  text-decoration: none;\n  transition: background-color 160ms ease;\n}\n\n.cta:focus-visible {\n  outline-width: 2px;\n  outline-style: solid;\n  outline-color: #0f766e;\n  outline-offset: 2px;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .cta {\n    transition: none;\n  }\n}\n",
+        "html": null
+      },
+      "tags": [
+        "capstone",
+        "hero",
+        "focus-visible",
+        "reduced-motion"
+      ],
+      "concepts": [
+        "entrega-final",
+        "composicion-y-accesibilidad"
+      ],
+      "moduleId": "m28",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Hero listo para entregar» con composición, foco y movimiento reducido.",
+          "en": "You solved “Ship-ready hero” with composition, focus, and reduced motion."
+        },
+        "fail": {
+          "es": "Revisa la cuadrícula del hero, el gap, el anillo del CTA y la media query de movimiento reducido.",
+          "en": "Review the hero grid, gap, CTA ring, and the reduced-motion media query."
+        }
+      }
+    },
+    {
+      "id": "ex-m28-l02-01",
+      "lessonId": "m28-l02",
+      "family": "grid",
+      "title": {
+        "es": "Cuadrícula de tarjetas del proyecto",
+        "en": "Project card grid"
+      },
+      "prompt": {
+        "es": "Las tarjetas se apilan sin ritmo y repiten colores literales. Conviértelas en una cuadrícula automática y consume el token de superficie del sistema.",
+        "en": "The cards stack without rhythm and repeat literal colors. Turn them into an automatic grid and consume the system's surface token."
+      },
+      "instructions": {
+        "es": [
+          "Las columnas deben repetirse con auto-fit.",
+          "El tamaño debe declararse con minmax.",
+          "El espacio entre tarjetas debe ser 16px.",
+          "--color-surface debe valer #ffffff y usarse en .card.",
+          "El fondo de la tarjeta debe consumir var(--color-surface)."
+        ],
+        "en": [
+          "Columns must repeat with auto-fit.",
+          "The size must be declared with minmax.",
+          "The gap between cards must be 16px.",
+          "--color-surface must be #ffffff and be used on .card.",
+          "The card background must consume var(--color-surface)."
+        ]
+      },
+      "html": "<section class=\"cards\">\n  <article class=\"card\">Tokens</article>\n  <article class=\"card\">Layout</article>\n  <article class=\"card\">Estados</article>\n</section>",
+      "css": ".cards {\n  display: block;\n}\n\n.card {\n  padding: 1rem;\n  background-color: #ffffff;\n  border: 1px solid #d9d4c7;\n  border-radius: 0.75rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Las columnas usan auto-fit",
+            "en": "Columns use auto-fit"
+          },
+          "why": {
+            "es": "La cuadrícula debe adaptarse sin media queries.",
+            "en": "The grid must adapt without media queries."
+          },
+          "hint": {
+            "es": "Usa repeat(auto-fit, ...).",
+            "en": "Use repeat(auto-fit, ...)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".cards",
+            "property": "grid-template-columns",
+            "value": {
+              "kind": "contains",
+              "value": "auto-fit"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El tamaño usa minmax",
+            "en": "The size uses minmax"
+          },
+          "why": {
+            "es": "Las tarjetas necesitan un ancho mínimo legible.",
+            "en": "Cards need a readable minimum width."
+          },
+          "hint": {
+            "es": "Usa minmax(min(100%, 14rem), 1fr).",
+            "en": "Use minmax(min(100%, 14rem), 1fr)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".cards",
+            "property": "grid-template-columns",
+            "value": {
+              "kind": "contains",
+              "value": "minmax"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El espacio es 16px",
+            "en": "The gap is 16px"
+          },
+          "why": {
+            "es": "El ritmo entre tarjetas debe ser explícito.",
+            "en": "Rhythm between cards must be explicit."
+          },
+          "hint": {
+            "es": "Usa gap: 1rem.",
+            "en": "Use gap: 1rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".cards",
+            "property": "gap",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Existe el token de superficie",
+            "en": "The surface token exists"
+          },
+          "why": {
+            "es": "El color base debe ser una decisión del sistema.",
+            "en": "The base color must be a system decision."
+          },
+          "hint": {
+            "es": "Declara --color-surface: #ffffff en :root.",
+            "en": "Declare --color-surface: #ffffff on :root."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--color-surface",
+            "value": "#ffffff",
+            "usedBy": ".card"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La tarjeta consume el token",
+            "en": "The card consumes the token"
+          },
+          "why": {
+            "es": "El componente no debe repetir el color literal.",
+            "en": "The component must not repeat the literal color."
+          },
+          "hint": {
+            "es": "Usa background-color: var(--color-surface).",
+            "en": "Use background-color: var(--color-surface)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "background-color",
+            "value": {
+              "kind": "contains",
+              "value": "var(--color-surface)"
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "repeat(auto-fit, minmax(min(100%, 14rem), 1fr)) crea columnas sin media queries.",
+          "en": "repeat(auto-fit, minmax(min(100%, 14rem), 1fr)) creates columns without media queries."
+        },
+        {
+          "es": "El token debe declararse una vez y usarse en la tarjeta.",
+          "en": "The token must be declared once and used on the card."
+        }
+      ],
+      "solution": {
+        "css": ":root {\n  --color-surface: #ffffff;\n}\n\n.cards {\n  display: grid;\n  grid-template-columns: repeat(\n    auto-fit,\n    minmax(min(100%, 14rem), 1fr)\n  );\n  gap: 1rem;\n}\n\n.card {\n  padding: 1rem;\n  background-color: var(--color-surface);\n  border: 1px solid #d9d4c7;\n  border-radius: 0.75rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "capstone",
+        "grid",
+        "tokens"
+      ],
+      "concepts": [
+        "cuadricula-de-tarjetas",
+        "token-de-superficie"
+      ],
+      "moduleId": "m28",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Cuadrícula de tarjetas del proyecto» con un patrón reusable y un token.",
+          "en": "You solved “Project card grid” with a reusable pattern and a token."
+        },
+        "fail": {
+          "es": "Revisa repeat(auto-fit, minmax(...)), el gap y el token de superficie.",
+          "en": "Review repeat(auto-fit, minmax(...)), the gap, and the surface token."
+        }
+      }
+    },
+    {
+      "id": "ex-m28-l03-02",
+      "lessonId": "m28-l03",
+      "family": "capstone",
+      "title": {
+        "es": "Auditoría de contraste con tokens",
+        "en": "Contrast audit with tokens"
+      },
+      "prompt": {
+        "es": "El texto secundario del panel no alcanza contraste y el enlace no muestra foco. Crea un token de texto atenuado, úsalo en el párrafo y restaura el anillo de teclado.",
+        "en": "The panel's secondary text does not reach contrast and the link shows no focus. Create a muted text token, use it on the paragraph, and restore the keyboard ring."
+      },
+      "instructions": {
+        "es": [
+          "--color-text-muted debe valer #5b5346 y usarse en .panel-text.",
+          "El párrafo debe consumir var(--color-text-muted).",
+          "El texto debe alcanzar un contraste de 4.5:1 sobre el panel.",
+          "El enlace debe mostrar foco visible.",
+          "El anillo de foco debe medir 2px."
+        ],
+        "en": [
+          "--color-text-muted must be #5b5346 and be used on .panel-text.",
+          "The paragraph must consume var(--color-text-muted).",
+          "The text must reach 4.5:1 contrast on the panel.",
+          "The link must show visible focus.",
+          "The focus ring must be 2px wide."
+        ]
+      },
+      "html": "<article class=\"panel\">\n  <h2>Aviso</h2>\n  <p class=\"panel-text\">Texto secundario del panel.</p>\n  <a class=\"panel-link\" href=\"#\">Ver detalle</a>\n</article>",
+      "css": ".panel {\n  background-color: #f8edcf;\n  padding: 1.5rem;\n}\n\n.panel-text {\n  color: #8a8172;\n}\n\n.panel-link {\n  color: #0f766e;\n  outline: none;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "Existe el token de texto atenuado",
+            "en": "The muted text token exists"
+          },
+          "why": {
+            "es": "El color secundario debe ser una decisión del sistema.",
+            "en": "The secondary color must be a system decision."
+          },
+          "hint": {
+            "es": "Declara --color-text-muted: #5b5346 en :root.",
+            "en": "Declare --color-text-muted: #5b5346 on :root."
+          },
+          "check": {
+            "type": "custom-property",
+            "name": "--color-text-muted",
+            "value": "#5b5346",
+            "usedBy": ".panel-text"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El párrafo consume el token",
+            "en": "The paragraph consumes the token"
+          },
+          "why": {
+            "es": "El componente no debe repetir el color literal.",
+            "en": "The component must not repeat the literal color."
+          },
+          "hint": {
+            "es": "Usa color: var(--color-text-muted).",
+            "en": "Use color: var(--color-text-muted)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel-text",
+            "property": "color",
+            "value": {
+              "kind": "contains",
+              "value": "var(--color-text-muted)"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El texto alcanza 4.5:1",
+            "en": "The text reaches 4.5:1"
+          },
+          "why": {
+            "es": "El texto secundario debe ser legible sobre el fondo real.",
+            "en": "Secondary text must be readable on the real background."
+          },
+          "hint": {
+            "es": "Comprueba el contraste sobre el fondo crema, no sobre blanco.",
+            "en": "Check contrast on the cream background, not on white."
+          },
+          "check": {
+            "type": "contrast",
+            "selector": ".panel-text",
+            "min": 4.5
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El enlace muestra foco",
+            "en": "The link shows focus"
+          },
+          "why": {
+            "es": "La auditoría final no puede dejar el teclado sin señal.",
+            "en": "The final audit cannot leave the keyboard without a signal."
+          },
+          "hint": {
+            "es": "Quita outline: none y declara :focus-visible.",
+            "en": "Remove outline: none and declare :focus-visible."
+          },
+          "check": {
+            "type": "a11y-focus",
+            "selector": ".panel-link"
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El anillo mide 2px",
+            "en": "The ring is 2px"
+          },
+          "why": {
+            "es": "El foco debe ser perceptible y coherente con el sistema.",
+            "en": "Focus must be perceptible and consistent with the system."
+          },
+          "hint": {
+            "es": "Declara outline-width: 2px en .panel-link:focus-visible.",
+            "en": "Declare outline-width: 2px on .panel-link:focus-visible."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".panel-link:focus-visible",
+            "property": "outline-width",
+            "value": {
+              "px": 2,
+              "tolerance": 0.2
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Un token semántico describe el papel: --color-text-muted, no un hex en el nombre.",
+          "en": "A semantic token describes the role: --color-text-muted, not a hex in the name."
+        },
+        {
+          "es": "Comprueba el contraste sobre el fondo crema del panel, no sobre blanco.",
+          "en": "Check contrast on the panel's cream background, not on white."
+        }
+      ],
+      "solution": {
+        "css": ":root {\n  --color-text-muted: #5b5346;\n}\n\n.panel {\n  background-color: #f8edcf;\n  padding: 1.5rem;\n}\n\n.panel-text {\n  color: var(--color-text-muted);\n}\n\n.panel-link {\n  color: #0f766e;\n}\n\n.panel-link:focus-visible {\n  outline-width: 2px;\n  outline-style: solid;\n  outline-color: #1b1a16;\n  outline-offset: 2px;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "capstone",
+        "contraste",
+        "tokens",
+        "focus-visible"
+      ],
+      "concepts": [
+        "auditoria-de-contraste",
+        "token-de-texto"
+      ],
+      "moduleId": "m28",
+      "difficulty": "advanced",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Auditoría de contraste con tokens» cerrando color, contraste y foco.",
+          "en": "You solved “Contrast audit with tokens” by closing color, contrast, and focus."
+        },
+        "fail": {
+          "es": "Revisa el token, su uso en el párrafo y el anillo del enlace. El contraste se mide sobre el fondo crema.",
+          "en": "Review the token, its use on the paragraph, and the link ring. Contrast is measured on the cream background."
+        }
+      }
+    }
+  ]
+}

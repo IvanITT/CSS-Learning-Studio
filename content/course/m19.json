@@ -1,0 +1,768 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m19",
+    "order": 19,
+    "slug": "transforms-transitions-animations",
+    "title": {
+      "es": "Transforms, transitions y animaciones",
+      "en": "Transforms, transitions, and animations"
+    },
+    "summary": {
+      "es": "Movimiento con intención: transformar sin romper el flujo, transicionar solo lo necesario y animar con estado final, rendimiento y accesibilidad.",
+      "en": "Motion with intent: transforming without breaking flow, transitioning only what is needed, and animating with a final state, performance, and accessibility."
+    },
+    "level": "intermediate",
+    "prerequisites": [
+      "m12",
+      "m13"
+    ],
+    "estimatedMinutes": 60,
+    "plannedLessons": 3,
+    "tags": [
+      "transform",
+      "transition",
+      "animation",
+      "movimiento"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m19-l01",
+      "moduleId": "m19",
+      "order": 1,
+      "title": {
+        "es": "Transformaciones",
+        "en": "Transforms"
+      },
+      "dek": {
+        "es": "transform mueve, escala, rota e inclina una caja sin cambiar el flujo. El orden de las funciones y el origen cambian el resultado, y la propiedad crea contexto de apilamiento.",
+        "en": "transform moves, scales, rotates, and skews a box without changing the flow. Function order and origin change the result, and the property creates a stacking context."
+      },
+      "objectives": [
+        {
+          "es": "Componer varias funciones de transformación.",
+          "en": "Compose several transform functions."
+        },
+        {
+          "es": "Predecir el efecto de transform-origin y del orden.",
+          "en": "Predict the effect of transform-origin and order."
+        },
+        {
+          "es": "Elegir propiedades individuales cuando conviene.",
+          "en": "Choose individual properties when appropriate."
+        }
+      ],
+      "estimatedMinutes": 20,
+      "prerequisites": [
+        "m18-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "transform aplica una o varias funciones: translate() desplaza, scale() escala, rotate() gira y skew() inclina. No altera el espacio que la caja ocupa en el flujo: los hermanos siguen donde estaban, aunque visualmente el elemento se mueva o se superponga. transform-origin define el punto fijo de la transformación y por defecto es el centro de la caja.\n\nEl orden importa. rotate(45deg) translateX(40px) desplaza a lo largo del eje ya rotado, mientras que translateX(40px) rotate(45deg) desplaza primero y luego gira alrededor del origen. Las propiedades individuales translate, rotate y scale aplican el mismo efecto con un orden fijo y facilitan animaciones independientes. Además, cualquier transform distinta de none crea un contexto de apilamiento y un bloque contenedor para descendientes fixed.",
+            "en": "transform applies one or more functions: translate() moves, scale() scales, rotate() rotates, and skew() skews. It does not change the space the box occupies in the flow: siblings stay where they were, even if the element visually moves or overlaps. transform-origin defines the fixed point of the transformation and defaults to the center of the box.\n\nOrder matters. rotate(45deg) translateX(40px) moves along the already rotated axis, while translateX(40px) rotate(45deg) moves first and then rotates around the origin. The individual translate, rotate, and scale properties apply the same effect with a fixed order and make independent animations easier. Also, any transform other than none creates a stacking context and a containing block for fixed descendants."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Cuatro transformaciones y su origen",
+            "en": "Four transforms and their origin"
+          },
+          "code": ".icon {\n  display: inline-block;\n  transform: rotate(45deg);\n  transform-origin: center;\n}\n\n.card {\n  transform: translateY(-8px) scale(1.02);\n}\n\n.panel {\n  transform-origin: top left;\n  transform: skewX(-6deg);\n}\n\n.badge {\n  translate: 0 -4px;\n  rotate: 8deg;\n  scale: 1.05;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Funciones de transform",
+            "en": "Transform functions"
+          },
+          "headers": [
+            {
+              "es": "Función",
+              "en": "Function"
+            },
+            {
+              "es": "Efecto",
+              "en": "Effect"
+            },
+            {
+              "es": "Detalle",
+              "en": "Detail"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "translate()",
+                "en": "translate()"
+              },
+              {
+                "es": "Desplaza",
+                "en": "Moves"
+              },
+              {
+                "es": "No afecta al flujo ni al tamaño del hueco.",
+                "en": "Does not affect flow or the slot size."
+              }
+            ],
+            [
+              {
+                "es": "scale()",
+                "en": "scale()"
+              },
+              {
+                "es": "Escala",
+                "en": "Scales"
+              },
+              {
+                "es": "Los valores negativos reflejan la caja.",
+                "en": "Negative values mirror the box."
+              }
+            ],
+            [
+              {
+                "es": "rotate()",
+                "en": "rotate()"
+              },
+              {
+                "es": "Gira",
+                "en": "Rotates"
+              },
+              {
+                "es": "El ángulo positivo gira en sentido horario.",
+                "en": "A positive angle rotates clockwise."
+              }
+            ],
+            [
+              {
+                "es": "skew()",
+                "en": "skew()"
+              },
+              {
+                "es": "Inclina",
+                "en": "Skews"
+              },
+              {
+                "es": "Los ángulos grandes deforman el texto.",
+                "en": "Large angles distort text."
+              }
+            ],
+            [
+              {
+                "es": "perspective()",
+                "en": "perspective()"
+              },
+              {
+                "es": "Da profundidad",
+                "en": "Adds depth"
+              },
+              {
+                "es": "Necesita rotateX o rotateY para notarse.",
+                "en": "Needs rotateX or rotateY to be visible."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "La caja visual no es la caja del layout",
+            "en": "The visual box is not the layout box"
+          },
+          "body": {
+            "es": "Un elemento escalado puede tapar a un hermano o salirse de su contenedor sin generar scroll, porque el layout sigue usando su tamaño original. Si necesitas que el espacio acompañe al cambio, transform no es la herramienta.",
+            "en": "A scaled element can cover a sibling or leave its container without generating scroll, because layout still uses its original size. If the space must follow the change, transform is not the tool."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Poner transform en un inline no reemplazado",
+                "en": "Setting transform on a non-replaced inline"
+              },
+              "body": {
+                "es": "transform no se aplica a cajas inline no reemplazadas. Cambia a inline-block o block.",
+                "en": "transform does not apply to non-replaced inline boxes. Switch to inline-block or block."
+              }
+            },
+            {
+              "title": {
+                "es": "Cambiar el orden y esperar el mismo resultado",
+                "en": "Changing order and expecting the same result"
+              },
+              "body": {
+                "es": "Las funciones se componen; rotate antes de translate desplaza en un eje distinto. Prueba el orden en el navegador.",
+                "en": "Functions compose; rotate before translate moves along a different axis. Test the order in the browser."
+              }
+            },
+            {
+              "title": {
+                "es": "Olvidar el contexto que crea transform",
+                "en": "Forgetting the context transform creates"
+              },
+              "body": {
+                "es": "Un tooltip fixed dentro de un ancestro transformado se posiciona contra ese ancestro. Revisa la jerarquía antes de depurar.",
+                "en": "A fixed tooltip inside a transformed ancestor positions against that ancestor. Check the hierarchy before debugging."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué punto usa transform-origin por defecto?",
+            "en": "Which point does transform-origin use by default?"
+          },
+          "options": [
+            {
+              "es": "La esquina superior izquierda.",
+              "en": "The top-left corner."
+            },
+            {
+              "es": "El centro de la caja.",
+              "en": "The center of the box."
+            },
+            {
+              "es": "La esquina inferior derecha.",
+              "en": "The bottom-right corner."
+            },
+            {
+              "es": "El origen del documento.",
+              "en": "The document origin."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "El valor inicial es 50% 50%, el centro de la caja. Cambiarlo altera el punto alrededor del cual se escala o gira.",
+            "en": "The initial value is 50% 50%, the center of the box. Changing it alters the point around which it scales or rotates."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "transform no cambia el flujo ni el hueco del elemento.",
+              "en": "transform does not change flow or the element's slot."
+            },
+            {
+              "es": "El orden de las funciones y el origen determinan el resultado.",
+              "en": "Function order and origin determine the result."
+            },
+            {
+              "es": "transform crea contexto de apilamiento y bloque contenedor.",
+              "en": "transform creates a stacking context and containing block."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m19-l01-01",
+        "ex-m19-l01-02",
+        "ex-m19-l01-03"
+      ],
+      "relatedLessonIds": [
+        "m18-l03",
+        "m19-l02"
+      ],
+      "tags": [
+        "transform",
+        "transform-origin",
+        "3d"
+      ]
+    },
+    {
+      "id": "m19-l02",
+      "moduleId": "m19",
+      "order": 2,
+      "title": {
+        "es": "Transiciones",
+        "en": "Transitions"
+      },
+      "dek": {
+        "es": "Una transición interpola entre dos valores cuando una propiedad cambia. Solo funciona con propiedades animables, necesita un estado inicial y final, y debe respetar reduced motion.",
+        "en": "A transition interpolates between two values when a property changes. It only works with animatable properties, needs a start and end state, and must respect reduced motion."
+      },
+      "objectives": [
+        {
+          "es": "Desglosar transition en sus cuatro longhands.",
+          "en": "Break transition into its four longhands."
+        },
+        {
+          "es": "Elegir propiedades animables y evitar layout.",
+          "en": "Choose animatable properties and avoid layout."
+        },
+        {
+          "es": "Aplicar la transición en ambos sentidos y con starting-style.",
+          "en": "Apply transitions in both directions and with starting-style."
+        }
+      ],
+      "estimatedMinutes": 20,
+      "prerequisites": [
+        "m19-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "transition-property elige qué propiedades se animan; transition-duration, cuánto dura; transition-timing-function, la curva; y transition-delay, la espera. El atajo transition: opacity 200ms ease-out permite omitir valores, pero el orden de los tiempos importa: el primero es la duración y el segundo el retraso. El valor inicial de transition-property es all, y eso puede animar más de lo que quieres.\n\nPara que una transición funcione en ambos sentidos, declara la transición en el estado base, no solo en :hover. Solo se interpolan propiedades animables; display y height: auto no lo son de forma clásica, aunque allow-discrete y la interpolación de tamaño han mejorado el panorama. Animar transform y opacity suele ser más barato que animar width, top o box-shadow.",
+            "en": "transition-property chooses which properties animate; transition-duration, how long; transition-timing-function, the curve; and transition-delay, the wait. The shorthand transition: opacity 200ms ease-out lets you omit values, but time order matters: the first is duration and the second is delay. The initial value of transition-property is all, which can animate more than you want.\n\nFor a transition to work in both directions, declare it on the base state, not only on :hover. Only animatable properties interpolate; display and height: auto are not classic animatable values, although allow-discrete and size interpolation have improved the picture. Animating transform and opacity is usually cheaper than animating width, top, or box-shadow."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Una tarjeta que responde al puntero",
+            "en": "A card that responds to the pointer"
+          },
+          "code": ".card {\n  transition-property: transform, box-shadow;\n  transition-duration: 180ms;\n  transition-timing-function: ease-out;\n}\n\n.card:hover {\n  transform: translateY(-4px);\n  box-shadow: 0 12px 24px rgb(0 0 0 / 0.18);\n}\n\n.dialog {\n  opacity: 1;\n  transition: opacity 200ms ease-out, display 200ms allow-discrete;\n}\n\n.dialog[hidden] {\n  opacity: 0;\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Las cuatro piezas",
+            "en": "The four pieces"
+          },
+          "headers": [
+            {
+              "es": "Longhand",
+              "en": "Longhand"
+            },
+            {
+              "es": "Valor inicial",
+              "en": "Initial value"
+            },
+            {
+              "es": "Qué controla",
+              "en": "What it controls"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "transition-property",
+                "en": "transition-property"
+              },
+              {
+                "es": "all",
+                "en": "all"
+              },
+              {
+                "es": "Qué propiedades cambian.",
+                "en": "Which properties change."
+              }
+            ],
+            [
+              {
+                "es": "transition-duration",
+                "en": "transition-duration"
+              },
+              {
+                "es": "0s",
+                "en": "0s"
+              },
+              {
+                "es": "Cuánto tarda.",
+                "en": "How long it takes."
+              }
+            ],
+            [
+              {
+                "es": "transition-timing-function",
+                "en": "transition-timing-function"
+              },
+              {
+                "es": "ease",
+                "en": "ease"
+              },
+              {
+                "es": "La curva de velocidad.",
+                "en": "The speed curve."
+              }
+            ],
+            [
+              {
+                "es": "transition-delay",
+                "en": "transition-delay"
+              },
+              {
+                "es": "0s",
+                "en": "0s"
+              },
+              {
+                "es": "Cuánto espera antes de empezar.",
+                "en": "How long it waits before starting."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "@starting-style para la primera aparición",
+            "en": "starting-style for the first appearance"
+          },
+          "body": {
+            "es": "Una transición normal no se ejecuta cuando el elemento aparece por primera vez. @starting-style declara el estado desde el que debe animar al entrar, por ejemplo un diálogo que pasa de opacity 0 a 1.",
+            "en": "A normal transition does not run when the element first appears. @starting-style declares the state it should animate from on entry, for example a dialog going from opacity 0 to 1."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Declarar la transición solo en :hover",
+                "en": "Declaring the transition only on :hover"
+              },
+              "body": {
+                "es": "Al salir del hover, el elemento ya no tiene la regla y el cambio es instantáneo. Declara la transición en el estado base.",
+                "en": "When hover ends, the element no longer matches the rule and the change is instant. Declare the transition on the base state."
+              }
+            },
+            {
+              "title": {
+                "es": "Animar height: auto",
+                "en": "Animating height: auto"
+              },
+              "body": {
+                "es": "auto no es interpolable de forma clásica. Usa grid-template-rows, max-height controlado o la interpolación de tamaño cuando el soporte lo permita.",
+                "en": "auto is not classically interpolable. Use grid-template-rows, a controlled max-height, or size interpolation where support allows."
+              }
+            },
+            {
+              "title": {
+                "es": "Ignorar prefers-reduced-motion",
+                "en": "Ignoring prefers-reduced-motion"
+              },
+              "body": {
+                "es": "Una transición larga puede marear. Reduce o elimina el movimiento cuando la preferencia esté activa.",
+                "en": "A long transition can cause discomfort. Reduce or remove motion when the preference is active."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Dónde debe declararse transition para que funcione al entrar y al salir del estado?",
+            "en": "Where should transition be declared so it works entering and leaving the state?"
+          },
+          "options": [
+            {
+              "es": "Solo en :hover",
+              "en": "Only in :hover"
+            },
+            {
+              "es": "En el estado base del elemento",
+              "en": "On the element's base state"
+            },
+            {
+              "es": "En @keyframes",
+              "en": "In @keyframes"
+            },
+            {
+              "es": "En el selector universal",
+              "en": "On the universal selector"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "La transición debe estar presente en ambos estados. Si solo está en :hover, el retorno es inmediato.",
+            "en": "The transition must be present in both states. If it is only in :hover, the return is immediate."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "transition combina propiedad, duración, curva y retraso.",
+              "en": "transition combines property, duration, curve, and delay."
+            },
+            {
+              "es": "Declara la transición en la base para animar la ida y la vuelta.",
+              "en": "Declare the transition on the base to animate both ways."
+            },
+            {
+              "es": "transform y opacity son más baratas de animar que las propiedades de layout.",
+              "en": "transform and opacity are cheaper to animate than layout properties."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m19-l02-01",
+        "ex-m19-l02-02",
+        "ex-m19-l02-03"
+      ],
+      "relatedLessonIds": [
+        "m19-l01",
+        "m19-l03"
+      ],
+      "tags": [
+        "transition",
+        "animacion",
+        "starting-style"
+      ]
+    },
+    {
+      "id": "m19-l03",
+      "moduleId": "m19",
+      "order": 3,
+      "title": {
+        "es": "Animaciones con keyframes",
+        "en": "Animations with keyframes"
+      },
+      "dek": {
+        "es": "@keyframes describe una secuencia y animation la reproduce. A diferencia de una transición, no necesita un cambio de estado, pero exige controlar duración, repetición y accesibilidad.",
+        "en": "@keyframes describe a sequence and animation plays it. Unlike a transition, it does not need a state change, but it requires control over duration, repetition, and accessibility."
+      },
+      "objectives": [
+        {
+          "es": "Escribir @keyframes y aplicarlos con animation.",
+          "en": "Write @keyframes and apply them with animation."
+        },
+        {
+          "es": "Controlar fill-mode, iteration y direction.",
+          "en": "Control fill-mode, iteration, and direction."
+        },
+        {
+          "es": "Elegir propiedades eficientes y respetar reduced motion.",
+          "en": "Choose efficient properties and respect reduced motion."
+        }
+      ],
+      "estimatedMinutes": 20,
+      "prerequisites": [
+        "m19-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "@keyframes define estados con from y to, o con porcentajes. animation-name elige la secuencia; animation-duration, cuánto dura; animation-iteration-count, cuántas veces; animation-direction, si alterna; animation-fill-mode, qué pasa antes y después; animation-play-state, si corre o está en pausa. El atajo animation acepta muchos valores y el primer tiempo es la duración, el segundo el retraso.\n\nfill-mode: forwards conserva el último fotograma; both aplica también el primero durante el retraso. Una animación infinita debe poder pausarse y no debe ser la única forma de comunicar información. Al igual que las transiciones, transform y opacity son buenas candidatas; animar width, height o top provoca trabajo de layout en cada fotograma.",
+            "en": "@keyframes define states with from and to, or with percentages. animation-name chooses the sequence; animation-duration, how long it lasts; animation-iteration-count, how many times; animation-direction, whether it alternates; animation-fill-mode, what happens before and after; animation-play-state, whether it runs or pauses. The animation shorthand accepts many values, and the first time is duration, the second is delay.\n\nfill-mode: forwards keeps the last frame; both also applies the first one during the delay. An infinite animation must be pausable and must not be the only way to communicate information. As with transitions, transform and opacity are good candidates; animating width, height, or top triggers layout work on every frame."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Entrada de una tarjeta",
+            "en": "Card entrance"
+          },
+          "code": "@keyframes fade-up {\n  from {\n    opacity: 0;\n    transform: translateY(12px);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0);\n  }\n}\n\n.card {\n  animation-name: fade-up;\n  animation-duration: 400ms;\n  animation-timing-function: ease-out;\n  animation-fill-mode: both;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .card {\n    animation: none;\n  }\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Propiedades de animation",
+            "en": "animation properties"
+          },
+          "headers": [
+            {
+              "es": "Propiedad",
+              "en": "Property"
+            },
+            {
+              "es": "Valores habituales",
+              "en": "Common values"
+            },
+            {
+              "es": "Efecto",
+              "en": "Effect"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "animation-name",
+                "en": "animation-name"
+              },
+              {
+                "es": "fade-up",
+                "en": "fade-up"
+              },
+              {
+                "es": "Qué @keyframes usa.",
+                "en": "Which @keyframes it uses."
+              }
+            ],
+            [
+              {
+                "es": "animation-duration",
+                "en": "animation-duration"
+              },
+              {
+                "es": "400ms",
+                "en": "400ms"
+              },
+              {
+                "es": "Duración de una iteración.",
+                "en": "Length of one iteration."
+              }
+            ],
+            [
+              {
+                "es": "animation-iteration-count",
+                "en": "animation-iteration-count"
+              },
+              {
+                "es": "1, infinite",
+                "en": "1, infinite"
+              },
+              {
+                "es": "Cuántas veces se repite.",
+                "en": "How many times it repeats."
+              }
+            ],
+            [
+              {
+                "es": "animation-fill-mode",
+                "en": "animation-fill-mode"
+              },
+              {
+                "es": "none, forwards, both",
+                "en": "none, forwards, both"
+              },
+              {
+                "es": "Qué estilos quedan fuera del tiempo activo.",
+                "en": "Which styles remain outside active time."
+              }
+            ],
+            [
+              {
+                "es": "animation-play-state",
+                "en": "animation-play-state"
+              },
+              {
+                "es": "running, paused",
+                "en": "running, paused"
+              },
+              {
+                "es": "Permite pausar sin eliminar.",
+                "en": "Allows pausing without removing."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "Una animación no es un estado",
+            "en": "An animation is not a state"
+          },
+          "body": {
+            "es": "Si el resultado final solo existe por animation-fill-mode, el contenido puede perderse al recargar, al imprimir o con reduced motion. El estado final debe ser el estado normal de la página; la animación solo lo presenta.",
+            "en": "If the final result exists only through animation-fill-mode, content can be lost on reload, print, or reduced motion. The final state must be the page's normal state; the animation only presents it."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Animar todas las propiedades",
+                "en": "Animating every property"
+              },
+              "body": {
+                "es": "animation: all no existe, pero animar width, height y box-shadow a la vez castiga el rendimiento. Limita la animación a transform y opacity cuando puedas.",
+                "en": "animation: all does not exist, but animating width, height, and box-shadow together hurts performance. Limit animation to transform and opacity when possible."
+              }
+            },
+            {
+              "title": {
+                "es": "Olvidar el estado final",
+                "en": "Forgetting the final state"
+              },
+              "body": {
+                "es": "Sin fill-mode, la tarjeta vuelve a su estado inicial al terminar. Si el estado final importa, defínelo también fuera de la animación.",
+                "en": "Without fill-mode, the card returns to its initial state when finished. If the final state matters, define it outside the animation too."
+              }
+            },
+            {
+              "title": {
+                "es": "Dejar animaciones infinitas sin control",
+                "en": "Leaving infinite animations uncontrolled"
+              },
+              "body": {
+                "es": "Un movimiento perpetuo distrae y puede afectar a la accesibilidad. Ofrece pausa o desactívalo con reduced motion.",
+                "en": "Perpetual motion distracts and can affect accessibility. Offer a pause or disable it with reduced motion."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué valor de animation-fill-mode aplica el primer fotograma durante el retraso y conserva el último al terminar?",
+            "en": "Which animation-fill-mode value applies the first frame during the delay and keeps the last one at the end?"
+          },
+          "options": [
+            {
+              "es": "none",
+              "en": "none"
+            },
+            {
+              "es": "forwards",
+              "en": "forwards"
+            },
+            {
+              "es": "both",
+              "en": "both"
+            },
+            {
+              "es": "backwards",
+              "en": "backwards"
+            }
+          ],
+          "answer": 2,
+          "explanation": {
+            "es": "both combina backwards y forwards: aplica el estado inicial durante el retraso y mantiene el final después.",
+            "en": "both combines backwards and forwards: it applies the initial state during the delay and keeps the final one afterward."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "@keyframes define la secuencia; animation la reproduce.",
+              "en": "@keyframes defines the sequence; animation plays it."
+            },
+            {
+              "es": "fill-mode both controla el antes y el después.",
+              "en": "fill-mode both controls before and after."
+            },
+            {
+              "es": "El estado final debe existir fuera de la animación.",
+              "en": "The final state must exist outside the animation."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m19-l03-01",
+        "ex-m19-l03-02",
+        "ex-m19-l03-03",
+        "ex-m19-l03-04"
+      ],
+      "relatedLessonIds": [
+        "m19-l01",
+        "m19-l02"
+      ],
+      "tags": [
+        "keyframes",
+        "animation",
+        "rendimiento"
+      ]
+    }
+  ]
+}

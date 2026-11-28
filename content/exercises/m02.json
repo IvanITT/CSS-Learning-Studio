@@ -1,0 +1,990 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m02",
+  "exercises": [
+    {
+      "id": "ex-m02-l01-01",
+      "lessonId": "m02-l01",
+      "family": "declarations",
+      "title": {
+        "es": "Tipografía del documento",
+        "en": "Document typography"
+      },
+      "prompt": {
+        "es": "La hoja externa debe definir una base tipográfica coherente para toda la página.",
+        "en": "The external sheet must define a coherent typographic base for the whole page."
+      },
+      "instructions": {
+        "es": [
+          "Aplica al body una familia con serif de reserva.",
+          "Haz que el h1 use #0f766e y 2rem.",
+          "Da al párrafo .lead una altura de línea de 1.7."
+        ],
+        "en": [
+          "Give body a family with a serif fallback.",
+          "Make h1 use #0f766e and 2rem.",
+          "Give .lead a line height of 1.7."
+        ]
+      },
+      "html": "<main class=\"page\">\n  <h1>Revista CSS</h1>\n  <p class=\"lead\">Ideas claras para escribir mejores hojas de estilo.</p>\n</main>",
+      "css": "/* Estilos base */\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El body usa una familia con serif",
+            "en": "Body uses a serif family"
+          },
+          "why": {
+            "es": "La base se hereda.",
+            "en": "The base is inherited."
+          },
+          "hint": {
+            "es": "Usa body y font-family con serif al final.",
+            "en": "Use body and font-family with serif at the end."
+          },
+          "check": {
+            "type": "rule",
+            "selector": "body",
+            "property": "font-family",
+            "value": {
+              "kind": "contains",
+              "value": "serif"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El h1 es verde azulado",
+            "en": "H1 is teal"
+          },
+          "why": {
+            "es": "Marca la jerarquía.",
+            "en": "It marks hierarchy."
+          },
+          "hint": {
+            "es": "Añade color: #0f766e al h1.",
+            "en": "Add color: #0f766e to h1."
+          },
+          "check": {
+            "type": "computed",
+            "selector": "h1",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El h1 mide 2rem",
+            "en": "H1 is 2rem"
+          },
+          "why": {
+            "es": "Un titular necesita presencia.",
+            "en": "A heading needs presence."
+          },
+          "hint": {
+            "es": "Usa font-size: 2rem.",
+            "en": "Use font-size: 2rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": "h1",
+            "property": "font-size",
+            "equals": {
+              "px": 32,
+              "tolerance": 1
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El lead tiene altura de línea 1.7",
+            "en": ".lead has line-height 1.7"
+          },
+          "why": {
+            "es": "Mejora la lectura.",
+            "en": "It improves reading."
+          },
+          "hint": {
+            "es": "Añade line-height: 1.7 a .lead.",
+            "en": "Add line-height: 1.7 to .lead."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".lead",
+            "property": "line-height",
+            "equals": {
+              "px": 27.2,
+              "tolerance": 0.8
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por body y h1; son reglas independientes.",
+          "en": "Start with body and h1; they are independent rules."
+        },
+        {
+          "es": "La familia puede ser Georgia, serif.",
+          "en": "The family can be Georgia, serif."
+        },
+        {
+          "es": "Calcula 1.7 × 16px si necesitas comprobar la altura.",
+          "en": "Calculate 1.7 × 16px if you need to check the height."
+        }
+      ],
+      "solution": {
+        "css": "body {\n  font-family: Georgia, serif;\n}\n\nh1 {\n  color: #0f766e;\n  font-size: 2rem;\n}\n\n.lead {\n  line-height: 1.7;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "tipografia",
+        "body",
+        "jerarquia"
+      ],
+      "concepts": [
+        "herencia",
+        "unidades-rem"
+      ],
+      "moduleId": "m02",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Tipografía del documento» con reglas claras y verificables.",
+          "en": "You solved “Document typography” with clear, checkable rules."
+        },
+        "fail": {
+          "es": "Algunos requisitos aún no se cumplen. Revisa cada punto y vuelve a ejecutar.",
+          "en": "Some requirements are not met yet. Review each item and run again."
+        }
+      }
+    },
+    {
+      "id": "ex-m02-l01-02",
+      "lessonId": "m02-l01",
+      "family": "selectors",
+      "title": {
+        "es": "Agrupa selectores",
+        "en": "Group selectors"
+      },
+      "prompt": {
+        "es": "Los títulos comparten color. Escríbelo una sola vez con un selector agrupado.",
+        "en": "The headings share a color. Write it once with a grouped selector."
+      },
+      "instructions": {
+        "es": [
+          "Agrupa h1 y h2 en una misma regla.",
+          "Dales el color #0f766e.",
+          "Mantén el párrafo con el color #413e36."
+        ],
+        "en": [
+          "Group h1 and h2 in one rule.",
+          "Give them #0f766e.",
+          "Keep the paragraph at #413e36."
+        ]
+      },
+      "html": "<h1 class=\"title\">Guía de estilos</h1>\n<h2 class=\"title\">Componentes</h2>\n<p class=\"lead\">Menos repetición, más claridad.</p>",
+      "css": ".title {\n  color: #0f766e;\n}\n\n.lead {\n  color: #413e36;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "h2 aparece como selector de tipo",
+            "en": "h2 appears as a type selector"
+          },
+          "why": {
+            "es": "La agrupación usa h1 y h2 en la fuente.",
+            "en": "The grouping uses h1 and h2 in the source."
+          },
+          "hint": {
+            "es": "Escribe h1, h2 { ... }.",
+            "en": "Write h1, h2 { ... }."
+          },
+          "check": {
+            "type": "selector-usage",
+            "selector": "h2"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El h1 es verde azulado",
+            "en": "H1 is teal"
+          },
+          "why": {
+            "es": "El resultado debe mantenerse.",
+            "en": "The result must remain."
+          },
+          "hint": {
+            "es": "Verifica el color computado.",
+            "en": "Check the computed color."
+          },
+          "check": {
+            "type": "computed",
+            "selector": "h1",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El h2 es verde azulado",
+            "en": "H2 is teal"
+          },
+          "why": {
+            "es": "Ambos títulos comparten el estilo.",
+            "en": "Both headings share the style."
+          },
+          "hint": {
+            "es": "La regla agrupada debe cubrirlos.",
+            "en": "The grouped rule must cover them."
+          },
+          "check": {
+            "type": "computed",
+            "selector": "h2",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El lead conserva su color",
+            "en": ".lead keeps its color"
+          },
+          "why": {
+            "es": "La agrupación no debe romper el resto.",
+            "en": "Grouping must not break the rest."
+          },
+          "hint": {
+            "es": "Deja .lead con #413e36.",
+            "en": "Leave .lead at #413e36."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".lead",
+            "property": "color",
+            "equals": "#413e36"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Una regla puede tener varios selectores separados por coma.",
+          "en": "One rule can have several comma-separated selectors."
+        },
+        {
+          "es": "Sustituye .title por h1, h2.",
+          "en": "Replace .title with h1, h2."
+        },
+        {
+          "es": "No cambies .lead.",
+          "en": "Do not change .lead."
+        }
+      ],
+      "solution": {
+        "css": "h1, h2 {\n  color: #0f766e;\n}\n\n.lead {\n  color: #413e36;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "selectores",
+        "agrupacion"
+      ],
+      "concepts": [
+        "selector-agrupado"
+      ],
+      "moduleId": "m02",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Agrupa selectores» con reglas claras y verificables.",
+          "en": "You solved “Group selectors” with clear, checkable rules."
+        },
+        "fail": {
+          "es": "Algunos requisitos aún no se cumplen. Revisa cada punto y vuelve a ejecutar.",
+          "en": "Some requirements are not met yet. Review each item and run again."
+        }
+      }
+    },
+    {
+      "id": "ex-m02-l02-01",
+      "lessonId": "m02-l02",
+      "family": "fix",
+      "title": {
+        "es": "El orden decide",
+        "en": "Order decides"
+      },
+      "prompt": {
+        "es": "Dos reglas del mismo selector se contradicen. Haz que gane el color correcto sin añadir más especificidad.",
+        "en": "Two rules for the same selector conflict. Make the correct color win without adding specificity."
+      },
+      "instructions": {
+        "es": [
+          "El aviso debe terminar en #0f766e.",
+          "El padding debe ser 0.75rem.",
+          "Mantén dos reglas .alert, sin !important."
+        ],
+        "en": [
+          "The alert must end up #0f766e.",
+          "Padding must be 0.75rem.",
+          "Keep two .alert rules, without !important."
+        ]
+      },
+      "html": "<p class=\"alert\">Tu progreso se guarda localmente.</p>",
+      "css": ".alert {\n  color: #0f766e;\n  padding: 0.75rem;\n}\n\n.alert {\n  color: #b42318;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El color computado es #0f766e",
+            "en": "Computed color is #0f766e"
+          },
+          "why": {
+            "es": "La última regla del mismo selector gana si la especificidad es igual.",
+            "en": "The last rule for the same selector wins when specificity is equal."
+          },
+          "hint": {
+            "es": "Mueve la regla teal después de la roja o elimina la roja.",
+            "en": "Move the teal rule after the red one or remove the red one."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".alert",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El padding es 0.75rem",
+            "en": "Padding is 0.75rem"
+          },
+          "why": {
+            "es": "El orden no debe perder el resto de la regla.",
+            "en": "Order must not lose the rest of the rule."
+          },
+          "hint": {
+            "es": "Conserva padding en la regla final.",
+            "en": "Keep padding in the final rule."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".alert",
+            "property": "padding",
+            "equals": {
+              "px": 12,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "No se usa !important",
+            "en": "No !important is used"
+          },
+          "why": {
+            "es": "Resolver el conflicto con orden es más mantenible.",
+            "en": "Resolving the conflict with order is more maintainable."
+          },
+          "hint": {
+            "es": "Elimina !important si lo añadiste.",
+            "en": "Remove !important if you added it."
+          },
+          "check": {
+            "type": "important",
+            "expected": false
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El aviso tiene fondo claro",
+            "en": "The alert has a light background"
+          },
+          "why": {
+            "es": "El color de fondo completa el componente.",
+            "en": "The background completes the component."
+          },
+          "hint": {
+            "es": "Añade background: #f0fdfa.",
+            "en": "Add background: #f0fdfa."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".alert",
+            "property": "background-color",
+            "equals": "#f0fdfa"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "La cascada aplica la última regla si todo lo demás empata.",
+          "en": "The cascade applies the last rule when everything else ties."
+        },
+        {
+          "es": "Puedes unir ambas reglas en una sola.",
+          "en": "You can merge both rules into one."
+        },
+        {
+          "es": "No necesitas !important.",
+          "en": "You do not need !important."
+        }
+      ],
+      "solution": {
+        "css": ".alert {\n  padding: 0.75rem;\n  background: #f0fdfa;\n  color: #0f766e;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "cascada",
+        "orden",
+        "importante"
+      ],
+      "concepts": [
+        "orden-de-origen",
+        "especificidad"
+      ],
+      "moduleId": "m02",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «El orden decide» con reglas claras y verificables.",
+          "en": "You solved “Order decides” with clear, checkable rules."
+        },
+        "fail": {
+          "es": "Algunos requisitos aún no se cumplen. Revisa cada punto y vuelve a ejecutar.",
+          "en": "Some requirements are not met yet. Review each item and run again."
+        }
+      }
+    },
+    {
+      "id": "ex-m02-l02-02",
+      "lessonId": "m02-l02",
+      "family": "fix",
+      "title": {
+        "es": "Sin !important",
+        "en": "Without !important"
+      },
+      "prompt": {
+        "es": "Una regla usa !important para imponerse. Reemplázala por una solución basada en orden y estructura.",
+        "en": "A rule uses !important to win. Replace it with a solution based on order and structure."
+      },
+      "instructions": {
+        "es": [
+          "El notice debe ser #0f766e.",
+          "No debe quedar ningún !important.",
+          "Mantén el padding de 1rem."
+        ],
+        "en": [
+          "The notice must be #0f766e.",
+          "No !important should remain.",
+          "Keep 1rem padding."
+        ]
+      },
+      "html": "<div class=\"notice\">\n  <strong>Nuevo:</strong> progreso guardado.\n</div>",
+      "css": ".notice {\n  color: #b42318 !important;\n  padding: 1rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El notice es #0f766e",
+            "en": "The notice is #0f766e"
+          },
+          "why": {
+            "es": "El color debe venir de la hoja, sin fuerza extra.",
+            "en": "The color must come from the sheet without extra force."
+          },
+          "hint": {
+            "es": "Cambia el color y elimina !important.",
+            "en": "Change the color and remove !important."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".notice",
+            "property": "color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "No se usa !important",
+            "en": "No !important is used"
+          },
+          "why": {
+            "es": "La cascada se mantiene legible.",
+            "en": "The cascade stays readable."
+          },
+          "hint": {
+            "es": "Borra !important de la declaración.",
+            "en": "Delete !important from the declaration."
+          },
+          "check": {
+            "type": "important",
+            "expected": false
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El padding es 1rem",
+            "en": "Padding is 1rem"
+          },
+          "why": {
+            "es": "El componente conserva su espacio.",
+            "en": "The component keeps its spacing."
+          },
+          "hint": {
+            "es": "Mantén padding: 1rem.",
+            "en": "Keep padding: 1rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".notice",
+            "property": "padding",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "Existe una regla .notice con el color correcto",
+            "en": "A .notice rule has the correct color"
+          },
+          "why": {
+            "es": "El resultado debe venir de una regla explícita.",
+            "en": "The result must come from an explicit rule."
+          },
+          "hint": {
+            "es": "Actualiza la regla .notice.",
+            "en": "Update the .notice rule."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".notice",
+            "property": "color",
+            "value": "#0f766e"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Elimina !important y cambia el valor.",
+          "en": "Remove !important and change the value."
+        },
+        {
+          "es": "No añadas otra regla si puedes corregir la existente.",
+          "en": "Do not add another rule if you can fix the existing one."
+        }
+      ],
+      "solution": {
+        "css": ".notice {\n  color: #0f766e;\n  padding: 1rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "cascada",
+        "mantenibilidad",
+        "importante"
+      ],
+      "concepts": [
+        "especificidad",
+        "importante"
+      ],
+      "moduleId": "m02",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Sin !important» con reglas claras y verificables.",
+          "en": "You solved “Without !important” with clear, checkable rules."
+        },
+        "fail": {
+          "es": "Algunos requisitos aún no se cumplen. Revisa cada punto y vuelve a ejecutar.",
+          "en": "Some requirements are not met yet. Review each item and run again."
+        }
+      }
+    },
+    {
+      "id": "ex-m02-l03-01",
+      "lessonId": "m02-l03",
+      "family": "component",
+      "title": {
+        "es": "Una clase reutilizable",
+        "en": "One reusable class"
+      },
+      "prompt": {
+        "es": "Tres etiquetas deben compartir el mismo estilo. Aplícalo con una clase en lugar de repetir reglas por etiqueta.",
+        "en": "Three tags must share the same style. Apply it with a class instead of repeating element rules."
+      },
+      "instructions": {
+        "es": [
+          "La clase .tag debe tener fondo #f8edcf.",
+          "Su padding debe ser 0.25rem 0.6rem.",
+          "Su radio debe ser 999px."
+        ],
+        "en": [
+          "The .tag class must have a #f8edcf background.",
+          "Its padding must be 0.25rem 0.6rem.",
+          "Its radius must be 999px."
+        ]
+      },
+      "html": "<div class=\"tags\">\n  <span class=\"tag\">HTML</span>\n  <span class=\"tag\">CSS</span>\n  <span class=\"tag\">Accesibilidad</span>\n</div>",
+      "css": ".tags {\n  display: flex;\n  gap: 0.5rem;\n}\n\n.tag {\n  color: #946200;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La clase .tag tiene fondo #f8edcf",
+            "en": ".tag has a #f8edcf background"
+          },
+          "why": {
+            "es": "Una clase reutilizable evita repetir el estilo.",
+            "en": "A reusable class avoids repeating the style."
+          },
+          "hint": {
+            "es": "Añade background-color a .tag.",
+            "en": "Add background-color to .tag."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".tag",
+            "property": "background-color",
+            "equals": "#f8edcf"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El padding es 0.25rem 0.6rem",
+            "en": "Padding is 0.25rem 0.6rem"
+          },
+          "why": {
+            "es": "El espaciado interior define la etiqueta.",
+            "en": "Inner spacing defines the tag."
+          },
+          "hint": {
+            "es": "Usa padding: 0.25rem 0.6rem.",
+            "en": "Use padding: 0.25rem 0.6rem."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".tag",
+            "property": "padding-top",
+            "equals": {
+              "px": 4,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El radio es 999px",
+            "en": "Radius is 999px"
+          },
+          "why": {
+            "es": "Completa la forma de píldora.",
+            "en": "It completes the pill shape."
+          },
+          "hint": {
+            "es": "Añade border-radius: 999px.",
+            "en": "Add border-radius: 999px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".tag",
+            "property": "border-radius",
+            "equals": {
+              "px": 999,
+              "tolerance": 1
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El texto conserva #946200",
+            "en": "Text keeps #946200"
+          },
+          "why": {
+            "es": "El color acompaña al fondo.",
+            "en": "The color supports the background."
+          },
+          "hint": {
+            "es": "Mantén color: #946200.",
+            "en": "Keep color: #946200."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".tag",
+            "property": "color",
+            "equals": "#946200"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Añade las propiedades a la regla .tag existente.",
+          "en": "Add the properties to the existing .tag rule."
+        },
+        {
+          "es": "El padding horizontal es 0.6rem.",
+          "en": "The horizontal padding is 0.6rem."
+        }
+      ],
+      "solution": {
+        "css": ".tags {\n  display: flex;\n  gap: 0.5rem;\n}\n\n.tag {\n  color: #946200;\n  background-color: #f8edcf;\n  padding: 0.25rem 0.6rem;\n  border-radius: 999px;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "componentes",
+        "clases",
+        "reutilizacion"
+      ],
+      "concepts": [
+        "clase-reutilizable"
+      ],
+      "moduleId": "m02",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Una clase reutilizable» con reglas claras y verificables.",
+          "en": "You solved “One reusable class” with clear, checkable rules."
+        },
+        "fail": {
+          "es": "Algunos requisitos aún no se cumplen. Revisa cada punto y vuelve a ejecutar.",
+          "en": "Some requirements are not met yet. Review each item and run again."
+        }
+      }
+    },
+    {
+      "id": "ex-m02-l03-02",
+      "lessonId": "m02-l03",
+      "family": "component",
+      "title": {
+        "es": "Botón base y variante",
+        "en": "Base button and variant"
+      },
+      "prompt": {
+        "es": "Dos botones comparten la base y uno añade una variante. Evita duplicar todas las propiedades.",
+        "en": "Two buttons share a base and one adds a variant. Avoid duplicating every property."
+      },
+      "instructions": {
+        "es": [
+          ".btn debe tener padding 0.5rem 1rem y radio 8px.",
+          "El botón base debe tener fondo #0f766e y texto blanco.",
+          "La variante .btn--ghost debe tener fondo transparente."
+        ],
+        "en": [
+          ".btn must have 0.5rem 1rem padding and an 8px radius.",
+          "The base button must have a #0f766e background and white text.",
+          "The .btn--ghost variant must have a transparent background."
+        ]
+      },
+      "html": "<div class=\"actions\">\n  <button class=\"btn\">Guardar</button>\n  <button class=\"btn btn--ghost\">Cancelar</button>\n</div>",
+      "css": ".actions {\n  display: flex;\n  gap: 0.5rem;\n}\n\n.btn {\n  border: 1px solid #0f766e;\n}\n\n.btn--ghost {\n  color: #0f766e;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El padding base es 0.5rem 1rem",
+            "en": "Base padding is 0.5rem 1rem"
+          },
+          "why": {
+            "es": "La base se comparte.",
+            "en": "The base is shared."
+          },
+          "hint": {
+            "es": "Añade padding a .btn.",
+            "en": "Add padding to .btn."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".btn",
+            "property": "padding-top",
+            "equals": {
+              "px": 8,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El radio base es 8px",
+            "en": "Base radius is 8px"
+          },
+          "why": {
+            "es": "El componente mantiene su forma.",
+            "en": "The component keeps its shape."
+          },
+          "hint": {
+            "es": "Usa border-radius: 8px.",
+            "en": "Use border-radius: 8px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".btn",
+            "property": "border-radius",
+            "equals": {
+              "px": 8,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La base es verde azulado con texto claro",
+            "en": "Base is teal with light text"
+          },
+          "why": {
+            "es": "La variante no debe perder la base.",
+            "en": "The variant must not lose the base."
+          },
+          "hint": {
+            "es": "Añade background y color a .btn.",
+            "en": "Add background and color to .btn."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".btn",
+            "property": "background-color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La variante tiene fondo transparente",
+            "en": "The variant has a transparent background"
+          },
+          "why": {
+            "es": "La variante sobrescribe solo lo necesario.",
+            "en": "The variant overrides only what is needed."
+          },
+          "hint": {
+            "es": "Añade background: transparent a .btn--ghost.",
+            "en": "Add background: transparent to .btn--ghost."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".btn--ghost",
+            "property": "background-color",
+            "equals": "rgba(0, 0, 0, 0)"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Define la base en .btn y la diferencia en .btn--ghost.",
+          "en": "Define the base in .btn and the difference in .btn--ghost."
+        },
+        {
+          "es": "Transparent se computa como rgba(0, 0, 0, 0).",
+          "en": "Transparent computes to rgba(0, 0, 0, 0)."
+        }
+      ],
+      "solution": {
+        "css": ".actions {\n  display: flex;\n  gap: 0.5rem;\n}\n\n.btn {\n  border: 1px solid #0f766e;\n  padding: 0.5rem 1rem;\n  border-radius: 8px;\n  background: #0f766e;\n  color: #ffffff;\n}\n\n.btn--ghost {\n  color: #0f766e;\n  background: transparent;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "componentes",
+        "variantes",
+        "botones"
+      ],
+      "concepts": [
+        "clase-base",
+        "modificador"
+      ],
+      "moduleId": "m02",
+      "difficulty": "beginner",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Botón base y variante» con reglas claras y verificables.",
+          "en": "You solved “Base button and variant” with clear, checkable rules."
+        },
+        "fail": {
+          "es": "Algunos requisitos aún no se cumplen. Revisa cada punto y vuelve a ejecutar.",
+          "en": "Some requirements are not met yet. Review each item and run again."
+        }
+      }
+    }
+  ]
+}

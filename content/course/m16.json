@@ -1,0 +1,706 @@
+{
+  "schemaVersion": 1,
+  "module": {
+    "id": "m16",
+    "order": 16,
+    "slug": "container-queries",
+    "title": {
+      "es": "Container queries y patrones modernos",
+      "en": "Container queries and modern patterns"
+    },
+    "summary": {
+      "es": "Consultas basadas en el espacio del componente, no en la pantalla. La herramienta para componentes verdaderamente reutilizables, con una base sólida y mejora progresiva.",
+      "en": "Queries based on a component's space, not the screen. The tool for truly reusable components, with a solid base and progressive enhancement."
+    },
+    "level": "intermediate",
+    "prerequisites": [
+      "m15"
+    ],
+    "estimatedMinutes": 54,
+    "plannedLessons": 3,
+    "tags": [
+      "container-queries",
+      "componentes",
+      "responsive"
+    ]
+  },
+  "lessons": [
+    {
+      "id": "m16-l01",
+      "moduleId": "m16",
+      "order": 1,
+      "title": {
+        "es": "Consultar el contenedor",
+        "en": "Querying the container"
+      },
+      "dek": {
+        "es": "Una container query pregunta por el ancho de un contenedor, no por el de la pantalla. Eso permite que un mismo componente se adapte a la barra lateral o al contenido principal.",
+        "en": "A container query asks about a container's width, not the screen's. That lets the same component adapt to a sidebar or to the main content."
+      },
+      "objectives": [
+        {
+          "es": "Declarar container-type y container-name.",
+          "en": "Declare container-type and container-name."
+        },
+        {
+          "es": "Escribir @container con una condición de ancho.",
+          "en": "Write @container with a width condition."
+        },
+        {
+          "es": "Usar unidades cqi para tamaños relativos al contenedor.",
+          "en": "Use cqi units for container-relative sizes."
+        }
+      ],
+      "estimatedMinutes": 18,
+      "prerequisites": [
+        "m15-l03"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "container-type: inline-size convierte un elemento en contenedor consultable y aplica contención en el eje inline. container-name le da un nombre para que las consultas no dependan del contenedor más cercano por accidente. Después, @container tarjeta (min-width: 30rem) aplica reglas a los descendientes cuando ese contenedor mide al menos 30rem de ancho.\n\nLa consulta se hace contra un ancestro, nunca contra el propio elemento: un componente no puede cambiar su contenedor desde dentro. Si no hay ningún contenedor adecuado, la regla no se aplica y quedan los estilos base. Las unidades cqi, cqw, cqh y compañía se resuelven contra el contenedor consultado, lo que permite escalar espacios y tipografía con el componente y no con la ventana.",
+            "en": "container-type: inline-size turns an element into a queryable container and applies containment on the inline axis. container-name gives it a name so queries do not accidentally depend on the nearest container. Then, @container card (min-width: 30rem) applies rules to descendants when that container is at least 30rem wide.\n\nThe query targets an ancestor, never the element itself: a component cannot change its container from inside. If there is no suitable container, the rule does not apply and the base styles remain. The cqi, cqw, cqh units and friends resolve against the queried container, which lets spacing and typography scale with the component instead of the window."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "La misma tarjeta en dos anchos",
+            "en": "The same card at two widths"
+          },
+          "code": ".card-slot {\n  container-type: inline-size;\n  container-name: card;\n}\n\n.card {\n  display: block;\n}\n\n@container card (min-width: 26rem) {\n  .card {\n    display: flex;\n    gap: 1rem;\n  }\n}\n\n.card .meta {\n  font-size: clamp(0.75rem, 3cqi, 1rem);\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Media query frente a container query",
+            "en": "Media query versus container query"
+          },
+          "headers": [
+            {
+              "es": "Pregunta",
+              "en": "Question"
+            },
+            {
+              "es": "Responde",
+              "en": "Answers"
+            },
+            {
+              "es": "Cuándo usarla",
+              "en": "When to use it"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "@media",
+                "en": "@media"
+              },
+              {
+                "es": "El viewport o el entorno",
+                "en": "The viewport or environment"
+              },
+              {
+                "es": "Estructura de página y preferencias.",
+                "en": "Page structure and preferences."
+              }
+            ],
+            [
+              {
+                "es": "@container (width)",
+                "en": "@container (width)"
+              },
+              {
+                "es": "El ancho de un contenedor",
+                "en": "A container's width"
+              },
+              {
+                "es": "Componentes reutilizables en huecos distintos.",
+                "en": "Reusable components in different slots."
+              }
+            ],
+            [
+              {
+                "es": "@container style()",
+                "en": "@container style()"
+              },
+              {
+                "es": "El valor de una custom property",
+                "en": "A custom property's value"
+              },
+              {
+                "es": "Variantes declaradas por el padre.",
+                "en": "Variants declared by the parent."
+              }
+            ],
+            [
+              {
+                "es": "Unidades cqi",
+                "en": "cqi units"
+              },
+              {
+                "es": "El contenedor consultado",
+                "en": "The queried container"
+              },
+              {
+                "es": "Espaciado y texto ligados al componente.",
+                "en": "Spacing and text tied to the component."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "container-type: size exige altura",
+            "en": "container-type: size needs a height"
+          },
+          "body": {
+            "es": "size aplica contención en ambos ejes. Si el contenedor no tiene una altura definida, su altura puede colapsar porque deja de depender del contenido. Para componentes que crecen con el texto, inline-size es la opción segura.",
+            "en": "size applies containment on both axes. If the container has no definite height, its height can collapse because it no longer depends on content. For components that grow with text, inline-size is the safe choice."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Consultar el propio elemento",
+                "en": "Querying the element itself"
+              },
+              "body": {
+                "es": "Un elemento no es su propio contenedor. La consulta se resuelve contra un ancestro con container-type; si no existe, no se aplica.",
+                "en": "An element is not its own container. The query resolves against an ancestor with container-type; if none exists, it does not apply."
+              }
+            },
+            {
+              "title": {
+                "es": "Olvidar los estilos base",
+                "en": "Forgetting base styles"
+              },
+              "body": {
+                "es": "Si toda la apariencia vive dentro de @container, un navegador sin soporte muestra un componente roto. Escribe primero el caso simple fuera de la consulta.",
+                "en": "If all appearance lives inside @container, a browser without support shows a broken component. Write the simple case outside the query first."
+              }
+            },
+            {
+              "title": {
+                "es": "Mezclar nombres de contenedor",
+                "en": "Mixing container names"
+              },
+              "body": {
+                "es": "Dos contenedores con el mismo nombre hacen que la consulta dependa del más cercano. Nombra según el papel, no según el componente.",
+                "en": "Two containers with the same name make the query depend on the nearest one. Name by role, not by component."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Qué valor de container-type permite consultar el ancho sin arriesgar la altura?",
+            "en": "Which container-type value allows width queries without risking the height?"
+          },
+          "options": [
+            {
+              "es": "normal",
+              "en": "normal"
+            },
+            {
+              "es": "inline-size",
+              "en": "inline-size"
+            },
+            {
+              "es": "size",
+              "en": "size"
+            },
+            {
+              "es": "block-size",
+              "en": "block-size"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "inline-size aplica contención solo en el eje inline, así que la altura sigue dependiendo del contenido. size contiene ambos ejes y puede colapsar sin altura definida.",
+            "en": "inline-size applies containment only on the inline axis, so height still depends on content. size contains both axes and can collapse without a definite height."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "container-type: inline-size crea un contenedor consultable por ancho.",
+              "en": "container-type: inline-size creates a width-queryable container."
+            },
+            {
+              "es": "@container consulta un ancestro, nunca el propio elemento.",
+              "en": "A query targets an ancestor, never the element itself."
+            },
+            {
+              "es": "cqi escala con el contenedor, no con el viewport.",
+              "en": "cqi scales with the container, not the viewport."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m16-l01-01",
+        "ex-m16-l01-02",
+        "ex-m16-l01-03"
+      ],
+      "relatedLessonIds": [
+        "m15-l01",
+        "m16-l02"
+      ],
+      "tags": [
+        "container-queries",
+        "container-type",
+        "cqi"
+      ]
+    },
+    {
+      "id": "m16-l02",
+      "moduleId": "m16",
+      "order": 2,
+      "title": {
+        "es": "Patrones con container queries",
+        "en": "Patterns with container queries"
+      },
+      "dek": {
+        "es": "La consulta de contenedor brilla en componentes que aparecen en contextos de distinto ancho. También existen consultas de estilo, que leen custom properties del contenedor.",
+        "en": "Container queries shine in components that appear in contexts of different widths. Style queries also exist, reading custom properties from the container."
+      },
+      "objectives": [
+        {
+          "es": "Adaptar una tarjeta según el espacio disponible.",
+          "en": "Adapt a card to the available space."
+        },
+        {
+          "es": "Anidar contenedores con nombres distintos.",
+          "en": "Nest containers with different names."
+        },
+        {
+          "es": "Declarar variantes con style queries.",
+          "en": "Declare variants with style queries."
+        }
+      ],
+      "estimatedMinutes": 18,
+      "prerequisites": [
+        "m16-l01"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "Un patrón habitual es la tarjeta que cambia de vertical a horizontal cuando su hueco supera cierto ancho. La misma clase funciona en una barra lateral estrecha y en el contenido principal ancho, sin duplicar componentes ni depender del viewport. Para que el patrón sea estable, el contenedor debe ser el hueco que realmente controla el ancho, no un ancestro lejano.\n\nLos contenedores pueden anidarse. Un contenedor de página con nombre page y una tarjeta con nombre card permiten consultas distintas sin ambigüedad. Las style queries preguntan por el valor de una custom property: @container style(--density: compact) aplica reglas cuando el contenedor declara esa variable. Son útiles para variantes semánticas, aunque su soporte es más reciente que el de las consultas de tamaño.",
+            "en": "A common pattern is the card that switches from vertical to horizontal when its slot exceeds a certain width. The same class works in a narrow sidebar and in wide main content, without duplicating components or depending on the viewport. For the pattern to be stable, the container must be the slot that actually controls the width, not a distant ancestor.\n\nContainers can be nested. A page container named page and a card container named card allow distinct queries without ambiguity. Style queries ask about a custom property value: @container style(--density: compact) applies rules when the container declares that variable. They are useful for semantic variants, although support is newer than for size queries."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Tarjeta adaptable y variante compacta",
+            "en": "Adaptive card and compact variant"
+          },
+          "code": ".card-slot {\n  container-type: inline-size;\n  container-name: card;\n  --density: compact;\n}\n\n@container card (min-width: 32rem) {\n  .card {\n    display: grid;\n    grid-template-columns: 120px 1fr;\n  }\n}\n\n@container style(--density: compact) {\n  .card {\n    padding: 0.75rem;\n  }\n}"
+        },
+        {
+          "type": "table",
+          "title": {
+            "es": "Qué consultar y dónde",
+            "en": "What to query and where"
+          },
+          "headers": [
+            {
+              "es": "Patrón",
+              "en": "Pattern"
+            },
+            {
+              "es": "Consulta",
+              "en": "Query"
+            },
+            {
+              "es": "Precaución",
+              "en": "Precaution"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "es": "Tarjeta vertical u horizontal",
+                "en": "Vertical or horizontal card"
+              },
+              {
+                "es": "@container card (min-width: …)",
+                "en": "@container card (min-width: …)"
+              },
+              {
+                "es": "El contenedor debe envolver el hueco real.",
+                "en": "The container must wrap the real slot."
+              }
+            ],
+            [
+              {
+                "es": "Tipografía de componente",
+                "en": "Component typography"
+              },
+              {
+                "es": "clamp(…, cqi, …)",
+                "en": "clamp(…, cqi, …)"
+              },
+              {
+                "es": "Mantén un mínimo legible.",
+                "en": "Keep a readable minimum."
+              }
+            ],
+            [
+              {
+                "es": "Variante compacta",
+                "en": "Compact variant"
+              },
+              {
+                "es": "@container style(--density: compact)",
+                "en": "@container style(--density: compact)"
+              },
+              {
+                "es": "La variable debe estar en el contenedor.",
+                "en": "The variable must be on the container."
+              }
+            ],
+            [
+              {
+                "es": "Anidar contextos",
+                "en": "Nesting contexts"
+              },
+              {
+                "es": "Nombres page y card",
+                "en": "Names page and card"
+              },
+              {
+                "es": "Evita nombres duplicados.",
+                "en": "Avoid duplicate names."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "title": {
+            "es": "El componente no decide su hueco",
+            "en": "The component does not decide its slot"
+          },
+          "body": {
+            "es": "La tarjeta se adapta a lo que mide su contenedor, pero no puede ensancharlo. Si el diseño necesita más espacio, la decisión pertenece al layout padre: grid, flex o una media query de página.",
+            "en": "The card adapts to its container's width, but cannot widen it. If the design needs more room, the decision belongs to the parent layout: grid, flex, or a page media query."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Poner container-name en el componente interno",
+                "en": "Putting container-name on the inner component"
+              },
+              "body": {
+                "es": "Si el contenedor es el propio componente, la consulta de sus hijos funciona, pero el componente no puede consultarse a sí mismo. Nombra el envoltorio.",
+                "en": "If the container is the component itself, queries from its children work, but the component cannot query itself. Name the wrapper."
+              }
+            },
+            {
+              "title": {
+                "es": "Usar style queries como sustituto de clases",
+                "en": "Using style queries as a class substitute"
+              },
+              "body": {
+                "es": "Una custom property puede aclarar variantes, pero no reemplaza la semántica del HTML ni los estados accesibles. Úsala para estilo, no para significado.",
+                "en": "A custom property can clarify variants, but does not replace HTML semantics or accessible states. Use it for style, not meaning."
+              }
+            },
+            {
+              "title": {
+                "es": "Anidar contenedores sin necesidad",
+                "en": "Nesting containers unnecessarily"
+              },
+              "body": {
+                "es": "Cada contenedor añade contención y complejidad. Declara solo los que correspondan a huecos que realmente cambian de tamaño.",
+                "en": "Each container adds containment and complexity. Declare only those that match slots that really change size."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Cómo se escribe una consulta de estilo sobre la custom property --density?",
+            "en": "How do you write a style query on the --density custom property?"
+          },
+          "options": [
+            {
+              "es": "@container (--density: compact)",
+              "en": "@container (--density: compact)"
+            },
+            {
+              "es": "@container style(--density: compact)",
+              "en": "@container style(--density: compact)"
+            },
+            {
+              "es": "@media style(--density: compact)",
+              "en": "@media style(--density: compact)"
+            },
+            {
+              "es": "@container --density(compact)",
+              "en": "@container --density(compact)"
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "La función style() marca una consulta de estilo y dentro se compara la custom property con su valor.",
+            "en": "The style() function marks a style query, and inside it the custom property is compared with its value."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "La tarjeta puede cambiar de composición según el ancho de su hueco.",
+              "en": "The card can change composition based on its slot's width."
+            },
+            {
+              "es": "Los contenedores anidados necesitan nombres claros.",
+              "en": "Nested containers need clear names."
+            },
+            {
+              "es": "style() consulta custom properties del contenedor.",
+              "en": "style() queries the container's custom properties."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m16-l02-01",
+        "ex-m16-l02-02",
+        "ex-m16-l02-03"
+      ],
+      "relatedLessonIds": [
+        "m16-l01",
+        "m16-l03"
+      ],
+      "tags": [
+        "container-queries",
+        "style-queries",
+        "componentes"
+      ]
+    },
+    {
+      "id": "m16-l03",
+      "moduleId": "m16",
+      "order": 3,
+      "title": {
+        "es": "Mejora progresiva y límites",
+        "en": "Progressive enhancement and limits"
+      },
+      "dek": {
+        "es": "Una container query debe mejorar un componente que ya funciona sin ella. La contención tiene efectos secundarios y el soporte no es universal en todos los casos.",
+        "en": "A container query should enhance a component that already works without it. Containment has side effects and support is not universal in every case."
+      },
+      "objectives": [
+        {
+          "es": "Escribir una base funcional sin container queries.",
+          "en": "Write a working base without container queries."
+        },
+        {
+          "es": "Detectar soporte con @supports.",
+          "en": "Detect support with @supports."
+        },
+        {
+          "es": "Evitar bucles y colapsos por contención.",
+          "en": "Avoid loops and collapses caused by containment."
+        }
+      ],
+      "estimatedMinutes": 18,
+      "prerequisites": [
+        "m16-l02"
+      ],
+      "sections": [
+        {
+          "type": "text",
+          "body": {
+            "es": "La mejora progresiva invierte el orden mental: primero un componente simple y correcto, después la consulta que lo mejora. Si el navegador no entiende @container, ignora el bloque y el componente sigue siendo usable. No pongas contenido esencial solo dentro de la consulta ni ocultes información por defecto esperando que la consulta la recupere.\n\nLa contención existe por rendimiento: permite al navegador medir el contenedor sin mirar sus descendientes. Ese aislamiento puede cambiar el resultado de layouts que dependían del contenido, sobre todo con container-type: size. También conviene evitar que un contenedor cambie de tamaño como consecuencia de una regla aplicada a sus hijos, porque el navegador debe estabilizar el resultado y puede producir saltos.",
+            "en": "Progressive enhancement flips the mental order: first a simple, correct component, then the query that improves it. If the browser does not understand @container, it ignores the block and the component remains usable. Do not put essential content only inside the query or hide information by default hoping the query restores it.\n\nContainment exists for performance: it lets the browser measure the container without looking at its descendants. That isolation can change the result of layouts that depended on content, especially with container-type: size. It is also wise to avoid a container changing size because of a rule applied to its children, since the browser must stabilize the result and may produce jumps."
+          }
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "caption": {
+            "es": "Base primero, mejora después",
+            "en": "Base first, enhancement after"
+          },
+          "code": ".panel {\n  padding: 1rem;\n}\n\n.panel .grid {\n  display: grid;\n  gap: 1rem;\n}\n\n@supports (container-type: inline-size) {\n  .panel {\n    container-type: inline-size;\n    container-name: panel;\n  }\n\n  @container panel (min-width: 40rem) {\n    .panel .grid {\n      grid-template-columns: 1fr 1fr;\n    }\n  }\n}"
+        },
+        {
+          "type": "steps",
+          "title": {
+            "es": "Checklist antes de publicar",
+            "en": "Checklist before shipping"
+          },
+          "items": [
+            {
+              "title": {
+                "es": "Base sin consultas",
+                "en": "Base without queries"
+              },
+              "body": {
+                "es": "Comprueba que el componente se ve y se usa correctamente sin @container.",
+                "en": "Verify the component looks and works correctly without @container."
+              }
+            },
+            {
+              "title": {
+                "es": "Contenedor correcto",
+                "en": "Correct container"
+              },
+              "body": {
+                "es": "El container-type debe estar en el hueco que controla el ancho, no en un ancestro lejano ni en el propio componente consultado.",
+                "en": "container-type must be on the slot that controls width, not a distant ancestor or the queried component itself."
+              }
+            },
+            {
+              "title": {
+                "es": "Sin contenido esencial dentro",
+                "en": "No essential content inside"
+              },
+              "body": {
+                "es": "La consulta cambia disposición y estilo, no la existencia de la información.",
+                "en": "The query changes arrangement and style, not the existence of information."
+              }
+            },
+            {
+              "title": {
+                "es": "Prueba en varios anchos",
+                "en": "Test at several widths"
+              },
+              "body": {
+                "es": "Arrastra el contenedor, no solo la ventana. Un componente puede estar estrecho en una pantalla ancha.",
+                "en": "Resize the container, not just the window. A component can be narrow on a wide screen."
+              }
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": {
+            "es": "La contención no es gratis",
+            "en": "Containment is not free"
+          },
+          "body": {
+            "es": "container-type: size puede hacer que un contenedor ignore la altura de su contenido y colapse. Si el componente debe crecer con el texto, usa inline-size y deja que la altura sea automática.",
+            "en": "container-type: size can make a container ignore its content's height and collapse. If the component must grow with text, use inline-size and leave height auto."
+          }
+        },
+        {
+          "type": "mistakes",
+          "items": [
+            {
+              "title": {
+                "es": "Ocultar el componente por defecto",
+                "en": "Hiding the component by default"
+              },
+              "body": {
+                "es": "Si la base tiene display: none y solo la consulta lo muestra, los navegadores sin soporte no ven nada. La base debe ser visible.",
+                "en": "If the base has display: none and only the query shows it, browsers without support see nothing. The base must be visible."
+              }
+            },
+            {
+              "title": {
+                "es": "Poner container-type: size sin altura",
+                "en": "Setting container-type: size without height"
+              },
+              "body": {
+                "es": "La contención de tamaño ignora el contenido para calcular ambos ejes. Sin altura explícita, el contenedor puede quedar en cero.",
+                "en": "Size containment ignores content when calculating both axes. Without an explicit height, the container can end up at zero."
+              }
+            },
+            {
+              "title": {
+                "es": "Sustituir todas las media queries",
+                "en": "Replacing every media query"
+              },
+              "body": {
+                "es": "La página sigue necesitando decisiones de viewport: navegación, columnas globales, preferencias. Container queries resuelven componentes, no toda la estructura.",
+                "en": "The page still needs viewport decisions: navigation, global columns, preferences. Container queries solve components, not the whole structure."
+              }
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "question": {
+            "es": "¿Dónde debe vivir el estilo base de un componente con container queries?",
+            "en": "Where should a component's base style live when using container queries?"
+          },
+          "options": [
+            {
+              "es": "Dentro de @container, para que sea más específico.",
+              "en": "Inside @container, to be more specific."
+            },
+            {
+              "es": "Fuera de @container, para que funcione sin soporte.",
+              "en": "Outside @container, so it works without support."
+            },
+            {
+              "es": "En un @supports inverso.",
+              "en": "In an inverse @supports."
+            },
+            {
+              "es": "En el atributo style del HTML.",
+              "en": "In the HTML style attribute."
+            }
+          ],
+          "answer": 1,
+          "explanation": {
+            "es": "La base fuera de la consulta garantiza un componente usable en cualquier navegador; la consulta solo mejora el caso con espacio suficiente.",
+            "en": "The base outside the query guarantees a usable component in any browser; the query only improves the case with enough room."
+          }
+        },
+        {
+          "type": "summary",
+          "items": [
+            {
+              "es": "Diseña la base sin consultas y mejora con @container.",
+              "en": "Design the base without queries and enhance with @container."
+            },
+            {
+              "es": "@supports permite agrupar mejoras opcionales.",
+              "en": "@supports groups optional enhancements."
+            },
+            {
+              "es": "La contención puede cambiar el tamaño: mide y prueba el contenedor real.",
+              "en": "Containment can change sizing: measure and test the real container."
+            }
+          ]
+        }
+      ],
+      "exerciseIds": [
+        "ex-m16-l03-01",
+        "ex-m16-l03-02"
+      ],
+      "relatedLessonIds": [
+        "m16-l01",
+        "m16-l02"
+      ],
+      "tags": [
+        "container-queries",
+        "progressive-enhancement",
+        "containment"
+      ]
+    }
+  ]
+}

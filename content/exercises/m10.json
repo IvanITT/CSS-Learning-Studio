@@ -1,0 +1,1716 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "m10",
+  "exercises": [
+    {
+      "id": "ex-m10-l01-01",
+      "lessonId": "m10-l01",
+      "family": "box-model",
+      "title": {
+        "es": "300px de verdad",
+        "en": "A true 300px"
+      },
+      "prompt": {
+        "es": "La caja declara 300px, pero con padding y borde mide más. Haz que su ancho total sea exactamente 300px usando border-box.",
+        "en": "The box declares 300px, but padding and border make it wider. Make its total width exactly 300px using border-box."
+      },
+      "instructions": {
+        "es": [
+          "La regla .box debe usar box-sizing: border-box.",
+          "El ancho total debe ser 300px.",
+          "El padding superior debe seguir en 24px.",
+          "El fondo debe conservar #f0fdfa."
+        ],
+        "en": [
+          "The .box rule must use box-sizing: border-box.",
+          "The total width must be 300px.",
+          "Top padding must stay 24px.",
+          "The background must keep #f0fdfa."
+        ]
+      },
+      "html": "<div class=\"frame\">\n  <div class=\"box\">Una caja de 300px</div>\n</div>",
+      "css": ".frame {\n  width: 500px;\n}\n\n.box {\n  width: 300px;\n  padding: 24px;\n  border: 2px solid #0f766e;\n  background-color: #f0fdfa;\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La caja usa border-box",
+            "en": "The box uses border-box"
+          },
+          "why": {
+            "es": "border-box incluye padding y borde en el width.",
+            "en": "border-box includes padding and border in width."
+          },
+          "hint": {
+            "es": "Añade box-sizing: border-box.",
+            "en": "Add box-sizing: border-box."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".box",
+            "property": "box-sizing",
+            "equals": "border-box"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La regla declara border-box",
+            "en": "The rule declares border-box"
+          },
+          "why": {
+            "es": "La intención debe estar en la fuente.",
+            "en": "The intent must be in the source."
+          },
+          "hint": {
+            "es": "Escribe box-sizing: border-box en .box.",
+            "en": "Write box-sizing: border-box on .box."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".box",
+            "property": "box-sizing",
+            "value": "border-box"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El ancho total es 300px",
+            "en": "The total width is 300px"
+          },
+          "why": {
+            "es": "El padding y el borde deben caber dentro.",
+            "en": "Padding and border must fit inside."
+          },
+          "hint": {
+            "es": "Comprueba el rectángulo de la caja.",
+            "en": "Check the box rectangle."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".box",
+            "metric": "width",
+            "px": 300,
+            "tolerance": 2
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El padding superior sigue en 24px",
+            "en": "Top padding stays 24px"
+          },
+          "why": {
+            "es": "El cambio de modelo no debe alterar el espacio interior.",
+            "en": "Changing the model must not alter inner space."
+          },
+          "hint": {
+            "es": "Conserva padding: 24px.",
+            "en": "Keep padding: 24px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".box",
+            "property": "padding-top",
+            "equals": {
+              "px": 24,
+              "tolerance": 0.5
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Por defecto, width no incluye padding ni borde.",
+          "en": "By default, width does not include padding or border."
+        },
+        {
+          "es": "border-box hace que el width declarado sea el total.",
+          "en": "border-box makes the declared width the total."
+        }
+      ],
+      "solution": {
+        "css": ".frame {\n  width: 500px;\n}\n\n.box {\n  box-sizing: border-box;\n  width: 300px;\n  padding: 24px;\n  border: 2px solid #0f766e;\n  background-color: #f0fdfa;\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "box-sizing",
+        "width"
+      ],
+      "concepts": [
+        "border-box"
+      ],
+      "moduleId": "m10",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «300px de verdad» con los valores y relaciones correctos.",
+          "en": "You solved “A true 300px” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m10-l01-02",
+      "lessonId": "m10-l01",
+      "family": "box-model",
+      "title": {
+        "es": "Ver el contenido de 200px",
+        "en": "See the 200px content"
+      },
+      "prompt": {
+        "es": "La caja usa border-box y su contenido queda más estrecho de lo esperado. Cámbiala a content-box para que el contenido mida 200px y el total 250px.",
+        "en": "The box uses border-box and its content is narrower than expected. Change it to content-box so content is 200px and the total is 250px."
+      },
+      "instructions": {
+        "es": [
+          "La regla .box debe usar content-box.",
+          "El ancho del contenido debe ser 200px.",
+          "El ancho total debe ser 250px.",
+          "El borde debe seguir en 5px."
+        ],
+        "en": [
+          "The .box rule must use content-box.",
+          "The content width must be 200px.",
+          "The total width must be 250px.",
+          "The border must stay 5px."
+        ]
+      },
+      "html": "<div class=\"frame\">\n  <div class=\"box\">Contenido de 200px</div>\n</div>",
+      "css": ".frame {\n  width: 500px;\n}\n\n.box {\n  box-sizing: border-box;\n  width: 200px;\n  padding: 20px;\n  border: 5px solid #0f766e;\n  background-color: #f0fdfa;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La caja usa content-box",
+            "en": "The box uses content-box"
+          },
+          "why": {
+            "es": "content-box separa el width del padding y el borde.",
+            "en": "content-box separates width from padding and border."
+          },
+          "hint": {
+            "es": "Cambia border-box por content-box.",
+            "en": "Change border-box to content-box."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".box",
+            "property": "box-sizing",
+            "equals": "content-box"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El ancho total es 250px",
+            "en": "The total width is 250px"
+          },
+          "why": {
+            "es": "200 + 40 de padding + 10 de borde = 250.",
+            "en": "200 + 40 padding + 10 border = 250."
+          },
+          "hint": {
+            "es": "Mide la caja completa.",
+            "en": "Measure the full box."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".box",
+            "metric": "width",
+            "px": 250,
+            "tolerance": 2
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El contenido mide 200px",
+            "en": "The content is 200px"
+          },
+          "why": {
+            "es": "El width vuelve a referirse al contenido.",
+            "en": "width refers to content again."
+          },
+          "hint": {
+            "es": "Comprueba el width calculado.",
+            "en": "Check the computed width."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".box",
+            "property": "width",
+            "equals": {
+              "px": 200,
+              "tolerance": 1
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El borde sigue en 5px",
+            "en": "The border stays 5px"
+          },
+          "why": {
+            "es": "El ejercicio no pide cambiar el borde.",
+            "en": "The exercise does not ask you to change the border."
+          },
+          "hint": {
+            "es": "Conserva border: 5px solid.",
+            "en": "Keep border: 5px solid."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".box",
+            "property": "border-top-width",
+            "equals": {
+              "px": 5,
+              "tolerance": 0.2
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Con border-box, el width de 200px incluye padding y borde.",
+          "en": "With border-box, the 200px width includes padding and border."
+        },
+        {
+          "es": "Con content-box, el total se obtiene sumando width, padding y borde.",
+          "en": "With content-box, the total is width plus padding and border."
+        }
+      ],
+      "solution": {
+        "css": ".frame {\n  width: 500px;\n}\n\n.box {\n  box-sizing: content-box;\n  width: 200px;\n  padding: 20px;\n  border: 5px solid #0f766e;\n  background-color: #f0fdfa;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "content-box",
+        "width"
+      ],
+      "concepts": [
+        "content-box"
+      ],
+      "moduleId": "m10",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Ver el contenido de 200px» con los valores y relaciones correctos.",
+          "en": "You solved “See the 200px content” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m10-l01-03",
+      "lessonId": "m10-l01",
+      "family": "box-model",
+      "title": {
+        "es": "Mitad con borde incluido",
+        "en": "Half with the border included"
+      },
+      "prompt": {
+        "es": "La caja debe ocupar la mitad de 600px, incluyendo su padding y borde. Mantén width: 50% y ajusta el modelo de caja.",
+        "en": "The box must take half of 600px, including its padding and border. Keep width: 50% and adjust the box model."
+      },
+      "instructions": {
+        "es": [
+          "La regla .half debe usar width: 50%.",
+          "El ancho total debe ser 300px.",
+          "Debe usar border-box.",
+          "El padding izquierdo debe seguir en 16px."
+        ],
+        "en": [
+          "The .half rule must use width: 50%.",
+          "The total width must be 300px.",
+          "It must use border-box.",
+          "Left padding must stay 16px."
+        ]
+      },
+      "html": "<div class=\"frame\">\n  <div class=\"half\">La mitad exacta</div>\n</div>",
+      "css": ".frame {\n  width: 600px;\n}\n\n.half {\n  width: 50%;\n  padding: 16px;\n  border: 4px solid #0f766e;\n  background-color: #f0fdfa;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El ancho total es 300px",
+            "en": "The total width is 300px"
+          },
+          "why": {
+            "es": "El padding y el borde no deben sumarse al 50%.",
+            "en": "Padding and border must not add to the 50%."
+          },
+          "hint": {
+            "es": "Activa border-box.",
+            "en": "Enable border-box."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".half",
+            "metric": "width",
+            "px": 300,
+            "tolerance": 2
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La caja usa border-box",
+            "en": "The box uses border-box"
+          },
+          "why": {
+            "es": "El width porcentual debe incluir el interior.",
+            "en": "The percentage width must include the inside."
+          },
+          "hint": {
+            "es": "Añade box-sizing: border-box.",
+            "en": "Add box-sizing: border-box."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".half",
+            "property": "box-sizing",
+            "equals": "border-box"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La regla conserva width: 50%",
+            "en": "The rule keeps width: 50%"
+          },
+          "why": {
+            "es": "La solución debe seguir siendo porcentual.",
+            "en": "The solution must remain percentage-based."
+          },
+          "hint": {
+            "es": "No cambies 50% por 300px.",
+            "en": "Do not change 50% to 300px."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".half",
+            "property": "width",
+            "value": "50%"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El padding izquierdo es 16px",
+            "en": "Left padding is 16px"
+          },
+          "why": {
+            "es": "El ajuste no debe eliminar el espacio interior.",
+            "en": "The adjustment must not remove inner space."
+          },
+          "hint": {
+            "es": "Conserva padding: 16px.",
+            "en": "Keep padding: 16px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".half",
+            "property": "padding-left",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.5
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "50% de 600px son 300px antes de padding y borde.",
+          "en": "50% of 600px is 300px before padding and border."
+        },
+        {
+          "es": "border-box hace que esos 300px sean el total.",
+          "en": "border-box makes those 300px the total."
+        }
+      ],
+      "solution": {
+        "css": ".frame {\n  width: 600px;\n}\n\n.half {\n  box-sizing: border-box;\n  width: 50%;\n  padding: 16px;\n  border: 4px solid #0f766e;\n  background-color: #f0fdfa;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "porcentajes",
+        "box-sizing"
+      ],
+      "concepts": [
+        "border-box-porcentaje"
+      ],
+      "moduleId": "m10",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Mitad con borde incluido» con los valores y relaciones correctos.",
+          "en": "You solved “Half with the border included” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m10-l02-01",
+      "lessonId": "m10-l02",
+      "family": "spacing",
+      "title": {
+        "es": "Centrar con auto",
+        "en": "Center with auto"
+      },
+      "prompt": {
+        "es": "La tarjeta de 400px debe quedar centrada dentro de un escenario de 800px. Usa márgenes auto en horizontal, no un valor fijo.",
+        "en": "The 400px card must be centered inside an 800px stage. Use auto horizontal margins, not a fixed value."
+      },
+      "instructions": {
+        "es": [
+          "La regla .card debe usar margin-left: auto.",
+          "También debe usar margin-right: auto.",
+          "Cada margen calculado debe ser 200px.",
+          "El ancho debe seguir en 400px."
+        ],
+        "en": [
+          "The .card rule must use margin-left: auto.",
+          "It must also use margin-right: auto.",
+          "Each computed margin must be 200px.",
+          "The width must stay 400px."
+        ]
+      },
+      "html": "<div class=\"stage\">\n  <div class=\"card\">Centrada con auto</div>\n</div>",
+      "css": ".stage {\n  width: 800px;\n  background-color: #f8edcf;\n}\n\n.card {\n  box-sizing: border-box;\n  width: 400px;\n  margin-left: 0;\n  margin-right: 0;\n  background-color: #f0fdfa;\n  padding: 1rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El margen izquierdo es auto",
+            "en": "The left margin is auto"
+          },
+          "why": {
+            "es": "auto reparte el espacio libre.",
+            "en": "auto splits the free space."
+          },
+          "hint": {
+            "es": "Escribe margin-left: auto.",
+            "en": "Write margin-left: auto."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "margin-left",
+            "value": "auto"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El margen derecho es auto",
+            "en": "The right margin is auto"
+          },
+          "why": {
+            "es": "Los dos lados deben compartir el espacio.",
+            "en": "Both sides must share the space."
+          },
+          "hint": {
+            "es": "Escribe margin-right: auto.",
+            "en": "Write margin-right: auto."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "margin-right",
+            "value": "auto"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El margen izquierdo calculado es 200px",
+            "en": "The computed left margin is 200px"
+          },
+          "why": {
+            "es": "(800 - 400) / 2 = 200.",
+            "en": "(800 - 400) / 2 = 200."
+          },
+          "hint": {
+            "es": "Comprueba el margen calculado.",
+            "en": "Check the computed margin."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "margin-left",
+            "equals": {
+              "px": 200,
+              "tolerance": 1
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El margen derecho calculado es 200px",
+            "en": "The computed right margin is 200px"
+          },
+          "why": {
+            "es": "La caja debe quedar simétrica.",
+            "en": "The box must be symmetric."
+          },
+          "hint": {
+            "es": "Comprueba el margen derecho.",
+            "en": "Check the right margin."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "margin-right",
+            "equals": {
+              "px": 200,
+              "tolerance": 1
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Con un ancho definido, los márgenes auto se reparten el espacio sobrante.",
+          "en": "With a defined width, auto margins split the remaining space."
+        },
+        {
+          "es": "No uses left: 200px; la caja debe seguir en el flujo normal.",
+          "en": "Do not use left: 200px; the box must stay in normal flow."
+        }
+      ],
+      "solution": {
+        "css": ".stage {\n  width: 800px;\n  background-color: #f8edcf;\n}\n\n.card {\n  box-sizing: border-box;\n  width: 400px;\n  margin-left: auto;\n  margin-right: auto;\n  background-color: #f0fdfa;\n  padding: 1rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "margin-auto",
+        "centrado"
+      ],
+      "concepts": [
+        "centrado-auto"
+      ],
+      "moduleId": "m10",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Centrar con auto» con los valores y relaciones correctos.",
+          "en": "You solved “Center with auto” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m10-l02-02",
+      "lessonId": "m10-l02",
+      "family": "spacing",
+      "title": {
+        "es": "Colapso de márgenes",
+        "en": "Margin collapse"
+      },
+      "prompt": {
+        "es": "Dos párrafos deben quedar separados por 24px. El segundo ya aporta 16px arriba; ajusta el margen inferior del primero sabiendo que los márgenes colapsan.",
+        "en": "Two paragraphs must be 24px apart. The second already contributes 16px on top; adjust the first one's bottom margin knowing that margins collapse."
+      },
+      "instructions": {
+        "es": [
+          "La regla .a debe usar margin-bottom: 24px.",
+          "La regla .b debe conservar margin-top: 16px.",
+          "La separación real entre ambos debe ser 24px.",
+          "El margen superior calculado de .b debe ser 16px."
+        ],
+        "en": [
+          "The .a rule must use margin-bottom: 24px.",
+          "The .b rule must keep margin-top: 16px.",
+          "The actual gap between them must be 24px.",
+          "The computed top margin of .b must be 16px."
+        ]
+      },
+      "html": "<div class=\"stack\">\n  <p class=\"a\">Primer párrafo.</p>\n  <p class=\"b\">Segundo párrafo.</p>\n</div>",
+      "css": "p {\n  margin: 0;\n}\n\n.a {\n  margin-bottom: 8px;\n}\n\n.b {\n  margin-top: 16px;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La regla .a usa 24px abajo",
+            "en": "The .a rule uses 24px below"
+          },
+          "why": {
+            "es": "El mayor de los dos márgenes debe ser 24px.",
+            "en": "The larger of the two margins must be 24px."
+          },
+          "hint": {
+            "es": "Cambia 8px por 24px.",
+            "en": "Change 8px to 24px."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".a",
+            "property": "margin-bottom",
+            "value": {
+              "px": 24,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La regla .b conserva 16px arriba",
+            "en": "The .b rule keeps 16px on top"
+          },
+          "why": {
+            "es": "El segundo margen sigue siendo parte del ejercicio.",
+            "en": "The second margin remains part of the exercise."
+          },
+          "hint": {
+            "es": "No cambies .b.",
+            "en": "Do not change .b."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".b",
+            "property": "margin-top",
+            "value": {
+              "px": 16,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La separación real es 24px",
+            "en": "The actual gap is 24px"
+          },
+          "why": {
+            "es": "Los márgenes colapsan y gana el mayor.",
+            "en": "Margins collapse and the larger wins."
+          },
+          "hint": {
+            "es": "Mide la distancia entre las dos cajas.",
+            "en": "Measure the distance between the two boxes."
+          },
+          "check": {
+            "type": "layout",
+            "selector": ".stack p",
+            "metric": "gap",
+            "axis": "column",
+            "px": 24,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El margen superior de .b es 16px",
+            "en": "The top margin of .b is 16px"
+          },
+          "why": {
+            "es": "El valor declarado no cambia aunque el colapso use 24px.",
+            "en": "The declared value does not change even though the collapse uses 24px."
+          },
+          "hint": {
+            "es": "Comprueba margin-top en .b.",
+            "en": "Check margin-top on .b."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".b",
+            "property": "margin-top",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.5
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Los márgenes verticales adyacentes no se suman.",
+          "en": "Adjacent vertical margins do not add up."
+        },
+        {
+          "es": "La separación resultante es el mayor de los dos márgenes.",
+          "en": "The resulting gap is the larger of the two margins."
+        }
+      ],
+      "solution": {
+        "css": "p {\n  margin: 0;\n}\n\n.a {\n  margin-bottom: 24px;\n}\n\n.b {\n  margin-top: 16px;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "margin",
+        "colapso"
+      ],
+      "concepts": [
+        "colapso-margenes"
+      ],
+      "moduleId": "m10",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Colapso de márgenes» con los valores y relaciones correctos.",
+          "en": "You solved “Margin collapse” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m10-l02-03",
+      "lessonId": "m10-l02",
+      "family": "spacing",
+      "title": {
+        "es": "Padding asimétrico",
+        "en": "Asymmetric padding"
+      },
+      "prompt": {
+        "es": "La tarjeta necesita más aire abajo y a los lados que arriba. Sustituye el padding uniforme por propiedades largas con 16px arriba, 24px a los lados y 32px abajo.",
+        "en": "The card needs more air below and on the sides than on top. Replace the uniform padding with longhands: 16px top, 24px sides, 32px bottom."
+      },
+      "instructions": {
+        "es": [
+          "Usa padding-top: 16px.",
+          "Usa padding-right y padding-left de 24px.",
+          "Usa padding-bottom: 32px.",
+          "No cambies el fondo #f0fdfa."
+        ],
+        "en": [
+          "Use padding-top: 16px.",
+          "Use padding-right and padding-left of 24px.",
+          "Use padding-bottom: 32px.",
+          "Do not change the #f0fdfa background."
+        ]
+      },
+      "html": "<article class=\"card\">\n  <h2>Tarjeta con aire</h2>\n  <p>El espacio interior no tiene por qué ser simétrico.</p>\n</article>",
+      "css": ".card {\n  padding: 16px;\n  background-color: #f0fdfa;\n  color: #1b1a16;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El padding superior es 16px",
+            "en": "Top padding is 16px"
+          },
+          "why": {
+            "es": "El lado superior conserva el valor base.",
+            "en": "The top side keeps the base value."
+          },
+          "hint": {
+            "es": "Declara padding-top: 16px.",
+            "en": "Declare padding-top: 16px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "padding-top",
+            "equals": {
+              "px": 16,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El padding inferior es 32px",
+            "en": "Bottom padding is 32px"
+          },
+          "why": {
+            "es": "La tarjeta necesita más aire abajo.",
+            "en": "The card needs more air below."
+          },
+          "hint": {
+            "es": "Declara padding-bottom: 32px.",
+            "en": "Declare padding-bottom: 32px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "padding-bottom",
+            "equals": {
+              "px": 32,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El padding izquierdo es 24px",
+            "en": "Left padding is 24px"
+          },
+          "why": {
+            "es": "Los lados comparten 24px.",
+            "en": "The sides share 24px."
+          },
+          "hint": {
+            "es": "Declara padding-left: 24px.",
+            "en": "Declare padding-left: 24px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "padding-left",
+            "equals": {
+              "px": 24,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La regla declara 32px abajo",
+            "en": "The rule declares 32px below"
+          },
+          "why": {
+            "es": "La fuente debe mostrar la asimetría.",
+            "en": "The source must show the asymmetry."
+          },
+          "hint": {
+            "es": "Escribe padding-bottom: 32px.",
+            "en": "Write padding-bottom: 32px."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "padding-bottom",
+            "value": {
+              "px": 32,
+              "tolerance": 0.5
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "La regla declara 24px a la izquierda",
+            "en": "The rule declares 24px on the left"
+          },
+          "why": {
+            "es": "La propiedad larga evita ambigüedad.",
+            "en": "The longhand avoids ambiguity."
+          },
+          "hint": {
+            "es": "Escribe padding-left: 24px.",
+            "en": "Write padding-left: 24px."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "padding-left",
+            "value": {
+              "px": 24,
+              "tolerance": 0.5
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "P",
+          "en": "u"
+        },
+        {
+          "es": "E",
+          "en": "l"
+        }
+      ],
+      "solution": {
+        "css": ".card {\n  padding-top: 16px;\n  padding-right: 24px;\n  padding-bottom: 32px;\n  padding-left: 24px;\n  background-color: #f0fdfa;\n  color: #1b1a16;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "padding",
+        "longhands"
+      ],
+      "concepts": [
+        "padding-lados"
+      ],
+      "moduleId": "m10",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Padding asimétrico» con los valores y relaciones correctos.",
+          "en": "You solved “Asymmetric padding” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m10-l03-01",
+      "lessonId": "m10-l03",
+      "family": "borders",
+      "title": {
+        "es": "Un borde de marca",
+        "en": "A brand border"
+      },
+      "prompt": {
+        "es": "La tarjeta tiene un borde gris discontinuo. Cámbialo a 2px, sólido y #0f766e usando las propiedades largas.",
+        "en": "The card has a gray dashed border. Change it to 2px, solid, and #0f766e using longhand properties."
+      },
+      "instructions": {
+        "es": [
+          "El grosor debe ser 2px.",
+          "El estilo debe ser solid.",
+          "El color debe ser #0f766e.",
+          "El padding debe conservarse."
+        ],
+        "en": [
+          "The width must be 2px.",
+          "The style must be solid.",
+          "The color must be #0f766e.",
+          "Padding must be preserved."
+        ]
+      },
+      "html": "<article class=\"card\">Borde de marca</article>",
+      "css": ".card {\n  border: 1px dashed #d9d4c7;\n  padding: 1rem;\n  background-color: #f0fdfa;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El borde superior mide 2px",
+            "en": "The top border is 2px"
+          },
+          "why": {
+            "es": "El grosor forma parte de la caja.",
+            "en": "Width is part of the box."
+          },
+          "hint": {
+            "es": "Declara border-width: 2px.",
+            "en": "Declare border-width: 2px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "border-top-width",
+            "equals": {
+              "px": 2,
+              "tolerance": 0.2
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El borde es sólido",
+            "en": "The border is solid"
+          },
+          "why": {
+            "es": "El estilo discontinuo debe desaparecer.",
+            "en": "The dashed style must go."
+          },
+          "hint": {
+            "es": "Declara border-style: solid.",
+            "en": "Declare border-style: solid."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "border-top-style",
+            "equals": "solid"
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El borde es #0f766e",
+            "en": "The border is #0f766e"
+          },
+          "why": {
+            "es": "El color debe coincidir con la marca.",
+            "en": "The color must match the brand."
+          },
+          "hint": {
+            "es": "Declara border-color: #0f766e.",
+            "en": "Declare border-color: #0f766e."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "border-top-color",
+            "equals": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La regla declara border-color",
+            "en": "The rule declares border-color"
+          },
+          "why": {
+            "es": "La fuente debe mostrar el color del borde.",
+            "en": "The source must show the border color."
+          },
+          "hint": {
+            "es": "Añade border-color: #0f766e.",
+            "en": "Add border-color: #0f766e."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "border-color",
+            "value": "#0f766e"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "b",
+          "en": "o"
+        },
+        {
+          "es": "P",
+          "en": "u"
+        }
+      ],
+      "solution": {
+        "css": ".card {\n  border-width: 2px;\n  border-style: solid;\n  border-color: #0f766e;\n  padding: 1rem;\n  background-color: #f0fdfa;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "border",
+        "longhands"
+      ],
+      "concepts": [
+        "borde-largo"
+      ],
+      "moduleId": "m10",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Un borde de marca» con los valores y relaciones correctos.",
+          "en": "You solved “A brand border” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m10-l03-02",
+      "lessonId": "m10-l03",
+      "family": "borders",
+      "title": {
+        "es": "Esquinas redondeadas",
+        "en": "Rounded corners"
+      },
+      "prompt": {
+        "es": "La tarjeta debe tener esquinas de 12px, salvo la superior izquierda, que debe quedar en 4px.",
+        "en": "The card must have 12px corners, except the top-left, which must stay at 4px."
+      },
+      "instructions": {
+        "es": [
+          "Usa border-radius: 12px.",
+          "La esquina superior izquierda debe medir 4px.",
+          "La superior derecha debe medir 12px.",
+          "La inferior derecha también debe medir 12px."
+        ],
+        "en": [
+          "Use border-radius: 12px.",
+          "The top-left corner must be 4px.",
+          "The top-right must be 12px.",
+          "The bottom-right must be 12px too."
+        ]
+      },
+      "html": "<article class=\"card\">Esquinas con intención</article>",
+      "css": ".card {\n  border: 2px solid #0f766e;\n  border-radius: 0;\n  background-color: #f0fdfa;\n  padding: 1rem;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La regla usa border-radius: 12px",
+            "en": "The rule uses border-radius: 12px"
+          },
+          "why": {
+            "es": "El radio general define las cuatro esquinas.",
+            "en": "The general radius sets all four corners."
+          },
+          "hint": {
+            "es": "Añade border-radius: 12px.",
+            "en": "Add border-radius: 12px."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "border-radius",
+            "value": {
+              "px": 12,
+              "tolerance": 0.3
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La esquina superior derecha mide 12px",
+            "en": "The top-right corner is 12px"
+          },
+          "why": {
+            "es": "La excepción solo afecta a una esquina.",
+            "en": "The exception affects only one corner."
+          },
+          "hint": {
+            "es": "Comprueba border-top-right-radius.",
+            "en": "Check border-top-right-radius."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "border-top-right-radius",
+            "equals": {
+              "px": 12,
+              "tolerance": 0.3
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "La esquina superior izquierda mide 4px",
+            "en": "The top-left corner is 4px"
+          },
+          "why": {
+            "es": "La propiedad específica gana a la general.",
+            "en": "The specific property wins over the general one."
+          },
+          "hint": {
+            "es": "Añade border-top-left-radius: 4px.",
+            "en": "Add border-top-left-radius: 4px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "border-top-left-radius",
+            "equals": {
+              "px": 4,
+              "tolerance": 0.3
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La esquina inferior derecha mide 12px",
+            "en": "The bottom-right corner is 12px"
+          },
+          "why": {
+            "es": "Las demás esquinas conservan el radio general.",
+            "en": "The other corners keep the general radius."
+          },
+          "hint": {
+            "es": "No cambies border-bottom-right-radius.",
+            "en": "Do not change border-bottom-right-radius."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "border-bottom-right-radius",
+            "equals": {
+              "px": 12,
+              "tolerance": 0.3
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "b",
+          "en": "o"
+        },
+        {
+          "es": "b",
+          "en": "o"
+        }
+      ],
+      "solution": {
+        "css": ".card {\n  border: 2px solid #0f766e;\n  border-radius: 12px;\n  border-top-left-radius: 4px;\n  background-color: #f0fdfa;\n  padding: 1rem;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "border-radius",
+        "esquinas"
+      ],
+      "concepts": [
+        "radio-esquinas"
+      ],
+      "moduleId": "m10",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Esquinas redondeadas» con los valores y relaciones correctos.",
+          "en": "You solved “Rounded corners” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m10-l03-03",
+      "lessonId": "m10-l03",
+      "family": "borders",
+      "title": {
+        "es": "Sombra sutil",
+        "en": "A subtle shadow"
+      },
+      "prompt": {
+        "es": "La tarjeta necesita una sombra de elevación suave: 0 4px 12px con negro al 15%. No debe mover el layout.",
+        "en": "The card needs a soft elevation shadow: 0 4px 12px with black at 15%. It must not shift layout."
+      },
+      "instructions": {
+        "es": [
+          "La regla debe usar box-shadow.",
+          "La sombra debe incluir 0 4px 12px.",
+          "El color debe ser rgba(27, 26, 22, 0.15).",
+          "El radio de 12px debe conservarse."
+        ],
+        "en": [
+          "The rule must use box-shadow.",
+          "The shadow must include 0 4px 12px.",
+          "The color must be rgba(27, 26, 22, 0.15).",
+          "The 12px radius must be preserved."
+        ]
+      },
+      "html": "<article class=\"card\">Tarjeta elevada</article>",
+      "css": ".card {\n  border-radius: 12px;\n  background-color: #f0fdfa;\n  padding: 1rem;\n  box-shadow: none;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "La sombra incluye 0 4px 12px",
+            "en": "The shadow includes 0 4px 12px"
+          },
+          "why": {
+            "es": "El desplazamiento y el desenfoque definen la elevación.",
+            "en": "Offset and blur define the elevation."
+          },
+          "hint": {
+            "es": "Escribe box-shadow: 0 4px 12px ...",
+            "en": "Write box-shadow: 0 4px 12px ..."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "box-shadow",
+            "value": {
+              "kind": "contains",
+              "value": "0 4px 12px"
+            }
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "La sombra usa el color indicado",
+            "en": "The shadow uses the given color"
+          },
+          "why": {
+            "es": "La sombra debe ser sutil y coherente.",
+            "en": "The shadow must be subtle and consistent."
+          },
+          "hint": {
+            "es": "Añade rgba(27, 26, 22, 0.15).",
+            "en": "Add rgba(27, 26, 22, 0.15)."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".card",
+            "property": "box-shadow",
+            "value": {
+              "kind": "contains",
+              "value": "rgba(27, 26, 22, 0.15)"
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El navegador calcula una sombra",
+            "en": "The browser computes a shadow"
+          },
+          "why": {
+            "es": "none no produce elevación.",
+            "en": "none produces no elevation."
+          },
+          "hint": {
+            "es": "Sustituye none por la sombra.",
+            "en": "Replace none with the shadow."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "box-shadow",
+            "equals": {
+              "kind": "not",
+              "value": "none"
+            }
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "El radio sigue en 12px",
+            "en": "The radius stays 12px"
+          },
+          "why": {
+            "es": "La sombra no debe cambiar las esquinas.",
+            "en": "The shadow must not change the corners."
+          },
+          "hint": {
+            "es": "Conserva border-radius: 12px.",
+            "en": "Keep border-radius: 12px."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".card",
+            "property": "border-top-left-radius",
+            "equals": {
+              "px": 12,
+              "tolerance": 0.3
+            }
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "E",
+          "en": "l"
+        },
+        {
+          "es": "b",
+          "en": "o"
+        }
+      ],
+      "solution": {
+        "css": ".card {\n  border-radius: 12px;\n  background-color: #f0fdfa;\n  padding: 1rem;\n  box-shadow: 0 4px 12px rgba(27, 26, 22, 0.15);\n}\n",
+        "html": null
+      },
+      "tags": [
+        "box-shadow",
+        "elevacion"
+      ],
+      "concepts": [
+        "sombra-caja"
+      ],
+      "moduleId": "m10",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Sombra sutil» con los valores y relaciones correctos.",
+          "en": "You solved “A subtle shadow” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    },
+    {
+      "id": "ex-m10-l03-04",
+      "lessonId": "m10-l03",
+      "family": "borders",
+      "title": {
+        "es": "Foco sin mover el layout",
+        "en": "Focus without shifting layout"
+      },
+      "prompt": {
+        "es": "El enlace perdió su foco visible. Añade un anillo de 2px con 3px de separación y conserva el subrayado inferior de la caja.",
+        "en": "The link lost its visible focus. Add a 2px ring with a 3px offset and keep the box's bottom border."
+      },
+      "instructions": {
+        "es": [
+          "El foco debe ser visible.",
+          "El outline debe medir 2px y ser #0f766e.",
+          "El offset debe ser 3px.",
+          "El borde inferior debe seguir en #0f766e."
+        ],
+        "en": [
+          "Focus must be visible.",
+          "The outline must be 2px and #0f766e.",
+          "The offset must be 3px.",
+          "The bottom border must stay #0f766e."
+        ]
+      },
+      "html": "<p>Consulta la <a class=\"link\" href=\"#\">guía de estilo</a> para continuar.</p>",
+      "css": ".link {\n  color: #0f766e;\n  border-bottom: 1px solid #0f766e;\n  text-decoration: none;\n}\n\n.link:focus {\n  outline: none;\n}\n",
+      "requirements": [
+        {
+          "id": "r1",
+          "label": {
+            "es": "El foco es visible",
+            "en": "Focus is visible"
+          },
+          "why": {
+            "es": "Un enlace sin anillo deja a la navegación por teclado sin referencia.",
+            "en": "A link without a ring leaves keyboard navigation without a reference."
+          },
+          "hint": {
+            "es": "Define .link:focus-visible con un outline.",
+            "en": "Define .link:focus-visible with an outline."
+          },
+          "check": {
+            "type": "a11y-focus",
+            "selector": ".link"
+          }
+        },
+        {
+          "id": "r2",
+          "label": {
+            "es": "El outline mide 2px",
+            "en": "The outline is 2px"
+          },
+          "why": {
+            "es": "El anillo debe ser perceptible.",
+            "en": "The ring must be perceptible."
+          },
+          "hint": {
+            "es": "Declara outline-width: 2px.",
+            "en": "Declare outline-width: 2px."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".link:focus-visible",
+            "property": "outline-width",
+            "value": {
+              "px": 2,
+              "tolerance": 0.2
+            }
+          }
+        },
+        {
+          "id": "r3",
+          "label": {
+            "es": "El outline es #0f766e",
+            "en": "The outline is #0f766e"
+          },
+          "why": {
+            "es": "El color debe contrastar con el fondo.",
+            "en": "The color must contrast with the background."
+          },
+          "hint": {
+            "es": "Declara outline-color: #0f766e.",
+            "en": "Declare outline-color: #0f766e."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".link:focus-visible",
+            "property": "outline-color",
+            "value": "#0f766e"
+          }
+        },
+        {
+          "id": "r4",
+          "label": {
+            "es": "La separación es 3px",
+            "en": "The offset is 3px"
+          },
+          "why": {
+            "es": "El anillo no debe pegarse al borde inferior.",
+            "en": "The ring must not stick to the bottom border."
+          },
+          "hint": {
+            "es": "Declara outline-offset: 3px.",
+            "en": "Declare outline-offset: 3px."
+          },
+          "check": {
+            "type": "rule",
+            "selector": ".link:focus-visible",
+            "property": "outline-offset",
+            "value": {
+              "px": 3,
+              "tolerance": 0.2
+            }
+          }
+        },
+        {
+          "id": "r5",
+          "label": {
+            "es": "El borde inferior sigue en #0f766e",
+            "en": "The bottom border stays #0f766e"
+          },
+          "why": {
+            "es": "El foco no debe eliminar la base del enlace.",
+            "en": "Focus must not remove the link's base."
+          },
+          "hint": {
+            "es": "No cambies border-bottom.",
+            "en": "Do not change border-bottom."
+          },
+          "check": {
+            "type": "computed",
+            "selector": ".link",
+            "property": "border-bottom-color",
+            "equals": "#0f766e"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "U",
+          "en": "s"
+        },
+        {
+          "es": "o",
+          "en": "u"
+        }
+      ],
+      "solution": {
+        "css": ".link {\n  color: #0f766e;\n  border-bottom: 1px solid #0f766e;\n  text-decoration: none;\n}\n\n.link:focus-visible {\n  outline-width: 2px;\n  outline-style: solid;\n  outline-color: #0f766e;\n  outline-offset: 3px;\n}\n",
+        "html": null
+      },
+      "tags": [
+        "outline",
+        "focus-visible"
+      ],
+      "concepts": [
+        "foco-outline"
+      ],
+      "moduleId": "m10",
+      "difficulty": "intermediate",
+      "editable": {
+        "html": false,
+        "css": true
+      },
+      "evaluation": {
+        "viewport": {
+          "width": 1024,
+          "height": 768
+        },
+        "waitMs": 0
+      },
+      "feedback": {
+        "pass": {
+          "es": "Has resuelto «Foco sin mover el layout» con los valores y relaciones correctos.",
+          "en": "You solved “Focus without shifting layout” with the right values and relationships."
+        },
+        "fail": {
+          "es": "Aún hay requisitos sin cumplir. Lee las pistas y comprueba el valor calculado, no solo el texto del CSS.",
+          "en": "Some requirements are still unmet. Read the hints and check the computed value, not only the CSS text."
+        }
+      }
+    }
+  ]
+}
